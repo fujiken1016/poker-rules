@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーカーは降り続けると何BB減る？AAを待つと平均37BB</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/blind-cost/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="9人のテーブルでは1周で1.5BB、100ハンド降り続けると16.7BB減ります。AAが来るまでに払うブラインドは平均36.7BB、KK以上なら18.2BB。6人・ヘッズアップの値と、半分・9割の人が払う額も数えました。">
+<meta property="og:title" content="ポーカーは降り続けると何BB減る？AAを待つと平均37BB">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_blind_cost.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_blind_cost.jpg">
+<meta property="og:description" content="9人のテーブルでは1周で1.5BB、100ハンド降り続けると16.7BB減ります。AAが来るまでに払うブラインドは平均36.7BB、KK以上なら18.2BB。6人・ヘッズアップの値と、半分・9割の人が払う額も数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/blind-cost/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーは降り続けると何BB減る？AAを待つと平均37BB","description":"9人のテーブルでは1周で1.5BB、100ハンド降り続けると16.7BB減ります。AAが来るまでに払うブラインドは平均36.7BB、KK以上なら18.2BB。6人・ヘッズアップの値と、半分・9割の人が払う額も数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/blind-cost/","inLanguage":"ja","datePublished":"2026-11-29T15:40:00+09:00","dateModified":"2026-11-29T15:40:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年11月29日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>ポーカーで降り続けると、何BB減る？AAやKKを待つコストを人数別に数えた</h1>
+<figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ブラインドは1周で1.5BB（BB＝大きいブラインド1つぶん）、9人のテーブルでは1ハンドあたり平均0.167BBです。<b>AAが配られるのを待つと、その間に払うブラインドは平均36.7BB、KK以上を待つなら18.2BBです。</b>ヘッズアップ（2人の勝負）なら、AAを待つあいだに平均165BBを払います（スタックが尽きない前提の平均です。100BBなら133ハンドでなくなります）。数字は、ブラインドの回転と配られる確率から数えた厳密な値です。BBは、大きいブラインド1つぶんです。待つコストの大きさを知る表で、広く打つか狭く打つかの判断材料ではありません。</p></div>
+<p>「いいハンドが来るまで降り続ければいい」という考え方があります。降りているあいだも、ブラインドは払い続けます。その待つコストが、どのくらいなのかを、数えた記事です。</p><p>小さいブラインド（0.5BB）と大きいブラインド（1BB）が、ハンドごとに1つずつ席を回っていくとして、範囲のハンドが最初に来るまでに払うブラインドを、人数別に数えました。AAなど、7つの範囲を並べています。</p><p>AAが何ハンドに1回来るかは<a href="/aa-wait/">AAは何ハンドに1回来る？</a>に、169通りのハンドの確率は<a href="/hands/">スターティングハンドの表</a>にあります。この記事は、待つあいだのコストを扱います。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-rule">数えた条件</a></li>
+<li><a href="#h-drop">降り続けると、どれだけ減るか</a></li>
+<li><a href="#h-wait">範囲のハンドを待つと、いくら払うか</a></li>
+<li><a href="#h-size">人数で、待つコストはどう変わるか</a></li>
+<li><a href="#h-read">この数字の読み方</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">1.5BB</p><p class="tt">1周（全員に1回ずつ配られる間）に、ブラインドで払う額</p></div><div class="tl"><p class="tn">16.7BB</p><p class="tt">9人のテーブルで、100ハンド降り続けたときに減る額</p></div><div class="tl"><p class="tn">36.7BB</p><p class="tt">9人のテーブルで、AAが来るまでに払うブラインドの平均</p></div><figcaption>小さいブラインド0.5BB・大きいブラインド1BB・アンテなしとして、全部の場合を数えた値です。</figcaption></figure>
+<ul>
+<li>ブラインドは、1周で小さいブラインド（0.5BB）と大きいブラインド（1BB）の合計1.5BBです。9人なら1ハンドあたり平均0.167BB、100ハンドで16.7BBです。</li>
+<li><b>9人のテーブルでAAを待つと、平均36.7BBを払います。</b>半分の人は25.5BB以内、9割の人は84BB以内に収まります。</li>
+<li>KK以上なら平均18.2BB、TT以上のペアとAKなら平均4.6BBです。</li>
+<li>6人のテーブルだと、AAを待つコストは平均55.0BBで、9人の約1.5倍です。ヘッズアップでは165BBです。</li>
+</ul>
+<p>※BBは、大きいブラインド1つぶんです。数字は、2026年11月29日に計算した厳密な値です。</p>
+
+<h2 id="h-rule">数えた条件</h2>
+<p>小さいブラインド0.5BB・大きいブラインド1BBを、ボタンの回転に合わせて、1ハンドごとに別の席が払う、アンテなしのゲームとして数えました。一般的なテキサスホールデムのルールです。</p>
+<ol>
+<li>ブラインドは、ボタン（ディーラーの位置）の左隣の席が小さいブラインド、その左隣が大きいブラインドを払います。小さいブラインドは、大きいブラインドの半分が一般的です（Wikipedia「Blind (poker)」、2026年11月29日に確認）。</li>
+<li>ボタンは1ハンドごとに、1つ隣の席に動きます。N 人のテーブルでは、N ハンドで1周し、自分は1周に1回ずつ、小さいブラインドと大きいブラインドを払います。</li>
+<li>ヘッズアップ（2人）は、ボタンの席が小さいブラインドを払い、もう1人が大きいブラインドを払います。2ハンドで1周です。</li>
+<li>降りるハンドは、ブラインド以外にチップを払いません。範囲のハンドが配られたら、そこで待つのを終わりにします。</li>
+<li>最初の席の位置は、どこも同じ確率とします。アンテやビッグブラインドアンテは、ありません。</li>
+</ol>
+
+<h2 id="h-drop">降り続けると、どれだけ減るか</h2>
+<p><b>9人のテーブルで降り続けると、100ハンドで16.7BB、100BBのスタック（チップの量）は600ハンドでなくなります。</b>人数が少ないほど、1周が短いので、同じ額を払う回数が増えます。</p>
+<div class="tw rw"><table><caption>降り続けたときに、減る額（スタック100BBの場合）</caption><tr><th scope="col" style="white-space:nowrap">人数</th><th scope="col" style="white-space:nowrap">1周の額</th><th scope="col" style="white-space:nowrap">1ハンドの平均</th><th scope="col" style="white-space:nowrap">100ハンドで減る額</th><th scope="col" style="white-space:nowrap">100BBがなくなるまで</th></tr><tr><th scope="row">9人</th><td class="num">1.5BB</td><td class="num">0.167BB</td><td class="num">16.7BB</td><td class="num">600ハンド</td></tr><tr><th scope="row">6人</th><td class="num">1.5BB</td><td class="num">0.250BB</td><td class="num">25.0BB</td><td class="num">400ハンド</td></tr><tr><th scope="row">ヘッズアップ（2人）</th><td class="num">1.5BB</td><td class="num">0.750BB</td><td class="num">75.0BB</td><td class="num">133ハンド</td></tr></table></div>
+<p>※1ハンドの平均は、1.5BB÷人数です。100BBがなくなるまでは、100BB÷1ハンドの平均です。実際は、ブラインドは位置で決まるので、1ハンドごとの額は0・0.5・1のどれかです。</p>
+<figure><div class="bg"><p class="bn">9人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:20.83%"></i></span><span class="bv">16.7BB</span></div></div><div class="bg"><p class="bn">6人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:31.25%"></i></span><span class="bv">25.0BB</span></div></div><div class="bg"><p class="bn">ヘッズアップ（2人）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:93.75%"></i></span><span class="bv">75.0BB</span></div></div><figcaption>※100ハンド降り続けたときに減るブラインドの額（BB）。バーは0〜80BB（数字はBB）。</figcaption></figure>
+<ul>
+<li>6人のテーブルは、100ハンドで25BBで、9人の1.5倍です。</li>
+<li>ヘッズアップは、100ハンドで75BBで、100BBのスタックが133ハンドでなくなります。</li>
+<li>降り続けるだけで、スタックの半分（50BB）がなくなるまでは、9人で300ハンド、6人で200ハンドです。</li>
+</ul>
+
+<h2 id="h-wait">範囲のハンドを待つと、いくら払うか</h2>
+<p><b>9人のテーブルで、AAなら平均36.7BB、KK以上なら18.2BB、TT以上のペアなら7.2BBを、範囲のハンドが最初に来るまでに払います。</b>配られる確率が高いハンドほど、待つコストは低くなります。</p>
+<div class="tw rw"><table><caption>9人のテーブルで、範囲のハンドが最初に来るまでに払うブラインド</caption><tr><th scope="col" style="white-space:nowrap">待つハンド</th><th scope="col" style="white-space:nowrap">1回に配られる確率</th><th scope="col" style="white-space:nowrap">約何ハンドに1回</th><th scope="col" style="white-space:nowrap">払う額の平均</th><th scope="col" style="white-space:nowrap">半分の人が払う額以内</th><th scope="col" style="white-space:nowrap">9割の人が払う額以内</th></tr><tr><th scope="row">AAだけ</th><td class="num">0.45%</td><td class="num">約221ハンド</td><td class="num">36.7BB</td><td class="num">25.5BB</td><td class="num">84BB</td></tr><tr><th scope="row">KK以上（AA・KK）</th><td class="num">0.90%</td><td class="num">約110ハンド</td><td class="num">18.2BB</td><td class="num">12.5BB</td><td class="num">42BB</td></tr><tr><th scope="row">QQ以上（AA・KK・QQ）</th><td class="num">1.36%</td><td class="num">約74ハンド</td><td class="num">12.1BB</td><td class="num">8.5BB</td><td class="num">28.5BB</td></tr><tr><th scope="row">TT以上のペア</th><td class="num">2.26%</td><td class="num">約44ハンド</td><td class="num">7.2BB</td><td class="num">4.5BB</td><td class="num">16.5BB</td></tr><tr><th scope="row">TT以上とAK</th><td class="num">3.47%</td><td class="num">約29ハンド</td><td class="num">4.6BB</td><td class="num">3BB</td><td class="num">10.5BB</td></tr><tr><th scope="row">TT以上のペアとAK・AQ</th><td class="num">4.68%</td><td class="num">約21ハンド</td><td class="num">3.4BB</td><td class="num">2.5BB</td><td class="num">7.5BB</td></tr><tr><th scope="row">ペア全部（22〜AA）</th><td class="num">5.88%</td><td class="num">約17ハンド</td><td class="num">2.7BB</td><td class="num">1.5BB</td><td class="num">6BB</td></tr></table></div>
+<p>※払う額は、範囲のハンドが最初に配られる手前までのブラインドの合計です（配られたそのハンドの分は含みません）。「半分の人」「9割の人」は、席の最初の位置をランダムにして、数えた値です。平均は、（1−配られる確率）÷配られる確率×1ハンドの平均です。</p>
+<figure><div class="bg"><p class="bn">AAだけ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:91.67%"></i></span><span class="bv">36.7BB</span></div></div><div class="bg"><p class="bn">KK以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:45.62%"></i></span><span class="bv">18.2BB</span></div></div><div class="bg"><p class="bn">QQ以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:30.28%"></i></span><span class="bv">12.1BB</span></div></div><div class="bg"><p class="bn">TT以上のペア</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:18.00%"></i></span><span class="bv">7.2BB</span></div></div><div class="bg"><p class="bn">TT以上とAK</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:11.59%"></i></span><span class="bv">4.6BB</span></div></div><div class="bg"><p class="bn">TT以上のペアとAK・AQ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:8.49%"></i></span><span class="bv">3.4BB</span></div></div><div class="bg"><p class="bn">ペア全部</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:6.67%"></i></span><span class="bv">2.7BB</span></div></div><figcaption>※9人で、範囲のハンドが来るまでに払うブラインドの平均（BB）。バーは0〜40BB。</figcaption></figure>
+<ul>
+<li>AAは約221ハンドに1回なので、手前の約220ハンドで、平均36.7BBを払います。</li>
+<li>半分の人は、153ハンド以内にAAが来て、25.5BB以内で済みます。9割の人は84BB以内ですが、残りの1割は、それ以上を払います。</li>
+<li>TT以上のペアとAK（3.5%）を待つなら、平均4.6BB、9割の人で10.5BB以内です。</li>
+<li>ポケットペア全部（5.9%）なら、平均2.7BBです。</li>
+</ul>
+<p>配られる確率の元になる数字は、<a href="/hands/">スターティングハンド169通りの表</a>にあります。AAが来る回数のばらつきは<a href="/aa-wait/">AAは何ハンドに1回来る？</a>が詳しいです。</p>
+
+<h2 id="h-size">人数で、待つコストはどう変わるか</h2>
+<p>人数が少ないほど、1周の中で払う回数が増えるので、同じハンドを待つコストが大きくなります。AAを待つコストは、9人で36.7BB、6人で55.0BB、ヘッズアップで165BBです。</p>
+<div class="tw rw"><table><caption>人数ごとの比べ：払うブラインドの平均（来るまで）</caption><tr><th scope="col" style="white-space:nowrap">待つハンド</th><th scope="col" style="white-space:nowrap">9人</th><th scope="col" style="white-space:nowrap">6人</th><th scope="col" style="white-space:nowrap">ヘッズアップ</th></tr><tr><th scope="row">AAだけ</th><td class="num">36.7BB</td><td class="num">55.0BB</td><td class="num">165.0BB</td></tr><tr><th scope="row">KK以上（AA・KK）</th><td class="num">18.2BB</td><td class="num">27.4BB</td><td class="num">82.1BB</td></tr><tr><th scope="row">TT以上のペア</th><td class="num">7.2BB</td><td class="num">10.8BB</td><td class="num">32.4BB</td></tr><tr><th scope="row">TT以上のペアとAK・AQ</th><td class="num">3.4BB</td><td class="num">5.1BB</td><td class="num">15.3BB</td></tr><tr><th scope="row">ペア全部（22〜AA）</th><td class="num">2.7BB</td><td class="num">4.0BB</td><td class="num">12.0BB</td></tr></table></div>
+<p>※2026年11月29日に数えた平均です。配られる確率は、人数に関係なく同じです。</p>
+<figure><div class="bg"><p class="bn">9人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:21.57%"></i></span><span class="bv">37BB</span></div></div><div class="bg"><p class="bn">6人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:32.35%"></i></span><span class="bv">55BB</span></div></div><div class="bg"><p class="bn">ヘッズアップ（2人）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:97.06%"></i></span><span class="bv">165BB</span></div></div><figcaption>※AAが来るまでに払うブラインドの平均（BB）。バーは0〜170BB（数字はBB）。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">37BB</p><p class="tt">9人でAAを待つ平均</p></div><div class="tl"><p class="tn">55BB</p><p class="tt">6人でAAを待つ平均</p></div><div class="tl"><p class="tn">165BB</p><p class="tt">2人でAAを待つ平均</p></div><figcaption>※2026年11月29日に計算した平均です（2人はヘッズアップで、スタックが尽きない前提）。人数が減ると、1周が短くなるので、同じAAを待つコストが増えます。</figcaption></figure>
+<ul>
+<li>配られる確率は同じでも、人数が減ると、コストは1.5BB÷人数で増えるので、9人→6人で約1.5倍、9人→ヘッズアップで約4.5倍です。</li>
+<li>ヘッズアップのKK以上は82BB、ポケットペア全部でも12BBです。</li>
+<li>6人でTT以上のペアを待つと10.8BBです。9人の7.2BBより、約1.5倍です。</li>
+</ul>
+
+<h2 id="h-read">この数字の読み方</h2>
+<p><b>この数字は、「いいハンドを待つと、これだけ払う」というコストだけで、勝てるかどうかの判断材料ではありません。</b>待っている間のコストの大きさを、数字で知るための表です。</p>
+<ul>
+<li>待つコストだけを見ても、それに見合う結果が出るかは分かりません。AAを手にしても、いつも勝つわけではありません（AA対KKでAAが勝つのは約81%です。<a href="/preflop-equity/">エクイティの表</a>）。</li>
+<li>平均と半分の人の値は違います。たとえばAAは、平均が36.7BBでも、半分の人は25.5BB以内で済みます。長く来ない人が、平均を押し上げます。</li>
+<li>「降り続ける」は計算の前提です。ヘッズアップの165BBなどは、スタックが尽きない前提の平均で、100BBなら133ハンドでなくなります。実際は、ブラインドの位置では、降りずに遊ぶハンドも出てきます。</li>
+</ul>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>アンテなしで数えました。アンテやビッグブラインドアンテがあるゲームでは、毎ハンド払う額が増えるので、待つコストは大きくなります。</li>
+<li>小さいブラインドが大きいブラインドの半分の場合です。ほかの比率（例：2対3）では、1周の額が変わります。</li>
+<li>ボタンが1ハンドごとに1つ動く前提です。ボタンの動かし方が違うゲームは、含みません。</li>
+<li>範囲は、2枚のハンドの組み合わせ（1,326通り）の数から、確率を出しました。どの範囲が、待つ価値があるかは、この記事では扱いません。</li>
+<li><b>これは確率の仕組みを知るための解説で、お金を賭けて勝つための方法ではありません。</b>実際の判断練習は、仮想チップで遊べる<a href="/">ポーカー・トレーナー</a>でできます。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>各範囲の組み合わせ数（AA＝6、KK以上＝12、…）から、1ハンドに配られる確率を出しました。最初に配られるまでのハンド数は幾何分布、ブラインドは、席の位置ごとに0.5BB・1BB・0を、ハンドごとに足しました。最初の席の位置は、どれも同じ確率です。</p>
+<ol>
+<li>配られる確率が、公開されている値（AA0.45%・ポケットペア5.9%・AK1.2%）と一致しました（gonzo-poker、2026年11月29日に確認）。</li>
+<li>平均の払う額が、（1−確率）÷確率×1.5BB÷人数の式と、全部の席の位置を数えた値で、同じになりました（7範囲×3人数）。</li>
+<li>乱数でも確かめました。C言語で、52枚から2枚を実際に引くことを繰り返し、席の位置をランダムにしてブラインドを払いながら、各範囲が最初に来るまでを40万回ずつ（3つの人数、7範囲）数えました。払う額の平均と、手前のハンド数の平均は、厳密な値との差が、最大でも標準誤差の2.2倍でした。</li>
+</ol>
+<p>※半分・9割の人の払う額は、厳密な計算で出した値です。乱数では、平均だけを照合しました。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wikipedia「Blind (poker)」<a href="https://en.wikipedia.org/wiki/Blind_(poker)">https://en.wikipedia.org/wiki/Blind_(poker)</a> （小さいブラインドは大きいブラインドの約半分、ヘッズアップではボタンが小さいブラインド。2026年11月29日に確認）</li>
+<li>gonzo-poker「ポーカーのプリフロップでハンドが揃う確率」<a href="https://gonzo-poker.com/preflop-percentage/">https://gonzo-poker.com/preflop-percentage/</a> （AA0.45%・AK1.2%・ポケットペア5.9%などの、1回に配られる確率。2026年11月29日に確認）</li>
+</ul>
+<p>2026年11月29日に検索した範囲では、ブラインドの仕組みを説明するページはありましたが、範囲のハンドを待つあいだに払う額を、人数別に数えた日本語の表は見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>ブラインドは1周で1.5BB、9人で100ハンド降り続けると16.7BB減ります。</li>
+<li>AAを待つと、9人で平均36.7BB、6人で55.0BB、ヘッズアップで165BBです。</li>
+<li>KK以上なら9人で18.2BB、TT以上のペアとAKなら4.6BBです。</li>
+</ul>
+<p>次の1アクションは、<a href="/aa-wait/">AAは何ハンドに1回来る？</a>で、AAが来ない時期の長さを確かめることです。続きは次の3本です。</p>
+<ul>
+<li><a href="/hands/">スターティングハンド169通りの勝率表</a></li>
+<li><a href="/hand-range/">スターティングハンド上位10%・20%・30%</a></li>
+<li><a href="/premium-at-table/">テーブルの誰かがAAを持っている確率</a></li>
+</ul>
+<p><a class="cta" href="/aa-wait/">AAが来ない時期の長さを見る</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ポーカーで降り続けると、1周でいくら減りますか？</strong><br>小さいブラインド0.5BBと大きいブラインド1BBで、1周に1.5BBです。9人なら1ハンドあたり平均0.167BB、100ハンドで16.7BBです。</li>
+<li><strong>AAを待つと、ブラインドをいくら払いますか？</strong><br>9人のテーブルで平均36.7BBです。半分の人は25.5BB以内、9割の人は84BB以内です。6人なら平均55.0BB、ヘッズアップなら165BBです。</li>
+<li><strong>100BBのスタックは、降り続けて何ハンドでなくなりますか？</strong><br>9人のテーブルで600ハンド、6人で400ハンド、ヘッズアップで133ハンドです（アンテなし）。</li>
+<li><strong>いいハンドを待つのは、得ですか？</strong><br>待つコストだけでは、得かどうかは分かりません。この記事は、待つあいだに払う額を数えたもので、待ったあとの結果は数えていません。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+</body>
+</html>

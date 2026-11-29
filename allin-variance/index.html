@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オールイン100回で勝ち越す確率｜勝率57%でも6%は負け越す</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/allin-variance/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="勝率57%のQQ対AKoを100回オールインして、勝ちが多い確率は91.5%、負けが多い確率は6.4%。22対AK（53%）なら100回でも24.9%は負け越し。AA対KKの勝ち回数の範囲まで、全数え上げで計算しました。">
+<meta property="og:title" content="オールイン100回で勝ち越す確率｜勝率57%でも6%は負け越す">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_allin_variance.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_allin_variance.jpg">
+<meta property="og:description" content="勝率57%のQQ対AKoを100回オールインして、勝ちが多い確率は91.5%、負けが多い確率は6.4%。22対AK（53%）なら100回でも24.9%は負け越し。AA対KKの勝ち回数の範囲まで、全数え上げで計算しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/allin-variance/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"オールイン100回で勝ち越す確率｜勝率57%でも6%は負け越す","description":"勝率57%のQQ対AKoを100回オールインして、勝ちが多い確率は91.5%、負けが多い確率は6.4%。22対AK（53%）なら100回でも24.9%は負け越し。AA対KKの勝ち回数の範囲まで、全数え上げで計算しました。","mainEntityOfPage":"https://rule.shoubu-lab.com/allin-variance/","inLanguage":"ja","datePublished":"2026-11-29T15:40:00+09:00","dateModified":"2026-11-29T15:40:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年11月29日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>オールインを何回やれば期待値どおりに？AA対KK・コインフリップ級の勝負の勝ち越し確率</h1>
+<figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">オールインの勝率が57%（QQ対AKo）でも、10回では22%の確率で負けが多くなり、100回で6.4%、1,000回でも0.1%未満残ります。<b>勝率53%（22対AKo）だと、100回やっても25%は負け越します。</b>数字は、全ての場合を数えた厳密な値です。この記事では、勝ちと負けの確率で数え、引き分けは勝ちにも負けにも入れません。</p></div>
+<p>「エクイティでは勝っているのに、オールインに負け続ける」。これは、運が悪いというより、回数が少ないと普通に起きる偏りです。何回やれば、期待値どおりの結果に近づくのかを、確率で確かめた記事です。</p><p>4つの対決（AA対KK・QQ対AK・22対AK）のエクイティを全部数え、10回・100回・1,000回続けたときの結果の確率を並べました。勝つ確率ごとの一覧もあります。</p><p>ハンド同士の勝率は、<a href="/preflop-equity/">プリフロップのエクイティ表</a>にあります。</p><p>169通りのハンドの強さは、<a href="/hands/">スターティングハンドの表</a>にあります。</p><p>この記事は、同じ対決を繰り返したときの、結果のばらつきを扱います。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-eq">4つの対決のエクイティ</a></li>
+<li><a href="#h-10">10回・100回・1,000回やったらどうなるか</a></li>
+<li><a href="#h-gen">勝つ確率ごとの、負け越す確率</a></li>
+<li><a href="#h-n">何回で負け越しが5%未満になるか</a></li>
+<li><a href="#h-aa">AA対KKで、AAが負け続ける確率</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">91.5%</p><p class="tt">勝率57%のQQ対AKoを100回やって、勝ちが多い確率</p></div><div class="tl"><p class="tn">24.9%</p><p class="tt">勝率53%の22対AKoを100回やって、負けが多い確率</p></div><div class="tl"><p class="tn">268回</p><p class="tt">勝率55%の勝負で、ずっと負け越しが5%未満になる回数</p></div><figcaption>勝ち＋1・負け−1・引き分け0として、全部の場合を数えた厳密値です。</figcaption></figure>
+<ul>
+<li><b>QQ対AKo（QQの勝率57.0%）を100回やって、勝ちが負けより多いのは91.5%です。</b>負けが多いのは6.4%、ちょうど同じは2.1%です。</li>
+<li>22対AKo（22の勝率52.7%）は、100回やっても負けが多い確率が24.9%あります。1,000回で2.6%まで下がります。</li>
+<li>AA対KK（AAの勝率81.1%）は、10回でも負けが多いのは0.5%、100回では0.1%未満です。ただし、10回のうち1回以上は負けます（87.2%）。</li>
+<li>勝つ確率が55%の勝負で、負け越している確率がずっと5%を下回るのは、約268回からです。</li>
+</ul>
+<p>※「勝ちが多い」は、勝った回数が負けた回数より多いこと。引き分けは0として数えました。数字は、2026年11月29日に計算した厳密値です。</p>
+
+<h2 id="h-eq">4つの対決のエクイティ</h2>
+<p><b>AA対KKは、AAが81.06%で勝ち、QQ対AKoは56.99%、22対AKoは52.75%です。</b>エクイティは、勝つ確率に引き分けの半分を足した値で、この記事の計算は、勝ちと負けだけで数えています。</p>
+<div class="tw rw"><table><caption>4つの対決の勝率（残りの48枚から5枚、1,712,304通りを全部数えた値）</caption><tr><th scope="col" style="white-space:nowrap">対決（左が有利側）</th><th scope="col" style="white-space:nowrap">左が勝つ</th><th scope="col" style="white-space:nowrap">引き分け</th><th scope="col" style="white-space:nowrap">左が負ける</th><th scope="col" style="white-space:nowrap">左のエクイティ</th></tr><tr><th scope="row">AA対KK</th><td class="num">81.06%</td><td class="num">0.38%</td><td class="num">18.55%</td><td class="num">81.26%</td></tr><tr><th scope="row">QQ対AKo（オフスート）</th><td class="num">56.99%</td><td class="num">0.34%</td><td class="num">42.66%</td><td class="num">57.16%</td></tr><tr><th scope="row">QQ対AKs（スーテッド）</th><td class="num">53.59%</td><td class="num">0.39%</td><td class="num">46.02%</td><td class="num">53.79%</td></tr><tr><th scope="row">22対AKo（オフスート）</th><td class="num">52.75%</td><td class="num">0.58%</td><td class="num">46.67%</td><td class="num">53.04%</td></tr></table></div>
+<p>※残りの48枚から5枚のボードを選ぶ1,712,304通りを、全部数えました。具体的なマークは、AA対KKがA♥A♠対K♦K♣、QQ対AKoがQ♥Q♠対A♦K♣、QQ対AKsがQ♥Q♠対A♣K♣（出典の表はA♦K♦）、22対AKoが2♥2♠対A♦K♣です。QQ対AKsは、出典と別のマークの組み合わせですが、QQとAKが同じマークを使わないので、勝率は同じです。数字は、Deuces Crackedの公開値（2026年11月29日に確認）と、全部一致しました。</p>
+<ul>
+<li>QQ対AKoの57.0%は、ペア対オーバーカード（コインフリップと呼ばれるほぼ五分の勝負）の中で、ペア側が有利な部類です。</li>
+<li>22対AKoは52.7%で、ほぼ互角に近い勝負です。これが、100回やっても勝敗が決まりにくい理由です。</li>
+<li>引き分けは、どの対決でも1%未満です。</li>
+</ul>
+
+<h2 id="h-10">10回・100回・1,000回やったらどうなるか</h2>
+<p>回数を増やすほど、勝率の高い側が勝ち越す確率は上がりますが、勝率が低いほど、ゆっくりです。まず10回です。</p>
+<div class="tw rw"><table><caption>10回オールインしたあとの合計（勝ち＋1・負け−1）</caption><tr><th scope="col" style="white-space:nowrap">対決</th><th scope="col" style="white-space:nowrap">勝ちが多い</th><th scope="col" style="white-space:nowrap">ちょうど0</th><th scope="col" style="white-space:nowrap">負けが多い</th><th scope="col" style="white-space:nowrap">勝ち回数の90%範囲</th></tr><tr><th scope="row">AA対KK</th><td class="num">97.6%</td><td class="num">1.9%</td><td class="num">0.5%</td><td class="num">6〜10回</td></tr><tr><th scope="row">QQ対AKo（オフスート）</th><td class="num">56.5%</td><td class="num">21.4%</td><td class="num">22.1%</td><td class="num">3〜8回</td></tr><tr><th scope="row">QQ対AKs（スーテッド）</th><td class="num">47.8%</td><td class="num">23.0%</td><td class="num">29.2%</td><td class="num">3〜8回</td></tr><tr><th scope="row">22対AKo（オフスート）</th><td class="num">46.1%</td><td class="num">22.8%</td><td class="num">31.1%</td><td class="num">3〜8回</td></tr></table></div>
+<p>※勝ち回数の90%範囲は、勝ちの回数が、この範囲に入る確率が90%という意味です（5%点〜95%点）。</p>
+<ul>
+<li>10回では、QQ対AKoでも、負けが多い確率が22.1%、22対AKoなら31.1%です。互角（37.7%）との差は小さく、結果はほぼ運しだいです。</li>
+<li>勝ち回数は、QQ対AKoの10回で3〜8回に入ります。平均は5.7回ですが、その前後に大きく動きます。</li>
+</ul>
+<p>100回に増やすと、差がはっきりしてきます。</p>
+<div class="tw rw"><table><caption>100回オールインしたあとの合計</caption><tr><th scope="col" style="white-space:nowrap">対決</th><th scope="col" style="white-space:nowrap">勝ちが多い</th><th scope="col" style="white-space:nowrap">ちょうど0</th><th scope="col" style="white-space:nowrap">負けが多い</th><th scope="col" style="white-space:nowrap">勝ち回数の90%範囲</th></tr><tr><th scope="row">AA対KK</th><td class="num">100.0%</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td><td class="num">74〜87回</td></tr><tr><th scope="row">QQ対AKo（オフスート）</th><td class="num">91.5%</td><td class="num">2.1%</td><td class="num">6.4%</td><td class="num">49〜65回</td></tr><tr><th scope="row">QQ対AKs（スーテッド）</th><td class="num">75.4%</td><td class="num">4.3%</td><td class="num">20.2%</td><td class="num">45〜62回</td></tr><tr><th scope="row">22対AKo（オフスート）</th><td class="num">70.7%</td><td class="num">4.3%</td><td class="num">24.9%</td><td class="num">45〜61回</td></tr></table></div>
+<figure><div class="bg"><p class="bn">AA対KK</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:100.00%"></i></span><span class="bv">100.0%</span></div></div><div class="bg"><p class="bn">QQ対AKo</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:91.47%"></i></span><span class="bv">91.5%</span></div></div><div class="bg"><p class="bn">QQ対AKs</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:75.43%"></i></span><span class="bv">75.4%</span></div></div><div class="bg"><p class="bn">22対AKo</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.74%"></i></span><span class="bv">70.7%</span></div></div><figcaption>※100回オールインして、勝ちが負けより多くなる確率。バーは0〜100%。</figcaption></figure>
+<ul>
+<li>QQ対AKoは、100回で勝ちが多い確率が91.5%です。それでも、負け越す確率が6.4%残ります。</li>
+<li>22対AKoは、100回で負けが多い確率が24.9%です。勝ちが多い確率（70.7%）との差は、まだ小さいままです。</li>
+<li>AA対KKは、100回で勝ち回数が74〜87回に入ります。平均は81.1回です。</li>
+</ul>
+<p>1,000回まで続けると、期待値に近づきます。</p>
+<div class="tw rw"><table><caption>1,000回オールインしたあとの合計</caption><tr><th scope="col" style="white-space:nowrap">対決</th><th scope="col" style="white-space:nowrap">勝ちが多い</th><th scope="col" style="white-space:nowrap">ちょうど0</th><th scope="col" style="white-space:nowrap">負けが多い</th><th scope="col" style="white-space:nowrap">勝ち回数の90%範囲</th></tr><tr><th scope="row">AA対KK</th><td class="num">100.0%</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td><td class="num">790〜831回</td></tr><tr><th scope="row">QQ対AKo（オフスート）</th><td class="num">100.0%</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td><td class="num">544〜596回</td></tr><tr><th scope="row">QQ対AKs（スーテッド）</th><td class="num">99.2%</td><td class="num">0.1%</td><td class="num">0.8%</td><td class="num">510〜562回</td></tr><tr><th scope="row">22対AKo（オフスート）</th><td class="num">97.2%</td><td class="num">0.2%</td><td class="num">2.6%</td><td class="num">502〜553回</td></tr></table></div>
+<ul>
+<li>QQ対AKoは、1,000回で負け越す確率が0.1%未満で、ほぼ0になります。勝ち回数は544〜596回の範囲です。</li>
+<li>22対AKoは、1,000回でも負け越す確率が2.6%あります。</li>
+<li>QQ対AKsは、100回で負け越す確率が20.2%、1,000回で0.8%です。</li>
+</ul>
+
+<p>※この章の数字は、2026年11月29日に全部数えた値です（同じ値を、乱数でも確かめました）。</p>
+
+<h2 id="h-gen">勝つ確率ごとの、負け越す確率</h2>
+<p>勝つ確率が1ポイント違うだけで、100回後に負け越す確率は、数ポイント変わります。引き分けのない勝負として、勝つ確率ごとに数えました。</p>
+<div class="tw rw"><table><caption>勝つ確率ごとの、N 回オールインしたあとに負け越している確率</caption><tr><th scope="col" style="white-space:nowrap">1回に勝つ確率</th><th scope="col" style="white-space:nowrap">10回</th><th scope="col" style="white-space:nowrap">50回</th><th scope="col" style="white-space:nowrap">100回</th><th scope="col" style="white-space:nowrap">500回</th><th scope="col" style="white-space:nowrap">1,000回</th></tr><tr><th scope="row">50%（互角）</th><td class="num">37.7%</td><td class="num">44.4%</td><td class="num">46.0%</td><td class="num">48.2%</td><td class="num">48.7%</td></tr><tr><th scope="row">52.8%（22対AK）</th><td class="num">31.0%</td><td class="num">29.5%</td><td class="num">25.4%</td><td class="num">9.7%</td><td class="num">3.6%</td></tr><tr><th scope="row">55%</th><td class="num">26.2%</td><td class="num">19.7%</td><td class="num">13.5%</td><td class="num">1.1%</td><td class="num">0.1%</td></tr><tr><th scope="row">57%（QQ対AK）</th><td class="num">22.1%</td><td class="num">12.7%</td><td class="num">6.5%</td><td class="num">0.1%</td><td class="num">0.1%未満</td></tr><tr><th scope="row">65%</th><td class="num">9.5%</td><td class="num">1.0%</td><td class="num">0.1%</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td></tr><tr><th scope="row">81%（AA対KK）</th><td class="num">0.5%</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td><td class="num">0.1%未満</td></tr></table></div>
+<figure><div class="bg"><p class="bn">50%（互角）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:92.04%"></i></span><span class="bv">46.0%</span></div></div><div class="bg"><p class="bn">52.8%（22対AK）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:50.81%"></i></span><span class="bv">25.4%</span></div></div><div class="bg"><p class="bn">55%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:26.92%"></i></span><span class="bv">13.5%</span></div></div><div class="bg"><p class="bn">57%（QQ対AK）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:13.09%"></i></span><span class="bv">6.5%</span></div></div><div class="bg"><p class="bn">65%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.15%"></i></span><span class="bv">0.1%</span></div></div><div class="bg"><p class="bn">81%（AA対KK）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.00%"></i></span><span class="bv">0.0%</span></div></div><figcaption>※100回オールインしたあとに、負け越している確率（勝つ確率ごと）。バーは0〜50%。</figcaption></figure>
+<p>※勝ち回数が負け回数より少ない確率です。ちょうど同数になる場合（互角の100回なら約8%）は、負け越しに入れていません。</p>
+<ul>
+<li>互角（50%）は、何回やっても、負け越す確率が半分近くあります（1,000回で48.7%）。</li>
+<li>55%（わずかに有利）でも、100回で13.5%は負け越します。</li>
+<li>65%になると、100回で負け越す確率が0.1%まで下がります。</li>
+</ul>
+
+<p>※この章の数字は、二項分布で2026年11月29日に計算した値です。</p>
+
+<h2 id="h-n">何回で負け越しが5%未満になるか</h2>
+<p>負け越している確率が、ずっと5%を下回るのは、勝つ確率が52.8%なら約860回から、55%なら約268回から、57%なら約136回からです。勝つ確率が小さいほど、回数が急に増えます。</p>
+<p>※勝ちと負けが同数の場合は、負け越しに入りません。偶数回で先に5%を下回り、奇数回で少し超えて戻ることがあります（55%なら250回で4.95%、251回で5.59%）。そのため「初めて下回る回数」と「それ以降ずっと下回る回数」を分けました。</p>
+<div class="tw rw"><table><caption>負け越している確率が5%を下回る回数</caption><tr><th scope="col" style="white-space:nowrap">1回に勝つ確率</th><th scope="col" style="white-space:nowrap">初めて5%を下回る回数</th><th scope="col" style="white-space:nowrap">それ以降ずっと5%未満になる回数</th></tr><tr><th scope="row">52.8%（22対AK）</th><td class="num">826回</td><td class="num">860回</td></tr><tr><th scope="row">55%</th><td class="num">250回</td><td class="num">268回</td></tr><tr><th scope="row">57%（QQ対AK）</th><td class="num">122回</td><td class="num">136回</td></tr><tr><th scope="row">65%</th><td class="num">22回</td><td class="num">28回</td></tr></table></div>
+<figure><div class="bg"><p class="bn">52.8%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:95.56%"></i></span><span class="bv">860回</span></div></div><div class="bg"><p class="bn">55%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:29.78%"></i></span><span class="bv">268回</span></div></div><div class="bg"><p class="bn">57%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:15.11%"></i></span><span class="bv">136回</span></div></div><div class="bg"><p class="bn">65%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:3.11%"></i></span><span class="bv">28回</span></div></div><figcaption>※ずっと負け越しが5%未満になる回数。バーは0〜900回。</figcaption></figure>
+<ul>
+<li>勝つ確率が52.8%と55%の差は2.2ポイントですが、必要な回数は約3.2倍です。</li>
+<li>55%の勝負は、250回で初めて5%を切り、268回からはずっと5%未満です。数百回のオールインでも、実際の結果と期待値のずれは、普通に残ります。</li>
+<li>互角（50%）は、どれだけ回数を増やしても、5%を下回りません。</li>
+</ul>
+
+<p>※この章の数字は、2026年11月29日に計算した値です（出典の値と同じ結果を、全部数えて確かめました）。</p>
+
+<h2 id="h-aa">AA対KKで、AAが負け続ける確率</h2>
+<p><b>AAがKKに負ける確率は18.6%ですが、10回のうち1回以上負けるのは87.2%、100回なら、ほぼ必ず負けます（100.0%）。</b>連続で負ける確率は、次のとおりです。</p>
+<figure class="tiles "><div class="tl"><p class="tn">87.2%</p><p class="tt">10回のうち、AAが1回以上負ける確率</p></div><div class="tl"><p class="tn">3.44%</p><p class="tt">AAが2回続けて負ける確率</p></div><div class="tl"><p class="tn">0.022%</p><p class="tt">AAが5回続けて負ける確率</p></div><figcaption>AA対KK（AAの勝率81.06%・負け18.55%）で、数えた値です。</figcaption></figure>
+<ul>
+<li>2回続けて負ける確率は3.44%、3回続けて0.64%、5回続けて0.022%です。</li>
+<li>100回のオールインでは、AAが負ける回数の平均は18.6回で、90%の確率で13〜26回に収まります（勝ち回数の90%範囲から計算）。</li>
+<li>勝ちが多いか負けが多いかは、100回でほぼ決まっていても、負けが何回あるかは、毎回違います。</li>
+</ul>
+<p>AAが配られる頻度は<a href="/aa-wait/">AAは何ハンドに1回来る？</a>に、テーブルの誰かがAAを持つ確率は<a href="/premium-at-table/">人数別の記事</a>にあります。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>プリフロップで、2人のハンドが決まっているオールインだけを数えました。ポストフロップのオールインや、3人以上のオールインは含みません。</li>
+<li>同じ対決を、独立に繰り返す前提です。実際には、対決の相手と組み合わせが、毎回違います。</li>
+<li>収支は、勝ち＋1・負け−1の単位で数えました。実際のポーカーでは、ポットの大きさやスタックの大きさが、毎回違います。</li>
+<li>マークの組み合わせで、勝率は少し変わります（AA対KKは、A♥A♠対K♦K♣で81.06%、A♠A♥対K♠K♥で82.4%で、後者は<a href="/preflop-equity/">エクイティ表</a>の値です）。この記事では、1つの組み合わせの値を使いました。</li>
+<li><b>これは確率の仕組みを知るための解説で、お金を賭けて勝つための方法ではありません。</b>実際の判断練習は、仮想チップで遊べる<a href="/">ポーカー・トレーナー</a>でできます。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>各対決は、残りの48枚から5枚のボードを選ぶ1,712,304通りを全部数えて、勝ち・引き分け・負けの通り数を出しました。N 回の結果は、1回の結果（＋1・0・−1）の確率を、N 回ぶん足し合わせました（畳み込み）。勝ち回数の範囲は、二項分布です。</p>
+<ol>
+<li>4つの対決の勝ち・引き分け・負けが、公開されている値（Deuces Crackedの25対決の表）と、小数第2位まで一致しました。</li>
+<li>乱数でも確かめました。C言語で、10回を300万セッション、100回を300万セッション、1,000回を30万セッション、4つの対決で数えました。厳密な値との差は、最大でも標準誤差の1.7倍でした。</li>
+<li>勝つ確率ごとの表は、二項分布の累積確率で出した値です。互角の100回で、ちょうど同数になる確率が約8%という値も、同じ式で出ています。</li>
+</ol>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Deuces Cracked「Preflop Poker Equity Matchups: 25 Exact Calculations」<a href="https://www.deucescracked.com/blog/preflop-poker-equity-matchups-exact-data">https://www.deucescracked.com/blog/preflop-poker-equity-matchups-exact-data</a> （AA対KK・QQ対AK・22対AKの勝ち・引き分け・負け。2026年11月29日に確認）</li>
+</ul>
+<p>2026年11月29日に検索した範囲では、エクイティの表は見つかりました。ただ、同じ対決を10回・100回・1,000回続けたときの、負け越す確率まで並べた日本語の表は見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>勝率57%のQQ対AKoでも、100回で負け越す確率が6.4%、22対AKoなら24.9%です。</li>
+<li>負け越している確率がずっと5%を下回るのは、勝つ確率が55%なら約268回から、52.8%なら約860回からです。</li>
+<li>AA対KKは、10回のうち1回以上負ける確率が87.2%です。</li>
+</ul>
+<p>次の1アクションは、<a href="/preflop-equity/">プリフロップのエクイティ表</a>で、ほかの対決の勝率を見て、同じ見方を当てはめることです。続きは次の3本です。</p>
+<ul>
+<li><a href="/hands/">スターティングハンド169通りの勝率表</a></li>
+<li><a href="/aa-wait/">AAは何ハンドに1回来る？</a></li>
+<li><a href="/multiway/">人数が増えると勝率はどう変わるか</a></li>
+</ul>
+<p><a class="cta" href="/preflop-equity/">エクイティ表を見る</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>エクイティで有利なのに、オールインに負け続けるのはなぜですか？</strong><br>少ない回数では、勝つ確率が57%でも、負けが多くなることが普通にあります。QQ対AKoを10回やって負けが多い確率は22.1%、100回でも6.4%です。</li>
+<li><strong>何回オールインすれば、期待値どおりになりますか？</strong><br>負け越す確率がずっと5%を下回るのは、勝つ確率が55%なら約268回から、57%なら約136回から、52.8%なら約860回からです。互角（50%）は、回数を増やしても負け越しの確率が半分近く残ります。</li>
+<li><strong>AAがKKに負ける確率は？</strong><br>18.6%です（A♥A♠対K♦K♣の場合）。10回のうち1回以上負ける確率は87.2%、2回続けて負ける確率は3.44%です。</li>
+<li><strong>コイントスの勝負で、50回やればほぼ互角になりますか？</strong><br>なりません。互角の勝負を50回やっても、負け越している確率が44.4%あります。勝つ確率が55%でも、50回で負け越す確率は19.7%です。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+</body>
+</html>
