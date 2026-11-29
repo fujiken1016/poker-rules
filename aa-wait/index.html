@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAは何ハンドに1回？100ハンドで来ない確率63.5%</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/aa-wait/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ホールデムでAAが配られるのは約221ハンドに1回（0.45%）。100ハンド打って1回も来ないのは63.5%、1,000ハンドで平均4.5回。最初のAAまでの目安と、AAが来ない時期が500ハンド以上続く確率も数えました。">
+<meta property="og:title" content="AAは何ハンドに1回？100ハンドで来ない確率63.5%">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_aa_wait.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_aa_wait.jpg">
+<meta property="og:description" content="ホールデムでAAが配られるのは約221ハンドに1回（0.45%）。100ハンド打って1回も来ないのは63.5%、1,000ハンドで平均4.5回。最初のAAまでの目安と、AAが来ない時期が500ハンド以上続く確率も数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/aa-wait/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AAは何ハンドに1回？100ハンドで来ない確率63.5%","description":"ホールデムでAAが配られるのは約221ハンドに1回（0.45%）。100ハンド打って1回も来ないのは63.5%、1,000ハンドで平均4.5回。最初のAAまでの目安と、AAが来ない時期が500ハンド以上続く確率も数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/aa-wait/","inLanguage":"ja","datePublished":"2026-11-29T13:30:00+09:00","dateModified":"2026-11-29T13:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年11月29日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>AAは何ハンドに1回来る？100ハンドで来ない確率63.5%と、来ない時期の長さ</h1>
+<figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">AAが配られるのは、約221ハンドに1回（0.45%）です。<b>100ハンド配られても、AAが1回も来ないのは63.5%</b>で、2回以上来るのは7.6%しかありません。1,000ハンドなら平均4.5回ですが、0回の人も1.1%います。数字は、二項分布と全部の場合の計算で出した厳密な値です（乱数で60億ハンドを配っても確かめました）。</p></div>
+<p>「今日はAAが全然来ない」「もう200ハンド以上、AAを見ていない」。ポーカーを打っていると、こう感じる場面があります。それが、運が悪いのか、普通のことなのかを、確率で確かめた記事です。</p><p>AAが1回配られる確率は約0.45%です。ここから、N ハンド配られたときの回数の確率と、最初のAAが来るまでのハンド数、来ない時期の長さを数えました。KK・AKなど、ほかのハンドも並べています。</p><p>テーブルの誰かがAAを持っている確率は<a href="/premium-at-table/">人数別の記事</a>に、169通りの配られる確率は<a href="/hands/">スターティングハンド169通りの表</a>にあります。この記事は、自分に配られる回数を扱います。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-count">N ハンドで、AAは何回来るか</a></li>
+<li><a href="#h-first">最初のAAが来るまでに、何ハンドかかるか</a></li>
+<li><a href="#h-dry">AAが来ない時期は、どのくらい続くか</a></li>
+<li><a href="#h-other">KK・AKなど、ほかのハンドの場合</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">この数字の数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">221回</p><p class="tt">AAが配られる確率は、約221ハンドに1回（0.45%）</p></div><div class="tl"><p class="tn">63.5%</p><p class="tt">100ハンド配られて、AAが1回も来ない確率</p></div><div class="tl"><p class="tn">1.1%</p><p class="tt">1,000ハンドで、AAが1回も来ない確率</p></div><figcaption>AAが配られる確率は、1,326通りのうち6通り（約0.45%）です。次の数字は、その確率から全部の場合を数えた値です。</figcaption></figure>
+<ul>
+<li>AAは約221ハンドに1回、1回に0.45%の確率で配られます。221ハンド配られたとき、1回も来ない確率は36.7%です。</li>
+<li><b>100ハンドで1回以上来るのは36.5%、1回も来ないのは63.5%です。</b>3人に2人近くは、100ハンドの間にAAを見られません。</li>
+<li>最初のAAが来るまでの目安は、半分の確率で153ハンド以内、9割で508ハンド以内です。平均の221ハンドより、半分が来る時点（153ハンド）のほうが早く来ます。</li>
+<li><b>1,000ハンド配られる間に、AAが500ハンド以上来ない時期がある確率は33.8%です。</b>221ハンド以上来ない時期なら97.8%です。</li>
+</ul>
+<p>※「ハンド」は、自分に2枚が配られた回数です。降りたハンドも、数えます。</p>
+
+<h2 id="h-count">N ハンドで、AAは何回来るか</h2>
+<p>100ハンドで配られるAAの平均は0.45回、1,000ハンドなら4.5回です。ただし、平均どおりにはなりません。回数にはばらつきがあります。</p>
+<div class="tw rw"><table><caption>AAが配られる回数の確率（N ハンド配られたとき）</caption><tr><th scope="col" style="white-space:nowrap">ハンド数</th><th scope="col" style="white-space:nowrap">1回も来ない</th><th scope="col" style="white-space:nowrap">1回以上</th><th scope="col" style="white-space:nowrap">2回以上</th><th scope="col" style="white-space:nowrap">3回以上</th><th scope="col" style="white-space:nowrap">平均の回数</th></tr><tr><th scope="row">20ハンド</th><td class="num">91.3%</td><td class="num">8.7%</td><td class="num">0.4%</td><td class="num">0.0%</td><td class="num">0.09回</td></tr><tr><th scope="row">50ハンド</th><td class="num">79.7%</td><td class="num">20.3%</td><td class="num">2.2%</td><td class="num">0.2%</td><td class="num">0.23回</td></tr><tr><th scope="row">100ハンド</th><td class="num">63.5%</td><td class="num">36.5%</td><td class="num">7.6%</td><td class="num">1.1%</td><td class="num">0.45回</td></tr><tr><th scope="row">200ハンド</th><td class="num">40.4%</td><td class="num">59.6%</td><td class="num">22.9%</td><td class="num">6.3%</td><td class="num">0.90回</td></tr><tr><th scope="row">500ハンド</th><td class="num">10.4%</td><td class="num">89.6%</td><td class="num">66.1%</td><td class="num">39.4%</td><td class="num">2.26回</td></tr><tr><th scope="row">1,000ハンド</th><td class="num">1.1%</td><td class="num">98.9%</td><td class="num">94.1%</td><td class="num">83.0%</td><td class="num">4.52回</td></tr></table></div>
+<p>※1ハンドの確率が0.45%、各ハンドが独立（前のハンドの結果は影響しない）という前提で、二項分布で数えました。</p>
+<figure><div class="bg"><p class="bn">50ハンド</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:79.71%"></i></span><span class="bv">79.7%</span></div></div><div class="bg"><p class="bn">100ハンド</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:63.54%"></i></span><span class="bv">63.5%</span></div></div><div class="bg"><p class="bn">200ハンド</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:40.37%"></i></span><span class="bv">40.4%</span></div></div><div class="bg"><p class="bn">500ハンド</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:10.36%"></i></span><span class="bv">10.4%</span></div></div><div class="bg"><p class="bn">1,000ハンド</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:1.07%"></i></span><span class="bv">1.1%</span></div></div><figcaption>※N ハンドの間に、AAが1回も配られない確率。バーは0〜100%。</figcaption></figure>
+<ul>
+<li>50ハンドでは、79.7%が0回です。AAが来ないのは普通のことです。</li>
+<li>200ハンド（平均0.9回）でも、40.4%は0回、22.9%は2回以上です。</li>
+<li>500ハンドで平均2.3回ですが、1回も来ないのが10.4%、4回以上来るのは約19.3%です。</li>
+</ul>
+<p>平均が1回を超えても、1回も来ないことは珍しくありません。「そろそろ来るはず」という感覚は、次のハンドの確率を変えません。次のハンドも0.45%のままです。</p>
+
+<h2 id="h-first">最初のAAが来るまでに、何ハンドかかるか</h2>
+<p>最初のAAが来るまでの平均は221ハンドですが、半分の確率では153ハンド以内に来ます。平均より中央値が小さいのは、とても長く来ない場合が平均を押し上げるためです。</p>
+<div class="tw rw"><table><caption>最初のAAが来るまでに、何ハンドかかるか</caption><tr><th scope="col" style="white-space:nowrap">確率</th><th scope="col" style="white-space:nowrap">何ハンド以内に来るか</th></tr><tr><th scope="row">半分（50%）</th><td class="num">153ハンド</td></tr><tr><th scope="row">80%</th><td class="num">355ハンド</td></tr><tr><th scope="row">90%</th><td class="num">508ハンド</td></tr><tr><th scope="row">95%</th><td class="num">661ハンド</td></tr><tr><th scope="row">99%</th><td class="num">1,016ハンド</td></tr></table></div>
+<p>※次のAAが来るまでのハンド数も、同じ値です。AAが来た直後から数え直しても、同じ分布です。</p>
+<figure><div class="bg"><p class="bn">50%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:13.91%"></i></span><span class="bv">153</span></div></div><div class="bg"><p class="bn">80%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:32.27%"></i></span><span class="bv">355</span></div></div><div class="bg"><p class="bn">90%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:46.18%"></i></span><span class="bv">508</span></div></div><div class="bg"><p class="bn">95%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.09%"></i></span><span class="bv">661</span></div></div><div class="bg"><p class="bn">99%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:92.36%"></i></span><span class="bv">1,016</span></div></div><figcaption>※最初のAAが来るまでのハンド数が、この数以下になる確率ごとの目安。バーは0〜1,100ハンド（数字はハンド数）。</figcaption></figure>
+<ul>
+<li>355ハンド以内に来るのが80%、つまり5人に1人は355ハンド以上待ちます。</li>
+<li>508ハンドを超えても来ない人が10%、1,016ハンドを超えても来ない人が1%います。</li>
+<li>「平均221ハンド」を目安にすると、63%の人が221ハンド以内に最初のAAを見ます。残り37%は、221ハンドを超えます。</li>
+</ul>
+
+<h2 id="h-dry">AAが来ない時期は、どのくらい続くか</h2>
+<p><b>1,000ハンド配られる間に、AAが来ない連続が221ハンド以上になる時期は97.8%の確率で含まれます。</b>ほぼ必ず、「長いこと来ない」時期があります。</p>
+<div class="tw rw"><table><caption>1,000ハンドの間に、AAが来ない連続が「N ハンド以上」になる時期が1回でもある確率</caption><tr><th scope="col" style="white-space:nowrap">来ない連続の長さ</th><th scope="col" style="white-space:nowrap">確率</th></tr><tr><th scope="row">221ハンド以上</th><td class="num">97.8%</td></tr><tr><th scope="row">300ハンド以上</th><td class="num">84.4%</td></tr><tr><th scope="row">400ハンド以上</th><td class="num">57.1%</td></tr><tr><th scope="row">500ハンド以上</th><td class="num">33.8%</td></tr><tr><th scope="row">700ハンド以上</th><td class="num">9.9%</td></tr><tr><th scope="row">1,000ハンド以上</th><td class="num">1.1%</td></tr></table></div>
+<p>※連続の途中でAAが来たら、数え直します。1,000ハンドの最初から最後までのどこかに、その長さの空白があるかを数えています。</p>
+<figure><div class="bg"><p class="bn">221ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:97.78%"></i></span><span class="bv">97.8%</span></div></div><div class="bg"><p class="bn">400ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:57.06%"></i></span><span class="bv">57.1%</span></div></div><div class="bg"><p class="bn">500ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:33.79%"></i></span><span class="bv">33.8%</span></div></div><div class="bg"><p class="bn">700ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:9.86%"></i></span><span class="bv">9.9%</span></div></div><div class="bg"><p class="bn">1,000ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:1.07%"></i></span><span class="bv">1.1%</span></div></div><figcaption>※1,000ハンド配られる間に、AAが来ない連続がこの長さ以上になる確率。バーは0〜100%。</figcaption></figure>
+<ul>
+<li>500ハンド以上来ない時期がある確率は33.8%、700ハンド以上は9.9%です。</li>
+<li>1,000ハンド全部で来ない確率は1.07%で、1回も来ない確率（1.07%）と同じです。</li>
+<li>1,000ハンドを打つ人が3人いたら、そのうち1人は、500ハンド以上AAを見ない時期を経験します。</li>
+</ul>
+<p>AAが来ない時期が長くても、それはおかしなことではありません。確率どおりに起きる範囲です。<a href="/premium-at-table/">テーブルの誰かがAAを持っている確率</a>と見比べると、周りには出ているのに自分には来ない、という感覚も確率で説明できます。</p>
+
+<h2 id="h-other">KK・AKなど、ほかのハンドの場合</h2>
+<p>KK以上（AAかKK）は約110ハンドに1回、AKは約83ハンドに1回です。ポケットペア全体なら、約17ハンドに1回です。</p>
+<div class="tw rw"><table><caption>ハンドの種類別・100ハンドと1,000ハンドの結果</caption><tr><th scope="col" style="white-space:nowrap">ハンド</th><th scope="col" style="white-space:nowrap">1回に配られる確率</th><th scope="col" style="white-space:nowrap">約何ハンドに1回</th><th scope="col" style="white-space:nowrap">100ハンドで1回も来ない</th><th scope="col" style="white-space:nowrap">100ハンドの平均回数</th><th scope="col" style="white-space:nowrap">1,000ハンドで1回も来ない</th></tr><tr><th scope="row">AA</th><td class="num">0.45%</td><td class="num">221</td><td class="num">63.5%</td><td class="num">0.45回</td><td class="num">1.07%</td></tr><tr><th scope="row">KK+</th><td class="num">0.90%</td><td class="num">110</td><td class="num">40.3%</td><td class="num">0.90回</td><td class="num">0.01%</td></tr><tr><th scope="row">QQ+</th><td class="num">1.36%</td><td class="num">74</td><td class="num">25.5%</td><td class="num">1.36回</td><td class="num">0.00%</td></tr><tr><th scope="row">AKs</th><td class="num">0.30%</td><td class="num">332</td><td class="num">73.9%</td><td class="num">0.30回</td><td class="num">4.87%</td></tr><tr><th scope="row">AK</th><td class="num">1.21%</td><td class="num">83</td><td class="num">29.7%</td><td class="num">1.21回</td><td class="num">0.00%</td></tr><tr><th scope="row">ポケットペア</th><td class="num">5.88%</td><td class="num">17</td><td class="num">0.2%</td><td class="num">5.88回</td><td class="num">0.00%</td></tr></table></div>
+<p>※「KK+」はAAかKK、「QQ+」はAA・KK・QQです。「AK」はスーテッドとオフスートの両方を含みます。</p>
+<ul>
+<li>KK以上が100ハンドで1回も来ない確率は40.3%、QQ以上は25.5%です。</li>
+<li>AKs（同じマークのAK）は約332ハンドに1回で、AAより来にくいハンドです。1,000ハンドで1回も来ない確率は4.9%です。</li>
+<li>ポケットペアは100ハンドで平均5.9回来るので、1回も来ない確率は0.23%です。</li>
+</ul>
+<p>配られた手のうち、どれが上位何%に入るかは、<a href="/hand-range/">スターティングハンド上位10%・20%・30%の表</a>で見られます。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>各ハンドが独立で、1ハンド0.45%という前提の計算です。山から2枚を配る実際の配り方でも、各ハンドのAAの確率は同じ0.45%です。</li>
+<li>「ハンド」は、自分に配られた回数です。1時間に何ハンド配られるかは、場所や形式で大きく違うので、時間への換算はしていません。</li>
+<li>AAが配られても、勝つとは限りません。テーブルの誰かがAAやKKを持つ確率は<a href="/premium-at-table/">テーブルの誰かがAAを持っている確率</a>にあります。</li>
+<li><b>これは確率の仕組みを知るための解説で、お金を賭けて勝つための方法ではありません。</b>実際の判断練習は、仮想チップで遊べる<a href="/">ポーカー・トレーナー</a>でできます。</li>
+</ul>
+
+<h2 id="h-how">この数字の数え方と、確かめたこと</h2>
+<p>1ハンドの確率は、2枚の選び方1,326通りのうち、AAの6通りで数えました。N ハンドの回数は二項分布、最初のAAまでのハンド数は幾何分布、来ない連続は、「今、何ハンド連続で来ていないか」を状態にして、1ハンドずつ確率を更新して数えました。</p>
+<ol>
+<li>配られる確率が、公開されている値（AA0.45%・ポケットペア5.9%・AK1.2%・AKs0.3%）と一致しました。</li>
+<li>乱数でも確かめました。C言語で、52枚から2枚を実際に引くことを1,000回繰り返すセッションを600万回（合計60億ハンド）行い、6種類のハンドの回数と、AAが来ない連続の長さを数えました。厳密な値との差は、最大でも標準誤差の2.8倍でした（項目が多いと、偶然でも3倍近くまで出ることがあります）。</li>
+<li>厳密な値と乱数の値は、回数の確率（0回・1回以上・2回以上・3回以上）と、AAが来ない連続（221〜1,000ハンド）の全項目で、標準誤差の3倍以内でした。</li>
+</ol>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>gonzo-poker「ポーカーのプリフロップでハンドが揃う確率」<a href="https://gonzo-poker.com/preflop-percentage/">https://gonzo-poker.com/preflop-percentage/</a> （AA0.45%・AK1.2%・ポケットペア5.9%などの、1回に配られる確率。2026年11月29日に確認）</li>
+<li>Wizard of Odds「Texas Hold'em - Probability - Pairs」<a href="https://wizardofodds.com/ask-the-wizard/texas-hold-em/probability-pairs/">https://wizardofodds.com/ask-the-wizard/texas-hold-em/probability-pairs/</a> （特定のペアの組み合わせ数6通りの数え方。2026年11月29日に確認）</li>
+</ul>
+<p>検索した範囲では、N ハンドで配られる回数の確率、最初のAAまでのハンド数、AAが来ない時期の長さを並べた日本語の表は見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>AAは約221ハンドに1回です。100ハンドで1回も来ない確率は63.5%、1,000ハンドで平均4.5回、0回の確率は1.1%です。</li>
+<li>最初のAAまでの目安は、半分が153ハンド以内、9割が508ハンド以内です。</li>
+<li>1,000ハンドの間に、500ハンド以上AAが来ない時期がある確率は33.8%です。</li>
+</ul>
+<p>次の1アクションは、<a href="/premium-at-table/">テーブルの誰かがAAを持っている確率</a>で、人数が増えると確率がどう変わるかを確かめることです。続きは次の3本です。</p>
+<ul>
+<li><a href="/hands/">スターティングハンド169通りの勝率表</a></li>
+<li><a href="/hand-range/">スターティングハンド上位10%・20%・30%</a></li>
+<li><a href="/final-hand/">手札別の最終役の確率（AAの36%はワンペアのまま）</a></li>
+</ul>
+<p><a class="cta" href="/premium-at-table/">テーブルのAAの確率を見る</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>AAは何ハンドに1回配られますか？</strong><br>約221ハンドに1回です（1回に0.45%）。ただし、平均どおりには来ません。100ハンドで1回も来ない確率が63.5%あります。</li>
+<li><strong>AAが100ハンド来ないのは、運が悪いのですか？</strong><br>確率の範囲内です。100ハンドで1回も来ないのは63.5%、200ハンドでも40.4%あります。</li>
+<li><strong>1,000ハンドでAAは何回来ますか？</strong><br>平均4.5回です。0回が1.1%、2回以上が94.1%、3回以上が83.0%です。</li>
+<li><strong>AAが長く来ないと、そろそろ来る確率は上がりますか？</strong><br>上がりません。各ハンドは独立で、次のハンドもいつも0.45%です。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+</body>
+</html>

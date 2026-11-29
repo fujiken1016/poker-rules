@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テーブルの誰かがAAを持つ確率｜9人で4.1%</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/premium-at-table/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ホールデムで、テーブルの誰かがAAを持っている確率を人数別に厳密計算。9人で4.06%（約25ハンドに1回）、KK以上は7.96%、QQ以上は11.71%。自分がKKで相手8人にAAがいる確率は3.91%。AAとKKが同時に出る確率も。">
+<meta property="og:title" content="テーブルの誰かがAAを持つ確率｜9人で4.1%">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_premium_at_table.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_premium_at_table.jpg">
+<meta property="og:description" content="ホールデムで、テーブルの誰かがAAを持っている確率を人数別に厳密計算。9人で4.06%（約25ハンドに1回）、KK以上は7.96%、QQ以上は11.71%。自分がKKで相手8人にAAがいる確率は3.91%。AAとKKが同時に出る確率も。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/premium-at-table/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"テーブルの誰かがAAを持つ確率｜9人で4.1%","description":"ホールデムで、テーブルの誰かがAAを持っている確率を人数別に厳密計算。9人で4.06%（約25ハンドに1回）、KK以上は7.96%、QQ以上は11.71%。自分がKKで相手8人にAAがいる確率は3.91%。AAとKKが同時に出る確率も。","mainEntityOfPage":"https://rule.shoubu-lab.com/premium-at-table/","inLanguage":"ja","datePublished":"2026-11-29T13:30:00+09:00","dateModified":"2026-11-29T13:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年11月29日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>テーブルの誰かがAAを持っている確率は？9人で4.1%、人数別と「自分がKKのとき」まで</h1>
+<figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">9人のテーブルで、誰かがAAを持っているのは4.1%（約25ハンドに1回）です。KK以上（AAかKK）なら8.0%で、約13ハンドに1回です。<b>自分がKKのとき、相手8人のうちAAを持つ人がいる確率は3.9%</b>です。数字は、全員に2枚ずつ配る全部の場合を数えた厳密な値です（乱数でも10億回配って確かめました）。</p></div>
+<p>「強いハンドを持ったら、相手にも強いハンドがいるのでは」と感じる場面があります。AAは、1人に配られる確率が1,326通りのうち6通り（約0.45%）しかありません。でも、テーブルの全員に目を向けると、その確率は人数ぶんだけ積み上がります。</p><p>この記事では、人数別に「だれかがAAを持っている確率」を数えました。あわせて、「自分がKKのとき、相手にAAがいる確率」と、AAとKKが同じテーブルにそろう確率（クーラーと呼ばれる場面）も表にしました。</p><p>1人のハンドの確率は<a href="/hands/">169通りの勝率表</a>、AA対KKのような勝負の勝率は<a href="/preflop-equity/">プリフロップ勝率の一覧</a>にあります。この記事は、その間の「テーブル全体で何が起きるか」を扱います。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-table">人数別・だれかがAAを持っている確率</a></li>
+<li><a href="#h-hero">自分がKKのとき、相手にAAがいる確率</a></li>
+<li><a href="#h-cooler">AAとKKが同時にそろう確率</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">この数字の数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">4.1%</p><p class="tt">9人のテーブルで、誰かがAAを持っている確率</p></div><div class="tl"><p class="tn">8.0%</p><p class="tt">誰かがKK以上（AAかKK）を持っている確率</p></div><div class="tl"><p class="tn">11.7%</p><p class="tt">誰かがQQ以上（AA・KK・QQ）を持っている確率</p></div><figcaption>全員に2枚ずつ配った時点の確率です。9人は、自分を含めた人数です。厳密に数えた値です。</figcaption></figure>
+<ul>
+<li><b>9人のテーブルで、誰かがAAを持っている確率は4.06%です。</b>約25ハンドに1回、どこかの席にAAが配られています。</li>
+<li><b>KK以上は8.0%、QQ以上は11.7%です。</b>QQ以上かAKまで広げると、21.4%（約5ハンドに1回）です。</li>
+<li><b>自分がKKのとき、相手8人の誰かがAAを持っている確率は3.91%です。</b>1人あたり0.49%が、8人ぶん足し合わさります。</li>
+<li>AAとKKが同じテーブルに同時にそろうのは、9人で0.16%（約631ハンドに1回）です。</li>
+</ul>
+<p>※人数は、自分を含めた全員です。「持っている」は、配られた2枚がそのペアという意味で、降りる・降りないは考えていません。</p>
+
+<h2 id="h-table">人数別・だれかがAAを持っている確率</h2>
+<p><b>テーブルの人数が増えるほど、だれかがAAを持っている確率はほぼ人数に比例して増えます。</b>2人なら0.90%、6人なら2.71%、9人なら4.06%、10人なら4.51%です。</p>
+<div class="tw rw"><table><caption>人数別・テーブルのだれかが、その手を持っている確率（自分を含めた全員で）</caption><tr><th scope="col" style="white-space:nowrap">人数</th><th scope="col" style="white-space:nowrap">AA</th><th scope="col" style="white-space:nowrap">KK以上</th><th scope="col" style="white-space:nowrap">QQ以上</th><th scope="col" style="white-space:nowrap">AK（スーテッド含む）</th><th scope="col" style="white-space:nowrap">QQ以上かAK</th></tr><tr><th scope="row">2人</th><td class="num">0.90%</td><td class="num">1.80%</td><td class="num">2.70%</td><td class="num">2.40%</td><td class="num">5.08%</td></tr><tr><th scope="row">3人</th><td class="num">1.36%</td><td class="num">2.70%</td><td class="num">4.03%</td><td class="num">3.59%</td><td class="num">7.55%</td></tr><tr><th scope="row">4人</th><td class="num">1.81%</td><td class="num">3.59%</td><td class="num">5.34%</td><td class="num">4.77%</td><td class="num">9.98%</td></tr><tr><th scope="row">5人</th><td class="num">2.26%</td><td class="num">4.47%</td><td class="num">6.64%</td><td class="num">5.94%</td><td class="num">12.36%</td></tr><tr><th scope="row">6人</th><td class="num">2.71%</td><td class="num">5.35%</td><td class="num">7.93%</td><td class="num">7.11%</td><td class="num">14.69%</td></tr><tr><th scope="row">7人</th><td class="num">3.16%</td><td class="num">6.23%</td><td class="num">9.20%</td><td class="num">8.26%</td><td class="num">16.98%</td></tr><tr><th scope="row">8人</th><td class="num">3.61%</td><td class="num">7.10%</td><td class="num">10.46%</td><td class="num">9.41%</td><td class="num">19.23%</td></tr><tr><th scope="row">9人</th><td class="num">4.06%</td><td class="num">7.96%</td><td class="num">11.71%</td><td class="num">10.54%</td><td class="num">21.44%</td></tr><tr><th scope="row">10人</th><td class="num">4.51%</td><td class="num">8.82%</td><td class="num">12.94%</td><td class="num">11.67%</td><td class="num">23.60%</td></tr></table></div>
+<figure><div class="bg"><p class="bn">2人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:18.09%"></i></span><span class="bv">0.90%</span></div></div><div class="bg"><p class="bn">3人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:27.13%"></i></span><span class="bv">1.36%</span></div></div><div class="bg"><p class="bn">6人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:54.19%"></i></span><span class="bv">2.71%</span></div></div><div class="bg"><p class="bn">9人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:81.18%"></i></span><span class="bv">4.06%</span></div></div><div class="bg"><p class="bn">10人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:90.17%"></i></span><span class="bv">4.51%</span></div></div><figcaption>※誰かがAAを持つ確率。バーは0〜5%。</figcaption></figure>
+<p>※「KK以上」はAAかKKのどちらかを誰かが持っている確率、「QQ以上」はAA・KK・QQのどれかです。AKは、スーテッド（同じマーク）とオフスート（違うマーク）の両方を含みます。</p>
+<figure><div class="bg"><p class="bn">2人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:18.00%"></i></span><span class="bv">2.7%</span></div></div><div class="bg"><p class="bn">3人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:26.86%"></i></span><span class="bv">4.0%</span></div></div><div class="bg"><p class="bn">6人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:52.87%"></i></span><span class="bv">7.9%</span></div></div><div class="bg"><p class="bn">9人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:78.05%"></i></span><span class="bv">11.7%</span></div></div><div class="bg"><p class="bn">10人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:86.26%"></i></span><span class="bv">12.9%</span></div></div><figcaption>※QQ以上（AA・KK・QQ）を、テーブルの誰かが持っている確率。バーは0〜15%。</figcaption></figure>
+<ul>
+<li>1人のAAは1,326通り中6通り（約0.45%）なので、人数が2倍なら、確率もほぼ2倍です。</li>
+<li>表の値は「1人以上が持っている」確率です。同じペアが2人にいても、1回と数えます。</li>
+<li>6人のテーブルでKK以上が5.4%、9人で8.0%です。9人なら、約13ハンドに1回、AAかKKを持つ人がいます。</li>
+</ul>
+<p>1人が持つ確率の表（ポケットペア・スーテッドごとの配られる確率）は、<a href="/hands/">スターティングハンド169通りの表</a>で見られます。</p>
+
+<h2 id="h-hero">自分がKKのとき、相手にAAがいる確率</h2>
+<p><b>自分がKKを持ったとき、相手8人（9人テーブル）の誰かがAAを持っている確率は3.91%です。</b>自分がQQなら、相手にAAかKKがいる確率は7.7%です。</p>
+<div class="tw rw"><table><caption>自分が持つ手と、相手の中に上のペアがいる確率（相手全員のうち1人でもいる確率）</caption><tr><th scope="col" style="white-space:nowrap">自分の手</th><th scope="col" style="white-space:nowrap">調べる相手の手</th><th scope="col" style="white-space:nowrap">相手1人（2人テーブル）</th><th scope="col" style="white-space:nowrap">相手2人（3人）</th><th scope="col" style="white-space:nowrap">相手5人（6人）</th><th scope="col" style="white-space:nowrap">相手8人（9人）</th><th scope="col" style="white-space:nowrap">相手9人（10人）</th></tr><tr><th scope="row">KK</th><td class="num">AA</td><td class="num">0.49%</td><td class="num">0.98%</td><td class="num">2.44%</td><td class="num">3.91%</td><td class="num">4.39%</td></tr><tr><th scope="row">QQ</th><td class="num">AAかKK</td><td class="num">0.98%</td><td class="num">1.95%</td><td class="num">4.84%</td><td class="num">7.67%</td><td class="num">8.60%</td></tr><tr><th scope="row">AK</th><td class="num">AA・KK・QQのどれか</td><td class="num">0.98%</td><td class="num">1.95%</td><td class="num">4.83%</td><td class="num">7.64%</td><td class="num">8.57%</td></tr></table></div>
+<p>※自分の2枚を山から除いた残りの50枚から、相手の2枚ずつを配る全部の場合を数えました。相手の1人ひとりでは、KKに対してAAを持つのが6通り／1,225通り（0.49%）です。</p>
+<figure><div class="bg"><p class="bn">自分がKK：相手にAA</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:39.06%"></i></span><span class="bv">3.9%</span></div></div><div class="bg"><p class="bn">自分がQQ：相手にAAかKK</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:76.67%"></i></span><span class="bv">7.7%</span></div></div><div class="bg"><p class="bn">自分がAK：相手にAA・KK・QQ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:76.44%"></i></span><span class="bv">7.6%</span></div></div><figcaption>※9人テーブル（相手8人）で、相手の誰かがそのハンドを持っている確率。バーは0〜10%。</figcaption></figure>
+<ul>
+<li>KKは、AAにしか負けないペアです。相手が1人なら、AAがいる確率は0.49%です。</li>
+<li>相手が5人でも2.44%、9人いても4.39%で、1割にはなりません。</li>
+<li>QQは、AAとKKの2つに負けます。相手9人で8.6%、相手8人で7.7%です。</li>
+<li>AKは、AA・KKに大きく負け、QQにも少し不利です（QQ対AKオフスートは約57%対43%）。この3つのどれかが相手8人にいる確率は7.6%です。</li>
+</ul>
+<p>公開されているWizard of Oddsの総当たりの表（KKは相手9人で4.39%、QQは8.6%）と、この計算は同じ数字でした。この数字は、プリフロップで相手にAAがいる確率だけです。KKが勝つ確率ではなく、AA以外にもKKは負けます。AA対KKの勝率は<a href="/preflop-equity/">プリフロップ勝率の一覧</a>、人数が増えたときの勝率は<a href="/multiway/">人数別の勝率</a>にあります。</p>
+
+<h2 id="h-cooler">AAとKKが同時にそろう確率</h2>
+<p><b>AAとKKが同じテーブルに同時にそろうのは、6人で0.07%（約1,509ハンドに1回）、9人で0.16%（約631ハンドに1回）です。</b>どちらも、めったにない場面です。</p>
+<div class="tw rw"><table><caption>同じテーブルに、強いハンドが2人以上いる確率（自分を含めた全員で）</caption><tr><th scope="col" style="white-space:nowrap">人数</th><th scope="col" style="white-space:nowrap">AAとKKが同時にいる</th><th scope="col" style="white-space:nowrap">約何回の配りに1回</th><th scope="col" style="white-space:nowrap">QQ以上が2人以上いる</th><th scope="col" style="white-space:nowrap">約何回の配りに1回</th></tr><tr><th scope="row">3人</th><td class="num">0.01%</td><td class="num">7,527回</td><td class="num">0.04%</td><td class="num">2,325回</td></tr><tr><th scope="row">6人</th><td class="num">0.07%</td><td class="num">1,509回</td><td class="num">0.21%</td><td class="num">472回</td></tr><tr><th scope="row">9人</th><td class="num">0.16%</td><td class="num">631回</td><td class="num">0.50%</td><td class="num">200回</td></tr><tr><th scope="row">10人</th><td class="num">0.20%</td><td class="num">505回</td><td class="num">0.62%</td><td class="num">160回</td></tr></table></div>
+<p>※「QQ以上が2人以上」は、AA・KK・QQのペアを、2人以上のプレイヤーがそれぞれ持っている確率です（同じペアが2人でも数えます）。</p>
+<ul>
+<li>AA対KKになると、KKのエクイティ（勝率）は約18〜19%です（<a href="/preflop-equity/">プリフロップ勝率の一覧</a>の値）。</li>
+<li>強いペアが2人にそろうのは、9人で0.50%（約200ハンドに1回）です。</li>
+<li>1,000ハンドで見ると、9人のテーブルでは、AAとKKがそろう配りが平均で1.6回です。</li>
+</ul>
+<p>どのくらいの頻度で自分にAAが配られるかは、続きの記事（<a href="/aa-wait/">AAは何ハンドに1回来る？</a>）にまとめました。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>全員が2枚を受け取った直後の確率です。実際に降りる人・レイズする人がいるので、「相手がAAを持っていて、勝負になる」確率ではありません。</li>
+<li>相手の行動（レイズや4ベット）は考えていません。強いペアを持つ人は、レイズが多くなるので、行動を見た後は別の確率になります。</li>
+<li>自分のカードが決まった後の確率（表の2つ目）は、自分の2枚を除いて数えています。</li>
+<li><b>これは確率の仕組みを知るための解説で、お金を賭けて勝つための方法ではありません。</b>実際の判断練習は、仮想チップで遊べる<a href="/">ポーカー・トレーナー</a>でできます。</li>
+</ul>
+
+<h2 id="h-how">この数字の数え方と、確かめたこと</h2>
+<p>1人ずつ2枚を配る手順を、Aの残り枚数・Kの残り枚数・Qの残り枚数・その他の残り枚数を状態にして、全部の場合を分数で数えました。乱数は使っていません。</p>
+<ol>
+<li>人数2人の「誰かがAA」は、式（2×6/1,326−6/1,326×1/1,225）と一致しました。同じAAを2人が持つ場合を引いています。</li>
+<li>Wizard of Oddsの総当たりの表と一致しました（KKに対するAA：相手9人で4.39%・相手5人で2.44%、QQに対するAAかKK：相手9人で8.6%・相手5人で4.84%）。</li>
+<li>乱数でも確かめました。C言語で、10人に2枚ずつ配る試行を10億回行い、人数2〜10人ぶんの5つの確率（AA・KK以上・QQ以上・AAとKKが同時・QQ以上が2人以上）を数えました。厳密な値との差は、全45項目で標準誤差の2.6倍以内でした（項目が多いと、偶然でも3倍近くまで出ることがあります）。</li>
+<li>自分がKKまたはAAの場合も、それぞれ1億回で確かめ、差は標準誤差の2倍以内でした。</li>
+</ol>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>gonzo-poker「ポーカーのプリフロップでハンドが揃う確率」<a href="https://gonzo-poker.com/preflop-percentage/">https://gonzo-poker.com/preflop-percentage/</a> （1人に配られる確率と、9人でAAかKKが約11周に1回という目安、UTGのKKに対して残り8人のAAは約3%という目安。2026年11月29日に確認。厳密に数えると、AAかKKは9人で約12.6ハンドに1回、KKに対する8人のAAは3.9%でした）</li>
+<li>Wizard of Odds「Texas Hold'em - Probability - Pairs」<a href="https://wizardofodds.com/ask-the-wizard/texas-hold-em/probability-pairs/">https://wizardofodds.com/ask-the-wizard/texas-hold-em/probability-pairs/</a> （自分のペアより高いペアが相手にいる確率の総当たりの表。2026年11月29日に確認）</li>
+</ul>
+<p>検索した範囲では、テーブルの人数別に、AA・KK以上・QQ以上と、AAとKKが同時にそろう確率を並べた日本語の表は見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>9人のテーブルで、誰かがAAを持っているのは4.1%（約25ハンドに1回）、KK以上は8.0%です。</li>
+<li>自分がKKのとき、相手8人の誰かがAAを持つ確率は3.9%です。</li>
+<li>AAとKKが同時にそろうのは、9人で約631ハンドに1回です。</li>
+</ul>
+<p>次の1アクションは、<a href="/preflop-equity/">プリフロップ勝率の一覧</a>でAA対KKなどの勝率を確かめることです。続きは次の3本です。</p>
+<ul>
+<li><a href="/aa-wait/">AAは何ハンドに1回来る？来ない確率</a></li>
+<li><a href="/multiway/">人数別の勝率（AAでも相手9人なら31%）</a></li>
+<li><a href="/hand-range/">スターティングハンド上位10%・20%・30%</a></li>
+</ul>
+<p><a class="cta" href="/preflop-equity/">プリフロップ勝率の一覧を見る</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>9人のテーブルで、誰かがAAを持っている確率は？</strong><br>4.06%です（約25ハンドに1回）。10人なら4.51%、6人なら2.71%です。</li>
+<li><strong>KKを持っているとき、相手にAAがいる確率は？</strong><br>相手が8人なら3.91%、相手が5人なら2.44%、相手が1人なら0.49%です。1割には届きません。</li>
+<li><strong>AAとKKが同じテーブルにそろうのは、どのくらいの頻度ですか？</strong><br>9人で0.16%（約631ハンドに1回）、6人で0.07%（約1,509ハンドに1回）です。</li>
+<li><strong>この確率は、実戦の読みにそのまま使えますか？</strong><br>そのままは使えません。全員に2枚が配られた直後の確率で、降りる人やレイズする人は考えていません。相手の行動を見たあとは、別の確率になります。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+</body>
+</html>
