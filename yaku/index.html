@@ -162,6 +162,10 @@ figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
 <p>ハイカードは、ボードも役なしなのでこの表から除いています。ロイヤルとストレートフラッシュは件数が少ないので合算しました。</p>
 
 <h2 id="h-how">この数字の数え方</h2>
+<figure>
+<div class="tw"><table style="min-width:0;width:100%"><caption>数え方の検算：全部数えて、どこで確かめたか</caption><tr><th scope="col">確かめたこと</th><th scope="col">数</th></tr><tr><th scope="row" style="white-space:normal">ボード5枚の選び方</th><td class="num" style="white-space:nowrap">2,598,960通り</td></tr><tr><th scope="row" style="white-space:normal">残り47枚からの手札2枚</th><td class="num" style="white-space:nowrap">1,081通り</td></tr><tr><th scope="row" style="white-space:normal">判定した組の総数</th><td class="num" style="white-space:nowrap">2,809,475,760通り</td></tr><tr><th scope="row" style="white-space:normal">7枚の組の重複（ボードの切り分け）</th><td class="num" style="white-space:nowrap">21通り</td></tr><tr><th scope="row" style="white-space:normal">10行の件数の合計</th><td class="num" style="white-space:nowrap">133,784,560通り</td></tr></table></div>
+<figcaption>役ごとの件数を21で割ると、すべて割り切れました。10行の合計は公開されている件数表（Wikipedia「Poker probability」）の10行とも一致しています。</figcaption>
+</figure>
 <p>近似やシミュレーションではなく、組み合わせを全部数えています。C言語で作った判定プログラムで、ボードの5枚の選び方2,598,960通りそれぞれに、残り47枚から手札2枚を選ぶ1,081通りを掛けた2,809,475,760通りを判定しました。</p>
 <p>7枚の組は、ボードの切り分け方が21通りあるため重複して数えられます。役ごとの件数を21で割ると、すべて割り切れました。10行の合計は133,784,560通りで、公開されている件数表（Wikipedia「Poker probability」）の10行とも全部一致しています。</p>
 <p>前提は、52枚のカード、ジョーカーやワイルドカードなし、ホールデム（手札2枚＋ボード5枚）の判定です。件数は役の種類ごとの数で、手札の組み合わせごとの勝率ではありません。</p>
