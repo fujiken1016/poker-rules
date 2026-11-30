@@ -360,6 +360,16 @@ footer{font-size:.875rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .stepnav .next:active,.actions button:active{transform:none!important}
 }
+/* J922(K83・BJトレーナーJ818と同じ部品) トースト通知＋シェイク。トースト＝0.25秒で上から降りて2.2秒（長文は5秒＋×で閉じる）／シェイク＝0.4秒・左右に4往復。prefers-reduced-motion では動かさず静止表示 */
+.fx-toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#1f2933;color:#fff;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:translate(-50%,calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear .25s}
+.fx-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s}
+.fx-toast.fx-err{background:#8a1c1c}
+.fx-toast .fx-x{display:none;flex:none;width:48px;height:48px;margin:-12px -16px -12px 0;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.fx-toast.long .fx-x{display:block}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.fx-shake{animation:fx-shake .4s ease-in-out}
+.fx-bad{outline:2px solid #b3261e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fx-toast,.fx-toast.on{transition:none!important}.fx-shake{animation:none!important}}
 </style>
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
@@ -515,6 +525,8 @@ footer{font-size:.875rem}
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
+<footer>ポーカー・トレーナー — 学習用コンテンツです。金銭を賭ける行為は推奨しません。<br>
+<span style="display:inline-block;margin-top:6px"><a href="yaku/" style="color:var(--sub);margin:0 5px">役の強さ一覧</a><a href="kicker/" style="color:var(--sub);margin:0 5px">キッカー</a><a href="outs/" style="color:var(--sub);margin:0 5px">アウツ計算</a><a href="potodds/" style="color:var(--sub);margin:0 5px">ポットオッズ</a><a href="hands/" style="color:var(--sub);margin:0 5px">ハンド169通り</a><a href="preflop-equity/" style="color:var(--sub);margin:0 5px">プリフロップ勝率</a><a href="flop-hit/" style="color:var(--sub);margin:0 5px">フロップのヒット確率</a><a href="multiway/" style="color:var(--sub);margin:0 5px">人数別の勝率</a><a href="board-texture/" style="color:var(--sub);margin:0 5px">ボードの出方</a><a href="chop/" style="color:var(--sub);margin:0 5px">引き分けの確率</a><a href="combos/" style="color:var(--sub);margin:0 5px">コンボ数</a><a href="final-hand/" style="color:var(--sub);margin:0 5px">最終役の確率</a><a href="premium-at-table/" style="color:var(--sub);margin:0 5px">テーブルのAAの確率</a><a href="aa-wait/" style="color:var(--sub);margin:0 5px">AAが来る頻度</a><a href="allin-variance/" style="color:var(--sub);margin:0 5px">オールインの勝ち越し確率</a><a href="blind-cost/" style="color:var(--sub);margin:0 5px">降り続けるコスト</a><a href="winning-hand/" style="color:var(--sub);margin:0 5px">勝つ役の分布</a><a href="hand-range/" style="color:var(--sub);margin:0 5px">上位◯%のハンド</a><a href="cbet/" style="color:var(--sub);margin:0 5px">Cベット頻度</a><a href="3bet-pot-cbet/" style="color:var(--sub);margin:0 5px">3ベットポットのCベット</a><a href="mdf/" style="color:var(--sub);margin:0 5px">MDF</a><a href="/privacy" style="color:var(--sub);margin:0 5px">プライバシーポリシー</a><a href="/disclaimer" style="color:var(--sub);margin:0 5px">免責事項</a><a href="/about" style="color:var(--sub);margin:0 5px">運営者情報</a><a href="/contact" style="color:var(--sub);margin:0 5px">お問い合わせ</a></span></footer>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
 document.addEventListener('click',function(e){
@@ -523,8 +535,37 @@ document.addEventListener('click',function(e){
   window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
 },true);
 </script>
-<footer>ポーカー・トレーナー — 学習用コンテンツです。金銭を賭ける行為は推奨しません。<br>
-<span style="display:inline-block;margin-top:6px"><a href="yaku/" style="color:var(--sub);margin:0 5px">役の強さ一覧</a><a href="kicker/" style="color:var(--sub);margin:0 5px">キッカー</a><a href="outs/" style="color:var(--sub);margin:0 5px">アウツ計算</a><a href="potodds/" style="color:var(--sub);margin:0 5px">ポットオッズ</a><a href="hands/" style="color:var(--sub);margin:0 5px">ハンド169通り</a><a href="preflop-equity/" style="color:var(--sub);margin:0 5px">プリフロップ勝率</a><a href="flop-hit/" style="color:var(--sub);margin:0 5px">フロップのヒット確率</a><a href="multiway/" style="color:var(--sub);margin:0 5px">人数別の勝率</a><a href="board-texture/" style="color:var(--sub);margin:0 5px">ボードの出方</a><a href="chop/" style="color:var(--sub);margin:0 5px">引き分けの確率</a><a href="combos/" style="color:var(--sub);margin:0 5px">コンボ数</a><a href="final-hand/" style="color:var(--sub);margin:0 5px">最終役の確率</a><a href="premium-at-table/" style="color:var(--sub);margin:0 5px">テーブルのAAの確率</a><a href="aa-wait/" style="color:var(--sub);margin:0 5px">AAが来る頻度</a><a href="allin-variance/" style="color:var(--sub);margin:0 5px">オールインの勝ち越し確率</a><a href="blind-cost/" style="color:var(--sub);margin:0 5px">降り続けるコスト</a><a href="winning-hand/" style="color:var(--sub);margin:0 5px">勝つ役の分布</a><a href="hand-range/" style="color:var(--sub);margin:0 5px">上位◯%のハンド</a><a href="cbet/" style="color:var(--sub);margin:0 5px">Cベット頻度</a><a href="3bet-pot-cbet/" style="color:var(--sub);margin:0 5px">3ベットポットのCベット</a><a href="mdf/" style="color:var(--sub);margin:0 5px">MDF</a><a href="/privacy" style="color:var(--sub);margin:0 5px">プライバシーポリシー</a><a href="/disclaimer" style="color:var(--sub);margin:0 5px">免責事項</a><a href="/about" style="color:var(--sub);margin:0 5px">運営者情報</a><a href="/contact" style="color:var(--sub);margin:0 5px">お問い合わせ</a></span></footer>
+<script>/* J922(K83・BJトレーナーJ818と同じ部品) window.fx.toast(msg,{err,silent,ms}) / window.fx.shake(el)。依存なし */
+(function () {
+  if (window.fx) return;
+  var box = null, msgEl = null, timer = null;
+  function mount() {
+    if (box) return;
+    box = document.createElement('div'); box.className = 'fx-toast'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    msgEl = document.createElement('span');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'fx-x'; x.textContent = '×'; x.setAttribute('aria-label', '閉じる');
+    x.addEventListener('click', hide);
+    box.appendChild(msgEl); box.appendChild(x); document.body.appendChild(box);
+  }
+  function hide() { clearTimeout(timer); if (box) box.classList.remove('on'); }
+  function toast(msg, o) {
+    o = o || {}; mount();
+    var long = !!o.long || String(msg).length > 22;
+    msgEl.textContent = msg;
+    box.className = 'fx-toast' + (o.err ? ' fx-err' : '') + (long ? ' long' : '');
+    if (o.silent) box.setAttribute('aria-hidden', 'true'); else box.removeAttribute('aria-hidden');
+    void box.offsetWidth; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(hide, o.ms || (long ? 5000 : 2200));
+  }
+  function shake(t) {
+    if (!t) return;
+    t.classList.remove('fx-shake'); void t.offsetWidth; t.classList.add('fx-shake', 'fx-bad'); t.setAttribute('aria-invalid', 'true');
+    setTimeout(function () { t.classList.remove('fx-shake'); }, 450);
+    setTimeout(function () { t.classList.remove('fx-bad'); t.removeAttribute('aria-invalid'); }, 2500);
+  }
+  window.fx = { toast: toast, shake: shake };
+})();
+</script>
 <script>
 /* ================= utils & cards ================= */
 const SUITS=['s','h','d','c'];
@@ -1055,20 +1096,22 @@ function newQuiz(){
 function answerName(ok,btn,qo){
   if(quizCur.answered)return;quizCur.answered=true;
   qo.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===HAND_NAMES[quizCur.bh.rank[0]])b.classList.add('correct');});
-  if(!ok)btn.classList.add('wrong');
+  if(!ok){btn.classList.add('wrong');if(window.fx)fx.shake(btn);}
   const res=document.getElementById('quizResult');
   res.textContent=ok?'正解！':'ざんねん…';
   res.className='qresult '+(ok?'ok':'ng');
   const hi=new Set(quizCur.bh.five.map(cstr));
   document.getElementById('quizExplain').innerHTML=
     '答え：<b>'+handNameJa(quizCur.bh.rank)+'</b><br>使う5枚（金枠）：<div class="crow">手札　'+cardsHTML(quizCur.cards.slice(0,2),hi)+'</div><div class="crow">共有　'+cardsHTML(quizCur.cards.slice(2),hi)+'</div>';
+  const _qb=store.quiz.name.ok+store.quiz.win.ok;
   store.quiz.name.total++;if(ok)store.quiz.name.ok++;save();refreshQuizStat();refreshPath();
+  if(_qb<10&&store.quiz.name.ok+store.quiz.win.ok>=10&&window.fx)fx.toast('クイズ10問正解。ステップ③クリアです');
 }
 function answerWin(ok,btn,qo){
   if(quizCur.answered)return;quizCur.answered=true;
   const correctLabel=quizCur.c>0?'Aさんの勝ち':(quizCur.c<0?'Bさんの勝ち':'引き分け（チョップ）');
   qo.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===correctLabel)b.classList.add('correct');});
-  if(!ok)btn.classList.add('wrong');
+  if(!ok){btn.classList.add('wrong');if(window.fx)fx.shake(btn);}
   const res=document.getElementById('quizResult');
   res.textContent=ok?'正解！':'ざんねん…';
   res.className='qresult '+(ok?'ok':'ng');
@@ -1080,7 +1123,9 @@ function answerWin(ok,btn,qo){
     'A さん：<b>'+handNameJa(quizCur.rA.rank)+'</b><div class="crow">'+cardsHTML(quizCur.hA,hiA)+'</div>'+
     'B さん：<b>'+handNameJa(quizCur.rB.rank)+'</b><div class="crow">'+cardsHTML(quizCur.hB,hiB)+'</div>'+
     '<div class="crow">共有　'+cardsHTML(quizCur.board,new Set([...hiA,...hiB]))+'</div>'+why;
+  const _qb=store.quiz.name.ok+store.quiz.win.ok;
   store.quiz.win.total++;if(ok)store.quiz.win.ok++;save();refreshQuizStat();refreshPath();
+  if(_qb<10&&store.quiz.name.ok+store.quiz.win.ok>=10&&window.fx)fx.toast('クイズ10問正解。ステップ③クリアです');
 }
 function refreshQuizStat(){
   const q=store.quiz;
@@ -1093,8 +1138,8 @@ const CPU_NAMES=['ユキ','タクミ','リナ'];
 let P=null;
 const elPT=document.getElementById('playTable'),elPA=document.getElementById('playActions'),
       elPM=document.getElementById('playMsg'),elPL=document.getElementById('playLog'),elCB=document.getElementById('coachBox');
-document.getElementById('newGameBtn').addEventListener('click',()=>initPlay(true));
-document.getElementById('oppCount').addEventListener('change',()=>initPlay(true));
+document.getElementById('newGameBtn').addEventListener('click',()=>{initPlay(true);if(window.fx)fx.toast('持ち点を1000に戻して、最初からやり直します');});
+document.getElementById('oppCount').addEventListener('change',()=>{initPlay(true);if(window.fx)fx.toast('対戦相手を'+document.getElementById('oppCount').value+'人にして、最初から始めます');});
 document.getElementById('coachOn').addEventListener('change',()=>{if(P&&P.phase==='human')showCoach();else elCB.style.display='none';});
 function initPlay(reset){
   const nOpp=+document.getElementById('oppCount').value;
