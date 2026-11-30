@@ -8,16 +8,16 @@
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドの全対全の勝率から線形計画で解き、公開されている表と比べました。">
+<meta name="description" content="ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドのスート平均の勝率を全ボードで数え、そのモデルの均衡を線形計画で解いて、公開されている表と比べました。">
 <meta property="og:title" content="ヘッズアップのプッシュ/フォールド表｜10BBならSBは58%でオールイン">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_push_fold.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://rule.shoubu-lab.com/og_push_fold.jpg">
-<meta property="og:description" content="ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドの全対全の勝率から線形計画で解き、公開されている表と比べました。">
+<meta property="og:description" content="ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドのスート平均の勝率を全ボードで数え、そのモデルの均衡を線形計画で解いて、公開されている表と比べました。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/push-fold/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ヘッズアップのプッシュ/フォールド表｜10BBならSBは58%でオールイン","description":"ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドの全対全の勝率から線形計画で解き、公開されている表と比べました。","mainEntityOfPage":"https://rule.shoubu-lab.com/push-fold/","inLanguage":"ja","datePublished":"2026-11-30T20:30:00+09:00","dateModified":"2026-11-30T20:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ヘッズアップのプッシュ/フォールド表｜10BBならSBは58%でオールイン","description":"ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドのスート平均の勝率を全ボードで数え、そのモデルの均衡を線形計画で解いて、公開されている表と比べました。","mainEntityOfPage":"https://rule.shoubu-lab.com/push-fold/","inLanguage":"ja","datePublished":"2026-11-30T20:30:00+09:00","dateModified":"2026-11-30T20:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
@@ -139,7 +139,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <p class="meta">公開 2026年11月30日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
 <h1>ヘッズアップのプッシュ/フォールド表：何BBなら、どのハンドでオールインか</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">ブラインド0.5BBと1BBのヘッズアップで、オールインかフォールドだけに絞ると、スモールブラインド（SB）は10BBで全ハンドの58.3%でオールインし、ビッグブラインド（BB）は37.4%でコールします。<b>5BBなら71.5%と62.1%、15BBなら45.7%と28.5%です。</b>勝率は全部数え、均衡は線形計画で解きました（2026年11月30日に計算した値）。</p></div>
+<div class="key"><p class="lead">ブラインド0.5BBと1BBのヘッズアップで、オールインかフォールドだけに絞ると、スモールブラインド（SB）は10BBで全ハンドの58.3%でオールインし、ビッグブラインド（BB）は37.4%でコールします。<b>5BBなら71.5%と62.1%、15BBなら45.7%と28.5%です。</b>169種類のハンドのスート平均の勝率を全ボードで数え、そのモデルの中での均衡を線形計画で解きました（2026年11月30日に計算した値）。</p></div>
 <p>「ショートスタックになったら、どのハンドでオールインすればいいのか」。この記事は、ヘッズアップ（1対1）に限って、プッシュ/フォールド（オールインかフォールドかの二択）の答えを、ナッシュ均衡の数字で出した表です。</p><p>1〜20BBのスタックごとに、SBがオールインする割合、BBがコールする割合、ハンドごとの境目をまとめました。公開されている他の表との違いも比べています。</p><p>ハンド同士の勝率は<a href="/preflop-equity/">プリフロップのエクイティ表</a>、ハンドの強さの順は<a href="/hands/">スターティングハンドの表</a>にあります。</p><p>BBは、ビッグブラインド1枚ぶんのチップのことで、スタックの大きさの単位にします。10BBなら、ビッグブラインドの10倍のチップです。</p>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
@@ -198,7 +198,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 </ul>
 
 <h2 id="h-grid">SBの境目：13×13の表</h2>
-<p>ハンドごとに、「何BBまでオールインするか」を示します。<b>スタックがマスの数字以下なら、オールインです。</b>対角線がペア、右上がスーテッド、左下がオフスートです。</p>
+<p>ハンドごとに、「何BBまでオールインするか」を示します。<b>スタックがマスの数字以下なら、たいていオールインです。</b>対角線がペア、右上がスーテッド、左下がオフスートです。</p>
 <figure class="gf"><div class="tw gw"><table class="gt"><tr><td class="gh"></td><th scope="col" class="gh">A</th><th scope="col" class="gh">K</th><th scope="col" class="gh">Q</th><th scope="col" class="gh">J</th><th scope="col" class="gh">T</th><th scope="col" class="gh">9</th><th scope="col" class="gh">8</th><th scope="col" class="gh">7</th><th scope="col" class="gh">6</th><th scope="col" class="gh">5</th><th scope="col" class="gh">4</th><th scope="col" class="gh">3</th><th scope="col" class="gh">2</th></tr>
 <tr><th scope="row" class="gh">A</th><td class="gc b6" title="AA">20</td><td class="gc b6" title="AKs">20</td><td class="gc b6" title="AQs">20</td><td class="gc b6" title="AJs">20</td><td class="gc b6" title="ATs">20</td><td class="gc b6" title="A9s">20</td><td class="gc b6" title="A8s">20</td><td class="gc b6" title="A7s">20</td><td class="gc b6" title="A6s">20</td><td class="gc b6" title="A5s">20</td><td class="gc b6" title="A4s">20</td><td class="gc b6" title="A3s">20</td><td class="gc b6" title="A2s">20</td></tr>
 <tr><th scope="row" class="gh">K</th><td class="gc b6" title="AKo">20</td><td class="gc b6" title="KK">20</td><td class="gc b6" title="KQs">20</td><td class="gc b6" title="KJs">20</td><td class="gc b6" title="KTs">20</td><td class="gc b6" title="K9s">20</td><td class="gc b6" title="K8s">20</td><td class="gc b6" title="K7s">20</td><td class="gc b6" title="K6s">20</td><td class="gc b6" title="K5s">20</td><td class="gc b6" title="K4s">20</td><td class="gc b5" title="K3s">19</td><td class="gc b5" title="K2s">19</td></tr>
@@ -213,7 +213,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <tr><th scope="row" class="gh">4</th><td class="gc b6" title="A4o">20</td><td class="gc b4" title="K4o">13</td><td class="gc b3" title="Q4o">8</td><td class="gc b2" title="J4o">5</td><td class="gc b1" title="T4o">3</td><td class="gc b1" title="94o">2</td><td class="gc b1" title="84o">2</td><td class="gc b1" title="74o">2</td><td class="gc b1" title="64o">2</td><td class="gc b1" title="54o">2</td><td class="gc b6" title="44">20</td><td class="gc b4" title="43s">10</td><td class="gc b0" title="42s">1</td></tr>
 <tr><th scope="row" class="gh">3</th><td class="gc b6" title="A3o">20</td><td class="gc b4" title="K3o">12</td><td class="gc b3" title="Q3o">7</td><td class="gc b2" title="J3o">5</td><td class="gc b1" title="T3o">3</td><td class="gc b1" title="93o">2</td><td class="gc b0" title="83o">1</td><td class="gc b0" title="73o">1</td><td class="gc b0" title="63o">1</td><td class="gc b0" title="53o">1</td><td class="gc b0" title="43o">1</td><td class="gc b6" title="33">20</td><td class="gc b0" title="32s">1</td></tr>
 <tr><th scope="row" class="gh">2</th><td class="gc b6" title="A2o">20</td><td class="gc b4" title="K2o">11</td><td class="gc b3" title="Q2o">7</td><td class="gc b2" title="J2o">4</td><td class="gc b1" title="T2o">3</td><td class="gc b1" title="92o">2</td><td class="gc b0" title="82o">1</td><td class="gc b0" title="72o">1</td><td class="gc b0" title="62o">1</td><td class="gc b0" title="52o">1</td><td class="gc b0" title="42o">1</td><td class="gc b0" title="32o">1</td><td class="gc b6" title="22">20</td></tr>
-</table></div><p class="lgd"><span class="lg"><i class="sw b6"></i>20BB以上（数字は20）</span><span class="lg"><i class="sw b5"></i>15〜20BB</span><span class="lg"><i class="sw b4"></i>10〜15BB</span><span class="lg"><i class="sw b3"></i>7〜10BB</span><span class="lg"><i class="sw b2"></i>4〜7BB</span><span class="lg"><i class="sw b1"></i>2〜4BB</span><span class="lg"><i class="sw b0"></i>2BB未満／なし</span></p><figcaption>SBがオールインする最大のスタック（BB・小数点以下は切り捨て）。左端と上端の文字が2枚のランクです。途中に降りるスタックが挟まるハンドは、最大の数字だけを示します</figcaption></figure>
+</table></div><p class="lgd"><span class="lg"><i class="sw b6"></i>20BB以上（数字は20）</span><span class="lg"><i class="sw b5"></i>15〜20BB</span><span class="lg"><i class="sw b4"></i>10〜15BB</span><span class="lg"><i class="sw b3"></i>7〜10BB</span><span class="lg"><i class="sw b2"></i>4〜7BB</span><span class="lg"><i class="sw b1"></i>2〜4BB</span><span class="lg"><i class="sw b0"></i>2BB未満／なし</span></p><figcaption>SBがオールインする最大のスタック（BB・小数点以下は切り捨て）。左端と上端の文字が2枚のランクです。途中に降りるスタックが挟まるハンド（14種類。63s・53s・43sなど）は、最大の数字だけを示します（その範囲の中にも降りるスタックがあります）</figcaption></figure>
 <ul>
 <li>SBは、ペアとAxを、20BB以上でもオールインします（A2oは29.2BB、A2sは20BB以上）。</li>
 <li>スーテッドは、同じ高さのオフスートより深いスタックまで使えます（K2sは19.3BB、K2oは11.6BB）。</li>
@@ -236,10 +236,10 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <tr><th scope="row" class="gh">4</th><td class="gc b5" title="A4o">18</td><td class="gc b3" title="K4o">9</td><td class="gc b2" title="Q4o">6</td><td class="gc b2" title="J4o">4</td><td class="gc b1" title="T4o">3</td><td class="gc b1" title="94o">3</td><td class="gc b1" title="84o">3</td><td class="gc b1" title="74o">3</td><td class="gc b1" title="64o">3</td><td class="gc b1" title="54o">3</td><td class="gc b6" title="44">20</td><td class="gc b1" title="43s">3</td><td class="gc b1" title="42s">3</td></tr>
 <tr><th scope="row" class="gh">3</th><td class="gc b5" title="A3o">16</td><td class="gc b3" title="K3o">8</td><td class="gc b2" title="Q3o">5</td><td class="gc b2" title="J3o">4</td><td class="gc b1" title="T3o">3</td><td class="gc b1" title="93o">3</td><td class="gc b1" title="83o">2</td><td class="gc b1" title="73o">2</td><td class="gc b1" title="63o">3</td><td class="gc b1" title="53o">3</td><td class="gc b1" title="43o">3</td><td class="gc b6" title="33">20</td><td class="gc b1" title="32s">3</td></tr>
 <tr><th scope="row" class="gh">2</th><td class="gc b5" title="A2o">16</td><td class="gc b3" title="K2o">8</td><td class="gc b2" title="Q2o">5</td><td class="gc b2" title="J2o">4</td><td class="gc b1" title="T2o">3</td><td class="gc b1" title="92o">3</td><td class="gc b1" title="82o">2</td><td class="gc b1" title="72o">2</td><td class="gc b1" title="62o">2</td><td class="gc b1" title="52o">2</td><td class="gc b1" title="42o">2</td><td class="gc b1" title="32o">2</td><td class="gc b5" title="22">15</td></tr>
-</table></div><p class="lgd"><span class="lg"><i class="sw b6"></i>20BB以上（数字は20）</span><span class="lg"><i class="sw b5"></i>15〜20BB</span><span class="lg"><i class="sw b4"></i>10〜15BB</span><span class="lg"><i class="sw b3"></i>7〜10BB</span><span class="lg"><i class="sw b2"></i>4〜7BB</span><span class="lg"><i class="sw b1"></i>2〜4BB</span><span class="lg"><i class="sw b0"></i>2BB未満／なし</span></p><figcaption>BBがコールする最大のスタック（BB・小数点以下は切り捨て）。見かたはSBと同じです</figcaption></figure>
+</table></div><p class="lgd"><span class="lg"><i class="sw b6"></i>20BB以上（数字は20）</span><span class="lg"><i class="sw b5"></i>15〜20BB</span><span class="lg"><i class="sw b4"></i>10〜15BB</span><span class="lg"><i class="sw b3"></i>7〜10BB</span><span class="lg"><i class="sw b2"></i>4〜7BB</span><span class="lg"><i class="sw b1"></i>2〜4BB</span><span class="lg"><i class="sw b0"></i>2BB未満／なし</span></p><figcaption>BBがコールする最大のスタック（BB・小数点以下は切り捨て）。見かたはSBと同じです。途中に降りるスタックが挟むのはK9sだけで、その場合は最大の数字を示します</figcaption></figure>
 <ul>
 <li>BBは、ペアでも22は15.1BB、33は22.4BBまでで、44以上は20BB以上でもコールです。</li>
-<li>BBのコールは、ほとんどのハンドで、SBのオールインより浅いスタックで止まります。例外は、72oなど最も弱い33種類で、こちらはBBのコールの方が深くなります。</li>
+<li>BBのコールは、ほとんどのハンドで、SBのオールインより浅いスタックで止まります。例外は、72oなど、ごく弱いハンドです（どちらも1〜4BB台の左下の隅）。こちらはBBのコールの方が深くなります。</li>
 <li>BBのA5oは20.9BBまで、A2oは16.0BBまでコールします。</li>
 </ul>
 
@@ -271,7 +271,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <figure><div class="bg"><p class="bn">本記事</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.28%"></i></span><span class="bv">58.3%</span></div></div><div class="bg"><p class="bn">jarvispoker</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.90%"></i></span><span class="bv">58.9%</span></div></div><div class="bg"><p class="bn">pailiku</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:52.90%"></i></span><span class="bv">52.9%</span></div></div><figcaption>※10BBのSBのオールイン率。バーは0〜100%。2026年11月30日に確認した値です。</figcaption></figure>
 <figure class="tf"><div class="tw rw"><table><caption>SBのオールイン率/BBのコール率（％）の比較（左が本記事）</caption><tr><th scope="col" style="white-space:nowrap">スタック</th><th scope="col" style="white-space:nowrap">本記事</th><th scope="col" style="white-space:nowrap">jarvispoker</th><th scope="col" style="white-space:nowrap">pailiku</th></tr><tr><th scope="row">2BB</th><td class="num">89.4/100.0</td><td class="num">90.3/100.0</td><td class="num">89.4/100.0</td></tr><tr><th scope="row">4BB</th><td class="num">73.8/74.1</td><td class="num">74.4/74.7</td><td class="num">73.8/74.1</td></tr><tr><th scope="row">5BB</th><td class="num">71.5/62.1</td><td class="num">72.0/63.5</td><td class="num">71.9/62.0</td></tr><tr><th scope="row">6BB</th><td class="num">68.3/54.4</td><td class="num">68.3/54.9</td><td class="num">65.9/50.8</td></tr><tr><th scope="row">8BB</th><td class="num">61.9/45.0</td><td class="num">62.3/45.5</td><td class="num">57.2/40.3</td></tr><tr><th scope="row">10BB</th><td class="num">58.3/37.4</td><td class="num">58.9/38.3</td><td class="num">52.9/34.2</td></tr><tr><th scope="row">12BB</th><td class="num">53.2/33.0</td><td class="num">53.8/33.4</td><td class="num">47.8/30.0</td></tr><tr><th scope="row">15BB</th><td class="num">45.7/28.5</td><td class="num">46.3/28.8</td><td class="num">41.2/25.2</td></tr><tr><th scope="row">20BB</th><td class="num">40.2/21.7</td><td class="num">―</td><td class="num">36.3/19.9</td></tr></table></div><figcaption>※他の2つは、2026年11月30日に開いたページの値です。</figcaption></figure>
 <ul>
-<li>jarvispokerは、ほぼ全ての値が本記事と同じか、0.6ポイントほど高いです。同ページは、ハンドの組ごとにマークの組み合わせを1通りだけ使うと書いています（本記事は、全部の組み合わせを平均しました）。</li>
+<li>jarvispokerは、表のどの行でも、本記事と同じか、高い値です（差は0〜1.4ポイント。SBは2BBで+0.9、BBは5BBで+1.4が最大）。同ページは、ハンドの組ごとにマークの組み合わせを1通りだけ使うと書いています（本記事は、全部の組み合わせを平均しました）。</li>
 <li>pailikuは、2BBと4BBでは本記事と同じ値です。6BB以上で、ずれが大きくなります。同ページは、収束の目安を0.033BB/ハンド以下と公開しています。ずれの原因は、確認していません。</li>
 <li>ホールデムリソースは、全体の割合を載せていませんが、ハンドごとの境目を公開しています。3つ照らしたところ、全部一致しました。</li>
 </ul>
@@ -289,14 +289,14 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 </ul>
 
 <h2 id="h-how">数え方と、確かめたこと</h2>
-<p>169種類のハンドの全ての組み合わせ同士を、残り48枚から5枚のボードを選ぶ1,712,304通りで、全部数えました。14,365の組（ハンドの種類同士）、103,493通りの具体的な手札の組、1,772億ボードです。</p>
+<p>169種類のハンド同士の勝率を、残り48枚から5枚のボードを選ぶ1,712,304通りで、全部数えました（ボードの数え漏れはなく、ハンドの種類ごとにスートを平均しています）。14,365の組（ハンドの種類同士）、103,493通りの具体的な手札の組、1,772億ボードです。</p>
 <ol>
 <li>各ハンドの種類は、マークの組み合わせ（ペアは6通り、スーテッドは4通り、オフスートは12通り）の平均です。カードの被りは、数に入れました。</li>
 <li>そこから、スタックごとに、オールインとコールの均衡を、ゼロ和の2人ゲームとして線形計画で解きました。</li>
-<li>SB側とBB側を別々に解き、2つの値が一致することで、均衡の証明にしました。</li>
+<li>SB側とBB側を別々に解き、2つの値が一致することを確かめました。これで、この勝率のモデルの中での均衡と言えます。実際の2枚のスートの組み合わせまで入れた厳密な均衡ではありません。</li>
 </ol>
-<figure class="tiles "><div class="tl"><p class="tn">1,772億</p><p class="tt">数えたボードの数（全部の組み合わせ）</p></div><div class="tl"><p class="tn">291回</p><p class="tt">線形計画で解いた回数（SB側とBB側で値が一致）</p></div><div class="tl"><p class="tn">12億</p><p class="tt">乱数で試したハンド数（5・10・15BBの合計）</p></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
-<figure class="tf2"><div class="tw rw"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">評価器の突き合わせ</th><td>新しい評価器と、前回の記事で使った別実装を、ランダムな200対決で比べました（各1,712,304ボード）</td><td>勝ち・引き分け・負けが全て一致</td></tr><tr><th scope="row">勝率の突き合わせ</th><td>ランダムな相手に対する勝率を、169ハンドで計算し、<a href="/hands/">スターティングハンドの表</a>と比べました</td><td>AA 85.2%・最弱の32o 32.3%が一致</td></tr><tr><th scope="row">均衡の証明</th><td>SB側とBB側を別々に線形計画で解き、2つの値を比べました（2〜30BBを0.1BB刻みで291通り）</td><td>値の差は最大9e-16BB以下</td></tr><tr><th scope="row">公開値との照合</th><td>ホールデムリソースのハンドごとの境目3つと、jarvispokerの表を照らしました</td><td>3つとも一致（jarvispokerとは最大1.4ポイントの差）</td></tr><tr><th scope="row">乱数での照合</th><td>この戦略どおりに、配るところから勝負までを、5・10・15BBで各4億ハンド試しました</td><td>SBの期待値との差は標準誤差の1.2倍以内</td></tr></table></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">1,772億</p><p class="tt">数えたボードの数（スート平均の勝率の計算）</p></div><div class="tl"><p class="tn">291回</p><p class="tt">線形計画で解いた回数（SB側とBB側で値が一致）</p></div><div class="tl"><p class="tn">12億</p><p class="tt">乱数で試したハンド数（5・10・15BBの合計）</p></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
+<figure class="tf2"><div class="tw rw"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">評価器の突き合わせ</th><td>新しい評価器と、前回の記事で使った別実装を、ランダムな200対決で比べました（各1,712,304ボード）</td><td>勝ち・引き分け・負けが全て一致</td></tr><tr><th scope="row">勝率の突き合わせ</th><td>ランダムな相手に対する勝率を、169ハンドで計算し、<a href="/hands/">スターティングハンドの表</a>と比べました</td><td>AA 85.2%・最弱の32o 32.3%が一致</td></tr><tr><th scope="row">均衡の確認</th><td>SB側とBB側を別々に線形計画で解き、2つの値を比べました（1〜30BBを0.1BB刻みで291通り）</td><td>値の差は最大9e-16BB以下</td></tr><tr><th scope="row">公開値との照合</th><td>ホールデムリソースのハンドごとの境目3つと、jarvispokerの表を照らしました</td><td>3つとも一致（jarvispokerとは最大1.4ポイントの差）</td></tr><tr><th scope="row">乱数での照合</th><td>この戦略どおりに、配るところから勝負までを、5・10・15BBで各4億ハンド試しました</td><td>SBの期待値との差は標準誤差の1.2倍以内</td></tr></table></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
 <p>※乱数での照合は、SBの期待値で、5BBが+0.0561（厳密な値+0.0562）、10BBが-0.0452（-0.0454）、15BBが-0.1269（-0.1272）でした。</p>
 
 <h2 id="h-src">参考にした資料</h2>
@@ -326,9 +326,9 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
 <li><strong>ヘッズアップの10BBで、SBはどのくらいオールインしますか？</strong><br>全ハンドの58.3%（約773通り）です。ペア全部、Axの全部、Kxの全部などを含みます。BBがコールするのは37.4%です。</li>
-<li><strong>何BBまで、オールインかフォールドだけで考えればいいですか？</strong><br>この記事の計算は、オールインかフォールドだけの形に限っています。ホールデムリソースのページは、約10BBまでとしています。それ以上は、リンプやレイズも含めて考える必要があります。</li>
+<li><strong>何BBまで、オールインかフォールドだけで考えればいいですか？</strong><br>この記事の計算は、オールインかフォールドだけの形に限っています。ホールデムリソースのページは、「通常は約10BBまで、状況による」としています（2026年11月30日に確認）。それ以上は、リンプやレイズも含めて考える必要があります。</li>
 <li><strong>72oは、何BBまでオールインしますか？</strong><br>SBでも1.6BBまでです。BBがコールするのは2.6BBまでです。浅いスタックでは、どんな手でもオールインに近い形になります。</li>
-<li><strong>他のサイトの表と数字が違うのはなぜですか？</strong><br>マークの組み合わせの数え方と、均衡の解き方の違いです。本記事は、全部の組み合わせを平均し、線形計画でSB側とBB側の値の一致まで確かめました。ほかの表は、1通りのマークだけを使う、収束の途中の値を載せる、などの違いがあり得ます（原因は確認していません）。</li>
+<li><strong>他のサイトの表と数字が違うのはなぜですか？</strong><br>原因は確認していません。本記事のモデルは、ハンドの種類ごとにスートを平均した勝率を使い、線形計画で解いてSB側とBB側の値の一致を確かめたものです。jarvispokerは1通りのスートの組み合わせを使うと書いており、そこが差の一因かもしれません。pailikuとの差は、2BBと4BBで一致し、6BB以上で広がっていて、理由は分かりません。</li>
 </ul>
 </article>
 </main>
