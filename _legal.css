@@ -12,7 +12,7 @@ p,li{font-size:1rem;color:var(--txt)}
 p{margin:0 0 16px}
 ul{padding-left:22px;margin:8px 0 16px}
 li{margin-bottom:6px}
-.box{background:var(--panel);border:0;border-radius:24px;padding:20px}
+.box{background:var(--panel);border:0;border-radius:16px;padding:20px}
 .date{color:var(--sub);font-size:.9375rem;margin-top:24px}
 a{color:var(--cyan)}
 table{border-collapse:collapse;width:100%;font-size:.9375rem;margin:8px 0}
