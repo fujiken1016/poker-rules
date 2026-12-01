@@ -17,7 +17,7 @@
 <meta property="og:description" content="87sがフロップで強い役になる確率は5.6%。外したら降りるなら、100BBで合うには相手が67%の確率で全部入れてくる必要がある。実現率を入れた必要スタックの表と計算機つき。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/implied-odds/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"スーテッドコネクターは、スタックが何倍あれば合う？87sなど11手を数えた","description":"87sがフロップで強い役になる確率は5.6%。外したら降りるなら、100BBで合うには相手が67%の確率で全部入れてくる必要がある。実現率を入れた必要スタックの表と計算機つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/implied-odds/","inLanguage":"ja","datePublished":"2026-12-02T03:13:14+09:00","dateModified":"2026-12-02T03:13:14+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"スーテッドコネクターは、スタックが何倍あれば合う？87sなど11手を数えた","description":"87sがフロップで強い役になる確率は5.6%。外したら降りるなら、100BBで合うには相手が67%の確率で全部入れてくる必要がある。実現率を入れた必要スタックの表と計算機つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/implied-odds/","image":"https://rule.shoubu-lab.com/og_implied.jpg","inLanguage":"ja","datePublished":"2026-12-02T03:13:14+09:00","dateModified":"2026-12-02T03:13:14+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"スーテッドコネクターのインプライドオッズ","item":"https://rule.shoubu-lab.com/implied-odds/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -159,7 +159,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <p class="meta">公開 2026年12月2日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
 <h1>スーテッドコネクターのインプライドオッズ：スタックはコール額の何倍で合うか</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">ボタンからの3BBオープンをコールして、87sがフロップで強い役になる確率は<b>5.6%</b>で、そのとき最後に勝つ確率は86%でした。外したら降りるなら、相手が半分の確率で残りを入れてくるとき、必要なスタックは<b>コール額の約43倍</b>（ポケットペアのセットマイニングは約15倍）。※「強い役」はフロップに限った数え方で、ターン以降に完成する場合は入れていません。</p></div>
+<div class="key"><p class="lead">ボタンからの3BBオープンをコールして、87sがフロップで強い役になる確率は<b>5.6%</b>です。そのとき最後に勝つ確率は86%でした。外したら降りるなら、相手が半分の確率で残りを入れてくるとき、必要なスタックは<b>コール額の約43倍</b>（ポケットペアのセットマイニングは約15倍）。※「強い役」はフロップに限った数え方で、ターン以降に完成する場合は入れていません。</p></div>
 <p>スーテッドコネクターは「深いスタックで、強い役を作れば大きく勝てる」と説明されます。この記事は、その言葉を<b>「フロップで強い役になる確率」と「最後に勝つ確率」から逆算して</b>、スタックが何倍あれば合うかに直します。</p><p>ポケットペアの場合は<a href="/set-mining/">セットマイニングの記事</a>で数えました。この記事は、同じ置き方を、ペアでない手に当てます。ポットとコール額の関係は<a href="/potodds/">ポットオッズの記事</a>が先です。</p><p>用語を3つ、先に置きます。</p><ul><li>スーテッドコネクター：同じマークで、数字が続く2枚（87sなど）</li><li>インプライドオッズ：いまのポットに加えて、当てたあとに相手から取れる額を数に入れる考え方</li><li>実現率：外したフロップで、勝つ確率の何割を、追加のベットなしで実際にポットとして取れるか</li></ul>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
@@ -180,6 +180,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <ul>
 <li>87sは、フロップの5.6%で強い役（ストレート以上・トリップス・2枚使いのツーペア）になり、86%の確率で最後まで勝ちます。セットマイニングは、ポケットペアの11.8%・91%でした。</li>
 <li>外したら降りるなら、相手が半分の確率でしか残りを入れてこないとき、必要なスタックは約43倍。ペアでない10の手では、41〜52倍の範囲でした。</li>
+<li>「必要なスタック」は、コール後に残る自分のスタックを、コール額で割った倍率です。3BBのコールで97BB残るなら、97÷3で約32倍です。</li>
 <li>100BBでコールするなら、相手が全部入れてくる確率が約67%以上ないと、期待値はマイナスです。</li>
 <li>外したフロップの勝つ確率を8割取れる（実現率80%）と、必要なスタックは約11倍に下がります。この数字は、実現率に大きく左右されます。</li>
 </ul>
@@ -206,7 +207,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <figure><div class="bg"><p class="bn">フルハウス以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:4.90%"></i></span><span class="bv">0.12%</span></div></div><div class="bg"><p class="bn">フラッシュ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:32.86%"></i></span><span class="bv">0.82%</span></div></div><div class="bg"><p class="bn">ストレート</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:51.43%"></i></span><span class="bv">1.29%</span></div></div><div class="bg"><p class="bn">トリップス（ボードがペア）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:53.88%"></i></span><span class="bv">1.35%</span></div></div><div class="bg"><p class="bn">ツーペア（2枚とも使う）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:80.82%"></i></span><span class="bv">2.02%</span></div></div><figcaption>※数え上げ。87sが、フロップで強い役になる確率（＊の5つ）。バーは0〜2.5%。</figcaption></figure>
 <ul>
 <li>＊の5つを足した5.60%（相手の札を山札から除くと5.75%）が、この記事の「強い役」です。</li>
-<li>※数え上げ。ストレートは252通りで1.29%、フラッシュは161通りで0.82%です（ストレートフラッシュ4通りはフルハウス以上の行に入れました）。</li>
+<li>※数え上げ。ストレートは252通りで1.29%、フラッシュは161通りで0.82%です（ストレートフラッシュ4通りはフルハウス以上の行に入れました。ストレートフラッシュを足すと256通りで1.31%です）。</li>
 <li>「ボードのトリップスだけ」は、自分の札が役に関わっていないので、強い役には入れていません。勝つ確率は21%しかありません。</li>
 </ul>
 <p>ドローの形になる確率も、数えました。この記事の必要なスタックには、ドローの分は入れていません。次の節の実現率が、その代わりです。</p>
@@ -235,7 +236,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <ul>
 <li>※式の値。実現率80%なら、87sの必要なスタックは11.4倍（降りるなら43.0倍）。実現率90%なら7.4倍です。</li>
 <li>実現率100%（外しても、ベットなしでショーダウンまで行ける）でも、87sは3.5倍が要ります。外したフロップの勝つ確率34%が、コールに要る40%（3÷7.5）に届かないからです。</li>
-<li>A5sとKQsは、外したフロップの勝つ確率が41%・46%と高く、実現率が90%を超えると、必要なスタックは0以下になります。</li>
+<li>A5sとKQsは、外したフロップの勝つ確率が41%・46%と高く、実現率がA5sで約91%、KQsで約81%を超えると、必要なスタックは0以下になります。</li>
 <li>実現率は、ポジションや相手のベットで変わります。<a href="/bb-defense/">ビッグブラインドの記事</a>では、実現率を90・80・70%と置きました。この記事の値も、その幅で見てください。</li>
 </ul>
 
@@ -263,9 +264,9 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <label for="i-r">外したフロップの実現率（％）</label>
 <input id="i-r" type="number" inputmode="decimal" min="0" max="100" step="any" value="0">
 <div class="res" id="i-out" aria-live="polite">
-<p class="big" id="i-ev">期待値 -0.00BB</p>
-<p id="i-need">必要なスタック コール額の0倍（0BB）</p>
-<p id="i-nf">100BBで合う確率 0%</p>
+<p class="big" id="i-ev">期待値 -0.6BB（コール額の-0.22倍）</p>
+<p id="i-need">必要なスタック コール額の43.0倍（129.0BB）。いまのスタックは32.3倍です</p>
+<p id="i-nf">このスタックで合う確率 66.8%以上</p>
 </div>
 </form>
 <script>
@@ -308,7 +309,7 @@ calc();
 <li>勝つ確率は、7枚の役の強さを比べて、勝ち・引分・負けを数えました。引分は半分の勝ちです。</li>
 <li>強い役になる確率は、フロップ19,600通りを同じ重みで数えた値です（セットマイニングの記事と同じ）。勝つ確率は、相手の札を山札から除いて数えてあります。除かない値と除いた値の差は、わずかです（87sは5.60%から5.75%）。</li>
 </ol>
-<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">フロップの形の数を、別の実装で比べる</th><td class="num">役の判定を別のやり方（5枚の総当たり）で書き直し、11手×全フロップ×全コンボのフロップの形ごとの数が全部一致</td></tr><tr><th scope="row">全体の勝つ確率を、別の計算と比べる</th><td class="num">各手の「上位20%に対する勝つ確率」の合計が、別の記事（全169ハンド×全169ハンドの数え上げ）の値と一致（87s 36.9%・JTs 39.1%・T9s 38.4%・97s 36.4%）</td></tr><tr><th scope="row">ポケットペア77を、セットマイニングの記事と比べる</th><td class="num">同じ手法で数えた77の値（強い役11.76%・勝つ確率91.2%）が、セットマイニングの記事（11.76%・91.2%）と一致</td></tr><tr><th scope="row">式をチップ台帳で確かめる</th><td class="num">結果を1通りずつ加算する台帳で、176の条件で、必要なスタックの期待値が0になることを分数で確認</td></tr><tr><th scope="row">乱数で確かめる</th><td class="num">ランダムに配った25万回で、87sの強い役は5.77%（数え上げ5.75%・相手の札を除いた値）、勝つ確率は86.0%（86.1%）。87oは4.87%・85.9%で、数え上げと誤差の範囲で一致</td></tr><tr><th scope="row">参考ページの値と比べる</th><td class="num">フラッシュ0.84%・フラッシュドロー10.9%・両面ストレートドロー9.6%・ツーペア2.0%が一致。ストレートは、参考ページの1.31%に対して、数え直すと87sは1.29%（理由は未確認）</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">フロップの形の数を、別の実装で比べる</th><td class="num">役の判定を別のやり方（5枚の総当たり）で書き直し、11手×全フロップ×全コンボのフロップの形ごとの数が全部一致</td></tr><tr><th scope="row">全体の勝つ確率を、別の計算と比べる</th><td class="num">各手の「上位20%に対する勝つ確率」の合計が、別の記事（全169ハンド×全169ハンドの数え上げ）の値と一致（87s 36.9%・JTs 39.1%・T9s 38.4%・97s 36.4%）</td></tr><tr><th scope="row">ポケットペア77を、セットマイニングの記事と比べる</th><td class="num">同じ手法で数えた77の値（強い役11.76%・勝つ確率91.2%）が、セットマイニングの記事（11.76%・91.2%）と一致</td></tr><tr><th scope="row">式をチップ台帳で確かめる</th><td class="num">結果を1通りずつ加算する台帳で、176の条件で、必要なスタックの期待値が0になることを分数で確認</td></tr><tr><th scope="row">乱数で確かめる</th><td class="num">ランダムに配った25万回で、87sの強い役は5.77%（数え上げ5.75%・相手の札を除いた値）、勝つ確率は86.0%（86.1%）。87oは4.87%・85.9%で、数え上げと誤差の範囲で一致</td></tr><tr><th scope="row">参考ページの値と比べる</th><td class="num">フラッシュ0.84%・フラッシュドロー10.9%・両面ストレートドロー9.6%・ツーペア2.0%が一致。ストレートは、参考ページの1.31%に対して、数え直すと87sは1.29%。参考ページの1.31%は、ストレートフラッシュ4通りを足した256通り（256÷19,600）と一致します</td></tr></table></div></figure>
 
 <h2 id="h-src">参考にした資料</h2>
 <ul class="src">
