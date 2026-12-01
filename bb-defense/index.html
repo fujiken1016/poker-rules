@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビッグブラインドの必要勝率｜何%のハンドでコールできるか</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/bb-defense/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="BBが2.5BBのオープンにコールするときの必要勝率は27.3%。相手のオープンの広さ別に、1,326通りのハンドのうち勝率が基準を超える割合を全部数え、実現率を掛けた場合の表も作った。">
+<meta property="og:title" content="ビッグブラインドの必要勝率｜何%のハンドでコールできるか">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_bbdefend.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_bbdefend.jpg">
+<meta property="og:description" content="BBが2.5BBのオープンにコールするときの必要勝率は27.3%。相手のオープンの広さ別に、1,326通りのハンドのうち勝率が基準を超える割合を全部数え、実現率を掛けた場合の表も作った。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/bb-defense/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ビッグブラインドの必要勝率｜何%のハンドでコールできるか","description":"BBが2.5BBのオープンにコールするときの必要勝率は27.3%。相手のオープンの広さ別に、1,326通りのハンドのうち勝率が基準を超える割合を全部数え、実現率を掛けた場合の表も作った。","mainEntityOfPage":"https://rule.shoubu-lab.com/bb-defense/","inLanguage":"ja","datePublished":"2026-12-01T18:00:00+09:00","dateModified":"2026-12-01T18:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ビッグブラインドの必要勝率","item":"https://rule.shoubu-lab.com/bb-defense/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1095 */
+:root{--rd:#ff8f9a}
+.lc svg{max-width:560px}
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.calc .res p{margin:0 0 6px}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.calc .gf{margin:0}
+.calc .gh,.calc .gt th.gh{width:auto}
+.calc .gt{width:100%}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年12月1日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>ビッグブラインドは何%のハンドでコールできる？必要勝率を相手のレンジ別に数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">BBが2.5BBのオープンにコールするとき、必要勝率は27.3%です。<b>相手が上位20%以上の広さでオープンするなら、勝率だけを見ると1,326通りの全部が基準を超えます。</b>ただし勝率を全部取り切れるわけではなく、8割しか取れないと仮定すると、上位40%のオープンにコールできるのは70%に減ります。※勝率は全部数えた値で、実現率は仮定です（測っていません）。</p></div>
+<p>必要勝率の式は、多くのサイトに出ています。ただ、「相手のオープンが上位◯％のとき、BBのどのハンドが基準を超えるか」を、全ハンドについて全部数えた表は、本記事の確認した範囲では見つかっていません。この記事はそれを出します。</p><p>必要勝率の考え方は<a href="/potodds/">ポットオッズの記事</a>、ハンドの強さの順位は<a href="/hand-range/">スターティングハンド上位◯％の記事</a>にあります。</p><p>用語を2つ。BBはビッグブラインド（最後に行動する強制ベットの席）、実現率は、勝率のうち実際に取れる割合です。フロップ以降に降りたり、降ろされたりすると、勝率より少なくなります。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-req">必要勝率はオープン額で決まる</a></li>
+<li><a href="#h-rng">相手のレンジ別：基準を超えるハンドの割合</a></li>
+<li><a href="#h-hand">手札ごとの勝率</a></li>
+<li><a href="#h-real">実現率を掛けると</a></li>
+<li><a href="#h-need">手札ごとの「必要な実現率」</a></li>
+<li><a href="#h-calc">計算機</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">27.3%</p><p class="tt">2.5BBのオープンに、BBがコールするための必要勝率</p></div><div class="tl"><p class="tn">1,326通り</p><p class="tt">相手が上位20%以上のとき、勝率が基準を超えるハンド（1,326通りの全部）</p></div><div class="tl"><p class="tn">70%</p><p class="tt">勝率の8割しか取れないと仮定した場合に、上位40%のオープンへコールできるハンドの割合</p></div><figcaption>※相手が1人でオープンし、SBは降りた場合。勝率は全数え上げ、8割は仮定の値</figcaption></figure>
+<ul>
+<li><b>必要勝率は、コールする額÷（コール後のポット）です。</b>式の値で、SBが降りた場合、2BBのオープンで22.2%、2.5BBで27.3%、3BBで30.8%、4BBで35.3%です。</li>
+<li>全数え上げの実測では、相手が上位20%以上の広さなら、2.5BBのオープンに対して、1,326通りの全部が必要勝率以上です。最も低いのは72oで、上位20%に対して27.4%です。</li>
+<li>同じ実測で、3BBだと、上位25%のオープンに対して、基準を超えるのは1,074通り（81%）、4BBだと514通り（39%）です。</li>
+<li>※仮定の値：勝率の8割しか取れないと、2.5BB・上位25%のオープンに対して、コールできるのは686通り（52%）に減ります。実戦のBBが全部のハンドをコールしないのは、この差が理由の1つと考えられます（この記事では、理由の特定まではしていません）。</li>
+</ul>
+<p>※相手が1人でオープンし、SBは降りた場合の値です。仮想チップを使った練習用の例で、お金を賭けて勝つ方法ではありません。</p>
+
+<h2 id="h-req">必要勝率はオープン額で決まる</h2>
+<p><b>BBがコールするのに必要な勝率は、コールする額を、コールしたあとのポットで割った値です。</b>BBはすでに1BB払っているので、2.5BBのオープンなら追加で1.5BBです。</p>
+<ul>
+<li>ポット：オープン2.5＋BBの1＋SBの0.5＝4BB</li>
+<li>コール額：2.5－1＝1.5BB</li>
+<li>コール後のポット：4＋1.5＝5.5BB</li>
+</ul>
+<p class="eq"><b>必要勝率 ＝ （オープン－1） ÷ （オープン×2＋0.5）　＝　1.5÷5.5＝27.3%</b></p>
+<figure class="tf cp"><div class="tw rw"><table><caption>オープン額別：BBがコールで追加する額・コール後のポット（合計）・必要勝率・MDF（単位はBB・％。SBが降りた場合の式の値）</caption><tr><th scope="col">オープン</th><th scope="col">追加</th><th scope="col">合計</th><th scope="col">必要勝率</th><th scope="col">MDF</th></tr><tr><th scope="row">2BB</th><td class="num">1</td><td class="num">4.5</td><td class="num">22.2</td><td class="num">42.9</td></tr><tr><th scope="row">2.5BB</th><td class="num">1.5</td><td class="num">5.5</td><td class="num">27.3</td><td class="num">37.5</td></tr><tr><th scope="row">3BB</th><td class="num">2</td><td class="num">6.5</td><td class="num">30.8</td><td class="num">33.3</td></tr><tr><th scope="row">4BB</th><td class="num">3</td><td class="num">8.5</td><td class="num">35.3</td><td class="num">27.3</td></tr><tr><th scope="row">5BB</th><td class="num">4</td><td class="num">10.5</td><td class="num">38.1</td><td class="num">23.1</td></tr></table></div></figure>
+<figure><div class="bg"><p class="bn">2BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:44.44%"></i></span><span class="bv">22.2%</span></div></div><div class="bg"><p class="bn">2.5BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:54.55%"></i></span><span class="bv">27.3%</span></div></div><div class="bg"><p class="bn">3BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:61.54%"></i></span><span class="bv">30.8%</span></div></div><div class="bg"><p class="bn">4BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.59%"></i></span><span class="bv">35.3%</span></div></div><div class="bg"><p class="bn">5BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:76.19%"></i></span><span class="bv">38.1%</span></div></div><figcaption>※BBが呼ぶときの必要勝率。バーは0〜50%。オープンが0.5BB大きくなるごとに、3〜5ポイントずつ上がります。</figcaption></figure>
+<ul>
+<li>※式の値。MDFは、相手のオープンを儲からなくするために、BBが最低限コールか3ベットで残す割合です（<a href="/mdf/">MDFの記事</a>）。2.5BBで37.5%です。</li>
+<li>MDFは、オープン側が何でも開けるときの目安です。この記事の「相手が上位◯％」では、オープン側はブラフの手を持っていないので、同じ意味では使えません。</li>
+</ul>
+
+<h2 id="h-rng">相手のレンジ別：基準を超えるハンドの割合</h2>
+<p><b>勝率だけで決めると、BBはほぼ全部のハンドをコールできてしまいます。</b>相手が上位40%で開く2.5BBのオープンなら、100%です。3BBは93%、4BBは60%です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>相手のオープンレンジ別：勝率が必要勝率以上のハンドの割合（％・1,326通りに対する通り数の割合。勝率を100%取れるとした値）</caption><tr><th scope="col">相手の範囲</th><th scope="col">2.5BB</th><th scope="col">3BB</th><th scope="col">4BB</th></tr><tr><th scope="row">上位5%</th><td class="num">32</td><td class="num">19</td><td class="num">9</td></tr><tr><th scope="row">上位10%</th><td class="num">79</td><td class="num">41</td><td class="num">15</td></tr><tr><th scope="row">上位15%</th><td class="num">95</td><td class="num">61</td><td class="num">28</td></tr><tr><th scope="row">上位20%</th><td class="num">100</td><td class="num">75</td><td class="num">35</td></tr><tr><th scope="row">上位25%</th><td class="num">100</td><td class="num">81</td><td class="num">39</td></tr><tr><th scope="row">上位30%</th><td class="num">100</td><td class="num">85</td><td class="num">47</td></tr><tr><th scope="row">上位40%</th><td class="num">100</td><td class="num">93</td><td class="num">60</td></tr><tr><th scope="row">上位50%</th><td class="num">100</td><td class="num">96</td><td class="num">68</td></tr></table></div></figure>
+<figure class="lc"><svg viewBox="0 0 360 270" role="img" aria-label="相手のレンジが広がるほど、必要勝率を超えるハンドの割合は増えます。オープンが大きいほど、増え方はゆっくりです（勝率を100%取れるとした値）。" xmlns="http://www.w3.org/2000/svg"><line x1="52" x2="350" y1="216.0" y2="216.0" class="gr"/><text x="44" y="221.0" text-anchor="end" class="ax">0%</text><line x1="52" x2="350" y1="175.2" y2="175.2" class="gr"/><text x="44" y="180.2" text-anchor="end" class="ax">20%</text><line x1="52" x2="350" y1="134.4" y2="134.4" class="gr"/><text x="44" y="139.4" text-anchor="end" class="ax">40%</text><line x1="52" x2="350" y1="93.6" y2="93.6" class="gr"/><text x="44" y="98.6" text-anchor="end" class="ax">60%</text><line x1="52" x2="350" y1="52.8" y2="52.8" class="gr"/><text x="44" y="57.8" text-anchor="end" class="ax">80%</text><line x1="52" x2="350" y1="12.0" y2="12.0" class="gr"/><text x="44" y="17.0" text-anchor="end" class="ax">100%</text><text x="52.0" y="242" text-anchor="middle" class="ax">5</text><text x="118.2" y="242" text-anchor="middle" class="ax">15</text><text x="184.4" y="242" text-anchor="middle" class="ax">25</text><text x="250.7" y="242" text-anchor="middle" class="ax">35</text><text x="316.9" y="242" text-anchor="middle" class="ax">45</text><text x="201.0" y="264" text-anchor="middle" class="ax">相手の範囲（上位◯％）</text><polyline points="52.0,151.1 85.1,54.5 118.2,21.2 151.3,12.0 184.4,12.0 217.6,12.0 283.8,12.0 350.0,12.0" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="151.1" r="3" fill="var(--cyan)"/><circle cx="85.1" cy="54.5" r="3" fill="var(--cyan)"/><circle cx="118.2" cy="21.2" r="3" fill="var(--cyan)"/><circle cx="151.3" cy="12.0" r="3" fill="var(--cyan)"/><circle cx="184.4" cy="12.0" r="3" fill="var(--cyan)"/><circle cx="217.6" cy="12.0" r="3" fill="var(--cyan)"/><circle cx="283.8" cy="12.0" r="3" fill="var(--cyan)"/><circle cx="350.0" cy="12.0" r="3" fill="var(--cyan)"/><polyline points="52.0,178.2 85.1,133.2 118.2,90.8 151.3,63.7 184.4,50.8 217.6,43.4 283.8,26.8 350.0,19.4" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="178.2" r="3" fill="var(--gold)"/><circle cx="85.1" cy="133.2" r="3" fill="var(--gold)"/><circle cx="118.2" cy="90.8" r="3" fill="var(--gold)"/><circle cx="151.3" cy="63.7" r="3" fill="var(--gold)"/><circle cx="184.4" cy="50.8" r="3" fill="var(--gold)"/><circle cx="217.6" cy="43.4" r="3" fill="var(--gold)"/><circle cx="283.8" cy="26.8" r="3" fill="var(--gold)"/><circle cx="350.0" cy="19.4" r="3" fill="var(--gold)"/><polyline points="52.0,198.2 85.1,185.5 118.2,159.1 151.3,143.7 184.4,136.9 217.6,120.3 283.8,94.5 350.0,76.6" fill="none" stroke="var(--rd)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="198.2" r="3" fill="var(--rd)"/><circle cx="85.1" cy="185.5" r="3" fill="var(--rd)"/><circle cx="118.2" cy="159.1" r="3" fill="var(--rd)"/><circle cx="151.3" cy="143.7" r="3" fill="var(--rd)"/><circle cx="184.4" cy="136.9" r="3" fill="var(--rd)"/><circle cx="217.6" cy="120.3" r="3" fill="var(--rd)"/><circle cx="283.8" cy="94.5" r="3" fill="var(--rd)"/><circle cx="350.0" cy="76.6" r="3" fill="var(--rd)"/></svg><p class="lgd"><span class="lg"><i class="sw" style="background:var(--cyan)"></i>2.5BB</span><span class="lg"><i class="sw" style="background:var(--gold)"></i>3BB</span><span class="lg"><i class="sw" style="background:var(--rd)"></i>4BB</span></p><figcaption>相手のレンジが広がるほど、必要勝率を超えるハンドの割合は増えます。オープンが大きいほど、増え方はゆっくりです（勝率を100%取れるとした値）。</figcaption></figure>
+<ul>
+<li>※全数え上げの実測。2.5BBのオープンは、相手が上位15%だと95%、上位20%以上で100%です。2BBのオープンなら、上位10%以上で100%です。</li>
+<li>4BBのオープンは、実測で、上位50%のレンジに対しても68%です。大きなオープンほど、基準を超えるハンドが絞られます。</li>
+<li>相手が上位5%だと、2.5BBでも32%（422通り）にとどまります。強いレンジには、弱いハンドの勝率は足りません。</li>
+</ul>
+
+<h2 id="h-hand">手札ごとの勝率</h2>
+<p><b>相手のレンジが広がると、弱いハンドの勝率は大きく上がります。</b>72oは、上位5%に対して15.4%、上位40%に対して29.4%です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>手札ごとの勝率（％・相手の範囲に対して全数え上げ）。2.5BBの必要勝率は27.3%。</caption><tr><th scope="col">手札</th><th scope="col">上位10%</th><th scope="col">上位25%</th><th scope="col">上位40%</th></tr><tr><th scope="row">AA</th><td class="num">84.5</td><td class="num">85.8</td><td class="num">85.6</td></tr><tr><th scope="row">AKs</th><td class="num">57.7</td><td class="num">65.7</td><td class="num">67.0</td></tr><tr><th scope="row">99</th><td class="num">49.9</td><td class="num">57.9</td><td class="num">62.2</td></tr><tr><th scope="row">KQo</th><td class="num">36.8</td><td class="num">47.4</td><td class="num">53.1</td></tr><tr><th scope="row">A5s</th><td class="num">34.3</td><td class="num">45.7</td><td class="num">51.5</td></tr><tr><th scope="row">K9s</th><td class="num">35.4</td><td class="num">41.5</td><td class="num">49.0</td></tr><tr><th scope="row">JTs</th><td class="num">36.5</td><td class="num">40.2</td><td class="num">44.4</td></tr><tr><th scope="row">QJo</th><td class="num">33.9</td><td class="num">40.1</td><td class="num">45.3</td></tr><tr><th scope="row">Q8o</th><td class="num">30.6</td><td class="num">33.4</td><td class="num">38.0</td></tr><tr><th scope="row">76s</th><td class="num">33.2</td><td class="num">37.3</td><td class="num">39.1</td></tr><tr><th scope="row">72o</th><td class="num">24.2</td><td class="num">28.3</td><td class="num">29.4</td></tr></table></div></figure>
+<ul>
+<li>※実測。AAは、どの範囲に対しても81〜86%です。相手が広がると少し上がり、上位30%あたりで頭打ちになります。</li>
+<li>A5sやK9sは、実測で、相手のレンジが広がると大きく上がります。A5sは上位10%の34.3%から、上位40%の51.5%です。</li>
+<li>72oは、上位20%以上のレンジに対して、必要勝率の27.3%を超えます。ただし、フロップ以降に勝率どおりの取り分を取れるかは別の話です（次の節）。</li>
+</ul>
+
+<h2 id="h-real">実現率を掛けると</h2>
+<p><b>勝率の何%を取れるかの仮定を入れると、コールできるハンドは大きく減ります。</b>勝率×実現率が必要勝率以上のハンドだけを数えました。</p>
+<p>実現率は、この記事では測っていません。ソルバーの結果などが要る値で、ここでは「仮に90%・80%・70%だったら」という並べ方です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>2.5BBのオープンに対して：勝率の何%を取れるかの仮定別に、コールできるハンドの割合（％・1,326通りに対する割合。勝率×実現率が必要勝率以上）</caption><tr><th scope="col">相手の範囲</th><th scope="col">100%</th><th scope="col">90%</th><th scope="col">80%</th><th scope="col">70%</th></tr><tr><th scope="row">上位5%</th><td class="num">32</td><td class="num">19</td><td class="num">9</td><td class="num">5</td></tr><tr><th scope="row">上位10%</th><td class="num">79</td><td class="num">45</td><td class="num">18</td><td class="num">8</td></tr><tr><th scope="row">上位15%</th><td class="num">95</td><td class="num">66</td><td class="num">34</td><td class="num">16</td></tr><tr><th scope="row">上位20%</th><td class="num">100</td><td class="num">78</td><td class="num">41</td><td class="num">23</td></tr><tr><th scope="row">上位25%</th><td class="num">100</td><td class="num">86</td><td class="num">52</td><td class="num">26</td></tr><tr><th scope="row">上位30%</th><td class="num">100</td><td class="num">89</td><td class="num">59</td><td class="num">30</td></tr><tr><th scope="row">上位40%</th><td class="num">100</td><td class="num">95</td><td class="num">70</td><td class="num">39</td></tr><tr><th scope="row">上位50%</th><td class="num">100</td><td class="num">99</td><td class="num">78</td><td class="num">48</td></tr></table></div></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>3BBのオープンに対して：勝率の何%を取れるかの仮定別に、コールできるハンドの割合（％・1,326通りに対する割合。勝率×実現率が必要勝率以上）</caption><tr><th scope="col">相手の範囲</th><th scope="col">100%</th><th scope="col">90%</th><th scope="col">80%</th><th scope="col">70%</th></tr><tr><th scope="row">上位5%</th><td class="num">19</td><td class="num">9</td><td class="num">6</td><td class="num">3</td></tr><tr><th scope="row">上位10%</th><td class="num">41</td><td class="num">18</td><td class="num">9</td><td class="num">6</td></tr><tr><th scope="row">上位15%</th><td class="num">61</td><td class="num">33</td><td class="num">16</td><td class="num">9</td></tr><tr><th scope="row">上位20%</th><td class="num">75</td><td class="num">40</td><td class="num">25</td><td class="num">14</td></tr><tr><th scope="row">上位25%</th><td class="num">81</td><td class="num">50</td><td class="num">27</td><td class="num">19</td></tr><tr><th scope="row">上位30%</th><td class="num">85</td><td class="num">57</td><td class="num">31</td><td class="num">22</td></tr><tr><th scope="row">上位40%</th><td class="num">93</td><td class="num">68</td><td class="num">41</td><td class="num">28</td></tr><tr><th scope="row">上位50%</th><td class="num">96</td><td class="num">77</td><td class="num">48</td><td class="num">34</td></tr></table></div></figure>
+<ul>
+<li>※仮定の値。2.5BB・上位40%のオープンに対して、実現率が90%なら95%、80%なら70%、70%なら39%です。</li>
+<li>同じく仮定の値で、3BB・上位25%なら、実現率80%でコールできるのは27%、70%だと19%です。</li>
+<li>PokerSkillのページには、勝率30%が約22%になる例があります（約73%。根拠となる測定値かは確認できていません）。この記事は、実現率の値そのものは決めていません。</li>
+</ul>
+
+<h2 id="h-need">手札ごとの「必要な実現率」</h2>
+<p><b>2.5BB・上位40%の場合、AAは勝率の32%、72oは93%を取れれば、コールが得になります。</b>必要勝率÷手札の勝率で、手札ごとに出しました。</p>
+<figure class="gf"><div class="tw gw"><table class="gt"><tr><td class="gh"></td><th scope="col" class="gh">A</th><th scope="col" class="gh">K</th><th scope="col" class="gh">Q</th><th scope="col" class="gh">J</th><th scope="col" class="gh">T</th><th scope="col" class="gh">9</th><th scope="col" class="gh">8</th><th scope="col" class="gh">7</th><th scope="col" class="gh">6</th><th scope="col" class="gh">5</th><th scope="col" class="gh">4</th><th scope="col" class="gh">3</th><th scope="col" class="gh">2</th></tr>
+<tr><th scope="row" class="gh">A</th><td class="gc b6" title="AA">32</td><td class="gc b5" title="AKs">41</td><td class="gc b5" title="AQs">43</td><td class="gc b5" title="AJs">44</td><td class="gc b5" title="ATs">46</td><td class="gc b5" title="A9s">48</td><td class="gc b5" title="A8s">50</td><td class="gc b5" title="A7s">52</td><td class="gc b5" title="A6s">53</td><td class="gc b5" title="A5s">53</td><td class="gc b5" title="A4s">55</td><td class="gc b5" title="A3s">55</td><td class="gc b5" title="A2s">56</td></tr>
+<tr><th scope="row" class="gh">K</th><td class="gc b5" title="AKo">42</td><td class="gc b6" title="KK">35</td><td class="gc b5" title="KQs">50</td><td class="gc b5" title="KJs">51</td><td class="gc b5" title="KTs">53</td><td class="gc b5" title="K9s">56</td><td class="gc b5" title="K8s">59</td><td class="gc b4" title="K7s">61</td><td class="gc b4" title="K6s">63</td><td class="gc b4" title="K5s">64</td><td class="gc b4" title="K4s">65</td><td class="gc b4" title="K3s">66</td><td class="gc b4" title="K2s">67</td></tr>
+<tr><th scope="row" class="gh">Q</th><td class="gc b5" title="AQo">44</td><td class="gc b5" title="KQo">52</td><td class="gc b6" title="QQ">38</td><td class="gc b5" title="QJs">57</td><td class="gc b5" title="QTs">59</td><td class="gc b4" title="Q9s">63</td><td class="gc b4" title="Q8s">66</td><td class="gc b4" title="Q7s">70</td><td class="gc b4" title="Q6s">70</td><td class="gc b3" title="Q5s">71</td><td class="gc b3" title="Q4s">72</td><td class="gc b3" title="Q3s">73</td><td class="gc b3" title="Q2s">74</td></tr>
+<tr><th scope="row" class="gh">J</th><td class="gc b5" title="AJo">46</td><td class="gc b5" title="KJo">54</td><td class="gc b4" title="QJo">61</td><td class="gc b6" title="JJ">40</td><td class="gc b4" title="JTs">62</td><td class="gc b4" title="J9s">66</td><td class="gc b4" title="J8s">69</td><td class="gc b3" title="J7s">72</td><td class="gc b3" title="J6s">75</td><td class="gc b3" title="J5s">75</td><td class="gc b3" title="J4s">76</td><td class="gc b3" title="J3s">77</td><td class="gc b3" title="J2s">78</td></tr>
+<tr><th scope="row" class="gh">T</th><td class="gc b5" title="ATo">47</td><td class="gc b5" title="KTo">56</td><td class="gc b4" title="QTo">63</td><td class="gc b4" title="JTo">67</td><td class="gc b5" title="TT">42</td><td class="gc b4" title="T9s">67</td><td class="gc b4" title="T8s">69</td><td class="gc b3" title="T7s">71</td><td class="gc b3" title="T6s">74</td><td class="gc b3" title="T5s">77</td><td class="gc b3" title="T4s">77</td><td class="gc b3" title="T3s">78</td><td class="gc b3" title="T2s">79</td></tr>
+<tr><th scope="row" class="gh">9</th><td class="gc b5" title="A9o">50</td><td class="gc b5" title="K9o">60</td><td class="gc b4" title="Q9o">68</td><td class="gc b3" title="J9o">72</td><td class="gc b3" title="T9o">72</td><td class="gc b5" title="99">44</td><td class="gc b4" title="98s">69</td><td class="gc b3" title="97s">71</td><td class="gc b3" title="96s">73</td><td class="gc b3" title="95s">76</td><td class="gc b3" title="94s">79</td><td class="gc b3" title="93s">80</td><td class="gc b2" title="92s">81</td></tr>
+<tr><th scope="row" class="gh">8</th><td class="gc b5" title="A8o">52</td><td class="gc b4" title="K8o">63</td><td class="gc b3" title="Q8o">72</td><td class="gc b3" title="J8o">76</td><td class="gc b3" title="T8o">76</td><td class="gc b3" title="98o">75</td><td class="gc b5" title="88">47</td><td class="gc b4" title="87s">69</td><td class="gc b3" title="86s">72</td><td class="gc b3" title="85s">75</td><td class="gc b3" title="84s">77</td><td class="gc b2" title="83s">81</td><td class="gc b2" title="82s">81</td></tr>
+<tr><th scope="row" class="gh">7</th><td class="gc b5" title="A7o">54</td><td class="gc b4" title="K7o">66</td><td class="gc b3" title="Q7o">76</td><td class="gc b3" title="J7o">79</td><td class="gc b3" title="T7o">78</td><td class="gc b3" title="97o">77</td><td class="gc b3" title="87o">76</td><td class="gc b5" title="77">49</td><td class="gc b4" title="76s">70</td><td class="gc b3" title="75s">73</td><td class="gc b3" title="74s">76</td><td class="gc b3" title="73s">79</td><td class="gc b2" title="72s">83</td></tr>
+<tr><th scope="row" class="gh">6</th><td class="gc b5" title="A6o">56</td><td class="gc b4" title="K6o">68</td><td class="gc b3" title="Q6o">77</td><td class="gc b2" title="J6o">83</td><td class="gc b2" title="T6o">82</td><td class="gc b3" title="96o">80</td><td class="gc b3" title="86o">79</td><td class="gc b3" title="76o">77</td><td class="gc b5" title="66">51</td><td class="gc b3" title="65s">72</td><td class="gc b3" title="64s">74</td><td class="gc b3" title="63s">77</td><td class="gc b2" title="62s">81</td></tr>
+<tr><th scope="row" class="gh">5</th><td class="gc b5" title="A5o">56</td><td class="gc b4" title="K5o">70</td><td class="gc b3" title="Q5o">78</td><td class="gc b2" title="J5o">83</td><td class="gc b2" title="T5o">86</td><td class="gc b2" title="95o">84</td><td class="gc b2" title="85o">83</td><td class="gc b3" title="75o">80</td><td class="gc b3" title="65o">79</td><td class="gc b5" title="55">53</td><td class="gc b3" title="54s">73</td><td class="gc b3" title="53s">76</td><td class="gc b3" title="52s">79</td></tr>
+<tr><th scope="row" class="gh">4</th><td class="gc b5" title="A4o">58</td><td class="gc b3" title="K4o">71</td><td class="gc b3" title="Q4o">79</td><td class="gc b2" title="J4o">84</td><td class="gc b2" title="T4o">86</td><td class="gc b2" title="94o">88</td><td class="gc b2" title="84o">86</td><td class="gc b2" title="74o">84</td><td class="gc b2" title="64o">82</td><td class="gc b3" title="54o">80</td><td class="gc b5" title="44">55</td><td class="gc b3" title="43s">77</td><td class="gc b3" title="42s">80</td></tr>
+<tr><th scope="row" class="gh">3</th><td class="gc b5" title="A3o">59</td><td class="gc b3" title="K3o">72</td><td class="gc b2" title="Q3o">81</td><td class="gc b2" title="J3o">86</td><td class="gc b2" title="T3o">87</td><td class="gc b2" title="93o">89</td><td class="gc b1" title="83o">91</td><td class="gc b2" title="73o">88</td><td class="gc b2" title="63o">86</td><td class="gc b2" title="53o">84</td><td class="gc b2" title="43o">85</td><td class="gc b5" title="33">57</td><td class="gc b2" title="32s">81</td></tr>
+<tr><th scope="row" class="gh">2</th><td class="gc b5" title="A2o">59</td><td class="gc b3" title="K2o">73</td><td class="gc b2" title="Q2o">82</td><td class="gc b2" title="J2o">87</td><td class="gc b2" title="T2o">89</td><td class="gc b1" title="92o">91</td><td class="gc b1" title="82o">92</td><td class="gc b1" title="72o">93</td><td class="gc b1" title="62o">91</td><td class="gc b2" title="52o">88</td><td class="gc b2" title="42o">89</td><td class="gc b1" title="32o">91</td><td class="gc b5" title="22">59</td></tr>
+</table></div><p class="lgd"><span class="lg"><i class="sw b6"></i>40%以下</span><span class="lg"><i class="sw b5"></i>41〜60%</span><span class="lg"><i class="sw b4"></i>61〜70%</span><span class="lg"><i class="sw b3"></i>71〜80%</span><span class="lg"><i class="sw b2"></i>81〜90%</span><span class="lg"><i class="sw b1"></i>91〜100%</span><span class="lg"><i class="sw b0"></i>100%でも足りない</span></p><figcaption>2.5BBのオープン・相手が上位40%のとき、手札ごとの「必要な実現率」（％）。勝率のうち、これ以上を取れればコールが得になる。行・列は手札のランクで、対角線がペア、右上がスーテッド、左下がオフスート</figcaption></figure>
+<ul>
+<li>※式の値。必要な実現率が高いのは、72o（93%）・82o（92%）・32o（91%）・83o（91%）・62o（91%）・92o（91%）など、低いオフスートのハンドです。勝率はぎりぎり基準を超えていますが、ほぼ全部を取らないと得になりません。</li>
+<li>※実測の勝率から。実現率が80%でも得になるハンドは、930通りです。90%まで広げると1,254通りです。</li>
+<li>AAは32%、KKは35%と低く、実現率が低くても余裕があります。この記事はコールか降りるかだけを比べていて、3ベットは入れていません。</li>
+</ul>
+
+<h2 id="h-calc">計算機</h2>
+<p>オープン額、相手の範囲、実現率を選ぶと、必要勝率と、コールできるハンドが出ます。初期値の例では、2.5BB・上位40%・実現率80%で、132種類・930通り（70%）です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>計算機の入力例と、出る値（式と全数え上げの値）</caption><tr><th scope="col">オープンと相手</th><th scope="col">実現率</th><th scope="col">必要勝率</th><th scope="col">コール可</th></tr><tr><th scope="row">2.5BB・上位40%</th><td class="num">100%</td><td class="num">27.3</td><td class="num">1,326通り</td></tr><tr><th scope="row">2.5BB・上位40%</th><td class="num">80%</td><td class="num">27.3</td><td class="num">930通り</td></tr><tr><th scope="row">3BB・上位25%</th><td class="num">80%</td><td class="num">30.8</td><td class="num">358通り</td></tr><tr><th scope="row">4BB・上位25%</th><td class="num">70%</td><td class="num">35.3</td><td class="num">116通り</td></tr></table></div></figure>
+<form class="calc" id="bcalc" onsubmit="return false" aria-label="BBの必要勝率の計算機">
+<label for="c-open">相手のオープン額（BB）</label>
+<input id="c-open" type="number" inputmode="decimal" min="1.5" max="10" step="0.5" value="2.5">
+<label for="c-rng">相手の範囲（強い順の上位◯％）</label>
+<select id="c-rng">
+<option value="5">上位5%</option><option value="10">上位10%</option><option value="15">上位15%</option><option value="20">上位20%</option><option value="25">上位25%</option><option value="30">上位30%</option><option value="40" selected>上位40%</option><option value="50">上位50%</option>
+</select>
+<label for="c-real">勝率のうち取れる割合（実現率・％）</label>
+<input id="c-real" type="number" inputmode="decimal" min="10" max="100" step="5" value="80">
+<div class="res" id="c-out" aria-live="polite">
+<p class="big" id="c-req">必要勝率 27.3%</p>
+<p id="c-def">コールできるのは 132種類・930通り（70%）</p>
+</div>
+<figure class="gf"><div class="tw gw"><table class="gt" id="c-grid"><tr><td class="gh"></td><th scope="col" class="gh">A</th><th scope="col" class="gh">K</th><th scope="col" class="gh">Q</th><th scope="col" class="gh">J</th><th scope="col" class="gh">T</th><th scope="col" class="gh">9</th><th scope="col" class="gh">8</th><th scope="col" class="gh">7</th><th scope="col" class="gh">6</th><th scope="col" class="gh">5</th><th scope="col" class="gh">4</th><th scope="col" class="gh">3</th><th scope="col" class="gh">2</th></tr>
+<tr><th scope="row" class="gh">A</th><td class="gc b5" data-i="0" title="AA">86</td><td class="gc b5" data-i="1" title="AKs">67</td><td class="gc b5" data-i="3" title="AQs">64</td><td class="gc b5" data-i="5" title="AJs">62</td><td class="gc b5" data-i="7" title="ATs">60</td><td class="gc b5" data-i="9" title="A9s">57</td><td class="gc b5" data-i="11" title="A8s">55</td><td class="gc b5" data-i="13" title="A7s">53</td><td class="gc b5" data-i="15" title="A6s">52</td><td class="gc b5" data-i="17" title="A5s">52</td><td class="gc b5" data-i="19" title="A4s">50</td><td class="gc b5" data-i="21" title="A3s">50</td><td class="gc b5" data-i="23" title="A2s">49</td></tr>
+<tr><th scope="row" class="gh">K</th><td class="gc b5" data-i="2" title="AKo">65</td><td class="gc b5" data-i="25" title="KK">78</td><td class="gc b5" data-i="26" title="KQs">55</td><td class="gc b5" data-i="28" title="KJs">54</td><td class="gc b5" data-i="30" title="KTs">52</td><td class="gc b5" data-i="32" title="K9s">49</td><td class="gc b5" data-i="34" title="K8s">46</td><td class="gc b5" data-i="36" title="K7s">45</td><td class="gc b5" data-i="38" title="K6s">44</td><td class="gc b5" data-i="40" title="K5s">43</td><td class="gc b5" data-i="42" title="K4s">42</td><td class="gc b5" data-i="44" title="K3s">42</td><td class="gc b5" data-i="46" title="K2s">41</td></tr>
+<tr><th scope="row" class="gh">Q</th><td class="gc b5" data-i="4" title="AQo">62</td><td class="gc b5" data-i="27" title="KQo">53</td><td class="gc b5" data-i="48" title="QQ">73</td><td class="gc b5" data-i="49" title="QJs">48</td><td class="gc b5" data-i="51" title="QTs">47</td><td class="gc b5" data-i="53" title="Q9s">44</td><td class="gc b5" data-i="55" title="Q8s">41</td><td class="gc b5" data-i="57" title="Q7s">40</td><td class="gc b5" data-i="59" title="Q6s">39</td><td class="gc b5" data-i="61" title="Q5s">39</td><td class="gc b5" data-i="63" title="Q4s">38</td><td class="gc b5" data-i="65" title="Q3s">38</td><td class="gc b5" data-i="67" title="Q2s">37</td></tr>
+<tr><th scope="row" class="gh">J</th><td class="gc b5" data-i="6" title="AJo">60</td><td class="gc b5" data-i="29" title="KJo">51</td><td class="gc b5" data-i="50" title="QJo">45</td><td class="gc b5" data-i="69" title="JJ">69</td><td class="gc b5" data-i="70" title="JTs">44</td><td class="gc b5" data-i="72" title="J9s">42</td><td class="gc b5" data-i="74" title="J8s">40</td><td class="gc b5" data-i="76" title="J7s">38</td><td class="gc b5" data-i="78" title="J6s">37</td><td class="gc b5" data-i="80" title="J5s">37</td><td class="gc b5" data-i="82" title="J4s">36</td><td class="gc b5" data-i="84" title="J3s">36</td><td class="gc b5" data-i="86" title="J2s">35</td></tr>
+<tr><th scope="row" class="gh">T</th><td class="gc b5" data-i="8" title="ATo">58</td><td class="gc b5" data-i="31" title="KTo">49</td><td class="gc b5" data-i="52" title="QTo">44</td><td class="gc b5" data-i="71" title="JTo">41</td><td class="gc b5" data-i="88" title="TT">66</td><td class="gc b5" data-i="89" title="T9s">41</td><td class="gc b5" data-i="91" title="T8s">40</td><td class="gc b5" data-i="93" title="T7s">38</td><td class="gc b5" data-i="95" title="T6s">37</td><td class="gc b5" data-i="97" title="T5s">36</td><td class="gc b5" data-i="99" title="T4s">36</td><td class="gc b5" data-i="101" title="T3s">35</td><td class="gc b5" data-i="103" title="T2s">35</td></tr>
+<tr><th scope="row" class="gh">9</th><td class="gc b5" data-i="10" title="A9o">55</td><td class="gc b5" data-i="33" title="K9o">46</td><td class="gc b5" data-i="54" title="Q9o">41</td><td class="gc b5" data-i="73" title="J9o">38</td><td class="gc b5" data-i="90" title="T9o">38</td><td class="gc b5" data-i="105" title="99">62</td><td class="gc b5" data-i="106" title="98s">40</td><td class="gc b5" data-i="108" title="97s">39</td><td class="gc b5" data-i="110" title="96s">38</td><td class="gc b5" data-i="112" title="95s">36</td><td class="gc b5" data-i="114" title="94s">35</td><td class="gc b5" data-i="116" title="93s">34</td><td class="gc b0" data-i="118" title="92s">34</td></tr>
+<tr><th scope="row" class="gh">8</th><td class="gc b5" data-i="12" title="A8o">53</td><td class="gc b5" data-i="35" title="K8o">43</td><td class="gc b5" data-i="56" title="Q8o">38</td><td class="gc b5" data-i="75" title="J8o">36</td><td class="gc b5" data-i="92" title="T8o">36</td><td class="gc b5" data-i="107" title="98o">37</td><td class="gc b5" data-i="120" title="88">59</td><td class="gc b5" data-i="121" title="87s">40</td><td class="gc b5" data-i="123" title="86s">38</td><td class="gc b5" data-i="125" title="85s">37</td><td class="gc b5" data-i="127" title="84s">35</td><td class="gc b0" data-i="129" title="83s">34</td><td class="gc b0" data-i="131" title="82s">34</td></tr>
+<tr><th scope="row" class="gh">7</th><td class="gc b5" data-i="14" title="A7o">51</td><td class="gc b5" data-i="37" title="K7o">42</td><td class="gc b5" data-i="58" title="Q7o">36</td><td class="gc b5" data-i="77" title="J7o">35</td><td class="gc b5" data-i="94" title="T7o">35</td><td class="gc b5" data-i="109" title="97o">35</td><td class="gc b5" data-i="122" title="87o">36</td><td class="gc b5" data-i="133" title="77">57</td><td class="gc b5" data-i="134" title="76s">39</td><td class="gc b5" data-i="136" title="75s">38</td><td class="gc b5" data-i="138" title="74s">36</td><td class="gc b5" data-i="140" title="73s">35</td><td class="gc b0" data-i="142" title="72s">33</td></tr>
+<tr><th scope="row" class="gh">6</th><td class="gc b5" data-i="16" title="A6o">49</td><td class="gc b5" data-i="39" title="K6o">41</td><td class="gc b5" data-i="60" title="Q6o">36</td><td class="gc b0" data-i="79" title="J6o">33</td><td class="gc b0" data-i="96" title="T6o">34</td><td class="gc b5" data-i="111" title="96o">34</td><td class="gc b5" data-i="124" title="86o">35</td><td class="gc b5" data-i="135" title="76o">36</td><td class="gc b5" data-i="144" title="66">54</td><td class="gc b5" data-i="145" title="65s">38</td><td class="gc b5" data-i="147" title="64s">37</td><td class="gc b5" data-i="149" title="63s">35</td><td class="gc b0" data-i="151" title="62s">34</td></tr>
+<tr><th scope="row" class="gh">5</th><td class="gc b5" data-i="18" title="A5o">49</td><td class="gc b5" data-i="41" title="K5o">40</td><td class="gc b5" data-i="62" title="Q5o">35</td><td class="gc b0" data-i="81" title="J5o">33</td><td class="gc b0" data-i="98" title="T5o">32</td><td class="gc b0" data-i="113" title="95o">32</td><td class="gc b0" data-i="126" title="85o">33</td><td class="gc b5" data-i="137" title="75o">34</td><td class="gc b5" data-i="146" title="65o">35</td><td class="gc b5" data-i="153" title="55">52</td><td class="gc b5" data-i="154" title="54s">38</td><td class="gc b5" data-i="156" title="53s">36</td><td class="gc b5" data-i="158" title="52s">35</td></tr>
+<tr><th scope="row" class="gh">4</th><td class="gc b5" data-i="20" title="A4o">48</td><td class="gc b5" data-i="43" title="K4o">39</td><td class="gc b5" data-i="64" title="Q4o">35</td><td class="gc b0" data-i="83" title="J4o">33</td><td class="gc b0" data-i="100" title="T4o">32</td><td class="gc b0" data-i="115" title="94o">31</td><td class="gc b0" data-i="128" title="84o">32</td><td class="gc b0" data-i="139" title="74o">33</td><td class="gc b0" data-i="148" title="64o">34</td><td class="gc b5" data-i="155" title="54o">34</td><td class="gc b5" data-i="160" title="44">50</td><td class="gc b5" data-i="161" title="43s">36</td><td class="gc b5" data-i="163" title="42s">34</td></tr>
+<tr><th scope="row" class="gh">3</th><td class="gc b5" data-i="22" title="A3o">47</td><td class="gc b5" data-i="45" title="K3o">38</td><td class="gc b0" data-i="66" title="Q3o">34</td><td class="gc b0" data-i="85" title="J3o">32</td><td class="gc b0" data-i="102" title="T3o">31</td><td class="gc b0" data-i="117" title="93o">31</td><td class="gc b0" data-i="130" title="83o">30</td><td class="gc b0" data-i="141" title="73o">31</td><td class="gc b0" data-i="150" title="63o">32</td><td class="gc b0" data-i="157" title="53o">33</td><td class="gc b0" data-i="162" title="43o">32</td><td class="gc b5" data-i="165" title="33">48</td><td class="gc b0" data-i="166" title="32s">34</td></tr>
+<tr><th scope="row" class="gh">2</th><td class="gc b5" data-i="24" title="A2o">46</td><td class="gc b5" data-i="47" title="K2o">38</td><td class="gc b0" data-i="68" title="Q2o">34</td><td class="gc b0" data-i="87" title="J2o">32</td><td class="gc b0" data-i="104" title="T2o">31</td><td class="gc b0" data-i="119" title="92o">30</td><td class="gc b0" data-i="132" title="82o">30</td><td class="gc b0" data-i="143" title="72o">29</td><td class="gc b0" data-i="152" title="62o">30</td><td class="gc b0" data-i="159" title="52o">31</td><td class="gc b0" data-i="164" title="42o">31</td><td class="gc b0" data-i="167" title="32o">30</td><td class="gc b5" data-i="168" title="22">47</td></tr>
+</table></div>
+<p class="lgd"><span class="lg"><i class="sw b5"></i>コールできる</span><span class="lg"><i class="sw b0"></i>基準に届かない</span></p>
+<figcaption>表の数字は、相手の範囲に対する手札の勝率（％）です。</figcaption></figure>
+</form>
+<script>
+(function(){
+var EQ={"5":[0.81182,0.47041,0.44206,0.42892,0.39704,0.38861,0.35326,0.36221,0.32754,0.33573,0.29928,0.32218,0.285,0.30736,0.26932,0.30546,0.26761,0.32011,0.28343,0.31694,0.27998,0.31356,0.27627,0.31003,0.27238,0.7084,0.38685,0.3543,0.36887,0.33543,0.36009,0.32668,0.33216,0.29693,0.30855,0.27188,0.29632,0.25896,0.29832,0.26138,0.29855,0.26168,0.2954,0.25825,0.29204,0.25458,0.28853,0.25073,0.62785,0.36013,0.32677,0.35125,0.31789,0.32335,0.28816,0.29974,0.26311,0.27532,0.2372,0.28057,0.24307,0.28081,0.24337,0.27761,0.2399,0.27421,0.23618,0.27065,0.23228,0.54719,0.34294,0.30961,0.31508,0.27993,0.29148,0.25488,0.26691,0.22882,0.26099,0.22276,0.2635,0.2255,0.26026,0.22199,0.25681,0.21823,0.2532,0.21428,0.47569,0.31544,0.28125,0.29154,0.25587,0.26731,0.23019,0.26112,0.22378,0.25137,0.2135,0.25085,0.21291,0.24741,0.20917,0.24381,0.20524,0.40442,0.28434,0.24851,0.26139,0.22418,0.25557,0.21813,0.24587,0.2079,0.23211,0.19324,0.23156,0.19261,0.22793,0.18864,0.33635,0.25656,0.21946,0.2512,0.21385,0.24184,0.20398,0.22805,0.18929,0.21336,0.1736,0.21285,0.173,0.26734,0.24672,0.20945,0.23823,0.2005,0.22474,0.18612,0.21002,0.17041,0.19438,0.1537,0.25626,0.24861,0.21186,0.23648,0.19895,0.22286,0.18444,0.20808,0.16866,0.25678,0.25129,0.21474,0.238,0.20059,0.22327,0.18486,0.25328,0.23444,0.19674,0.22003,0.18137,0.24922,0.21623,0.17727,0.24466],"10":[0.8454,0.57674,0.55591,0.51368,0.4883,0.45311,0.42365,0.39554,0.36182,0.3561,0.3176,0.34554,0.30786,0.33893,0.30088,0.32989,0.29126,0.3427,0.30535,0.33965,0.30205,0.33618,0.29826,0.33238,0.2941,0.71793,0.40195,0.36798,0.38042,0.34484,0.36529,0.32988,0.35366,0.31711,0.3419,0.30483,0.33834,0.30111,0.33282,0.29526,0.33144,0.29403,0.32842,0.29075,0.32498,0.28701,0.32132,0.28301,0.65823,0.37343,0.33891,0.36621,0.3315,0.35429,0.31841,0.34211,0.30568,0.32624,0.28881,0.32305,0.28546,0.32202,0.28459,0.31899,0.28131,0.31555,0.27756,0.31188,0.27355,0.6012,0.36534,0.33101,0.3536,0.31809,0.34145,0.30537,0.3253,0.28821,0.30934,0.27124,0.31097,0.27321,0.30792,0.26991,0.30445,0.26614,0.30076,0.26211,0.54711,0.35584,0.32105,0.34386,0.30853,0.32727,0.2909,0.3111,0.27372,0.30034,0.26245,0.29981,0.26186,0.29634,0.2581,0.29266,0.25408,0.49887,0.35157,0.31657,0.33716,0.30131,0.3218,0.285,0.31067,0.27335,0.2976,0.25937,0.29712,0.25883,0.2935,0.25487,0.46656,0.34301,0.30794,0.32816,0.29219,0.31693,0.28042,0.30387,0.26646,0.29039,0.25205,0.28989,0.25147,0.43354,0.33162,0.29605,0.32074,0.28463,0.30787,0.27089,0.29439,0.25647,0.28045,0.24155,0.40242,0.32583,0.29018,0.31359,0.27711,0.30025,0.26285,0.28631,0.24792,0.38955,0.32335,0.2878,0.31071,0.2743,0.29726,0.25991,0.38507,0.30757,0.27092,0.29427,0.25669,0.38004,0.2907,0.25283,0.37438],"15":[0.85071,0.61862,0.60035,0.56905,0.54677,0.52702,0.5019,0.48258,0.45426,0.43676,0.40517,0.41591,0.38185,0.40594,0.37116,0.39683,0.36201,0.40217,0.36729,0.39713,0.36262,0.39447,0.35971,0.39142,0.35635,0.73816,0.45017,0.42057,0.41158,0.37934,0.38814,0.35323,0.3618,0.32484,0.35228,0.31532,0.34986,0.31284,0.34822,0.31126,0.34046,0.30294,0.33863,0.30121,0.3355,0.2978,0.33196,0.29393,0.67674,0.38591,0.35142,0.3819,0.3477,0.36058,0.32493,0.35432,0.3182,0.34053,0.30358,0.34134,0.30463,0.33386,0.2966,0.33217,0.295,0.32902,0.29157,0.32545,0.28767,0.62603,0.38272,0.34894,0.3618,0.32657,0.35551,0.3198,0.34145,0.30488,0.32964,0.29244,0.32444,0.28689,0.323,0.28554,0.31983,0.28209,0.31624,0.27818,0.58212,0.37043,0.33617,0.3642,0.32947,0.34968,0.31407,0.33754,0.30129,0.31968,0.28222,0.32097,0.2838,0.31785,0.2804,0.31431,0.27654,0.53724,0.36565,0.33102,0.35275,0.31737,0.34097,0.30498,0.32309,0.28589,0.31163,0.27385,0.31119,0.27336,0.30764,0.26949,0.50712,0.36317,0.3286,0.35241,0.31731,0.33512,0.29889,0.32329,0.28645,0.31019,0.27243,0.30973,0.27189,0.48138,0.35755,0.32293,0.3408,0.30509,0.3288,0.29246,0.31565,0.27839,0.3022,0.26399,0.45904,0.34913,0.31417,0.33726,0.30168,0.32427,0.28779,0.31083,0.27341,0.43365,0.34319,0.30805,0.33061,0.2946,0.31721,0.28026,0.42033,0.32606,0.29003,0.31315,0.27622,0.4149,0.30987,0.27268,0.40887],"20":[0.85604,0.64375,0.62679,0.60388,0.58373,0.57077,0.54818,0.53499,0.51,0.49056,0.46233,0.46449,0.43435,0.44175,0.40986,0.42861,0.39524,0.43284,0.39995,0.42746,0.39423,0.42432,0.3908,0.42129,0.38781,0.74626,0.48014,0.45234,0.45099,0.42097,0.42111,0.38904,0.39081,0.35581,0.37256,0.33621,0.36722,0.33109,0.36906,0.33294,0.36417,0.32781,0.3605,0.32396,0.35698,0.32015,0.35493,0.31798,0.68962,0.40861,0.37607,0.3909,0.35654,0.37357,0.33833,0.35874,0.32252,0.34551,0.30854,0.35006,0.31329,0.34547,0.30849,0.34193,0.30476,0.33822,0.30074,0.33602,0.29841,0.64513,0.39091,0.35729,0.37717,0.34253,0.36226,0.32664,0.34852,0.3121,0.34066,0.30361,0.3385,0.30141,0.33507,0.2978,0.33134,0.29377,0.32916,0.29146,0.6035,0.38352,0.34955,0.36872,0.33378,0.35524,0.31953,0.34668,0.31028,0.33161,0.29431,0.33088,0.2936,0.32718,0.2896,0.32503,0.28732,0.56357,0.3759,0.34148,0.36359,0.3285,0.35515,0.31939,0.34021,0.30356,0.32658,0.28909,0.32573,0.28815,0.3236,0.28589,0.53351,0.36871,0.33406,0.36095,0.32568,0.34624,0.31012,0.33237,0.29537,0.31867,0.28072,0.31941,0.28156,0.5051,0.36633,0.33164,0.35239,0.3169,0.33841,0.30204,0.32465,0.28734,0.31243,0.27433,0.48435,0.36341,0.32864,0.34972,0.3141,0.33612,0.29957,0.32385,0.28651,0.46396,0.35801,0.32308,0.34473,0.30891,0.33266,0.29605,0.44959,0.33918,0.3031,0.32759,0.29077,0.44131,0.32363,0.28652,0.43445],"25":[0.85761,0.65715,0.64074,0.62296,0.60383,0.59252,0.57114,0.56578,0.54261,0.52397,0.4978,0.49681,0.46855,0.47636,0.44665,0.45805,0.4269,0.45694,0.42582,0.45083,0.41901,0.44806,0.41597,0.44502,0.41262,0.75363,0.50122,0.47449,0.47609,0.4474,0.45306,0.42282,0.41532,0.38234,0.39344,0.35831,0.38756,0.352,0.38282,0.34733,0.37723,0.34141,0.37692,0.341,0.37388,0.33769,0.37054,0.33404,0.69925,0.4327,0.40146,0.41075,0.37801,0.38199,0.34659,0.36989,0.33397,0.35613,0.31931,0.35614,0.31944,0.35101,0.31401,0.35103,0.31395,0.34772,0.31036,0.34405,0.30637,0.65866,0.40249,0.36899,0.38375,0.34919,0.37393,0.33868,0.35967,0.3235,0.34731,0.31042,0.34476,0.30776,0.34493,0.30785,0.3416,0.30424,0.33791,0.30022,0.62137,0.38811,0.35411,0.37845,0.34375,0.36419,0.32857,0.35171,0.31535,0.33607,0.29872,0.33889,0.30166,0.33555,0.29804,0.33185,0.29402,0.57916,0.38336,0.34907,0.37055,0.33547,0.35813,0.32232,0.34254,0.30575,0.3323,0.29474,0.3317,0.29408,0.32803,0.29009,0.55048,0.37963,0.34527,0.36794,0.33291,0.35276,0.31679,0.34223,0.30547,0.32879,0.2911,0.32807,0.29029,0.52568,0.3734,0.33883,0.35886,0.3234,0.34828,0.31202,0.33476,0.29756,0.32102,0.28285,0.50322,0.36678,0.33201,0.35629,0.32073,0.3428,0.30631,0.32898,0.29152,0.48045,0.3642,0.3293,0.35105,0.31524,0.33724,0.30047,0.46627,0.34847,0.31252,0.33512,0.29825,0.45808,0.3315,0.29436,0.44937],"30":[0.85855,0.66313,0.64692,0.62984,0.61086,0.60368,0.58279,0.57995,0.55739,0.54264,0.51751,0.51948,0.49261,0.49664,0.46806,0.47926,0.44941,0.47716,0.44731,0.46686,0.43615,0.4613,0.43022,0.45837,0.42676,0.75771,0.51191,0.48557,0.49009,0.46208,0.47024,0.44082,0.436,0.4042,0.40932,0.37558,0.40033,0.36546,0.39492,0.35965,0.38787,0.35217,0.38111,0.34522,0.37651,0.3403,0.37621,0.33979,0.70455,0.44274,0.41196,0.42451,0.39241,0.39796,0.3636,0.38016,0.34444,0.3684,0.33217,0.36759,0.33134,0.36207,0.32554,0.3565,0.3196,0.35195,0.31471,0.35154,0.3141,0.66865,0.41691,0.38431,0.39721,0.3631,0.38083,0.34592,0.3706,0.335,0.35756,0.32111,0.35472,0.31818,0.34922,0.31231,0.34473,0.30749,0.34432,0.30687,0.63655,0.40088,0.36756,0.38673,0.35253,0.37641,0.3415,0.36326,0.32749,0.34739,0.31064,0.34451,0.30761,0.34008,0.30285,0.33971,0.30228,0.59929,0.39161,0.35773,0.38259,0.34811,0.36949,0.33415,0.35377,0.31747,0.33777,0.30041,0.3361,0.29863,0.33573,0.29806,0.56996,0.38824,0.35432,0.37582,0.34111,0.36021,0.32454,0.3442,0.30748,0.32943,0.29171,0.33188,0.29418,0.5456,0.38396,0.3499,0.36905,0.33409,0.35328,0.31729,0.33848,0.3015,0.32788,0.29003,0.52513,0.37633,0.34193,0.36082,0.32541,0.34591,0.30949,0.33507,0.29777,0.5043,0.36866,0.33392,0.35389,0.31816,0.34335,0.30675,0.48124,0.34734,0.31129,0.33712,0.30022,0.4638,0.33128,0.29408,0.45451],"40":[0.85567,0.66984,0.65366,0.64183,0.62335,0.62094,0.60085,0.60204,0.58058,0.57159,0.54794,0.55202,0.52697,0.53308,0.50662,0.51746,0.48979,0.51544,0.48772,0.50485,0.47626,0.4991,0.47006,0.49407,0.46466,0.7803,0.55499,0.53132,0.5362,0.51102,0.51978,0.49337,0.48995,0.46141,0.46353,0.43317,0.44919,0.41775,0.43797,0.40565,0.42803,0.39508,0.42104,0.38721,0.41541,0.38111,0.41102,0.37638,0.72615,0.48142,0.45304,0.46685,0.43735,0.43794,0.40637,0.41347,0.38021,0.3952,0.36032,0.39179,0.3566,0.38553,0.34996,0.3817,0.34598,0.37607,0.3399,0.37175,0.33525,0.68819,0.44375,0.41305,0.41532,0.38259,0.39573,0.36135,0.38196,0.34649,0.36807,0.33192,0.3653,0.32906,0.36247,0.32596,0.35677,0.31981,0.35242,0.31512,0.65763,0.41261,0.37973,0.39761,0.36361,0.38464,0.34994,0.37173,0.33621,0.35636,0.31989,0.3562,0.31966,0.35053,0.31354,0.34621,0.30889,0.6218,0.39937,0.36574,0.38897,0.35465,0.3763,0.34118,0.36096,0.32489,0.34767,0.31063,0.34466,0.30738,0.34036,0.30276,0.59135,0.39527,0.36145,0.38334,0.3488,0.36802,0.33253,0.35466,0.31819,0.33852,0.30092,0.33701,0.2993,0.56593,0.39093,0.35701,0.37621,0.34139,0.3629,0.32712,0.34684,0.30994,0.33221,0.2943,0.54443,0.38343,0.34921,0.37049,0.33534,0.35447,0.3182,0.33964,0.30236,0.52348,0.37867,0.3442,0.3629,0.32735,0.34803,0.31146,0.5024,0.35849,0.32268,0.34395,0.30716,0.48257,0.33766,0.30048,0.46636],"50":[0.85604,0.6735,0.65727,0.65044,0.63253,0.62955,0.60993,0.61406,0.59325,0.58715,0.56437,0.57141,0.5475,0.55544,0.53036,0.54176,0.51562,0.5405,0.51434,0.53066,0.50368,0.52476,0.4973,0.51884,0.49089,0.79695,0.58455,0.56276,0.56599,0.5426,0.55137,0.52685,0.52449,0.49802,0.49962,0.47145,0.48587,0.45666,0.4741,0.44399,0.46343,0.4326,0.45372,0.42209,0.44759,0.41548,0.44154,0.40894,0.743,0.50965,0.48294,0.49674,0.46899,0.47038,0.44072,0.44681,0.41553,0.42462,0.39178,0.41682,0.38336,0.40804,0.37402,0.40119,0.36633,0.39521,0.35986,0.38922,0.35335,0.70228,0.46415,0.43456,0.43835,0.4069,0.41607,0.38308,0.39846,0.36398,0.38349,0.34792,0.37991,0.34414,0.37547,0.33949,0.36956,0.33311,0.36353,0.32657,0.67295,0.42829,0.39645,0.40974,0.37643,0.39556,0.36115,0.38132,0.34613,0.36601,0.32985,0.36491,0.32862,0.35903,0.32227,0.35295,0.31569,0.63982,0.41035,0.37708,0.39814,0.36417,0.38507,0.35026,0.36977,0.33398,0.35573,0.31893,0.35252,0.31545,0.34643,0.30886,0.6104,0.40381,0.37031,0.39147,0.35718,0.37646,0.34123,0.36222,0.32595,0.34583,0.3084,0.34251,0.3048,0.58504,0.39863,0.36495,0.38397,0.34937,0.36987,0.33425,0.35355,0.31677,0.33695,0.29899,0.56309,0.39085,0.35683,0.37706,0.34205,0.36083,0.32468,0.34422,0.30688,0.54166,0.38517,0.35084,0.36934,0.3339,0.35278,0.31617,0.51951,0.3643,0.32857,0.34808,0.3112,0.49839,0.34161,0.30433,0.47695]},NC=[6,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,4,12,6,4,12,4,12,4,12,6,4,12,4,12,6,4,12,6];
+var g=function(i){return document.getElementById(i)};
+function calc(){
+ var o=parseFloat(g('c-open').value),r=g('c-rng').value,k=parseFloat(g('c-real').value)/100;
+ var a=g('c-req'),b=g('c-def'),cells=g('c-grid').querySelectorAll('td[data-i]');
+ if(!(o>1)||!(k>0)||k>1){a.textContent='数字を入れてください';b.textContent='';return}
+ var need=(o-1)/(2*o+0.5),e=EQ[r],n=0,t=0;
+ for(var j=0;j<cells.length;j++){var i=+cells[j].getAttribute('data-i'),ok=e[i]*k>=need;
+  cells[j].textContent=Math.round(e[i]*100);cells[j].className='gc '+(ok?'b5':'b0');}
+ for(var i2=0;i2<169;i2++){if(e[i2]*k>=need){n+=NC[i2];t++}}
+ a.textContent='必要勝率 '+(need*100).toFixed(1)+'%';
+ b.textContent='コールできるのは '+t+'種類・'+n+'通り（'+Math.round(n/1326*100)+'%）';
+}
+['c-open','c-rng','c-real'].forEach(function(i){g(i).addEventListener('input',calc)});
+})();
+</script>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p><b>この数字は「勝率だけで見ると、ここまでは基準を超える」という上限の目安です。</b>実際にコールすべきハンドの一覧ではありません。置いた前提を並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">SBは降りて、BBと相手の1対1</th><td class="num">SBがコールすると、ポットが増えて必要勝率は下がります。ただし相手が2人になり、勝率も下がります。この記事は数えていません</td></tr><tr><th scope="row">コールのあとは最後まで残る</th><td class="num">実戦ではフロップ以降に降りたり、降ろされたりします。その差が「実現率」で、この記事では仮定の値です（測っていません）</td></tr><tr><th scope="row">相手のレンジは、強い順の上位◯％</th><td class="num">強さは「ランダムな相手への勝率」の順です。実際のオープンは、つながったスーテッドなども混ぜるため、中身は違います</td></tr><tr><th scope="row">ブラインド以外のチップ・手数料なし</th><td class="num">アンティやレーキがあると、必要勝率もポットも変わります</td></tr><tr><th scope="row">選択肢は、コールか降りるか</th><td class="num">3ベットは入れていません。強いハンドや一部のブラフは、コールより3ベットの方が得になることがあります</td></tr></table></div></figure>
+<ul>
+<li>「コールできる」は、期待値がプラスになる条件のうち、勝率だけを見たものです。ポジションの不利（BBは、フロップ以降で先に動く）は、実現率として仮定に入れただけです。</li>
+<li>Deuces Crackedの記事には、2.5BBのオープンに対して「roughly 40% or more」を守る、という目安があります。この記事の表の「勝率だけ」の値（100%）とは別の量です。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数字は、判定プログラムで全部数えた勝率の表から集計しました。</p>
+<ol>
+<li>手札169種類×169種類の勝率の表を使います（全マーク・全ボードを数えた値）。</li>
+<li>相手の範囲は、<a href="/hand-range/">スターティングハンド上位◯％の記事</a>の区切りで決めました（上位5・10・15・20・25・30・40・50%）。</li>
+<li>手札ごとに、相手の範囲の各ハンドへの勝率を、カードが重ならない通り数で重みづけして平均しました。</li>
+<li>必要勝率は上の式で出し、勝率（×実現率）が必要勝率以上のハンドの通り数を、1,326で割りました。</li>
+</ol>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">元の勝率の表</th><td class="num">169種類×169種類の勝率を、全マークの組み合わせと全ボード1,712,304通りで全部数えた表（<a href="/push-fold/">プッシュ/フォールド表</a>と同じもの。14,365組）を使いました</td></tr><tr><th scope="row">集計を別の書き方で数え直す</th><td class="num">手札169種類×相手の範囲8通り＝1,352個の勝率を、行列のファイルから別のプログラムで数え直して一致（差は3e-16以下）。コールできる通り数32通りも不一致0</td></tr><tr><th scope="row">乱数での突合</th><td class="num">評価器も乱数も別に作ったプログラムで、手札と相手の範囲の24通りを各6,000,000回配って確認。全数え上げの値との差は、標準誤差の最大2.7倍（平均の二乗1.22）</td></tr><tr><th scope="row">式の突合</th><td class="num">必要勝率の表は、参考ページの表（2・2.5・3・4倍で22.2・27.3・30.8・35.3%）と一致</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>PokerSkill「Big Blind Defense」（2026-12-01に開いた。オープン額別の必要勝率の表、MDF、実現率の考え方。必要勝率は本記事と一致）：<a href="https://www.pokerskill.com/blog/big-blind-defense/" rel="noopener">https://www.pokerskill.com/blog/big-blind-defense/</a></li>
+<li>PokerNews「To Defend Or Not to Defend? Facing a Preflop Raise from the Big Blind」（2026-12-01に開いた。コール額÷最終ポットの考え方と、実例2つ）：<a href="https://www.pokernews.com/strategy/to-defend-or-not-to-defend-facing-a-preflop-raise-from-the-b-19340.htm" rel="noopener">https://www.pokernews.com/strategy/to-defend-or-not-to-defend-facing-a-preflop-raise-from-the-b-19340.htm</a></li>
+<li>Deuces Cracked「Poker Blind Defense Strategy」（2026-12-01に開いた。2.5倍のオープンに対して「roughly 40% or more」という目安。表なし）：<a href="https://www.deucescracked.com/blog/poker-blind-defense-strategy-2026" rel="noopener">https://www.deucescracked.com/blog/poker-blind-defense-strategy-2026</a></li>
+<li>この記事の勝率の元：<a href="/push-fold/">ヘッズアップのプッシュ/フォールド表</a>、範囲の区切り：<a href="/hand-range/">スターティングハンド上位◯％</a></li>
+</ul>
+<p>上の3ページは、式と考え方の確認に使いました。この記事の数字（相手のレンジ別に、手札ごとの勝率を全部数えて、基準を超える通り数を出した表）は、上のページには載っておらず、自分で数えた値です。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>BBの必要勝率は、（オープン－1）÷（オープン×2＋0.5）です。2.5BBで27.3%、3BBで30.8%、4BBで35.3%になります。</li>
+<li>相手が上位20%以上の広さなら、2.5BBのオープンに対して、勝率だけでは全ハンドが基準を超えます。実戦で降りるのは、勝率を取り切れないからです。</li>
+<li>実現率を仮に80%とすると、2.5BB・上位40%で70%です。計算機で、自分の想定する値を入れてみてください。</li>
+</ul>
+<p>次の1アクションは、計算機で、よく当たるオープン額と範囲を選び、「必要な実現率」が高いハンドを確かめることです。続きは次の3本です。</p>
+<ul>
+<li><a href="/potodds/">ポットオッズの計算</a>：必要勝率の出し方の基本です。</li>
+<li><a href="/hand-range/">スターティングハンド上位◯％</a>：相手の範囲の区切りの元です。</li>
+<li><a href="/blind-cost/">降り続けるとブラインドで何BB減るか</a>：降りる側の損の見方です。</li>
+</ul>
+<p><a class="cta" href="/">実戦モードで試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>BBの必要勝率は、どう計算しますか？</strong><br>コールする額÷コール後のポットです。SBが降りて、2.5BBのオープンなら、1.5÷5.5で27.3%です。</li>
+<li><strong>必要勝率を超えていれば、必ずコールして得ですか？</strong><br>いいえ。フロップ以降に降りたり降ろされたりすると、勝率どおりには取れません。この記事の勝率は、最後まで残ったときの値です。</li>
+<li><strong>実現率は、何%くらいですか？</strong><br>この記事では測っていません。計算機に、自分の想定する値を入れて、コールできるハンドがどう変わるか見てください。</li>
+<li><strong>SBがコールしたら、必要勝率は変わりますか？</strong><br>ポットが増えるので必要勝率は下がりますが、相手が2人になって勝率も下がります。この記事は、SBが降りた場合だけです。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</body>
+</html>
