@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーカーのセットマイニング｜必要なスタックはコール額の何倍？15倍・20倍ルールを数えた</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/set-mining/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ポケットペアでレイズをコールしてセットを狙うとき、必要なスタックはコール額の何倍か。セットで勝つ確率は約91%（相手が上位20%のとき）。全組み合わせを数え、15倍は「相手が半分の確率で払う」想定、20倍は約37%と読めることを示しました。">
+<meta property="og:title" content="ポーカーのセットマイニング｜必要なスタックはコール額の何倍？15倍・20倍ルールを数えた">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_setmine.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_setmine.jpg">
+<meta property="og:description" content="ポケットペアでレイズをコールしてセットを狙うとき、必要なスタックはコール額の何倍か。セットで勝つ確率は約91%（相手が上位20%のとき）。全組み合わせを数え、15倍は「相手が半分の確率で払う」想定、20倍は約37%と読めることを示しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/set-mining/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのセットマイニング｜必要なスタックはコール額の何倍？15倍・20倍ルールを数えた","description":"ポケットペアでレイズをコールしてセットを狙うとき、必要なスタックはコール額の何倍か。セットで勝つ確率は約91%（相手が上位20%のとき）。全組み合わせを数え、15倍は「相手が半分の確率で払う」想定、20倍は約37%と読めることを示しました。","mainEntityOfPage":"https://rule.shoubu-lab.com/set-mining/","inLanguage":"ja","datePublished":"2026-12-01T17:00:00+09:00","dateModified":"2026-12-01T17:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J965: 数字の列が多い表を375pxに収める */
+.tf.cp.lb .tw.rw th[scope=row]{min-width:5.6em;white-space:nowrap}
+.cp .tw.rw th[scope=col]{min-width:0}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年12月1日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>セットマイニングは、スタックがコール額の何倍あれば合うか：15倍・20倍ルールを数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ポケットペアでレイズをコールして、セットを狙う戦い方で、コール後のスタックがコール額の何倍あれば損をしないか。<b>相手がセットのときに毎回残りを全部入れてくるなら約7.6倍、半分の確率なら約15倍です。</b>セットになる確率は11.76%、なったあとに最後まで勝つ確率は約91%（77で、相手が上位20%のハンド）でした。数字は全組み合わせを数えて出しました（2026年12月1日に計算した値）。</p></div>
+<p>「セットマイニングは、コール額の15倍か20倍のスタックがあるときだけ」と言われます。この数字がどこから来るのか、ふつうは説明されません。この記事は、その中身を数字で出します。</p><p>使ったのは3つの数字です。セットになる確率、セットになっても負ける確率、そして相手がセットのときに払ってくる確率です。最初の2つは数え上げで出しました。3つめは相手次第なので、「何%なら合うか」を逆算しています。</p><p>セットになる確率そのものは<a href="/flop-hit/">フロップでセットになる確率の記事</a>にあります。ポットとコール額の関係は<a href="/potodds/">ポットオッズの記事</a>が先です。</p><p>用語を2つ。BBは、ビッグブラインド1枚ぶんのチップで、スタックの単位です。セットは、ポケットペアにフロップの1枚が合って、同じ数字が3枚になることです。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-model">前提と式：4つの結果を足す</a></li>
+<li><a href="#h-q">セットになったら、どれだけ勝つか</a></li>
+<li><a href="#h-opp">相手の手別に見ると</a></li>
+<li><a href="#h-lose">セットが負けるとき、相手は何を持っているか</a></li>
+<li><a href="#h-need">必要な倍率の表</a></li>
+<li><a href="#h-rule">15倍・20倍ルールは、何を想定しているか</a></li>
+<li><a href="#h-depth">100BBあれば足りるか</a></li>
+<li><a href="#h-pair">ペア別の必要な倍率</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">11.76%</p><p class="tt">ポケットペアが、フロップでセットになる確率</p></div><div class="tl"><p class="tn">91%</p><p class="tt">セットになったとき、最後に勝つ確率（77で、相手が上位20%のハンド）</p></div><div class="tl"><p class="tn">約15倍</p><p class="tt">相手が半分の確率でしか払わないとき、コール後に必要なスタック（コール額の何倍か）</p></div><figcaption>数字は、2026年12月1日に計算した値です。コール額の3BB・ポット7.5BBの場面です。</figcaption></figure>
+<ul>
+<li><b>セットになって、最後に勝つ確率は約10.7%（約9.3回に1回）です。</b>セットになる確率11.76%に、セットで勝つ確率91.2%を掛けた値です。</li>
+<li>セットで負ける確率は、小さい・中くらいのペア（22〜JJ）で8.8〜10.4%でした。相手が上位20%のときの値です。</li>
+<li>セットのとき相手が毎回残りを全部入れてくるなら、コール後に必要なスタックは、コール額の約7.6倍です。半分なら約14.9倍、3割なら約24.6倍です。</li>
+<li>10倍ルールは「約75%」、15倍ルールは「約50%」、20倍ルールは「約37%」の確率で、相手が残りを入れてくる想定と読めます。</li>
+<li>100BBで3BBのレイズをコールするなら、相手が全部入れてくる確率が約23%以上あれば、期待値はプラスです。40BBだと約60%が要ります。</li>
+</ul>
+<p>※相手がレイズしたあとにコールして、外したら降りる、という単純な形で計算しました。賞金の配分（ICM）やレイクは入れていません。仮想チップを使った練習用の例で、お金を賭けて勝つ方法ではありません。</p>
+
+<h2 id="h-model">前提と式：4つの結果を足す</h2>
+<p><b>相手がボタンから3BBにレイズし、ブラインドが1.5BB。自分がコールして、ポットは7.5BBになる、という場面で数えました。</b>コール額は3BB、ポットはコール額の2.5倍です。外したら降ります。</p>
+<ul>
+<li>セットになったら、相手が残りのスタックを全部入れてくる確率を f とします。入れてこないときは、ポットだけ取ります。</li>
+<li>全部入れたあとは、最後まで数えた勝つ確率で、勝つか負けるかが決まります。</li>
+<li>期待値がちょうど0になるスタックが、必要な倍率です。</li>
+</ul>
+<p>結果は4つに分かれます。100BBの例で、損益を並べました。</p>
+<figure class="tf"><div class="tw rw"><table><caption>100BBで3BBレイズをコールし、相手が半分の確率で残りを入れてくるときの4つの結果（損益はコール額を1とした値）</caption><tr><th scope="col" style="white-space:nowrap">結果</th><th scope="col" style="white-space:nowrap">確率</th><th scope="col" style="white-space:nowrap">損益</th></tr><tr><th scope="row">はずれ</th><td class="num">88.2%</td><td class="num">−1</td></tr><tr><th scope="row">当てたが、払われない</th><td class="num">5.9%</td><td class="num">+1.5</td></tr><tr><th scope="row">当てて、全部入れて勝つ</th><td class="num">5.4%</td><td class="num">+33.8</td></tr><tr><th scope="row">当てて、全部入れて負ける</th><td class="num">0.5%</td><td class="num">−33.3</td></tr></table></div><figcaption>※「はずれ」は、フロップにセットが無く、降りてコール額を失う場面です。「当てたが、払われない」は、ポットからコール額を引いた分だけ取る場面です。2026年12月1日に計算した値です。4つを重みづけして足すと、1回のコールの期待値は+0.85（3BBなら+2.5BB）です。</figcaption></figure>
+<p>必要なスタックは、期待値を0とおいて解くと、次の式になります。コール額を1として、p はセットになる確率、q はセットで勝つ確率、m はポットの大きさ（ここでは2.5）です。</p>
+<p class="eq"><b>必要なスタック ＝ （1 － p × m × （1 － f × （1 － q））） ÷ （p × f × （2q － 1））</b></p>
+<p>q が1に近いほど、f が大きいほど、必要なスタックは小さくなります。f が半分になると、必要なスタックはほぼ2倍です。</p>
+<p>セットが必ず勝って、必ず全部入れてもらえるなら（q＝1、f＝1）、必要なスタックは 1÷p－m ＝ 6.0倍です。<a href="/flop-hit/">セットになる確率の記事</a>の「7.5倍」は、セットのときに取れる額（すでにポットにある分を含む）の倍率で、ここでの「コール後に残るスタック」とは数え方が違います。</p>
+
+<h2 id="h-q">セットになったら、どれだけ勝つか</h2>
+<p><b>セットになっても、最後まで勝つとは限りません。相手が上位20%のとき、ほとんどのペアで、セットは約91%勝ちます。</b>残りの約9%は、負けるか引き分けです。</p>
+<p>自分のペアを固定し、相手の2枚を全部の組み合わせで入れ替えて、フロップ、ターン、リバーを全部数えました。相手のレンジが狭いほど、小さいペアのセットは勝ちにくくなります。</p>
+<figure><div class="bg"><p class="bn">22</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:75.60%"></i></span><span class="bv">9.1%</span></div></div><div class="bg"><p class="bn">55</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:78.27%"></i></span><span class="bv">9.4%</span></div></div><div class="bg"><p class="bn">77</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:73.50%"></i></span><span class="bv">8.8%</span></div></div><div class="bg"><p class="bn">TT</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:86.86%"></i></span><span class="bv">10.4%</span></div></div><div class="bg"><p class="bn">QQ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:66.81%"></i></span><span class="bv">8.0%</span></div></div><div class="bg"><p class="bn">AA</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:46.32%"></i></span><span class="bv">5.6%</span></div></div><figcaption>※セットになったのに負ける割合（相手が上位20%・引き分けは半分）。バーは0〜12%。2026年12月1日に計算。</figcaption></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>セットになったとき、最後に勝つ確率（％）：自分のペア×相手のレンジ（列は、相手が上位◯%のハンドを持つ場合。130・264・386・658通り）</caption><tr><th scope="col" style="white-space:nowrap">ペア</th><th scope="col" style="white-space:nowrap">10%</th><th scope="col" style="white-space:nowrap">20%</th><th scope="col" style="white-space:nowrap">30%</th><th scope="col" style="white-space:nowrap">50%</th></tr><tr><th scope="row">22</th><td class="num">88.6</td><td class="num">90.9</td><td class="num">91.5</td><td class="num">92.4</td></tr><tr><th scope="row">33</th><td class="num">88.5</td><td class="num">90.8</td><td class="num">91.3</td><td class="num">92.2</td></tr><tr><th scope="row">44</th><td class="num">88.4</td><td class="num">90.6</td><td class="num">91.2</td><td class="num">92.1</td></tr><tr><th scope="row">55</th><td class="num">88.2</td><td class="num">90.6</td><td class="num">91.2</td><td class="num">91.9</td></tr><tr><th scope="row">66</th><td class="num">89.0</td><td class="num">91.2</td><td class="num">91.9</td><td class="num">92.3</td></tr><tr><th scope="row">77</th><td class="num">89.4</td><td class="num">91.2</td><td class="num">91.8</td><td class="num">92.1</td></tr><tr><th scope="row">88</th><td class="num">89.7</td><td class="num">91.2</td><td class="num">91.7</td><td class="num">92.0</td></tr><tr><th scope="row">99</th><td class="num">90.3</td><td class="num">90.8</td><td class="num">91.5</td><td class="num">91.9</td></tr><tr><th scope="row">TT</th><td class="num">88.7</td><td class="num">89.6</td><td class="num">90.6</td><td class="num">91.2</td></tr><tr><th scope="row">JJ</th><td class="num">90.1</td><td class="num">90.8</td><td class="num">91.5</td><td class="num">92.0</td></tr><tr><th scope="row">QQ</th><td class="num">91.4</td><td class="num">92.0</td><td class="num">92.6</td><td class="num">92.7</td></tr><tr><th scope="row">KK</th><td class="num">93.1</td><td class="num">93.3</td><td class="num">93.4</td><td class="num">93.6</td></tr><tr><th scope="row">AA</th><td class="num">96.1</td><td class="num">94.4</td><td class="num">94.5</td><td class="num">94.6</td></tr></table></div><figcaption>※2026年12月1日に計算した値です。相手のレンジは<a href="/hand-range/">スターティングハンド上位◯%</a>の区切りです。引き分けは半分の勝ちとして数えました。</figcaption></figure>
+<ul>
+<li>小さいペアの22は、相手が上位10%だと88.6%、上位50%だと92.4%です。レンジが広いほど、セットは勝ちやすくなります。</li>
+<li>TTは、どのレンジでも、22〜JJの中でいちばん低い値です（上位20%で89.6%）。理由は確認していません。</li>
+<li>AAは94.4%と高めですが、フロップでセットになる確率は10.2%と、他より低くなります。相手の手にAが入る組み合わせが、上位20%の約半分あるためです。</li>
+</ul>
+
+<h2 id="h-opp">相手の手別に見ると</h2>
+<p><b>相手がAAのとき、22のセットは約81%しか勝ちません。</b>フロップに2とAの両方が出ると、相手のAAも、より高いセットになるからです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>セットになったとき、最後に勝つ確率（％）：相手の手×自分のペア（列）</caption><tr><th scope="col" style="white-space:nowrap">相手の手</th><th scope="col" style="white-space:nowrap">22</th><th scope="col" style="white-space:nowrap">55</th><th scope="col" style="white-space:nowrap">88</th><th scope="col" style="white-space:nowrap">JJ</th></tr><tr><th scope="row">AA</th><td class="num">80.6</td><td class="num">80.7</td><td class="num">81.7</td><td class="num">81.3</td></tr><tr><th scope="row">KK</th><td class="num">81.4</td><td class="num">81.5</td><td class="num">81.8</td><td class="num">80.5</td></tr><tr><th scope="row">QQ</th><td class="num">81.2</td><td class="num">81.3</td><td class="num">80.9</td><td class="num">79.6</td></tr><tr><th scope="row">99</th><td class="num">81.0</td><td class="num">80.4</td><td class="num">78.4</td><td class="num">94.7</td></tr><tr><th scope="row">AKo</th><td class="num">95.2</td><td class="num">95.0</td><td class="num">96.0</td><td class="num">91.7</td></tr><tr><th scope="row">AKs</th><td class="num">92.4</td><td class="num">92.2</td><td class="num">93.1</td><td class="num">89.0</td></tr><tr><th scope="row">JTs</th><td class="num">90.3</td><td class="num">90.2</td><td class="num">83.9</td><td class="num">92.9</td></tr><tr><th scope="row">76s</th><td class="num">90.4</td><td class="num">80.6</td><td class="num">81.5</td><td class="num">91.2</td></tr><tr><th scope="row">A5s</th><td class="num">88.8</td><td class="num">93.7</td><td class="num">91.6</td><td class="num">92.2</td></tr></table></div><figcaption>※2026年12月1日に計算した値です。引き分けは半分の勝ちとして数えました。</figcaption></figure>
+<ul>
+<li>ペアでない手には、多くの組み合わせで約89〜96%です。AKoは92〜96%、AKsは89〜93%で、AKsの方が少し低くなります。フラッシュが完成する分と考えられます。</li>
+<li>自分のペアのすぐ上のペアには、約78〜82%です。88は99に78.4%、JJはQQに79.6%でした。</li>
+<li>ペアでなくても、つながるスーテッドには下がります。55は76sに80.6%、88はJTsに83.9%です。ストレートやフラッシュが完成しやすいためです。</li>
+</ul>
+
+<h2 id="h-lose">セットが負けるとき、相手は何を持っているか</h2>
+<p><b>小さいペアほど「相手のより高いセット」で負け、大きいペアほど「ストレートとフラッシュ」で負けます。</b>22で負ける場面の約30%は、相手の高いセットです。JJでは約11%に減り、ストレートが約54%を占めます。</p>
+<figure><div class="bg"><p class="bn">高いセット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:51.27%"></i></span><span class="bv">21%</span></div></div><div class="bg"><p class="bn">ストレート</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:93.07%"></i></span><span class="bv">37%</span></div></div><div class="bg"><p class="bn">フラッシュ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:69.56%"></i></span><span class="bv">28%</span></div></div><div class="bg"><p class="bn">フルハウス</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:30.30%"></i></span><span class="bv">12%</span></div></div><div class="bg"><p class="bn">その他</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:5.79%"></i></span><span class="bv">2%</span></div></div><figcaption>※88でセットになって負ける場面の内訳（相手が上位20%）。「その他」は、フォーカードとストレートフラッシュ。バーは0〜40%。2026年12月1日に計算。</figcaption></figure>
+<figure class="tf cp lb"><div class="tw rw"><table><caption>セットになったのに負ける場面で、相手が作った役の内訳（％・相手が上位20%・列は自分のペア）</caption><tr><th scope="col">相手の役</th><th scope="col">22</th><th scope="col">88</th><th scope="col">JJ</th><th scope="col">KK</th></tr><tr><th scope="row">高いセット</th><td class="num">30</td><td class="num">21</td><td class="num">11</td><td class="num">5</td></tr><tr><th scope="row">ストレート</th><td class="num">23</td><td class="num">37</td><td class="num">54</td><td class="num">53</td></tr><tr><th scope="row">フラッシュ</th><td class="num">27</td><td class="num">28</td><td class="num">26</td><td class="num">34</td></tr><tr><th scope="row">フルハウス</th><td class="num">17</td><td class="num">12</td><td class="num">7</td><td class="num">5</td></tr><tr><th scope="row">その他</th><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td></tr></table></div><figcaption>※2026年12月1日に計算した値です。各列は、負けた場面を100%とした割合です。「その他」は、フォーカードとストレートフラッシュです。</figcaption></figure>
+<ul>
+<li>どの形でも、フラッシュで負ける割合は約26〜34%と、あまり変わりません。</li>
+<li>フルハウスで負ける割合は、22の約17%から、KKの約5%まで下がります。</li>
+<li>引き分けは、全体の0.7%ほどです（77・上位20%）。引き分けは半分の勝ちとして数えました。</li>
+</ul>
+<p>「完成しても負ける札がある」ことは、他の記事でも書かれています。この記事は、その大きさを数字にしたものです。負ける割合は約9%で、これが、全部入れてもらえる場合の必要な倍率を、6.0倍から7.6倍に押し上げています。</p>
+
+<h2 id="h-need">必要な倍率の表</h2>
+<p><b>相手が半分の確率でしか残りを入れてこないなら、必要なスタックは約15倍です。</b>全部入れてくるなら約7.6倍です。セットが負けないと仮定した6.0倍より、約1.6倍分高くなります。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>セットになったとき相手が残りを全部入れてくる確率（列）別の、必要なスタック（コール後に残る額÷コール額）</caption><tr><th scope="col" style="white-space:nowrap">勝つ確率</th><th scope="col" style="white-space:nowrap">100%</th><th scope="col" style="white-space:nowrap">75%</th><th scope="col" style="white-space:nowrap">50%</th><th scope="col" style="white-space:nowrap">30%</th><th scope="col" style="white-space:nowrap">25%</th></tr><tr><th scope="row">88%</th><td class="num">8.3</td><td class="num">10.9</td><td class="num">16.2</td><td class="num">26.7</td><td class="num">32.0</td></tr><tr><th scope="row">90%</th><td class="num">7.8</td><td class="num">10.3</td><td class="num">15.3</td><td class="num">25.3</td><td class="num">30.3</td></tr><tr><th scope="row">92%</th><td class="num">7.4</td><td class="num">9.8</td><td class="num">14.5</td><td class="num">24.1</td><td class="num">28.8</td></tr></table></div><figcaption>※コール額の3BB・ポット7.5BB・セットになる確率11.76%の場面です。2026年12月1日に計算した値です。勝つ確率の88〜92%は、22〜JJの数え上げの範囲（相手が上位10〜50%で88.2〜92.4%）をおおまかにおさえた値です。</figcaption></figure>
+<figure class="lc"><svg viewBox="0 0 360 270" role="img" aria-label="相手が残りを全部入れてくる確率と、必要なスタック（コール額の何倍か）。2本の線は、セットで勝つ確率が88%と92%の場合で、ほぼ重なります。払う確率が下がるほど、必要な倍率は急に上がります。" xmlns="http://www.w3.org/2000/svg"><line x1="52" x2="350" y1="216.0" y2="216.0" class="gr"/><text x="44" y="221.0" text-anchor="end" class="ax">0倍</text><line x1="52" x2="350" y1="165.0" y2="165.0" class="gr"/><text x="44" y="170.0" text-anchor="end" class="ax">10倍</text><line x1="52" x2="350" y1="114.0" y2="114.0" class="gr"/><text x="44" y="119.0" text-anchor="end" class="ax">20倍</text><line x1="52" x2="350" y1="63.0" y2="63.0" class="gr"/><text x="44" y="68.0" text-anchor="end" class="ax">30倍</text><line x1="52" x2="350" y1="12.0" y2="12.0" class="gr"/><text x="44" y="17.0" text-anchor="end" class="ax">40倍</text><text x="52.0" y="242" text-anchor="middle" class="ax">20</text><text x="126.5" y="242" text-anchor="middle" class="ax">40</text><text x="201.0" y="242" text-anchor="middle" class="ax">60</text><text x="275.5" y="242" text-anchor="middle" class="ax">80</text><text x="350.0" y="242" text-anchor="middle" class="ax">100</text><text x="201.0" y="264" text-anchor="middle" class="ax">セットのとき、相手が全部入れてくる確率（％）</text><polyline points="52.0,12.4 89.2,79.6 126.5,113.2 163.8,133.4 201.0,146.8 238.2,156.4 275.5,163.6 312.8,169.2 350.0,173.7" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="12.4" r="3" fill="var(--gold)"/><circle cx="89.2" cy="79.6" r="3" fill="var(--gold)"/><circle cx="126.5" cy="113.2" r="3" fill="var(--gold)"/><circle cx="163.8" cy="133.4" r="3" fill="var(--gold)"/><circle cx="201.0" cy="146.8" r="3" fill="var(--gold)"/><circle cx="238.2" cy="156.4" r="3" fill="var(--gold)"/><circle cx="275.5" cy="163.6" r="3" fill="var(--gold)"/><circle cx="312.8" cy="169.2" r="3" fill="var(--gold)"/><circle cx="350.0" cy="173.7" r="3" fill="var(--gold)"/><polyline points="52.0,32.4 89.2,93.2 126.5,123.6 163.8,141.8 201.0,154.0 238.2,162.7 275.5,169.2 312.8,174.3 350.0,178.3" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="32.4" r="3" fill="var(--cyan)"/><circle cx="89.2" cy="93.2" r="3" fill="var(--cyan)"/><circle cx="126.5" cy="123.6" r="3" fill="var(--cyan)"/><circle cx="163.8" cy="141.8" r="3" fill="var(--cyan)"/><circle cx="201.0" cy="154.0" r="3" fill="var(--cyan)"/><circle cx="238.2" cy="162.7" r="3" fill="var(--cyan)"/><circle cx="275.5" cy="169.2" r="3" fill="var(--cyan)"/><circle cx="312.8" cy="174.3" r="3" fill="var(--cyan)"/><circle cx="350.0" cy="178.3" r="3" fill="var(--cyan)"/></svg><p class="lgd"><span class="lg"><i class="sw" style="background:var(--gold)"></i>セットで勝つ確率88%</span><span class="lg"><i class="sw" style="background:var(--cyan)"></i>92%</span></p><figcaption>相手が残りを全部入れてくる確率と、必要なスタック（コール額の何倍か）。2本の線は、セットで勝つ確率が88%と92%の場合で、ほぼ重なります。払う確率が下がるほど、必要な倍率は急に上がります。</figcaption></figure>
+<ul>
+<li>セットで勝つ確率が88%から92%に変わっても、必要な倍率の差は11%ほどです。払う確率が半分から4分の1に変わると、倍率は約2倍です。<b>倍率を大きく動かすのは、相手が払ってくる確率です。</b></li>
+<li>払う確率が25%まで下がると、必要な倍率は約29倍に上がります。</li>
+<li>セットが必ず勝ち、必ず全部入れてもらえるときの下限は、6.0倍（1÷セットの確率－ポットの倍率）です。それを下回る倍率で合うことは、この計算の中ではありません。</li>
+</ul>
+
+<h2 id="h-rule">15倍・20倍ルールは、何を想定しているか</h2>
+<p><b>この計算から読むと、15倍ルールは「相手が半分の確率で残りを入れてくる」、20倍ルールは「約37%」の想定になります。</b>どちらも、セットで勝つ確率は77・上位20%の91.2%で数えました。</p>
+<figure><div class="bg"><p class="bn">10倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:74.94%"></i></span><span class="bv">75%</span></div></div><div class="bg"><p class="bn">15倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:49.51%"></i></span><span class="bv">50%</span></div></div><div class="bg"><p class="bn">20倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:36.96%"></i></span><span class="bv">37%</span></div></div><div class="bg"><p class="bn">30倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:24.53%"></i></span><span class="bv">25%</span></div></div><figcaption>※N倍ルール（コール後に残るスタックがコール額のN倍）が成り立つために必要な、相手が全部入れてくる確率。期待値がちょうど0になる確率。バーは0〜100%。2026年12月1日に計算。</figcaption></figure>
+<ul>
+<li>10倍なら、相手がほぼ毎回入れてくる（約75%）想定です。強い手で入れてくる相手でないと、足りません。</li>
+<li>30倍なら、4回に1回（約25%）入れてくれば足ります。</li>
+<li>ルールの数字は、相手がどれだけ払うかの見積もりを、倍率に畳んだものと読めます。見積もりが変わったら、倍率も変えてよい、ということです。</li>
+</ul>
+<p>他の記事が書いている倍率は、10〜15倍、15倍（ポジションがないと25倍）、20倍、30倍（早い席）とばらつきます。ばらつきの中身は、この「払う確率」の見積もりの違いと考えられます。</p>
+
+<h2 id="h-depth">100BBあれば足りるか</h2>
+<p><b>100BBで3BBのレイズをコールするとき、相手が全部入れてくる確率が約23%以上なら、期待値はプラスです。</b>コール後の残りは97BB（32.3倍）あります。40BBでは約60%、20BBでは、毎回入れてきても足りません。</p>
+<figure><div class="bg"><p class="bn">30BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:83.52%"></i></span><span class="bv">84%</span></div></div><div class="bg"><p class="bn">40BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.45%"></i></span><span class="bv">60%</span></div></div><div class="bg"><p class="bn">60BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:38.94%"></i></span><span class="bv">39%</span></div></div><div class="bg"><p class="bn">80BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:28.72%"></i></span><span class="bv">29%</span></div></div><div class="bg"><p class="bn">100BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:22.75%"></i></span><span class="bv">23%</span></div></div><div class="bg"><p class="bn">150BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:14.97%"></i></span><span class="bv">15%</span></div></div><figcaption>※3BBのレイズをコールするとき、必要な「相手が全部入れてくる確率」。バーは0〜100%。20BBでは、毎回入れてきても足りません。2026年12月1日に計算。</figcaption></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>必要な「相手が全部入れてくる確率」：レイズの額×有効スタック（列）（77・相手が上位20%）</caption><tr><th scope="col" style="white-space:nowrap">レイズ額</th><th scope="col" style="white-space:nowrap">100BB</th><th scope="col" style="white-space:nowrap">60BB</th><th scope="col" style="white-space:nowrap">40BB</th><th scope="col" style="white-space:nowrap">25BB</th></tr><tr><th scope="row">2BB</th><td class="num">14%</td><td class="num">24%</td><td class="num">37%</td><td class="num">62%</td></tr><tr><th scope="row">2.5BB</th><td class="num">19%</td><td class="num">32%</td><td class="num">49%</td><td class="num">82%</td></tr><tr><th scope="row">3BB</th><td class="num">23%</td><td class="num">39%</td><td class="num">60%</td><td class="num">足りない</td></tr><tr><th scope="row">4BB</th><td class="num">31%</td><td class="num">54%</td><td class="num">85%</td><td class="num">足りない</td></tr></table></div><figcaption>※ブラインド1.5BBが場にある場面です（ポットは、2×レイズ額＋1.5BB）。「足りない」は、相手が毎回全部入れてきても期待値がマイナスです。2026年12月1日に計算した値です。</figcaption></figure>
+<ul>
+<li>レイズが大きいほど、同じスタックでも必要な確率が上がります。100BBで4BBのレイズをコールすると、約31%です。</li>
+<li>100BBなら、2BBのレイズを払うとき、約14%で足ります。</li>
+<li>スタックが浅くなるほど、必要な確率は急に上がります。40BBでは、レイズ額によって約37〜85%です。</li>
+</ul>
+
+<h2 id="h-pair">ペア別の必要な倍率</h2>
+<p><b>22〜JJの必要な倍率は、ほとんど同じです。</b>ペアの大きさで変わるのは、セットで勝つ確率だけで、それが倍率に与える影響は小さいからです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>ペア別の必要なスタック（相手が上位20%・コール額3BB・ポット7.5BB）。「勝つ率」はセットで勝つ確率（％）、「100%」「50%」「30%」の列は、相手が全部入れてくる確率ごとの必要な倍率、「100BB」は100BBのとき必要な、その確率</caption><tr><th scope="col" style="white-space:nowrap">ペア</th><th scope="col" style="white-space:nowrap">勝つ率</th><th scope="col" style="white-space:nowrap">100%</th><th scope="col" style="white-space:nowrap">50%</th><th scope="col" style="white-space:nowrap">30%</th><th scope="col" style="white-space:nowrap">100BB</th></tr><tr><th scope="row">22</th><td class="num">90.9</td><td class="num">7.6</td><td class="num">15.0</td><td class="num">24.7</td><td class="num">23%</td></tr><tr><th scope="row">33</th><td class="num">90.8</td><td class="num">7.6</td><td class="num">15.0</td><td class="num">24.8</td><td class="num">23%</td></tr><tr><th scope="row">44</th><td class="num">90.6</td><td class="num">7.7</td><td class="num">15.1</td><td class="num">25.0</td><td class="num">23%</td></tr><tr><th scope="row">55</th><td class="num">90.6</td><td class="num">7.7</td><td class="num">15.1</td><td class="num">24.9</td><td class="num">23%</td></tr><tr><th scope="row">66</th><td class="num">91.2</td><td class="num">7.5</td><td class="num">14.8</td><td class="num">24.5</td><td class="num">23%</td></tr><tr><th scope="row">77</th><td class="num">91.2</td><td class="num">7.6</td><td class="num">14.9</td><td class="num">24.6</td><td class="num">23%</td></tr><tr><th scope="row">88</th><td class="num">91.2</td><td class="num">7.6</td><td class="num">14.8</td><td class="num">24.6</td><td class="num">23%</td></tr><tr><th scope="row">99</th><td class="num">90.8</td><td class="num">7.6</td><td class="num">15.0</td><td class="num">24.8</td><td class="num">23%</td></tr><tr><th scope="row">TT</th><td class="num">89.6</td><td class="num">7.9</td><td class="num">15.5</td><td class="num">25.6</td><td class="num">24%</td></tr><tr><th scope="row">JJ</th><td class="num">90.8</td><td class="num">7.6</td><td class="num">15.0</td><td class="num">24.8</td><td class="num">23%</td></tr><tr><th scope="row">QQ</th><td class="num">92.0</td><td class="num">7.4</td><td class="num">14.5</td><td class="num">24.1</td><td class="num">22%</td></tr><tr><th scope="row">KK</th><td class="num">93.3</td><td class="num">7.1</td><td class="num">14.1</td><td class="num">23.3</td><td class="num">22%</td></tr><tr><th scope="row">AA</th><td class="num">94.4</td><td class="num">6.9</td><td class="num">13.7</td><td class="num">22.7</td><td class="num">21%</td></tr></table></div><figcaption>※必要なスタックは、コール額の何倍か。AA・KKは、ふつうレイズで打つ手で、セットマイニングの対象ではありません。参考のために載せました。2026年12月1日に計算した値です。</figcaption></figure>
+<ul>
+<li>相手が全部入れてくるなら、22〜JJで約7.5〜7.9倍、半分なら約14.8〜15.5倍です。</li>
+<li>大きいペアの方が、セットになったあとは負けにくくなります。ただ、相手が残りを入れてくる確率がペアごとに違うかは、数えていません。</li>
+</ul>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p><b>この計算は、外したら降りる、単純な形の損益です。</b>実際の判断では、次のことが数字を動かします。</p>
+<figure class="tf2"><div class="tw rw"><table><caption>この計算に入れていないものと、動きそうな向き（測っていない・見立て）</caption><tr><th scope="col">入れていないこと</th><th scope="col">必要な倍率の動き</th></tr><tr><th scope="row">外したときに、ドローなどで拾える分</th><td class="num">下がる（得をする側）</td></tr><tr><th scope="row">レイク（場代）や、あとから再レイズされる場面</th><td class="num">上がる（損をする側）</td></tr><tr><th scope="row">自分が最後にアクションできない（ポジションが悪い）こと</th><td class="num">上がる（損をする側）</td></tr><tr><th scope="row">フロップで当てても、相手が先に降りる場面</th><td class="num">払う確率が下がる＝上がる</td></tr></table></div><figcaption>※向きは見立てで、この記事では数えていません。</figcaption></figure>
+<ul>
+<li>相手のレンジは「上位20%」と置きました。実際の相手のレンジが違えば、セットで勝つ確率も変わります（上位10%の22は88.6%、上位50%は92.4%）。</li>
+<li>セットになる確率は、相手の手が見えていない状態の11.76%で計算しました。相手のレンジが自分のペアの数字を持ちにくい場合は、約12.2%まで上がります（22・上位20%で12.2%）。必要な倍率は、その分少し小さくなります（相手が半分入れてくる場合で、14.9倍が14.1倍に下がります）。</li>
+<li>相手が全部入れてくる確率 f は、数えていません。f は、相手のタイプ次第で、この記事では逆算に使っています。</li>
+<li><b>これは確率の仕組みを知るための解説で、お金を賭けて勝つための方法ではありません。</b>実際の判断練習は、仮想チップで遊べる<a href="/">ポーカー・トレーナー</a>でできます。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>自分のポケットペア（22〜AAの13種類）を固定し、相手の2枚を、残りの50枚から選べる1,225通り全部に入れ替えました。それぞれで、フロップ（48枚から3枚）を全部数え、自分のペアの数字がフロップに1枚以上出た場合（＝セット）だけを取り出しました。</p>
+<ol>
+<li>セットになったフロップのそれぞれで、ターンとリバーの990通り（45枚から2枚）を全部数えて、勝ち・引き分け・負けを判定しました。</li>
+<li>相手のレンジは、<a href="/hand-range/">スターティングハンド上位◯%</a>の区切り（上位10%・20%・30%・50%）で束ねました。</li>
+<li>必要なスタックは、期待値を0とおいた式で出し、相手が入れてくる確率 f を変えて並べました。</li>
+</ol>
+<figure class="tiles "><div class="tl"><p class="tn">13×1,225</p><p class="tt">自分のペア13種類×相手の2枚1,225通り</p></div><div class="tl"><p class="tn">約321億</p><p class="tt">数えた、フロップとターン・リバーの組み合わせの数</p></div><div class="tl"><p class="tn">2本</p><p class="tt">突き合わせに使った、別に書いた評価器の数（C言語とPython）</p></div><figcaption>※2026年12月1日に実行した結果です。</figcaption></figure>
+<figure class="tf2"><div class="tw rw"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げの突き合わせ</th><td>全フロップを数えるモードを、前回の記事で使ったプログラム2本（eqmatと、別に書かれたenum_old）と、ランダムな60対決で比べました</td><td>全て一致</td></tr><tr><th scope="row">セットになるフロップの数</th><td>相手の2枚ごと（15,925通り）に、セットになるフロップの数を組み合わせの式と比べました</td><td>全て一致</td></tr><tr><th scope="row">平均の確認</th><td>相手の2枚を全部の組み合わせで平均して、セットになる確率が 2,304÷19,600 になるかを見ました</td><td>差は3e-14以下</td></tr><tr><th scope="row">乱数での照合</th><td>別に書いた単純な評価器（Python）で、セットのフロップを12,000回ずつ引き、10組で勝つ確率を厳密な値と比べました</td><td>差は標準誤差の1.7倍以内</td></tr><tr><th scope="row">式の照合</th><td>期待値の式を、配る→当たる→払う→勝つの順に乱数で演じて、必要な倍率でちょうど0になるかを5通りで見ました</td><td>差は標準誤差の2.0倍以内</td></tr></table></div><figcaption>※2026年12月1日に実行した結果です。</figcaption></figure>
+<p>※セットになるフロップの数は、相手が自分と同じ数字を0枚、1枚、2枚持つ場合に、1－C(46,3)/C(48,3)（0枚）、1－C(47,3)/C(48,3)（1枚）の形で数えられます。数え上げの値は全部これと一致しました。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>PokerNews「Set Mining: Not Every Jackpot Is a Good Jackpot」<a href="https://www.pokernews.com/strategy/set-mining-not-every-jackpot-is-a-good-jackpot-31293.htm">https://www.pokernews.com/strategy/set-mining-not-every-jackpot-is-a-good-jackpot-31293.htm</a> （7.5対1と、10〜15倍・20倍・早い席で30倍という目安。数式での損益計算はない。2026年12月1日に確認）</li>
+<li>Blackrain79「Is Set Mining Profitable?」<a href="https://www.blackrain79.com/2019/12/is-set-mining-profitable.html">https://www.blackrain79.com/2019/12/is-set-mining-profitable.html</a> （15倍、ポジションがないと25倍。「より高いセットやフラッシュで負ける」ことを理由に挙げる。割合の数字はない。2026年12月1日に確認）</li>
+<li>BetterPoker「Set-Mining and the Hands That Print: 15-to-1 Math」<a href="https://betterpoker.vercel.app/learn/core-fundamentals/implied-odds/best-implied-odds-hands">https://betterpoker.vercel.app/learn/core-fundamentals/implied-odds/best-implied-odds-hands</a> （7.5倍の下限と、「当てても少ししか勝てない」「当てて負ける」「外す」という3つの目減り。2026年12月1日に確認）</li>
+<li>Deuces Cracked「Set Mining Strategy」<a href="https://www.deucescracked.com/blog/set-mining-strategy-2026-small-pocket-pairs-guide">https://www.deucescracked.com/blog/set-mining-strategy-2026-small-pocket-pairs-guide</a> （10〜15倍。セットが負ける割合は載っていない。2026年12月1日に確認）</li>
+</ul>
+<p>2026年12月1日に開いた上の4ページには、「セットになったのに負ける割合」を数字で出したものは見つかりませんでした（網羅的な調査ではありません）。日本語でセットマイニングの倍率を計算で出したページも、検索では見つかりませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>セットで最後に勝つ確率は約91%で、セットになって勝つのは約9.3回に1回です。</li>
+<li>必要なスタックは、相手が全部入れてくるなら約7.6倍、半分なら約15倍、約37%なら約20倍です。</li>
+<li>倍率を決めるのは、セットで勝つ確率より、相手が払ってくる確率です。</li>
+</ul>
+<p>次の1アクションは、実際に出会う相手が、セットのときに残りを入れてくる確率を、自分の経験で見積もることです。それを上の表の列に当てると、必要な倍率が決まります。続きは次の5本です。</p>
+<ul class="rl">
+<li><a href="/flop-hit/">フロップでセットになる確率（手札別の早見表）</a></li>
+<li><a href="/potodds/">ポットオッズの計算</a></li>
+<li><a href="/draw-equity/">フラッシュドローの本当の勝率</a></li>
+<li><a href="/hand-range/">スターティングハンド上位10%・20%・30%</a></li>
+<li><a href="/outs/">アウツ計算（4と2の法則）</a></li>
+</ul>
+<p><a class="cta" href="/flop-hit/">セットになる確率の表を見る</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ポケットペアがセットになっても、負けることはありますか？</strong><br>あります。相手が上位20%のハンドのとき、セットで負ける確率は22〜JJで約9〜10%でした。相手のより高いセットや、ストレート、フラッシュ、フルハウスが主な原因です。</li>
+<li><strong>セットマイニングは、コール額の何倍のスタックがあればいいですか？</strong><br>相手がセットのときに毎回残りを全部入れてくるなら約7.6倍、半分の確率なら約15倍です。ルールで言われる15倍は「半分」、20倍は約37%の想定と読めます（77・相手が上位20%・ポットはコール額の2.5倍の場合）。</li>
+<li><strong>100BBのスタックなら、小さいペアでコールしていいですか？</strong><br>この計算では、3BBのレイズに対して、相手が全部入れてくる確率が約23%以上なら、期待値はプラスです。相手が払ってこない相手なら、プラスにならない場合があります。仮想チップでの練習用の数字で、実際の勝ちを約束するものではありません。</li>
+<li><strong>22と77で、必要な倍率は違いますか？</strong><br>ほとんど変わりません。相手が全部入れてくるなら、どちらも約7.5〜7.9倍の範囲です。ペアの大きさより、相手が払う確率の方が、倍率への影響が大きいです。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</body>
+</html>
