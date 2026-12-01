@@ -160,7 +160,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <h1>ビッグブラインドは何%のハンドでコールできる？必要勝率を相手のレンジ別に数えた</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">BBが2.5BBのオープンにコールするとき、必要勝率は27.3%です。<b>相手が上位20%以上の広さでオープンするなら、勝率だけを見ると1,326通りの全部が基準を超えます。</b>ただし勝率を全部取り切れるわけではなく、8割しか取れないと仮定すると、上位40%のオープンにコールできるのは70%に減ります。※勝率は全部数えた値で、実現率は仮定です（測っていません）。</p></div>
-<p>必要勝率の式は、多くのサイトに出ています。ただ、「相手のオープンが上位◯％のとき、BBのどのハンドが基準を超えるか」を、全ハンドについて全部数えた表は、本記事の確認した範囲では見つかっていません。この記事はそれを出します。</p><p>必要勝率の考え方は<a href="/potodds/">ポットオッズの記事</a>、ハンドの強さの順位は<a href="/hand-range/">スターティングハンド上位◯％の記事</a>にあります。</p><p>用語を2つ。BBはビッグブラインド（最後に行動する強制ベットの席）、実現率は、勝率のうち実際に取れる割合です。フロップ以降に降りたり、降ろされたりすると、勝率より少なくなります。</p>
+<p>必要勝率の式は、多くのサイトに出ています。ただ、「相手のオープンが上位◯％のとき、BBのどのハンドが基準を超えるか」を、全ハンドについて全部数えた表は、本記事の確認した範囲では見つかっていません。この記事はそれを出します。</p><p>必要勝率の考え方は<a href="/potodds/">ポットオッズの記事</a>、ハンドの強さの順位は<a href="/hand-range/">スターティングハンド上位◯％の記事</a>にあります。</p><p>用語を2つ、先に置きます。</p><ul><li>BB：ビッグブラインド（最後に行動する強制ベットの席）</li><li>実現率：勝率のうち実際に取れる割合。フロップ以降に降りたり、降ろされたりすると、勝率より少なくなります</li></ul>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-req">必要勝率はオープン額で決まる</a></li>
@@ -176,7 +176,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 </ol></nav>
 
 <h2 id="h-concl">先に結論です。</h2>
-<figure class="tiles "><div class="tl"><p class="tn">27.3%</p><p class="tt">2.5BBのオープンに、BBがコールするための必要勝率</p></div><div class="tl"><p class="tn">1,326通り</p><p class="tt">相手が上位20%以上のとき、勝率が基準を超えるハンド（1,326通りの全部）</p></div><div class="tl"><p class="tn">70%</p><p class="tt">勝率の8割しか取れないと仮定した場合に、上位40%のオープンへコールできるハンドの割合</p></div><figcaption>※相手が1人でオープンし、SBは降りた場合。勝率は全数え上げ、8割は仮定の値</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">27.3%</p><p class="tt">2.5BBのオープンに、BBがコールするための必要勝率</p></div><div class="tl"><p class="tn">1,326通り</p><p class="tt">相手が上位20%以上のとき、勝率が基準を超えるハンド（1,326通りの全部）</p></div><div class="tl"><p class="tn">70%</p><p class="tt">勝率の8割しか取れないと仮定した場合（仮定の値）に、上位40%のオープンへコールできるハンドの割合</p></div><figcaption>※相手が1人でオープンし、SBは降りた場合。勝率は全数え上げ、8割は仮定の値</figcaption></figure>
 <ul>
 <li><b>必要勝率は、コールする額÷（コール後のポット）です。</b>式の値で、SBが降りた場合、2BBのオープンで22.2%、2.5BBで27.3%、3BBで30.8%、4BBで35.3%です。</li>
 <li>全数え上げの実測では、相手が上位20%以上の広さなら、2.5BBのオープンに対して、1,326通りの全部が必要勝率以上です。最も低いのは72oで、上位20%に対して27.4%です。</li>
@@ -193,10 +193,10 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <li>コール後のポット：4＋1.5＝5.5BB</li>
 </ul>
 <p class="eq"><b>必要勝率 ＝ （オープン－1） ÷ （オープン×2＋0.5）　＝　1.5÷5.5＝27.3%</b></p>
-<figure class="tf cp"><div class="tw rw"><table><caption>オープン額別：BBがコールで追加する額・コール後のポット（合計）・必要勝率・MDF（単位はBB・％。SBが降りた場合の式の値）</caption><tr><th scope="col">オープン</th><th scope="col">追加</th><th scope="col">合計</th><th scope="col">必要勝率</th><th scope="col">MDF</th></tr><tr><th scope="row">2BB</th><td class="num">1</td><td class="num">4.5</td><td class="num">22.2</td><td class="num">42.9</td></tr><tr><th scope="row">2.5BB</th><td class="num">1.5</td><td class="num">5.5</td><td class="num">27.3</td><td class="num">37.5</td></tr><tr><th scope="row">3BB</th><td class="num">2</td><td class="num">6.5</td><td class="num">30.8</td><td class="num">33.3</td></tr><tr><th scope="row">4BB</th><td class="num">3</td><td class="num">8.5</td><td class="num">35.3</td><td class="num">27.3</td></tr><tr><th scope="row">5BB</th><td class="num">4</td><td class="num">10.5</td><td class="num">38.1</td><td class="num">23.1</td></tr></table></div></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>オープン額別：BBがコールで追加する額・コール後のポット（合計）・必要勝率・最小防衛頻度（MDF）（単位はBB・％。SBが降りた場合の式の値）</caption><tr><th scope="col">オープン</th><th scope="col">追加</th><th scope="col">合計</th><th scope="col">必要勝率</th><th scope="col">MDF</th></tr><tr><th scope="row">2BB</th><td class="num">1</td><td class="num">4.5</td><td class="num">22.2</td><td class="num">42.9</td></tr><tr><th scope="row">2.5BB</th><td class="num">1.5</td><td class="num">5.5</td><td class="num">27.3</td><td class="num">37.5</td></tr><tr><th scope="row">3BB</th><td class="num">2</td><td class="num">6.5</td><td class="num">30.8</td><td class="num">33.3</td></tr><tr><th scope="row">4BB</th><td class="num">3</td><td class="num">8.5</td><td class="num">35.3</td><td class="num">27.3</td></tr><tr><th scope="row">5BB</th><td class="num">4</td><td class="num">10.5</td><td class="num">38.1</td><td class="num">23.1</td></tr></table></div></figure>
 <figure><div class="bg"><p class="bn">2BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:44.44%"></i></span><span class="bv">22.2%</span></div></div><div class="bg"><p class="bn">2.5BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:54.55%"></i></span><span class="bv">27.3%</span></div></div><div class="bg"><p class="bn">3BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:61.54%"></i></span><span class="bv">30.8%</span></div></div><div class="bg"><p class="bn">4BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.59%"></i></span><span class="bv">35.3%</span></div></div><div class="bg"><p class="bn">5BBのオープン</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:76.19%"></i></span><span class="bv">38.1%</span></div></div><figcaption>※BBが呼ぶときの必要勝率。バーは0〜50%。オープンが0.5BB大きくなるごとに、3〜5ポイントずつ上がります。</figcaption></figure>
 <ul>
-<li>※式の値。MDFは、相手のオープンを儲からなくするために、BBが最低限コールか3ベットで残す割合です（<a href="/mdf/">MDFの記事</a>）。2.5BBで37.5%です。</li>
+<li>※式の値。最小防衛頻度（MDF）は、相手のオープンを儲からなくするために、BBが最低限コールか3ベットで残す割合です（<a href="/mdf/">MDFの記事</a>）。2.5BBで37.5%です。</li>
 <li>MDFは、オープン側が何でも開けるときの目安です。この記事の「相手が上位◯％」では、オープン側はブラフの手を持っていないので、同じ意味では使えません。</li>
 </ul>
 
@@ -337,7 +337,7 @@ function calc(){
 <ul>
 <li>BBの必要勝率は、（オープン－1）÷（オープン×2＋0.5）です。2.5BBで27.3%、3BBで30.8%、4BBで35.3%になります。</li>
 <li>相手が上位20%以上の広さなら、2.5BBのオープンに対して、勝率だけでは全ハンドが基準を超えます。実戦で降りるのは、勝率を取り切れないからです。</li>
-<li>実現率を仮に80%とすると、2.5BB・上位40%で70%です。計算機で、自分の想定する値を入れてみてください。</li>
+<li>実現率を仮に80%（仮定の値）とすると、2.5BB・上位40%で70%です。計算機で、自分の想定する値を入れてみてください。</li>
 </ul>
 <p>次の1アクションは、計算機で、よく当たるオープン額と範囲を選び、「必要な実現率」が高いハンドを確かめることです。続きは次の3本です。</p>
 <ul>
@@ -354,6 +354,7 @@ function calc(){
 <li><strong>実現率は、何%くらいですか？</strong><br>この記事では測っていません。計算機に、自分の想定する値を入れて、コールできるハンドがどう変わるか見てください。</li>
 <li><strong>SBがコールしたら、必要勝率は変わりますか？</strong><br>ポットが増えるので必要勝率は下がりますが、相手が2人になって勝率も下がります。この記事は、SBが降りた場合だけです。</li>
 </ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノや公営競技の数字を検証する学習用のツールも並びますが、賭けることを勧めるものではありません。</p>
 </article>
 </main>
 <!-- SL-TOOLS-NAV v1 -->
