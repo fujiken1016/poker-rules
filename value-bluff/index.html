@@ -158,15 +158,15 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <p class="meta">公開 2026年12月1日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
 <h1>リバーのバリューとブラフは何対何？ベット額別の比率と、ずれたときの損</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">リバーでポットサイズのベットを打つとき、ブラフを混ぜてよい割合は<b>ベットする範囲の33.3%、バリューとの比は2対1</b>です。1/2ポットなら25%（3対1）、ポットの2倍なら40%（3対2）になります。※リバーで1回だけベットする単純な場面の計算で、実戦の相手の癖は含みません。</p></div>
-<p>ブラフの割合の式は多くのサイトにあります。この記事は、その式を<b>「ずれたら相手がいくら得をするか」</b>と<b>「実際のボードでブラフ候補の通り数が足りるか」</b>の2点で数えます。</p><p>相手が守る側の割合は<a href="/mdf/">MDFの記事</a>、ブラフが得になる降りる割合は<a href="/semi-bluff/">セミブラフの記事</a>と<a href="/3bet-bluff/">3ベットブラフの記事</a>にあります。</p><p>用語を4つ、先に置きます。</p><ul><li>バリュー：呼ばれても勝つつもりで打つ強い手</li><li>ブラフ：呼ばれたら負けるが、降ろして取るために打つ手</li><li>ブラフキャッチャー：相手のベットが強いかブラフか分からない中で、コールするかどうか迷う手</li><li>通り数：手札の組み合わせの数（AKなら16通り）</li></ul>
+<div class="key"><p class="lead">リバーでポットサイズのベットを打つとき、ブラフを混ぜてよい割合は<b>ベットする範囲の33.3%、バリュー2に対してブラフ1（2対1）</b>です。1/2ポットなら25%（3対1）、ポットの2倍なら40%（3対2）になります。※リバーで1回だけベットする単純な場面の計算で、実戦の相手の癖は含みません。</p></div>
+<p>ブラフの割合の式は多くのサイトにあります。この記事は、その式を<b>「ずれたら相手がいくら得をするか」</b>と<b>「実際のボードでブラフ候補の通り数が足りるか」</b>の2点で数えます。</p><p>相手が守る側の割合（最低防衛頻度、MDF）は<a href="/mdf/">MDFの記事</a>、ブラフが得になる降りる割合は<a href="/semi-bluff/">セミブラフの記事</a>と<a href="/3bet-bluff/">3ベットブラフの記事</a>にあります。</p><p>用語を4つ、先に置きます。</p><ul><li>バリュー：呼ばれても勝つつもりで打つ強い手</li><li>ブラフ：呼ばれたら負けるが、降ろして取るために打つ手</li><li>ブラフキャッチャー：相手のベットが強いかブラフか分からない中で、コールするかどうか迷う手</li><li>通り数：手札の組み合わせの数（AKなら16通り）</li></ul>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-formula">式：ベット額÷（ポット＋ベット額×2）</a></li>
-<li><a href="#h-three">同じ式を3つの立場から見る</a></li>
 <li><a href="#h-err">ずれると、相手がいくら得をするか</a></li>
 <li><a href="#h-gain">正しく混ぜると、相手の返し方によらない</a></li>
 <li><a href="#h-real">実際のボードで通り数を数える</a></li>
+<li><a href="#h-three">ほかの値との関係</a></li>
 <li><a href="#h-calc">計算機</a></li>
 <li><a href="#h-limit">この数字の使いどころと限界</a></li>
 <li><a href="#h-how">数え方と、確かめたこと</a></li>
@@ -178,9 +178,9 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <figure class="tiles "><div class="tl"><p class="tn">25.0%</p><p class="tt">1/2ポットのベットで、ベットする範囲のうち、ブラフを混ぜてよい割合（バリュー3に対してブラフ1）</p></div><div class="tl"><p class="tn">33.3%</p><p class="tt">ポットサイズのベットのとき（バリュー2に対してブラフ1）</p></div><div class="tl"><p class="tn">40.0%</p><p class="tt">ポットの2倍のオーバーベットのとき（バリュー3に対してブラフ2）</p></div><figcaption>※式の値。リバーで、ベットする側のバリューは必ず勝ち、ブラフは必ず負け、相手は「勝てるかどうか分からない手」だけを持つと置いた計算。</figcaption></figure>
 <ul>
 <li><b>ブラフの割合は、ベット額÷（ポット＋ベット額×2）です。</b>バリューとブラフの比は、（ポット＋ベット額）：ベット額と同じです。</li>
-<li>※式の値で、ポットサイズなら2対1、1/2ポットなら3対1、ポットの2倍なら3対2です。ベットをどれだけ大きくしても、ブラフの割合は50%に届きません（ポットの2倍で40%）。</li>
+<li>※式の値。ベットをどれだけ大きくしても、ブラフの割合は50%に届きません（ポットの2倍で40%）。</li>
 <li>割合がずれると、相手の「コールの期待値」が動きます。ポットサイズのベットで、ブラフが20%しかないと相手は降りるほうが得で、45%まで混ぜると、コールするほうが得です。</li>
-<li>通り数を数えると、ハートが4枚のボードでは、ポットサイズのベットに必要なブラフ候補が足りなくなります（全手札が同じ確率で来る場合）。</li>
+<li>全手札が同じ確率で来るとすると、ハートが4枚のボードは、ポットサイズのベットに必要なブラフ候補が足りません。</li>
 </ul>
 <p>※仮想チップを使った練習用の計算で、お金を賭けて勝つ方法ではありません。</p>
 
@@ -191,28 +191,12 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <li>相手がバリューにコールすると、ベット額Bを失います</li>
 </ul>
 <p class="eq"><b>コールの期待値 ＝ x×（1＋B）－（1－x）×B ＝ x×（1＋2B）－B　＝　0 のとき　x ＝ B÷（1＋2B）</b></p>
-<figure class="tf cp"><div class="tw rw"><table><caption>※式の値。ベット額別：ブラフの割合と、バリューに対する比（ポットを1とする。バリュー12通りに混ぜるブラフの通り数つき）</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">ブラフの割合</th><th scope="col" style="white-space:nowrap">バリュー：ブラフ</th><th scope="col" style="white-space:nowrap">バリュー12通りに対するブラフ</th><th scope="col" style="white-space:nowrap">相手が守る最低割合</th><th scope="col" style="white-space:nowrap">損益ゼロの降りる割合</th></tr><tr><th scope="row">1/4ポット</th><td class="num">16.7%</td><td class="num">5：1</td><td class="num">2.4通り</td><td class="num">80.0%</td><td class="num">20.0%</td></tr><tr><th scope="row">1/3ポット</th><td class="num">20.0%</td><td class="num">4：1</td><td class="num">3.0通り</td><td class="num">75.0%</td><td class="num">25.0%</td></tr><tr><th scope="row">1/2ポット</th><td class="num">25.0%</td><td class="num">3：1</td><td class="num">4.0通り</td><td class="num">66.7%</td><td class="num">33.3%</td></tr><tr><th scope="row">2/3ポット</th><td class="num">28.6%</td><td class="num">5：2</td><td class="num">4.8通り</td><td class="num">60.0%</td><td class="num">40.0%</td></tr><tr><th scope="row">3/4ポット</th><td class="num">30.0%</td><td class="num">7：3</td><td class="num">5.1通り</td><td class="num">57.1%</td><td class="num">42.9%</td></tr><tr><th scope="row">ポットサイズ</th><td class="num">33.3%</td><td class="num">2：1</td><td class="num">6.0通り</td><td class="num">50.0%</td><td class="num">50.0%</td></tr><tr><th scope="row">ポットの1.5倍</th><td class="num">37.5%</td><td class="num">5：3</td><td class="num">7.2通り</td><td class="num">40.0%</td><td class="num">60.0%</td></tr><tr><th scope="row">ポットの2倍</th><td class="num">40.0%</td><td class="num">3：2</td><td class="num">8.0通り</td><td class="num">33.3%</td><td class="num">66.7%</td></tr></table></div></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>※式の値。ベット額別：ブラフの割合と、バリューに対する比（ポットを1とする。バリュー12通りに混ぜるブラフの通り数つき）</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">ブラフの割合</th><th scope="col" style="white-space:nowrap">バリュー：ブラフ</th><th scope="col" style="white-space:nowrap">バリュー12通りに対するブラフ</th></tr><tr><th scope="row">1/4ポット</th><td class="num">16.7%</td><td class="num">5：1</td><td class="num">2.4通り</td></tr><tr><th scope="row">1/3ポット</th><td class="num">20.0%</td><td class="num">4：1</td><td class="num">3.0通り</td></tr><tr><th scope="row">1/2ポット</th><td class="num">25.0%</td><td class="num">3：1</td><td class="num">4.0通り</td></tr><tr><th scope="row">2/3ポット</th><td class="num">28.6%</td><td class="num">5：2</td><td class="num">4.8通り</td></tr><tr><th scope="row">3/4ポット</th><td class="num">30.0%</td><td class="num">7：3</td><td class="num">5.1通り</td></tr><tr><th scope="row">ポットサイズ</th><td class="num">33.3%</td><td class="num">2：1</td><td class="num">6.0通り</td></tr><tr><th scope="row">ポットの1.5倍</th><td class="num">37.5%</td><td class="num">5：3</td><td class="num">7.2通り</td></tr><tr><th scope="row">ポットの2倍</th><td class="num">40.0%</td><td class="num">3：2</td><td class="num">8.0通り</td></tr></table></div></figure>
 <figure><div class="bg"><p class="bn">1/4ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:33.33%"></i></span><span class="bv">16.7%</span></div></div><div class="bg"><p class="bn">1/3ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:40.00%"></i></span><span class="bv">20.0%</span></div></div><div class="bg"><p class="bn">1/2ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:50.00%"></i></span><span class="bv">25.0%</span></div></div><div class="bg"><p class="bn">2/3ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:57.14%"></i></span><span class="bv">28.6%</span></div></div><div class="bg"><p class="bn">3/4ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.00%"></i></span><span class="bv">30.0%</span></div></div><div class="bg"><p class="bn">ポットサイズ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:66.67%"></i></span><span class="bv">33.3%</span></div></div><div class="bg"><p class="bn">ポットの1.5倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:75.00%"></i></span><span class="bv">37.5%</span></div></div><div class="bg"><p class="bn">ポットの2倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:80.00%"></i></span><span class="bv">40.0%</span></div></div><figcaption>※式の値。ベットする側の範囲のうち、ブラフが占める割合。バーは0〜50%。ベットが大きいほど、混ぜてよいブラフは増えますが、50%には届きません。</figcaption></figure>
 <ul>
 <li>※式の値。ポットサイズ（B＝1）なら、x＝1÷3＝33.3%です。バリュー2通りにブラフ1通りです。</li>
 <li>バリューとブラフの比は、（1＋B）：Bです。1/2ポットなら1.5：0.5＝3：1です。</li>
 <li>参考ページの表と同じ値です（1/2ポットで25%、2/3ポットで29%、ポットで33%、1.5倍で38%、2倍で40%）。</li>
-<li>相手が守る最低割合（MDF）と、損益ゼロの降りる割合は、足すと100%になります。ブラフの割合は、それらとは別の量です。</li>
-</ul>
-
-<h2 id="h-three">同じ式を3つの立場から見る</h2>
-<p><b>ブラフの割合は、相手がコールするのに必要な勝率と同じ数です。</b>3つの値は、ポットとベット額から決まる別の見方です。</p>
-<figure class="tf cp"><div class="tw rw"><table><caption>ポットサイズ（B＝1）と1/2ポット（B＝0.5）の場合の、3つの値</caption><tr><th scope="col" style="white-space:nowrap">値</th><th scope="col" style="white-space:nowrap">ポットサイズ</th><th scope="col" style="white-space:nowrap">1/2ポット</th></tr><tr><th scope="row">ブラフの割合</th><td class="num">33.3%</td><td class="num">25.0%</td></tr><tr><th scope="row">コールに必要な勝率</th><td class="num">33.3%</td><td class="num">25.0%</td></tr><tr><th scope="row">守る最低割合（MDF）</th><td class="num">50.0%</td><td class="num">66.7%</td></tr><tr><th scope="row">損益ゼロの降りる割合</th><td class="num">50.0%</td><td class="num">33.3%</td></tr></table></div></figure>
-<ul>
-<li>ブラフの割合：B÷（1＋2B）。ベットする側が、範囲に混ぜる割合です。</li>
-<li>コールに必要な勝率：B÷（1＋2B）。コールする側（ブラフキャッチャー）が、損得ゼロになる勝率です。</li>
-<li>守る最低割合（MDF）：1÷（1＋B）。コールする側が、ベットされたときに守る割合です。</li>
-<li>損益ゼロの降りる割合：B÷（1＋B）。純ブラフを打つ側が、相手に降りてほしい割合です。</li>
-</ul>
-<ul>
-<li>※式の値。コールに必要な勝率は、<a href="/potodds/">ポットオッズの記事</a>の式（コール額÷コール後のポット）です。コール額はB、コール後のポットは1＋2Bなので、B÷（1＋2B）になります。</li>
-<li>ポットサイズのベットでは、ブラフが33.3%あると、相手のコールは33.3%の確率で勝ち、必要な勝率と同じになります。だから、コールしても降りても損得が同じです。</li>
-<li>ブラフが多ければ、コールの勝率が必要な勝率を超えて、コールが得になります。少なければ、降りるのが得になります。</li>
 </ul>
 
 <h2 id="h-err">ずれると、相手がいくら得をするか</h2>
@@ -229,7 +213,8 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <p><b>ブラフをちょうどの割合で混ぜると、相手が必ずコールしても、必ず降りても、ベット1回あたりの上乗せは同じです。</b>上乗せの値は、ブラフの割合と同じ数になります。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>※式の値と乱数の実測。ブラフを正しい割合で混ぜたときの、チェックと比べた1回のベットの上乗せ（ポット1に対する倍率。乱数40万回・ボード1つ・相手のコール確率を3通り）</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">式の値</th><th scope="col" style="white-space:nowrap">必ずコール</th><th scope="col" style="white-space:nowrap">ちょうど守る</th><th scope="col" style="white-space:nowrap">必ず降りる</th></tr><tr><th scope="row">1/2ポット</th><td class="num">0.250</td><td class="num">0.252</td><td class="num">0.251</td><td class="num">0.249</td></tr><tr><th scope="row">ポットサイズ</th><td class="num">0.333</td><td class="num">0.334</td><td class="num">0.333</td><td class="num">0.333</td></tr><tr><th scope="row">ポットの2倍</th><td class="num">0.400</td><td class="num">0.397</td><td class="num">0.399</td><td class="num">0.400</td></tr></table></div></figure>
 <ul>
-<li>※式の値と、実際のカードでの乱数。バリュー（ツーペア以上）とブラフ（ハイカード）を割合どおりに引き、相手のワンペアと実際に勝負させて、チェックしたときとの差を平均しました。1/2ポットは0.25、ポットサイズは0.333、2倍は0.4です。</li>
+<li>※式の値と、実際のカードでの乱数。バリュー（ツーペア以上）とブラフ（ハイカード）を割合どおりに引きます。相手のワンペアと実際に勝負させ、チェックしたときとの差を平均しました。</li>
+<li>27通りのうち2か所は、式の値との差が標準誤差の2.7倍でした。別の乱数の種で3回ずつ再計算すると、最大2.2倍に収まりました。</li>
 <li>「チェックしたとき」は、バリューがポットを取り、ブラフは取れない前提です。バリュー1回あたりではなく、ベットする範囲の平均です。</li>
 <li>ベットが大きいほど上乗せは増えますが、必要なブラフも増えます。次の節で、通り数が足りるかを数えます。</li>
 </ul>
@@ -247,8 +232,16 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <ul>
 <li>※通り数の計算。乾いた盤では、バリュー121通りに対して、ポットサイズのベットなら半分の約60通りのブラフで足ります。ブラフ候補432通りの14%です。</li>
 <li>ハートが4枚の盤は、バリューにフラッシュ378通りが入り、ブラフ候補は234通りしかありません。ポットサイズで必要な244通りには足りず、候補の104%が要ります。</li>
-<li>全部が足りる最大のベット額は、ポットの92%です（ブラフ候補÷バリュー＝0.480を、B÷（1＋B）と等しいとおいて解いた値）。</li>
-<li>この数え方では、実際のカードで、バリューは相手のワンペアに全部勝ち、ブラフ候補は全部負けました（全組み合わせの勝負、778,920件、例外0）。</li>
+<li>全部が足りる最大のベット額は、ポットの92%です。ブラフ候補÷バリュー＝0.480を、B÷（1＋B）と等しいとおいて解きました。</li>
+<li>実際のカードで勝負させると、バリューは相手のワンペアに全勝し、ブラフ候補は全敗しました。全組み合わせの778,920件で、例外は0です。</li>
+</ul>
+
+<h2 id="h-three">ほかの値との関係</h2>
+<p><b>ブラフの割合は、相手がコールするのに必要な勝率と同じ数です。</b>ブラフがこの割合なら、コールしても降りても損得が同じになります。</p>
+<ul>
+<li>コールに必要な勝率：B÷（1＋2B）。<a href="/potodds/">ポットオッズの記事</a>の式（コール額÷コール後のポット）です。</li>
+<li>守る最低割合（MDF）：1÷（1＋B）。表と実測は<a href="/mdf/">MDFの記事</a>にあります。</li>
+<li>損益ゼロの降りる割合：B÷（1＋B）。MDFとは足して100%です。<a href="/semi-bluff/">セミブラフの記事</a>で使いました。</li>
 </ul>
 
 <h2 id="h-calc">計算機</h2>
@@ -305,7 +298,7 @@ function calc(){
 <li>通り数は、ボード5枚を除いた47枚から2枚を選ぶ1,081通りです。役は、7枚から5枚を選ぶ21通りの総当たりと、枚数の表から直接判定する方法の2つで判定しました。</li>
 <li>相手は、ワンペアの手札のうち、自分の手札と重ならない組み合わせです。</li>
 </ol>
-<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式をチップ台帳で確かめる</th><td class="num">ベット8種×ブラフ9通りの72通りで、バリューとブラフに対するコールの損益を1通りずつ加算して分数で比べ、全て一致。損益ゼロの割合も8種全て一致</td></tr><tr><th scope="row">役の判定を2つの方法で比べる</th><td class="num">3つのボードの1,081通りずつ、計3,243通りで、2つの判定の結果が全て一致</td></tr><tr><th scope="row">勝負の結果を全組み合わせで確かめる</th><td class="num">バリュー（ツーペア以上）が相手のワンペアに全勝し、ブラフ候補（ハイカード）が全敗することを、3つのボードの778,920件の全組み合わせで確認（例外0）</td></tr><tr><th scope="row">上乗せの値を乱数で突合</th><td class="num">実際のカードで、3つのボード×ベット3種×コール確率3通りの27通りを各400,000回。式の値との差は標準誤差の最大2.7倍。差が最大だった2か所は、別の乱数の種で3回ずつ再計算し、最大2.2倍に収まりました</td></tr><tr><th scope="row">参考ページの値と比べる</th><td class="num">1/2ポットで25%、2/3ポットで29%、ポットで33%、1.5倍で38%、2倍で40%が、参考ページの表と一致</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式をチップ台帳で確かめる</th><td class="num">ベット8種×ブラフ9通りの72通りで、コールの損益を1通りずつ加算して分数で比べ、全て一致。損益ゼロの割合も8種全て一致</td></tr><tr><th scope="row">役の判定を2つの方法で比べる</th><td class="num">3つのボードの1,081通りずつ、計3,243通りで、2つの判定の結果が全て一致</td></tr><tr><th scope="row">勝負の結果を全組み合わせで確かめる</th><td class="num">バリューの全勝とブラフ候補の全敗を、3つのボードの778,920件の全組み合わせで確認（例外0）</td></tr><tr><th scope="row">上乗せの値を乱数で突合</th><td class="num">実際のカードで、3つのボード×ベット3種×コール確率3通りの27通りを各400,000回。式の値との差は標準誤差の最大2.7倍。差が最大だった2か所は、別の乱数の種で3回ずつ再計算し、最大2.2倍に収まりました</td></tr><tr><th scope="row">参考ページの値と比べる</th><td class="num">1/2ポットで25%、2/3ポットで29%、ポットで33%、1.5倍で38%、2倍で40%が、参考ページの表と一致</td></tr></table></div></figure>
 
 <h2 id="h-src">参考にした資料</h2>
 <ul class="src">
@@ -314,11 +307,11 @@ function calc(){
 <li>hackmd.io「ffl0w」の下書き（2026-12-01に開いた。全額ベットだけの模型で、ブラフ÷バリューがS÷（P＋2S）になると書いてある。ベット額別の一般式や数値例はなし）：<a href="https://hackmd.io/@ffl0w/rJsHM2jSO" rel="noopener">https://hackmd.io/@ffl0w/rJsHM2jSO</a></li>
 <li>この記事の関連：<a href="/mdf/">MDF</a>、<a href="/potodds/">ポットオッズ</a>、<a href="/hands/">全169ハンドの勝率</a></li>
 </ul>
-<p>上の3ページは、式と表の値の確認に使いました。この記事の数字（ずれたときの相手の期待値の表、実際のボードでの通り数、上乗せの値の乱数での確認）は、上のページには載っておらず、自分で数えた値です。</p>
+<p>上の3ページは、式と表の値の確認に使いました。この記事の数字は、上のページには載っておらず、自分で数えた値です。対象は、ずれたときの相手の期待値の表、実際のボードでの通り数、上乗せの値の乱数での確認です。</p>
 
 <h2 id="h-end">まとめと次の一歩</h2>
 <ul>
-<li>※式の値。リバーのブラフの割合は、ベット額÷（ポット＋ベット額×2）です。ポットサイズで2対1、1/2ポットで3対1、2倍で3対2です。</li>
+<li>※式の値。リバーのブラフの割合は、ベット額÷（ポット＋ベット額×2）です。</li>
 <li>※式の値。ずれると、ベットが大きいほど相手の期待値が急に動きます。ポットサイズで20%しかないと降りるのが得、45%だとコールが得です。</li>
 <li>ハートが4枚のボードのように、ブラフ候補が少ない盤では、大きなベットに必要な数が足りなくなります。</li>
 </ul>
@@ -328,16 +321,16 @@ function calc(){
 <li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a>：ドローがあるブラフの式です。</li>
 <li><a href="/hand-range/">スターティングハンド上位◯％</a>：ハンドの強さの順と通り数です。</li>
 </ul>
-<p><a class="cta" href="/">実戦モードで試してみる</a></p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
 
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
 <li><strong>リバーのバリューとブラフは、何対何がよいですか？</strong><br>ベット額で変わります。ポットサイズなら2対1、1/2ポットなら3対1、ポットの2倍なら3対2です。ブラフの割合は、ベット額÷（ポット＋ベット額×2）です。</li>
-<li><strong>ブラフが少なすぎると、どうなりますか？</strong><br>※式の値。ポットサイズのベットで、ブラフが20%しかないと、相手のコールの期待値は1回あたりマイナス（100・100の例で-40チップ）で、降りるほうが得になります。</li>
+<li><strong>ブラフが少なすぎると、どうなりますか？</strong><br>※式の値。ポットサイズのベットでブラフが20%しかないと、相手のコールの期待値は1回あたりマイナスです。100・100の例で-40チップなので、降りるほうが得です。</li>
 <li><strong>ベットが大きいほど、ブラフを増やしてよいのですか？</strong><br>割合は増えますが、50%には届きません（ポットの2倍で40%）。必要なブラフの通り数も増えるので、ブラフ候補が足りるかの確認が要ります。</li>
 <li><strong>この比率は、実戦でそのまま使えますか？</strong><br>そのままは使えません。リバーで1回ベットするだけの単純な場面の目安です。相手の癖や、前のストリートで偏ったレンジは含みません。</li>
 </ul>
-<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノや公営競技の数字を検証する学習用のツールも並びますが、賭けることを勧めるものではありません。</p>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
 </article>
 </main>
 <!-- SL-TOOLS-NAV v1 -->
