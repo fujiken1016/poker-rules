@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3ベットブラフは相手が何%降りれば得か｜必要フォールド率の表</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/3bet-bluff/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="2.5BBのオープンに3倍で3ベットする純ブラフは、相手が65.2%以上降りれば得。席・サイズ別の必要FEの表と、相手のレンジ別に降りる割合を通り数で数えた表を作った。">
+<meta property="og:title" content="3ベットブラフは相手が何%降りれば得か｜必要フォールド率の表">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_threebet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_threebet.jpg">
+<meta property="og:description" content="2.5BBのオープンに3倍で3ベットする純ブラフは、相手が65.2%以上降りれば得。席・サイズ別の必要FEの表と、相手のレンジ別に降りる割合を通り数で数えた表を作った。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/3bet-bluff/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"3ベットブラフは相手が何%降りれば得か｜必要フォールド率の表","description":"2.5BBのオープンに3倍で3ベットする純ブラフは、相手が65.2%以上降りれば得。席・サイズ別の必要FEの表と、相手のレンジ別に降りる割合を通り数で数えた表を作った。","mainEntityOfPage":"https://rule.shoubu-lab.com/3bet-bluff/","inLanguage":"ja","datePublished":"2026-12-01T18:45:00+09:00","dateModified":"2026-12-01T18:45:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"3ベットブラフの必要フォールド率","item":"https://rule.shoubu-lab.com/3bet-bluff/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1106 */
+:root{--rd:#ff8f9a}
+.lc svg{max-width:560px}
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.calc .res p{margin:0 0 6px}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.fg{width:100%;max-width:560px}
+.gt.fg th.fh{width:auto;font-size:.875rem;padding:6px 2px;white-space:nowrap}
+.gt.fg td.gc{height:52px;font-size:1rem}
+.gt.fg td.fc{width:5em;padding:0}
+.gt.fg th.fr{width:5em;text-align:center;padding:0 2px;font-size:.875rem;color:var(--sub);white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta">公開 2026年12月1日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<h1>3ベットブラフは、相手が何%降りれば得？席とサイズ別に必要なフォールド率を数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">2.5BBのオープンに、BTN・COなどから7.5BB（3倍）で3ベットする純ブラフの<b>必要フォールド率（必要FE）は65.2%</b>です。相手が上位25%で開いて上位10%で続けるなら、降りるのは60.4%で、足りません。上位5%でしか続けないなら81.7%です。※降りる割合は実測ではなく、相手のレンジを仮定して通り数で数えた値です。</p></div>
+<p>3ベットのブラフの式は、多くのサイトに出ています。この記事は、その式を<b>席ごとのすでに払った額</b>で分け、さらに「相手のレンジが何%降りることになるか」を169種類のハンドの通り数で数えて、必要FEと並べます。</p><p>フロップ以降のドローがあるブラフの式は、<a href="/semi-bluff/">セミブラフの記事</a>にあります。</p><p>3ベットを受ける、守る側の必要勝率は、<a href="/bb-defense/">BBの必要勝率の記事</a>にあります。</p><p>用語を5つ、先に置きます。</p><ul><li>3ベット：オープン（最初のレイズ）に対する、2回目のレイズ</li><li>純ブラフ：呼ばれたら勝つ見込みを数えず、全部失う前提のブラフ</li><li>BTN等：BTN・COなど、まだブラインドを払っていない席</li><li>ブロッカー：自分が持つカードのせいで、相手が持てなくなる組み合わせ（Aを持つと、相手のAAやAKが減る）</li><li>必要FE：相手が降りる割合が、これ以上なら得になる値（フォールドエクイティ）</li></ul>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-formula">式：払う額÷（払う額＋取れる額）</a></li>
+<li><a href="#h-size">3ベットの大きさと席で変わる</a></li>
+<li><a href="#h-open">オープン額・アンティで変わる</a></li>
+<li><a href="#h-fold">相手のレンジは何%降りるのか</a></li>
+<li><a href="#h-block">手札のカードでは、ほとんど動かない</a></li>
+<li><a href="#h-eq">呼ばれたあとの取り分</a></li>
+<li><a href="#h-calc">計算機</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">65.2%</p><p class="tt">2.5BBのオープンに7.5BB（3倍）で3ベットするときの、純ブラフの必要FE（BTN・COなど）</p></div><div class="tl"><p class="tn">69.2%</p><p class="tt">BBから10BB（4倍）で3ベットするときの必要FE</p></div><div class="tl"><p class="tn">60.4%</p><p class="tt">相手が上位25%で開き、上位10%で続けるときに降りる割合（仮定の値）</p></div><figcaption>※式の値と、169種類のハンドの通り数。相手は1人で、ほかの席は降りた場合。降りる割合は実測ではなく、レンジを仮定した値</figcaption></figure>
+<ul>
+<li><b>必要FEは、追加で出す額÷（追加で出す額＋3ベット前のポット）です。</b>純ブラフなら、手札は関係なく、額と席だけで決まります。</li>
+<li>式の値で、2.5BBのオープンに対して、BTN等の3倍は65.2%、SBの4倍は70.4%、BBの4倍は69.2%です。</li>
+<li>※通り数の計算（相手は上位25%で開く仮定）：相手が上位10%で続けると降りるのは60.4%、上位15%で続けると40.2%です。3ベットを得にするには、続ける範囲を上位10%より狭く（約9%）する相手が要ります。</li>
+<li>呼ばれたあとに取り分がある手札は、必要FEが下がります。勝率30%台のハンドが取れる割合を70%（仮定）とすると、必要FEは47%前後です。</li>
+</ul>
+<p>※仮想チップを使った練習用の計算で、お金を賭けて勝つ方法ではありません。</p>
+
+<h2 id="h-formula">式：払う額÷（払う額＋取れる額）</h2>
+<p><b>3ベットのブラフは、相手が降りれば3ベット前のポットが手に入り、呼ばれれば3ベットで追加した額を失います。</b>損得が0になる降りる割合が、必要FEです。</p>
+<ul>
+<li>3ベット前のポット：オープン2.5＋SB0.5＋BB1＝4BB</li>
+<li>追加で出す額：3ベット額－すでに払った額（BTN等は0、SBは0.5、BBは1）</li>
+<li>相手が降りたとき：3ベット前のポットの4BBが、手に入ります</li>
+</ul>
+<p class="eq"><b>必要FE ＝ 追加で出す額 ÷ （追加で出す額 ＋ 3ベット前のポット）　＝　7.5÷（7.5＋4）＝65.2%</b></p>
+<figure class="tf cp"><div class="tw rw"><table><caption>2.5BBのオープンに3ベットするときの、席ごとの内訳（BB単位・降りたときに取れるのは、どの席も3ベット前のポット4BB）</caption><tr><th scope="col">席</th><th scope="col">3ベット</th><th scope="col">払い済み</th><th scope="col">追加額</th><th scope="col">必要FE</th></tr><tr><th scope="row">BTN等</th><td class="num">7.5</td><td class="num">0</td><td class="num">7.5</td><td class="num">65.2</td></tr><tr><th scope="row">SB</th><td class="num">10</td><td class="num">0.5</td><td class="num">9.5</td><td class="num">70.4</td></tr><tr><th scope="row">BB</th><td class="num">10</td><td class="num">1</td><td class="num">9</td><td class="num">69.2</td></tr></table></div></figure>
+<ul>
+<li>※式の値。BBの10BBの3ベットは、すでに払った1BBを引いて、追加は9BBです。9÷（9＋4）＝69.2%。</li>
+<li>相手が3ベットに4ベットで返して、自分が降りる場合も、3ベットで出した額は戻りません。この記事では「降りない」にまとめて数えます。</li>
+<li>参考ページと同じ式です。9BBの3ベットなら、BTN等で69%、BBで67%で、参考ページの例（69%・67%）と一致しました。</li>
+</ul>
+
+<h2 id="h-size">3ベットの大きさと席で変わる</h2>
+<p><b>3ベットが大きいほど、相手に降りてもらう割合は増えます。</b>2.5BBのオープンに、オープンの3倍から4.5倍まで大きくすると、BTN等で65%から74%になります。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>2.5BBのオープンに対する、3ベットの大きさ別の必要FE（％・勝っても取れず、呼ばれたら全部失う純ブラフの場合。括弧内は3ベット額BB）</caption><tr><th scope="col">3ベット額</th><th scope="col">BTN等</th><th scope="col">SB</th><th scope="col">BB</th></tr><tr><th scope="row">3倍（7.5BB）</th><td class="num">65.2</td><td class="num">63.6</td><td class="num">61.9</td></tr><tr><th scope="row">3.5倍（8.75BB）</th><td class="num">68.6</td><td class="num">67.3</td><td class="num">66.0</td></tr><tr><th scope="row">4倍（10BB）</th><td class="num">71.4</td><td class="num">70.4</td><td class="num">69.2</td></tr><tr><th scope="row">4.5倍（11.25BB）</th><td class="num">73.8</td><td class="num">72.9</td><td class="num">71.9</td></tr></table></div></figure>
+<figure class="lc"><svg viewBox="0 0 360 270" role="img" aria-label="3ベットが大きいほど、必要FEは上がります。同じ大きさなら、すでに払ったブラインドがある席ほど低くなります（2.5BBのオープン・純ブラフ）。" xmlns="http://www.w3.org/2000/svg"><line x1="52" x2="350" y1="216.0" y2="216.0" class="gr"/><text x="44" y="221.0" text-anchor="end" class="ax">40%</text><line x1="52" x2="350" y1="175.2" y2="175.2" class="gr"/><text x="44" y="180.2" text-anchor="end" class="ax">50%</text><line x1="52" x2="350" y1="134.4" y2="134.4" class="gr"/><text x="44" y="139.4" text-anchor="end" class="ax">60%</text><line x1="52" x2="350" y1="93.6" y2="93.6" class="gr"/><text x="44" y="98.6" text-anchor="end" class="ax">70%</text><line x1="52" x2="350" y1="52.8" y2="52.8" class="gr"/><text x="44" y="57.8" text-anchor="end" class="ax">80%</text><line x1="52" x2="350" y1="12.0" y2="12.0" class="gr"/><text x="44" y="17.0" text-anchor="end" class="ax">90%</text><text x="52.0" y="242" text-anchor="middle" class="ax">2</text><text x="126.5" y="242" text-anchor="middle" class="ax">3</text><text x="201.0" y="242" text-anchor="middle" class="ax">4</text><text x="275.5" y="242" text-anchor="middle" class="ax">5</text><text x="350.0" y="242" text-anchor="middle" class="ax">6</text><text x="201.0" y="264" text-anchor="middle" class="ax">3ベットの大きさ（オープンの何倍）</text><polyline points="52.0,152.5 126.5,113.1 201.0,87.8 275.5,70.1 350.0,57.1" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="152.5" r="3" fill="var(--cyan)"/><circle cx="126.5" cy="113.1" r="3" fill="var(--cyan)"/><circle cx="201.0" cy="87.8" r="3" fill="var(--cyan)"/><circle cx="275.5" cy="70.1" r="3" fill="var(--cyan)"/><circle cx="350.0" cy="57.1" r="3" fill="var(--cyan)"/><polyline points="52.0,163.2 126.5,119.6 201.0,92.1 275.5,73.2 350.0,59.4" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="163.2" r="3" fill="var(--gold)"/><circle cx="126.5" cy="119.6" r="3" fill="var(--gold)"/><circle cx="201.0" cy="92.1" r="3" fill="var(--gold)"/><circle cx="275.5" cy="73.2" r="3" fill="var(--gold)"/><circle cx="350.0" cy="59.4" r="3" fill="var(--gold)"/><polyline points="52.0,175.2 126.5,126.6 201.0,96.7 275.5,76.5 350.0,61.9" fill="none" stroke="var(--rd)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="175.2" r="3" fill="var(--rd)"/><circle cx="126.5" cy="126.6" r="3" fill="var(--rd)"/><circle cx="201.0" cy="96.7" r="3" fill="var(--rd)"/><circle cx="275.5" cy="76.5" r="3" fill="var(--rd)"/><circle cx="350.0" cy="61.9" r="3" fill="var(--rd)"/></svg><p class="lgd"><span class="lg"><i class="sw" style="background:var(--cyan)"></i>BTN等</span><span class="lg"><i class="sw" style="background:var(--gold)"></i>SB</span><span class="lg"><i class="sw" style="background:var(--rd)"></i>BB</span></p><figcaption>3ベットが大きいほど、必要FEは上がります。同じ大きさなら、すでに払ったブラインドがある席ほど低くなります（2.5BBのオープン・純ブラフ）。</figcaption></figure>
+<ul>
+<li>※式の値。同じ3倍でも、BBは61.9%、BTN等は65.2%です。BBは、1BBを払い済みなので、追加額が少なく済みます。</li>
+<li>参考ページの表では、100BBのスタックで、ポジションがある側は3倍、ない側は3.5〜4倍が目安です。この記事は、その大きさを前提にした値と、大きさを変えた値を並べています。</li>
+<li>大きくするほど必要FEは上がりますが、相手が降りる割合も上がるかどうかは、この記事では測っていません。</li>
+</ul>
+
+<h2 id="h-open">オープン額・アンティで変わる</h2>
+<p><b>オープンが大きいほど、3ベットで取れるポットが増えますが、3ベットも大きくなります。</b>席ごとの標準的な大きさで、必要FEを並べました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>オープン額別：席ごとの標準的な大きさで3ベットしたときの必要FE（％）。BTN等は3倍、SBとBBは4倍</caption><tr><th scope="col" style="white-space:nowrap">開く額</th><th scope="col" style="white-space:nowrap">BTN等（3倍）</th><th scope="col" style="white-space:nowrap">SB（4倍）</th><th scope="col" style="white-space:nowrap">BB（4倍）</th></tr><tr><th scope="row">2BB</th><td class="num">63.2</td><td class="num">68.2</td><td class="num">66.7</td></tr><tr><th scope="row">2.5BB</th><td class="num">65.2</td><td class="num">70.4</td><td class="num">69.2</td></tr><tr><th scope="row">3BB</th><td class="num">66.7</td><td class="num">71.9</td><td class="num">71.0</td></tr></table></div></figure>
+<figure><div class="bg"><p class="bn">BTN等・3倍（7.5BB）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:65.22%"></i></span><span class="bv">65.2%</span></div></div><div class="bg"><p class="bn">SB・4倍（10BB）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.37%"></i></span><span class="bv">70.4%</span></div></div><div class="bg"><p class="bn">BB・4倍（10BB）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:69.23%"></i></span><span class="bv">69.2%</span></div></div><div class="bg"><p class="bn">BTN等・3倍＋アンティ1BB</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.00%"></i></span><span class="bv">60.0%</span></div></div><figcaption>※2.5BBのオープンに対する、純ブラフの必要FE。バーは0〜100%。ポットにアンティが1BB入ると、BTN等の3倍は65.2%から60.0%に下がります。</figcaption></figure>
+<ul>
+<li>※式の値。オープンが2BBから3BBに1BB増えると、BTN等の3倍の必要FEは、63%から67%へ、4ポイント上がります。</li>
+<li>アンティが入るとポットが増え、必要FEは下がります。BBアンティ方式で1BB入る例では、BTN等の3倍が65.2%から60.0%になります。</li>
+<li>アンティの方式と額は、場所や大会で違います。この記事の表は、アンティなしです。計算機で入れられます。</li>
+</ul>
+
+<h2 id="h-fold">相手のレンジは何%降りるのか</h2>
+<p><b>必要FEが65%でも、相手が実際にそれだけ降りるかは別の問題です。</b>相手が開くレンジと、3ベットに続けるレンジを仮定して、降りる割合を通り数で数えました。</p>
+<figure class="gf"><div class="tw gw"><table class="gt fg"><tr><td class="fc"></td><th scope="col" class="fh">続ける<br>上位5%</th><th scope="col" class="fh">続ける<br>上位10%</th><th scope="col" class="fh">続ける<br>上位15%</th><th scope="col" class="fh">続ける<br>上位20%</th></tr>
+<tr><th scope="row" class="fr">開く<br>上位15%</th><td class="gc b5">69</td><td class="gc b0">34</td><td class="gc b0">0</td><td class="gc b0">―</td></tr>
+<tr><th scope="row" class="fr">開く<br>上位20%</th><td class="gc b6">77</td><td class="gc b2">51</td><td class="gc b0">26</td><td class="gc b0">0</td></tr>
+<tr><th scope="row" class="fr">開く<br>上位25%</th><td class="gc b6">82</td><td class="gc b3">60</td><td class="gc b0">40</td><td class="gc b0">20</td></tr>
+<tr><th scope="row" class="fr">開く<br>上位30%</th><td class="gc b6">84</td><td class="gc b5">66</td><td class="gc b0">49</td><td class="gc b0">32</td></tr>
+<tr><th scope="row" class="fr">開く<br>上位40%</th><td class="gc b6">89</td><td class="gc b6">75</td><td class="gc b3">63</td><td class="gc b2">50</td></tr>
+<tr><th scope="row" class="fr">開く<br>上位50%</th><td class="gc b6">91</td><td class="gc b6">80</td><td class="gc b6">70</td><td class="gc b2">60</td></tr>
+</table></div><p class="lgd"><span class="lg"><i class="sw b6"></i>70%以上</span><span class="lg"><i class="sw b5"></i>65〜70%</span><span class="lg"><i class="sw b3"></i>60〜65%</span><span class="lg"><i class="sw b2"></i>50〜60%</span><span class="lg"><i class="sw b0"></i>50%未満</span></p><figcaption>相手のオープンのうち、3ベットに降りる割合（％）。続ける＝コールか4ベット。続けるレンジは、開くレンジの一部と仮定</figcaption></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>相手が続けるレンジ（強い順の区切り。<a href="/hand-range/">スターティングハンド上位◯％の記事</a>と同じ）</caption><tr><th scope="col" style="white-space:nowrap">区切り</th><th scope="col" style="white-space:nowrap">通り数</th><th scope="col" style="white-space:nowrap">加わるハンド</th></tr><tr><th scope="row">上位5%</th><td class="num">60</td><td class="num">AA・KK・QQ・JJ・TT・99・88・AKs・AQs・77・AJs</td></tr><tr><th scope="row">上位10%</th><td class="num">130</td><td class="num">AKo・ATs・AQo・AJo・KQs・66・A9s・ATo・KJs</td></tr><tr><th scope="row">上位15%</th><td class="num">196</td><td class="num">A8s・KTs・KQo・A7s・A9o・KJo・55・QJs・K9s・A5s</td></tr></table></div></figure>
+<ul>
+<li>※通り数の計算。相手が上位25%（328通り）で開き、上位10%（130通り）で続けるなら、降りるのは1－130÷328＝60.4%です。</li>
+<li>続けるレンジが上位5%（60通り）まで絞られると、同じ相手が81.7%降りるので、必要FEの65.2%を超えます。</li>
+<li>相手が広く開くほど、同じ続けるレンジでも降りる割合は増えます。上位10%で続ける相手でも、上位40%で開く相手は75%降ります。</li>
+</ul>
+<figure class="tf cp"><div class="tw rw"><table><caption>3ベットが得になる「相手が続けてよい通り数」の上限（BTN等の3倍＝必要FE 65.2%）。相手が開く通り数の35%まで</caption><tr><th scope="col">相手が開く範囲</th><th scope="col">開く通り数</th><th scope="col">続けてよい上限（通り数）</th><th scope="col">全1,326通りに対する割合</th></tr><tr><th scope="row">上位15%</th><td class="num">196</td><td class="num">68</td><td class="num">5.1%</td></tr><tr><th scope="row">上位20%</th><td class="num">264</td><td class="num">92</td><td class="num">6.9%</td></tr><tr><th scope="row">上位25%</th><td class="num">328</td><td class="num">114</td><td class="num">8.6%</td></tr><tr><th scope="row">上位30%</th><td class="num">386</td><td class="num">134</td><td class="num">10.1%</td></tr><tr><th scope="row">上位40%</th><td class="num">528</td><td class="num">184</td><td class="num">13.9%</td></tr><tr><th scope="row">上位50%</th><td class="num">658</td><td class="num">229</td><td class="num">17.3%</td></tr></table></div></figure>
+<ul>
+<li>※通り数の計算。たとえば相手が上位25%で開くなら、続けてよいのは114通りまでです。上位5%（60通り）と上位10%（130通り）の間です。</li>
+<li>続けるレンジの強さの順は「ランダムな相手への勝率」の順です。上位5%のレンジにはAKoが入りませんが、実際はAKoも続けるので、中身は違います（限界の節）。</li>
+</ul>
+
+<h2 id="h-block">手札のカードでは、ほとんど動かない</h2>
+<p><b>A5sのようにAを持つと、相手のAAやAKが減りますが、降りる割合の増え方は1ポイント前後です。</b>相手のレンジから、自分の手札と重なる組み合わせを除いて数え直しました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>手札を持つと、相手が降りる割合はどう動くか（開く＝上位25%、続ける＝上位10%。％。「除く」は手札のカードを相手のレンジから除いた値、差はポイント）</caption><tr><th scope="col">手札</th><th scope="col">除かない</th><th scope="col">除く</th><th scope="col">差</th></tr><tr><th scope="row">A5s</th><td class="num">60.4</td><td class="num">60.7</td><td class="num">+0.3</td></tr><tr><th scope="row">A2s</th><td class="num">60.4</td><td class="num">61.5</td><td class="num">+1.2</td></tr><tr><th scope="row">K9s</th><td class="num">60.4</td><td class="num">59.9</td><td class="num">-0.4</td></tr><tr><th scope="row">QJo</th><td class="num">60.4</td><td class="num">61.1</td><td class="num">+0.7</td></tr><tr><th scope="row">76s</th><td class="num">60.4</td><td class="num">60.4</td><td class="num">+0.0</td></tr><tr><th scope="row">22</th><td class="num">60.4</td><td class="num">60.1</td><td class="num">-0.2</td></tr><tr><th scope="row">72o</th><td class="num">60.4</td><td class="num">60.2</td><td class="num">-0.2</td></tr></table></div></figure>
+<ul>
+<li>※通り数の計算。A2sで+1.2ポイント、A5sで+0.3ポイントです。必要FEの65%に対しては、小さい動きです。</li>
+<li>Aを持たない手札（76s・22・72o）は、ほぼ動きません（+0.0〜-0.2ポイント）。</li>
+<li>この計算では、ブロッカーで動くのは1ポイント程度です。呼ばれたときの勝率の違いの方が、必要FEを大きく動かします（次の節）。</li>
+</ul>
+
+<h2 id="h-eq">呼ばれたあとの取り分</h2>
+<p><b>呼ばれても取り分があるなら、必要FEは下がります。</b>手札ごとに、相手が続けるのが上位10%のときの勝率を、全数え上げの表から集計しました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>手札ごとの勝率（相手が続けるのは上位10%・全数え上げ）と、呼ばれたあとに取れる割合別の必要FE（％・BTN等の3倍・2.5BBのオープン）</caption><tr><th scope="col">手札</th><th scope="col">勝率</th><th scope="col">取れる割合0%</th><th scope="col">70%</th><th scope="col">100%</th></tr><tr><th scope="row">A5s</th><td class="num">34.3</td><td class="num">65.2</td><td class="num">47.0</td><td class="num">31.6</td></tr><tr><th scope="row">A2s</th><td class="num">33.2</td><td class="num">65.2</td><td class="num">47.8</td><td class="num">33.5</td></tr><tr><th scope="row">K9s</th><td class="num">35.4</td><td class="num">65.2</td><td class="num">46.1</td><td class="num">29.4</td></tr><tr><th scope="row">QJo</th><td class="num">33.9</td><td class="num">65.2</td><td class="num">47.3</td><td class="num">32.3</td></tr><tr><th scope="row">76s</th><td class="num">33.2</td><td class="num">65.2</td><td class="num">47.8</td><td class="num">33.6</td></tr><tr><th scope="row">T9s</th><td class="num">35.6</td><td class="num">65.2</td><td class="num">45.9</td><td class="num">28.9</td></tr><tr><th scope="row">22</th><td class="num">37.4</td><td class="num">65.2</td><td class="num">44.3</td><td class="num">24.9</td></tr><tr><th scope="row">72o</th><td class="num">24.2</td><td class="num">65.2</td><td class="num">54.1</td><td class="num">46.8</td></tr></table></div></figure>
+<ul>
+<li>※実測の勝率と式の値。取れる割合0%は、呼ばれたら全部失う純ブラフです。70%は、勝率の7割しか取れないと置いた例（仮定の値・測っていません）です。</li>
+<li>取れる割合を70%とすると、A5sは47%、72oは54%です。同じ3ベットでも、手札で7ポイントほど違います。</li>
+<li>100%は、勝率どおりに全部取れる上限の値です。実戦では、3ベットのあとにフロップ以降で何度もベットが入るので、この値は上限として読んでください。</li>
+<li>相手が上位5%でしか続けないなら、A5sの勝率は32.0%、72oは15.4%です。</li>
+</ul>
+
+<h2 id="h-calc">計算機</h2>
+<p>オープン額、自分の3ベット額、席、アンティを入れると、必要FEが出ます。取り分（勝率×取れる割合）を入れると、純ブラフからの下がり方が分かります。</p>
+<form class="calc" id="tcalc" onsubmit="return false" aria-label="3ベットブラフの必要フォールド率の計算機">
+<label for="t-open">相手のオープン額（BB）</label>
+<input id="t-open" type="number" inputmode="decimal" min="1.5" max="10" step="0.5" value="2.5">
+<label for="t-3b">自分の3ベット額（合計・BB）</label>
+<input id="t-3b" type="number" inputmode="decimal" min="3" max="60" step="0.5" value="7.5">
+<label for="t-pos">自分の席</label>
+<select id="t-pos"><option value="0" selected>BTN・COなど（払い済み0）</option><option value="0.5">SB（払い済み0.5BB）</option><option value="1">BB（払い済み1BB）</option></select>
+<label for="t-ante">アンティの合計（BB・なければ0）</label>
+<input id="t-ante" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0">
+<label for="t-share">呼ばれたあとの取り分（勝率×取れる割合・％。純ブラフは0）</label>
+<input id="t-share" type="number" inputmode="decimal" min="0" max="100" step="1" value="0">
+<label for="t-fold">相手が降りると想定する割合（％）</label>
+<input id="t-fold" type="number" inputmode="decimal" min="0" max="100" step="1" value="60">
+<div class="res" id="t-out" aria-live="polite">
+<p class="big" id="t-fe">必要FE 65.2%</p>
+<p id="t-pot">3ベット前のポット 4BB・追加で出す額 7.5BB</p>
+<p id="t-ev">降りると想定する割合が60%なら、3ベットせずに降りた場合との差は -0.60BB</p>
+</div>
+</form>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+function calc(){
+ var o=parseFloat(g('t-open').value),T=parseFloat(g('t-3b').value),h=parseFloat(g('t-pos').value),a=parseFloat(g('t-ante').value)||0,
+     s=(parseFloat(g('t-share').value)||0)/100,f=parseFloat(g('t-fold').value)/100;
+ var fe=g('t-fe'),po=g('t-pot'),ev=g('t-ev');
+ if(!(o>=1.5)||!(T>o)||!(a>=0)||s<0||s>1){fe.textContent='数字を入れてください（3ベット額はオープン額より大きく）';po.textContent='';ev.textContent='';return}
+ var P=o+1.5+a,risk=T-h,Fp=2*T+1.5+a-h,x=risk-s*Fp,den=P+risk-s*Fp,r=x<=0?0:x/den;
+ fe.textContent='必要FE '+(r*100).toFixed(1)+'%';
+ po.textContent='3ベット前のポット '+P.toFixed(2).replace(/\.?0+$/,'')+'BB・追加で出す額 '+risk.toFixed(2).replace(/\.?0+$/,'')+'BB・呼ばれたときの最終ポット '+Fp.toFixed(2).replace(/\.?0+$/,'')+'BB';
+ if(f>=0&&f<=1){var e=f*P+(1-f)*(s*Fp-risk);ev.textContent='降りると想定する割合が'+Math.round(f*100)+'%なら、3ベットせずに降りた場合との差は '+(e>=0?'+':'')+e.toFixed(2)+'BB'}else{ev.textContent=''}
+}
+['t-open','t-3b','t-pos','t-ante','t-share','t-fold'].forEach(function(i){g(i).addEventListener('input',calc)});
+})();
+</script>
+<figure class="tf l2"><div class="tw rw"><table><caption>計算機の入力例と、出る値（2.5BBのオープン・式の値）</caption><tr><th scope="col">入力</th><th scope="col">必要FE（％）</th></tr><tr><th scope="row">BTN等・7.5BB・純ブラフ</th><td class="num">65.2</td></tr><tr><th scope="row">BB・10BB・純ブラフ</th><td class="num">69.2</td></tr><tr><th scope="row">BTN等・7.5BB・取り分30%</th><td class="num">38.9</td></tr><tr><th scope="row">BTN等・7.5BB・アンティ1BB</th><td class="num">60.0</td></tr></table></div></figure>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p><b>この数字は「降りる割合がこれ以上なら得」という最低ラインです。</b>相手が実際にどれだけ降りるかは、記事では測っていません。置いた前提を並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">ほかの席は降りて、1対1</th><td class="num">コールが入る（スクイーズ）と、取れるポットは増えますが、降りてほしい相手が増えます。この記事は数えていません</td></tr><tr><th scope="row">呼ばれた場合</th><td class="num">3ベット額を全部失う前提です。取り分は、勝率×取れる割合の仮定を入れた節だけです。4ベットされて降りる場合も、取れる割合に含めて読みます。取れる割合の実測値は持っていません</td></tr><tr><th scope="row">続けるレンジは、開くレンジの上位◯％</th><td class="num">強さは「ランダムな相手への勝率」の順です。実際のAKoや、つながったスーテッドの扱いは違います</td></tr><tr><th scope="row">3ベット以外の選択肢は考えない</th><td class="num">強いハンドのバリュー3ベットや、コール、4ベットへの対応は含めていません</td></tr><tr><th scope="row">レーキなし</th><td class="num">レーキがあると、降りたときに取れる額が減り、必要FEは上がります</td></tr></table></div></figure>
+<ul>
+<li>相手が実際に降りる割合は、この記事の数字からは分かりません。相手のデータがある場合は、その値を計算機の「降りると想定する割合」に入れてみてください。</li>
+<li>ブラフに向く手札の選び方は、この記事の範囲外です。この記事が示したのは、必要FEと、勝率による下がり方、カードの影響の大きさです。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>式はチップの出入りで、通り数は組み合わせの全数え上げで、勝率は全ボードの全数え上げの表で出しました。</p>
+<ol>
+<li>必要FEは、降りたときと呼ばれたときの収支がちょうど0になる降りる割合です。</li>
+<li>相手のレンジは、<a href="/hand-range/">スターティングハンド上位◯％の記事</a>の区切りです（上位5・10・15・20・25・30・40・50%）。</li>
+<li>降りる割合は、1－続ける通り数÷開く通り数です。続けるレンジは開くレンジの一部と置きました。</li>
+<li>勝率は、<a href="/push-fold/">プッシュ/フォールド表</a>と同じ169種類×169種類の全数え上げの表から、続けるレンジの各ハンドに対する勝率を、カードが重ならない通り数で重みづけして集計しました。</li>
+</ol>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式を別の書き方で確かめる</th><td class="num">チップの出入りを台帳に書いて期待値が0になる降りる割合を探す別のプログラムで、180通りの条件（表の36通りと、手札8種×相手の範囲3通り×席2種×取り分3通りの144通り）と比べて一致（差は10億分の1以下）</td></tr><tr><th scope="row">通り数を数え直す</th><td class="num">各レンジの通り数を、カードの組み合わせを1つずつ並べて数え直して一致（不一致0）。手札のカードを除いた降りる割合も、同じ方法で数えました</td></tr><tr><th scope="row">勝率を乱数で突合</th><td class="num">評価器も乱数も別に作ったプログラムで、手札と続けるレンジの16組を各6,000,000回配って確認。全数え上げの値との差は、標準誤差の最大1.7倍</td></tr><tr><th scope="row">参考ページの値と比べる</th><td class="num">9BBの3ベットの必要FE（BTN等69%・BB67%）と、ポットに打つときの表（1/2で33%・ポットで50%・2倍で67%）が、この記事の式と一致</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>VIP-Grinders「3-Bet Strategy」（2026-12-01に開いた。3ベットブラフの損益分岐の式と、9BBの3ベットの例（69%・BBからは67%）、3ベットの大きさの表）：<a href="https://www.vip-grinders.com/poker-strategy/3-bet/" rel="noopener">https://www.vip-grinders.com/poker-strategy/3-bet/</a></li>
+<li>PokerSkill「Break-Even Fold %」（2026-12-01に開いた。式と、ベット額別の表。3ベットの記載はなし）：<a href="https://www.pokerskill.com/poker-glossary/break-even-fold-percentage/" rel="noopener">https://www.pokerskill.com/poker-glossary/break-even-fold-percentage/</a></li>
+<li>PokerXPoker「必要FEと検算」（2026-12-01に開いた。純ブラフとセミブラフの必要FE、取り分を入れると下がる考え方。3ベットの記載はなし）：<a href="https://pokerxpoker.com/skills/bluff-builder/guide/fe-check" rel="noopener">https://pokerxpoker.com/skills/bluff-builder/guide/fe-check</a></li>
+<li>この記事の勝率とレンジの元：<a href="/push-fold/">ヘッズアップのプッシュ/フォールド表</a>、<a href="/hand-range/">スターティングハンド上位◯％</a></li>
+</ul>
+<p>上の3ページは、式と大きさの目安の確認に使いました。この記事の数字（席ごとの内訳、相手のレンジ別に降りる割合を通り数で数えた表、手札のカードの影響）は、上のページには載っておらず、自分で数えた値です。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>3ベットブラフの必要FEは、追加額÷（追加額＋3ベット前のポット）です。2.5BBのオープンに、BTN等の3倍で65.2%、BBの4倍で69.2%です。</li>
+<li>相手が上位25%で開くなら、続けてよいのは約9%（114通り）までです。上位10%で続けるなら足りません。</li>
+<li>手札のカードの影響は1ポイント前後で、呼ばれたあとの取り分の方が必要FEを動かします。</li>
+</ul>
+<p>次の1アクションは、計算機に、自分の席・サイズ・アンティを入れて、必要FEを出すことです。続きは次の3本です。</p>
+<ul>
+<li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a>：フロップ以降のドローがある場合の式です。</li>
+<li><a href="/bb-defense/">ビッグブラインドの必要勝率</a>：3ベットを受ける側の見方です。</li>
+<li><a href="/hand-range/">スターティングハンド上位◯％</a>：相手のレンジの区切りの元です。</li>
+</ul>
+<p><a class="cta" href="/">実戦モードで試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>3ベットブラフの必要フォールド率は、どう計算しますか？</strong><br>追加で出す額÷（追加で出す額＋3ベット前のポット）です。2.5BBのオープンにBTNなどから7.5BBで3ベットするなら、7.5÷（7.5＋4）で65.2%です。</li>
+<li><strong>ブロッカーを持つと、相手はどれだけ降りやすくなりますか？</strong><br>この記事の仮定（相手が上位25%で開き、上位10%で続ける）では、A5sやA2sで1ポイント前後です。+1.2ポイントが最大でした。</li>
+<li><strong>相手が降りる割合は、どのくらいですか？</strong><br>この記事では測っていません。相手のレンジを仮定して通り数で数えた値だけを載せています。相手のデータがあれば、計算機の「降りると想定する割合」に入れてください。</li>
+<li><strong>SBやBBから3ベットすると、必要FEは変わりますか？</strong><br>変わります。すでに払ったブラインドの分、追加額が減ります。2.5BBのオープンへの10BBの3ベットなら、SBで70.4%、BBで69.2%です。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノや公営競技の数字を検証する学習用のツールも並びますが、賭けることを勧めるものではありません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</body>
+</html>
