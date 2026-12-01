@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>セミブラフは相手が何%降りれば得か｜ドロー別の必要フォールド率・早見表</title>
+<title>セミブラフに必要なフォールド率｜ドロー別早見表</title>
 <link rel="canonical" href="https://rule.shoubu-lab.com/semi-bluff/">
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="ドローでベットしたとき、相手が何%降りれば損をしないか（必要フォールド率・フォールドエクイティ）。勝率×ベット額の早見表と、フロップ・ターンの5つのドローを全部数えた実測。">
-<meta property="og:title" content="セミブラフは相手が何%降りれば得か｜ドロー別の必要フォールド率・早見表">
+<meta property="og:title" content="セミブラフに必要なフォールド率｜ドロー別早見表">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_semibluff.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="ドローでベットしたとき、相手が何%降りれば損をしないか（必要フォールド率・フォールドエクイティ）。勝率×ベット額の早見表と、フロップ・ターンの5つのドローを全部数えた実測。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/semi-bluff/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"セミブラフは相手が何%降りれば得か｜ドロー別の必要フォールド率・早見表","description":"ドローでベットしたとき、相手が何%降りれば損をしないか（必要フォールド率・フォールドエクイティ）。勝率×ベット額の早見表と、フロップ・ターンの5つのドローを全部数えた実測。","mainEntityOfPage":"https://rule.shoubu-lab.com/semi-bluff/","inLanguage":"ja","datePublished":"2026-12-01T18:00:00+09:00","dateModified":"2026-12-01T18:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"セミブラフに必要なフォールド率｜ドロー別早見表","description":"ドローでベットしたとき、相手が何%降りれば損をしないか（必要フォールド率・フォールドエクイティ）。勝率×ベット額の早見表と、フロップ・ターンの5つのドローを全部数えた実測。","mainEntityOfPage":"https://rule.shoubu-lab.com/semi-bluff/","inLanguage":"ja","datePublished":"2026-12-01T18:00:00+09:00","dateModified":"2026-12-01T18:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"セミブラフに必要なフォールド率","item":"https://rule.shoubu-lab.com/semi-bluff/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -158,7 +158,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <h1>セミブラフは、相手が何%降りれば得か：ドロー別の必要フォールド率を数えた</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">ドローでベットしたとき、相手が降りる割合がどれだけあれば損をしないかを数えました。<b>ポットと同じ額を賭けるとき、勝率0のブラフは50%降りてもらう必要があります。相手のトップペアにコールされるフラッシュドローは勝率38.9%あり、降りてもらえなくても期待値はプラスです。</b>同じ場面でガットショットは28.1%、ターンに入ったフラッシュドローは21.2%が要ります。※勝率は全部数えた実測、必要なフォールド率は式の値で、「コールされたら、残りのカードで決着する」という置き方の中での値です。</p></div>
-<p>必要なフォールド率の式は、いくつかのサイトに出ています。ただ、ドローごと・相手の手ごとの勝率を入れた数字は、確認した範囲では見つかりませんでした。この記事は、その数字を出します。</p><p>使うのは、ベット額と、コールされたときの勝率の2つだけです。勝率は、<a href="/draw-equity/">ドローの勝率の記事</a>と同じ5つのドローと相手の手で、全部数えました。</p><p>ポットオッズの考え方は<a href="/potodds/">ポットオッズの記事</a>にあります。</p><p>勝率0のブラフの話は<a href="/mdf/">MDFの記事</a>にあります。</p><p>用語を2つ。セミブラフは、いま負けている（または勝ちきれない）手で、ドローを持ってベットすることです。フォールド率は、ベットに対して相手が降りる割合です。</p>
+<p>必要なフォールド率の式は、いくつかのサイトに出ています。ただ、ドローごと・相手の手ごとの勝率を全部数えて入れた数字は、本記事の算出方法の範囲では、他に確認できていません。この記事は、その数字を出します。</p><p>使うのは、ベット額と、コールされたときの勝率の2つだけです。勝率は、<a href="/draw-equity/">ドローの勝率の記事</a>と同じ5つのドローと相手の手で、全部数えました。</p><p>ポットオッズの考え方は<a href="/potodds/">ポットオッズの記事</a>にあります。</p><p>勝率0のブラフの話は<a href="/mdf/">MDFの記事</a>にあります。</p><p>用語を2つ。セミブラフは、いま負けている（または勝ちきれない）手で、ドローを持ってベットすることです。フォールド率は、ベットに対して相手が降りる割合です。</p>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-model">式：勝率があるぶん、降りる割合は少なくて済む</a></li>
@@ -174,13 +174,13 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 </ol></nav>
 
 <h2 id="h-concl">先に結論です。</h2>
-<figure class="tiles "><div class="tl"><p class="tn">50%</p><p class="tt">勝率0のブラフ（ポットサイズ）で必要なフォールド率</p></div><div class="tl"><p class="tn">0%</p><p class="tt">フラッシュドロー対トップペア（ポットサイズ・フロップ）</p></div><div class="tl"><p class="tn">21.2%</p><p class="tt">同じ場面のターン（ブランク札の平均）</p></div><figcaption>※相手が1つの手を持っていて、コールしてきたときの勝率で数えた値</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">50%</p><p class="tt">勝率0のブラフ（ポットサイズ）で必要なフォールド率</p></div><div class="tl"><p class="tn">0%</p><p class="tt">フラッシュドロー対トップペア（ポットサイズ・フロップ）。毎回コールされても期待値プラス（相手の手が見えている前提）</p></div><div class="tl"><p class="tn">21.2%</p><p class="tt">同じ場面のターン（ブランク札の平均）</p></div><figcaption>※相手が1つの手を持っていて、コールしてきたときの勝率で数えた値</figcaption></figure>
 <ul>
 <li><b>必要なフォールド率は、ベット額と、コールされたときの勝率だけで決まります。</b>ポットを1として、ベットが1/2なら勝率0で33.3%、1なら50%、2なら66.7%です。</li>
-<li>コールされたときの勝率が、ベット÷（ポット＋ベット×2）以上なら、降りてもらえなくても期待値はプラスです。ポットサイズのベットなら33.3%、1/2ポットなら25%です（※式の値）。</li>
-<li>実測では、フロップのフラッシュドローは、相手がトップペアなら38.9%あるので、ポットサイズのベットでも必要なフォールド率は0%です。相手がセットだと勝率27.4%で、15.2%になります。</li>
-<li>実測の勝率から計算すると、ガットショット（アウツ4枚）は、対トップペアで1/2ポットなら8.6%、ポットサイズなら28.1%です。</li>
-<li>ターンに入ると、残りのカードが1枚になって勝率が下がります（実測）。フラッシュドロー対トップペアで、ポットサイズのベットに必要なフォールド率は0%から21.2%に、両面ドローは0%から31.2%になりました。</li>
+<li>コールされたときの勝率が、ベット÷（ポット＋ベット×2）以上なら、降りてもらえなくても期待値はプラスです。ポットサイズのベットなら33.3%、1/2ポットなら25%です。</li>
+<li>フロップのフラッシュドローは、相手がトップペアなら38.9%あるので、ポットサイズのベットでも必要なフォールド率は0%です。相手がセットだと勝率27.4%で、15.2%になります。</li>
+<li>ガットショット（アウツ4枚）は、対トップペアで1/2ポットなら8.6%、ポットサイズなら28.1%です。</li>
+<li>ターンに入ると、残りのカードが1枚になって勝率が下がります。フラッシュドロー対トップペアで、ポットサイズのベットに必要なフォールド率は0%から21.2%に、両面ドローは0%から31.2%になりました。</li>
 </ul>
 <p>※フロップのドロー側の勝率は、勝率が高く出る「相手の手が分かっているとき」の値です。実戦では相手の2枚は見えないので、読みの精度が結果を左右します。仮想チップを使った練習用の例で、お金を賭けて勝つ方法ではありません。</p>
 
@@ -202,30 +202,30 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <figure class="tf cp"><div class="tw rw"><table><caption>コールされたときの勝率×ベット額：必要なフォールド率（単位は％。「0」は、毎回コールされても期待値がプラス。式の値）。列の見出しは、ベット額がポットの何倍か（1がポットサイズ）。</caption><tr><th scope="col">勝率</th><th scope="col">1/3</th><th scope="col">1/2</th><th scope="col">2/3</th><th scope="col">1</th><th scope="col">2</th></tr><tr><th scope="row">0</th><td class="num">25.0</td><td class="num">33.3</td><td class="num">40.0</td><td class="num">50.0</td><td class="num">66.7</td></tr><tr><th scope="row">5</th><td class="num">20.0</td><td class="num">28.6</td><td class="num">35.5</td><td class="num">45.9</td><td class="num">63.6</td></tr><tr><th scope="row">10</th><td class="num">14.3</td><td class="num">23.1</td><td class="num">30.2</td><td class="num">41.2</td><td class="num">60.0</td></tr><tr><th scope="row">15</th><td class="num">7.7</td><td class="num">16.7</td><td class="num">24.1</td><td class="num">35.5</td><td class="num">55.6</td></tr><tr><th scope="row">20</th><td class="num">0</td><td class="num">9.1</td><td class="num">16.7</td><td class="num">28.6</td><td class="num">50.0</td></tr><tr><th scope="row">25</th><td class="num">0</td><td class="num">0</td><td class="num">7.7</td><td class="num">20.0</td><td class="num">42.9</td></tr><tr><th scope="row">30</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9.1</td><td class="num">33.3</td></tr><tr><th scope="row">35</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">20.0</td></tr><tr><th scope="row">40</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">45</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">50</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr></table></div></figure>
 <figure class="lc"><svg viewBox="0 0 360 270" role="img" aria-label="コールされたときの勝率と、必要なフォールド率。勝率が上がるほど必要なフォールド率は下がり、ベットが大きいほど高くなります。" xmlns="http://www.w3.org/2000/svg"><line x1="52" x2="350" y1="216.0" y2="216.0" class="gr"/><text x="44" y="221.0" text-anchor="end" class="ax">0%</text><line x1="52" x2="350" y1="175.2" y2="175.2" class="gr"/><text x="44" y="180.2" text-anchor="end" class="ax">20%</text><line x1="52" x2="350" y1="134.4" y2="134.4" class="gr"/><text x="44" y="139.4" text-anchor="end" class="ax">40%</text><line x1="52" x2="350" y1="93.6" y2="93.6" class="gr"/><text x="44" y="98.6" text-anchor="end" class="ax">60%</text><line x1="52" x2="350" y1="52.8" y2="52.8" class="gr"/><text x="44" y="57.8" text-anchor="end" class="ax">80%</text><line x1="52" x2="350" y1="12.0" y2="12.0" class="gr"/><text x="44" y="17.0" text-anchor="end" class="ax">100%</text><text x="52.0" y="242" text-anchor="middle" class="ax">0</text><text x="111.6" y="242" text-anchor="middle" class="ax">10</text><text x="171.2" y="242" text-anchor="middle" class="ax">20</text><text x="230.8" y="242" text-anchor="middle" class="ax">30</text><text x="290.4" y="242" text-anchor="middle" class="ax">40</text><text x="350.0" y="242" text-anchor="middle" class="ax">50</text><text x="201.0" y="264" text-anchor="middle" class="ax">コールされたときの勝率（％）</text><polyline points="52.0,148.0 81.8,157.7 111.6,168.9 141.4,182.0 171.2,197.5 201.0,216.0 230.8,216.0 260.6,216.0 290.4,216.0 320.2,216.0 350.0,216.0" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="148.0" r="3" fill="var(--cyan)"/><circle cx="81.8" cy="157.7" r="3" fill="var(--cyan)"/><circle cx="111.6" cy="168.9" r="3" fill="var(--cyan)"/><circle cx="141.4" cy="182.0" r="3" fill="var(--cyan)"/><circle cx="171.2" cy="197.5" r="3" fill="var(--cyan)"/><circle cx="201.0" cy="216.0" r="3" fill="var(--cyan)"/><circle cx="230.8" cy="216.0" r="3" fill="var(--cyan)"/><circle cx="260.6" cy="216.0" r="3" fill="var(--cyan)"/><circle cx="290.4" cy="216.0" r="3" fill="var(--cyan)"/><circle cx="320.2" cy="216.0" r="3" fill="var(--cyan)"/><circle cx="350.0" cy="216.0" r="3" fill="var(--cyan)"/><polyline points="52.0,114.0 81.8,122.3 111.6,132.0 141.4,143.6 171.2,157.7 201.0,175.2 230.8,197.5 260.6,216.0 290.4,216.0 320.2,216.0 350.0,216.0" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="114.0" r="3" fill="var(--gold)"/><circle cx="81.8" cy="122.3" r="3" fill="var(--gold)"/><circle cx="111.6" cy="132.0" r="3" fill="var(--gold)"/><circle cx="141.4" cy="143.6" r="3" fill="var(--gold)"/><circle cx="171.2" cy="157.7" r="3" fill="var(--gold)"/><circle cx="201.0" cy="175.2" r="3" fill="var(--gold)"/><circle cx="230.8" cy="197.5" r="3" fill="var(--gold)"/><circle cx="260.6" cy="216.0" r="3" fill="var(--gold)"/><circle cx="290.4" cy="216.0" r="3" fill="var(--gold)"/><circle cx="320.2" cy="216.0" r="3" fill="var(--gold)"/><circle cx="350.0" cy="216.0" r="3" fill="var(--gold)"/><polyline points="52.0,80.0 81.8,86.2 111.6,93.6 141.4,102.7 171.2,114.0 201.0,128.6 230.8,148.0 260.6,175.2 290.4,216.0 320.2,216.0 350.0,216.0" fill="none" stroke="var(--rd)" stroke-width="3" stroke-linejoin="round"/><circle cx="52.0" cy="80.0" r="3" fill="var(--rd)"/><circle cx="81.8" cy="86.2" r="3" fill="var(--rd)"/><circle cx="111.6" cy="93.6" r="3" fill="var(--rd)"/><circle cx="141.4" cy="102.7" r="3" fill="var(--rd)"/><circle cx="171.2" cy="114.0" r="3" fill="var(--rd)"/><circle cx="201.0" cy="128.6" r="3" fill="var(--rd)"/><circle cx="230.8" cy="148.0" r="3" fill="var(--rd)"/><circle cx="260.6" cy="175.2" r="3" fill="var(--rd)"/><circle cx="290.4" cy="216.0" r="3" fill="var(--rd)"/><circle cx="320.2" cy="216.0" r="3" fill="var(--rd)"/><circle cx="350.0" cy="216.0" r="3" fill="var(--rd)"/></svg><p class="lgd"><span class="lg"><i class="sw" style="background:var(--cyan)"></i>1/2ポット</span><span class="lg"><i class="sw" style="background:var(--gold)"></i>1ポット</span><span class="lg"><i class="sw" style="background:var(--rd)"></i>2ポット</span></p><figcaption>コールされたときの勝率と、必要なフォールド率。勝率が上がるほど必要なフォールド率は下がり、ベットが大きいほど高くなります。</figcaption></figure>
 <ul>
-<li>※1/2ポットのベットは、勝率25%以上で0%です。ポットサイズは33.3%以上、2ポットは40%以上です。</li>
+<li>1/2ポットのベットは、勝率25%以上で0%です。ポットサイズは33.3%以上、2ポットは40%以上です。</li>
 <li>勝率が15%のとき、必要なフォールド率は、1/2ポットで17%、ポットサイズで35%、2ポットで56%です。</li>
 <li>勝率0の純ブラフ（表の1行目）と比べると、勝率が20%あるだけで、ポットサイズのベットに必要な値が50%から29%に下がります。</li>
 </ul>
 
 <h2 id="h-five">5つのドローで見ると</h2>
-<p><b>ポットサイズのベットなら、フラッシュドロー・両面ドロー・コンボドローは、相手がトップペアのとき0%です。ガットショットとオーバーカード2枚は、降りてもらう必要があります。</b>フロップで、残り2枚の全990通りを数えた勝率を使いました。</p>
+<p><b>実測の勝率では、ポットサイズのベットなら、フラッシュドロー・両面ドロー・コンボドローは、相手がトップペアのとき0%です。ガットショットとオーバーカード2枚は、降りてもらう必要があります。</b>フロップで、残り2枚の全990通りを数えた勝率を使いました。</p>
 <p>表の行の名前は短くしています。フラッシュ＝フラッシュドロー、両面＝両面ストレートドロー、ガット＝ガットショット、コンボ＝フラッシュ＋両面、オーバー＝オーバーカード2枚です。アウツ数は、フラッシュ9枚・両面8枚・ガット4枚・コンボ15枚・オーバー6枚です。</p>
 <figure class="tf"><div class="tw rw"><table><caption>相手がトップペアのとき：フロップでポットと同じ額を賭けたときの勝率と必要なフォールド率（単位は％。残り2枚の全990通りを数えた実測）。</caption><tr><th scope="col">ドロー</th><th scope="col">勝率</th><th scope="col">必要なフォールド</th></tr><tr><th scope="row">フラッシュ</th><td class="num">38.9</td><td class="num">0</td></tr><tr><th scope="row">両面</th><td class="num">34.2</td><td class="num">0</td></tr><tr><th scope="row">ガット</th><td class="num">20.3</td><td class="num">28.1</td></tr><tr><th scope="row">コンボ</th><td class="num">56.8</td><td class="num">0</td></tr><tr><th scope="row">オーバー</th><td class="num">23.3</td><td class="num">23.1</td></tr></table></div></figure>
 <figure class="tf"><div class="tw rw"><table><caption>相手がセットのとき：同じ場面の勝率と必要なフォールド率（単位は％。全990通りを数えた実測）</caption><tr><th scope="col">ドロー</th><th scope="col">勝率</th><th scope="col">必要なフォールド</th></tr><tr><th scope="row">フラッシュ</th><td class="num">27.4</td><td class="num">15.2</td></tr><tr><th scope="row">両面</th><td class="num">25.9</td><td class="num">18.3</td></tr><tr><th scope="row">ガット</th><td class="num">15.4</td><td class="num">35.0</td></tr><tr><th scope="row">コンボ</th><td class="num">40.3</td><td class="num">0</td></tr><tr><th scope="row">オーバー</th><td class="num">1.6</td><td class="num">48.8</td></tr></table></div></figure>
 <ul>
-<li>実測では、相手がセットを持っていると、必要な値は上がります。フラッシュドロー15.2%、両面ドロー18.3%、ガットショット35.0%です。</li>
-<li>実測では、フラッシュ＋両面（アウツ15枚）は、相手がセットでも勝率40.3%あり、ポットサイズのベットで0%です。</li>
-<li>実測では、オーバーカード2枚は、相手がペア1つなら23%前後ですが、セットには勝率1.6%しかなく、必要な値は48.8%です。ほぼ勝率0のブラフと同じです。</li>
+<li>相手がセットを持っていると、必要な値は上がります。フラッシュドロー15.2%、両面ドロー18.3%、ガットショット35.0%です。</li>
+<li>フラッシュ＋両面（アウツ15枚）は、相手がセットでも勝率40.3%あり、ポットサイズのベットで0%です。</li>
+<li>オーバーカード2枚は、相手がペア1つなら23%前後ですが、セットには勝率1.6%しかなく、必要な値は48.8%です。ほぼ勝率0のブラフと同じです。</li>
 </ul>
 <figure><div class="bg"><p class="bn">フラッシュドロー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:25.28%"></i></span><span class="bv">15.2%</span></div></div><div class="bg"><p class="bn">両面ドロー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:30.53%"></i></span><span class="bv">18.3%</span></div></div><div class="bg"><p class="bn">ガットショット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.40%"></i></span><span class="bv">35.0%</span></div></div><div class="bg"><p class="bn">フラッシュ＋両面</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.00%"></i></span><span class="bv">0.0%</span></div></div><div class="bg"><p class="bn">オーバーカード2枚</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:81.26%"></i></span><span class="bv">48.8%</span></div></div><figcaption>※相手がセットを持っていて、コールされたときの必要なフォールド率（フロップ・ポットサイズ）。バーは0〜60%。</figcaption></figure>
 
 <h2 id="h-size">ベット額を変えると</h2>
-<p><b>ベットを大きくするほど、勝率0のブラフは大きなフォールド率を要求しますが、ドローはその差を勝率で埋めます。</b>小さいベットは、ドローなら降りなくても合う場面が多くなります。</p>
+<p><b>実測の勝率から計算すると、ベットを大きくするほど、勝率0のブラフは大きなフォールド率を要求しますが、ドローはその差を勝率で埋めます。</b>小さいベットは、ドローなら降りなくても合う場面が多くなります。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>相手がトップペアのとき、ベット額別の必要なフォールド率（フロップ・単位は％・実測の勝率から計算）。列の見出しは、ベット額がポットの何倍か（1がポットサイズ）。</caption><tr><th scope="col">ドロー</th><th scope="col">1/3</th><th scope="col">1/2</th><th scope="col">2/3</th><th scope="col">1</th><th scope="col">2</th></tr><tr><th scope="row">フラッシュ</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5.3</td></tr><tr><th scope="row">両面</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">22.4</td></tr><tr><th scope="row">ガット</th><td class="num">0</td><td class="num">8.6</td><td class="num">16.2</td><td class="num">28.1</td><td class="num">49.6</td></tr><tr><th scope="row">コンボ</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">オーバー</th><td class="num">0</td><td class="num">3.2</td><td class="num">10.9</td><td class="num">23.1</td><td class="num">45.5</td></tr><tr><th scope="row">勝率0</th><td class="num">25.0</td><td class="num">33.3</td><td class="num">40.0</td><td class="num">50.0</td><td class="num">66.7</td></tr></table></div></figure>
 <ul>
-<li>※勝率0のブラフは、1/3ポットで25%、2ポットで66.7%です。ベットを6倍にすると、必要な値は約2.7倍になります。</li>
-<li>実測の勝率では、ガットショットは、対トップペアで1ポットまでなら勝率0の場合より22ポイント低くて済みますが、2ポットでは50%が要ります。</li>
-<li>実測の勝率では、フラッシュドローは、2ポットのベットで、相手がトップペアなら5.3%です。勝率が、ほぼ損益分岐の40%（2ポット）に届いているためです。</li>
+<li>勝率0のブラフは、1/3ポットで25%、2ポットで66.7%です。ベットを6倍にすると、必要な値は約2.7倍になります。</li>
+<li>ガットショットは、対トップペアで1ポットまでなら勝率0の場合より22ポイント低くて済みますが、2ポットでは50%が要ります。</li>
+<li>フラッシュドローは、2ポットのベットで、相手がトップペアなら5.3%です。勝率が、ほぼ損益分岐の40%（2ポット）に届いているためです。</li>
 </ul>
 <p>相手がセットのときの表も並べます。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>相手がセットのとき、ベット額別の必要なフォールド率（フロップ・単位は％・実測の勝率から計算）</caption><tr><th scope="col">ドロー</th><th scope="col">1/3</th><th scope="col">1/2</th><th scope="col">2/3</th><th scope="col">1</th><th scope="col">2</th></tr><tr><th scope="row">フラッシュ</th><td class="num">0</td><td class="num">0</td><td class="num">2.7</td><td class="num">15.2</td><td class="num">38.7</td></tr><tr><th scope="row">両面</th><td class="num">0</td><td class="num">0</td><td class="num">6.0</td><td class="num">18.3</td><td class="num">41.4</td></tr><tr><th scope="row">ガット</th><td class="num">7.2</td><td class="num">16.2</td><td class="num">23.6</td><td class="num">35.0</td><td class="num">55.2</td></tr><tr><th scope="row">コンボ</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">オーバー</th><td class="num">23.5</td><td class="num">31.9</td><td class="num">38.6</td><td class="num">48.8</td><td class="num">65.7</td></tr></table></div></figure>
@@ -236,18 +236,18 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <figure class="tf"><div class="tw rw"><table><caption>相手がトップペアのとき：フロップとターンの勝率（単位は％。数え上げの実測。ターンは残りが1枚）。</caption><tr><th scope="col">ドロー</th><th scope="col">フロップ</th><th scope="col">ターン</th></tr><tr><th scope="row">フラッシュ</th><td class="num">38.9</td><td class="num">24.4</td></tr><tr><th scope="row">両面</th><td class="num">34.2</td><td class="num">18.2</td></tr><tr><th scope="row">ガット</th><td class="num">20.3</td><td class="num">12.1</td></tr><tr><th scope="row">コンボ</th><td class="num">56.8</td><td class="num">34.1</td></tr><tr><th scope="row">オーバー</th><td class="num">23.3</td><td class="num">14.6</td></tr></table></div></figure>
 <figure class="tf cp"><div class="tw rw"><table><caption>相手がトップペアのとき：ターンでの必要なフォールド率（単位は％。実測の勝率から計算）。列の見出しは、ベット額がポットの何倍か（1がポットサイズ）。</caption><tr><th scope="col">ドロー</th><th scope="col">1/2</th><th scope="col">1</th><th scope="col">2</th></tr><tr><th scope="row">フラッシュ</th><td class="num">1.3</td><td class="num">21.2</td><td class="num">43.9</td></tr><tr><th scope="row">両面</th><td class="num">12.0</td><td class="num">31.2</td><td class="num">52.2</td></tr><tr><th scope="row">ガット</th><td class="num">20.5</td><td class="num">38.9</td><td class="num">58.2</td></tr><tr><th scope="row">コンボ</th><td class="num">0</td><td class="num">0</td><td class="num">22.8</td></tr><tr><th scope="row">オーバー</th><td class="num">17.2</td><td class="num">36.0</td><td class="num">55.9</td></tr></table></div></figure>
 <ul>
-<li>実測では、両面ドローはターンの勝率が18.2%（アウツ8枚÷44枚）で、ポットサイズのベットに31.2%が要ります。フロップの0%からの差が、5つの中でいちばん大きくなりました。</li>
-<li>実測では、ガットショットは12.1%で、ポットサイズなら38.9%です。勝率0のブラフとの差は11ポイントしかありません。</li>
-<li>実測では、オーバーカード2枚は、ターンで勝率14.6%（対トップペア）、必要な値は36.0%です。</li>
+<li>両面ドローはターンの勝率が18.2%（アウツ8枚÷44枚）で、ポットサイズのベットに31.2%が要ります。フロップの0%からの差が、5つの中でいちばん大きくなりました。</li>
+<li>ガットショットは12.1%で、ポットサイズなら38.9%です。勝率0のブラフとの差は11ポイントしかありません。</li>
+<li>オーバーカード2枚は、ターンで勝率14.6%（対トップペア）、必要な値は36.0%です。</li>
 <li>フラッシュ＋両面は、対トップペアなら、ターンのポットサイズでも0%です。</li>
 </ul>
 <figure><div class="bg"><p class="bn">フラッシュドロー（フロップ）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.00%"></i></span><span class="bv">0.0%</span></div></div><div class="bg"><p class="bn">フラッシュドロー（ターン）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:42.46%"></i></span><span class="bv">21.2%</span></div></div><div class="bg"><p class="bn">両面ドロー（フロップ）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.00%"></i></span><span class="bv">0.0%</span></div></div><div class="bg"><p class="bn">両面ドロー（ターン）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:62.50%"></i></span><span class="bv">31.2%</span></div></div><div class="bg"><p class="bn">ガットショット（フロップ）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:56.21%"></i></span><span class="bv">28.1%</span></div></div><div class="bg"><p class="bn">ガットショット（ターン）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:77.78%"></i></span><span class="bv">38.9%</span></div></div><div class="bg"><p class="bn">オーバーカード2枚（フロップ）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:46.15%"></i></span><span class="bv">23.1%</span></div></div><div class="bg"><p class="bn">オーバーカード2枚（ターン）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:71.93%"></i></span><span class="bv">36.0%</span></div></div><figcaption>※相手がトップペアのとき、ポットサイズのベットで必要なフォールド率。同じドローでも、ターンの方が高くなります。バーは0〜50%。</figcaption></figure>
 <p>相手がセットのときは、次のとおりです。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>相手がセットのとき：ターンの勝率と必要なフォールド率（単位は％。数え上げの実測から計算）。列の見出しは、ベット額がポットの何倍か（1がポットサイズ）。</caption><tr><th scope="col">ドロー</th><th scope="col">勝率</th><th scope="col">1/2</th><th scope="col">1</th><th scope="col">2</th></tr><tr><th scope="row">フラッシュ</th><td class="num">21.0</td><td class="num">7.4</td><td class="num">27.0</td><td class="num">48.7</td></tr><tr><th scope="row">両面</th><td class="num">18.2</td><td class="num">12.0</td><td class="num">31.2</td><td class="num">52.2</td></tr><tr><th scope="row">ガット</th><td class="num">11.7</td><td class="num">21.0</td><td class="num">39.4</td><td class="num">58.6</td></tr><tr><th scope="row">コンボ</th><td class="num">29.5</td><td class="num">0</td><td class="num">10.2</td><td class="num">34.3</td></tr><tr><th scope="row">オーバー</th><td class="num">2.3</td><td class="num">31.2</td><td class="num">48.2</td><td class="num">65.4</td></tr></table></div></figure>
-<p>実測では、相手がセットだと、フラッシュ＋両面でも、ポットサイズのベットで10.2%が要ります。</p>
+<p>相手がセットだと、フラッシュ＋両面でも、ポットサイズのベットで10.2%が要ります。</p>
 
 <h2 id="h-calc">必要フォールド率の計算機</h2>
-<p>ポット、ベット額、コールされたときの勝率を入れると、必要なフォールド率が出ます。初期値の例では、ポット1,000にベット1,000、勝率20%で、必要なフォールド率は28.6%です（※式の値）。勝率は、上の表の数字や、<a href="/draw-equity/">ドローの勝率の記事</a>の値を入れてください。</p>
+<p>ポット、ベット額、コールされたときの勝率を入れると、必要なフォールド率が出ます。初期値の例では、ポット1,000にベット1,000、勝率20%で、必要なフォールド率は28.6%です。勝率は、上の表の数字や、<a href="/draw-equity/">ドローの勝率の記事</a>の値を入れてください。</p>
 <figure class="tf"><div class="tw rw"><table><caption>計算機の入力例と、出る値（単位は％。式の値）</caption><tr><th scope="col">ポット</th><th scope="col">ベット</th><th scope="col">勝率</th><th scope="col">必要フォールド</th></tr><tr><th scope="row">1,000</th><td class="num">500</td><td class="num">25</td><td class="num">0</td></tr><tr><th scope="row">1,000</th><td class="num">1,000</td><td class="num">20</td><td class="num">28.6</td></tr><tr><th scope="row">1,000</th><td class="num">1,000</td><td class="num">0</td><td class="num">50.0</td></tr><tr><th scope="row">1,000</th><td class="num">2,000</td><td class="num">30</td><td class="num">33.3</td></tr></table></div></figure>
 <form class="calc" id="scalc" onsubmit="return false" aria-label="必要フォールド率の計算機">
 <label for="c-pot">今のポット（自分がベットする前）</label>
@@ -308,9 +308,9 @@ function calc(){
 
 <h2 id="h-end">まとめと次の一歩</h2>
 <ul>
-<li>※必要なフォールド率は、ベット÷（ポット＋ベット）から、勝率ぶんを引いた形です。計算機に、ポット・ベット・勝率を入れれば出ます。</li>
-<li>実測の勝率では、フロップでポットサイズなら、フラッシュドロー・両面ドロー・コンボドローは、相手がペア1つのとき降りなくても合います。ターンでは、フラッシュドローでも21.2%が要ります。</li>
-<li>実測では、相手がセットを持っていると、必要な値は上がります。ガットショットとオーバーカード2枚は、勝率0のブラフに近くなります。</li>
+<li>必要なフォールド率は、ベット÷（ポット＋ベット）から、勝率ぶんを引いた形です。計算機に、ポット・ベット・勝率を入れれば出ます。</li>
+<li>フロップのポットサイズ以下のベットなら、フラッシュドロー・両面ドロー・コンボドローは、相手がトップペアのとき（両方の手が見えている値）降りなくても合います。ターンでは、フラッシュドローでも21.2%が要ります。</li>
+<li>相手がセットを持っていると、必要な値は上がります。ガットショットとオーバーカード2枚は、勝率0のブラフに近くなります。</li>
 </ul>
 <p>次の1アクションは、<a href="/draw-equity/">ドローの勝率の記事</a>の表から、自分のドローと相手の手の勝率を選んで、上の計算機に入れてみることです。続きは次の3本です。</p>
 <ul>
@@ -323,8 +323,8 @@ function calc(){
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
 <li><strong>セミブラフとは何ですか？</strong><br>いま勝っていない手で、ドローを持ってベットすることです。降りてもらえれば、ポットを取れます。コールされても、ドローが完成すれば勝てます。</li>
-<li><strong>フラッシュドローは、いつも降りなくても得ですか？</strong><br>実測の勝率を使った、この記事の置き方（コールされたら残りで決着）では、相手がトップペアで、ベットがポットサイズ以下ならそうなります。相手がセットなら、ポットサイズで15.2%降りてもらう必要があります。実戦では、後のベットで結果が動きます。</li>
-<li><strong>ターンのドローは、なぜ必要な値が上がりますか？</strong><br>残りのカードが1枚になり、勝率が下がるからです。実測で、フラッシュドロー対トップペアは、フロップの38.9%がターンで24.4%になります。</li>
+<li><strong>フラッシュドローは、いつも降りなくても得ですか？</strong><br>この記事の置き方（コールされたら残りで決着）では、相手がトップペアで、ベットがポットサイズ以下ならそうなります。相手がセットなら、ポットサイズで15.2%降りてもらう必要があります。実戦では、後のベットで結果が動きます。</li>
+<li><strong>ターンのドローは、なぜ必要な値が上がりますか？</strong><br>残りのカードが1枚になり、勝率が下がるからです。フラッシュドロー対トップペアは、フロップの38.9%がターンで24.4%になります。</li>
 <li><strong>相手が降りる割合は、どう見積もりますか？</strong><br>この記事では測っていません。この記事の値は、見積もった降りる割合と比べるための「ものさし」です。</li>
 </ul>
 </article>
