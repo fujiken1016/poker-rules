@@ -131,12 +131,21 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 .tf .tw.rw th[scope=row]{min-width:3.5em}
 .tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
 </style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+</style>
 </head>
 <body>
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta">公開 2026年11月30日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<p class="meta"><span>公開 2026年11月30日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ヘッズアップのプッシュ/フォールド表：何BBなら、どのハンドでオールインか</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">ブラインド0.5BBと1BBのヘッズアップで、オールインかフォールドだけに絞ると、スモールブラインド（SB）は10BBで全ハンドの58.3%でオールインし、ビッグブラインド（BB）は37.4%でコールします。<b>5BBなら71.5%と62.1%、15BBなら45.7%と28.5%です。</b>169種類のハンドのスート平均の勝率を全ボードで数え、そのモデルの中での均衡を線形計画で解きました（2026年11月30日に計算した値）。</p></div>
@@ -296,7 +305,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 <li>SB側とBB側を別々に解き、2つの値が一致することを確かめました。これで、この勝率のモデルの中での均衡と言えます。実際の2枚のスートの組み合わせまで入れた厳密な均衡ではありません。</li>
 </ol>
 <figure class="tiles "><div class="tl"><p class="tn">1,772億</p><p class="tt">数えたボードの数（スート平均の勝率の計算）</p></div><div class="tl"><p class="tn">291回</p><p class="tt">線形計画で解いた回数（SB側とBB側で値が一致）</p></div><div class="tl"><p class="tn">12億</p><p class="tt">乱数で試したハンド数（5・10・15BBの合計）</p></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
-<figure class="tf2"><div class="tw rw"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">評価器の突き合わせ</th><td>新しい評価器と、前回の記事で使った別実装を、ランダムな200対決で比べました（各1,712,304ボード）</td><td>勝ち・引き分け・負けが全て一致</td></tr><tr><th scope="row">勝率の突き合わせ</th><td>ランダムな相手に対する勝率を、169ハンドで計算し、<a href="/hands/">スターティングハンドの表</a>と比べました</td><td>AA 85.2%・最弱の32o 32.3%が一致</td></tr><tr><th scope="row">均衡の確認</th><td>SB側とBB側を別々に線形計画で解き、2つの値を比べました（1〜30BBを0.1BB刻みで291通り）</td><td>値の差は最大9e-16BB以下</td></tr><tr><th scope="row">公開値との照合</th><td>ホールデムリソースのハンドごとの境目3つと、jarvispokerの表を照らしました</td><td>3つとも一致（jarvispokerとは最大1.4ポイントの差）</td></tr><tr><th scope="row">乱数での照合</th><td>この戦略どおりに、配るところから勝負までを、5・10・15BBで各4億ハンド試しました</td><td>SBの期待値との差は標準誤差の1.2倍以内</td></tr></table></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
+<figure class="tf2"><div class="tw fit rw"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">評価器の突き合わせ</th><td>新しい評価器と、前回の記事で使った別実装を、ランダムな200対決で比べました（各1,712,304ボード）</td><td>勝ち・引き分け・負けが全て一致</td></tr><tr><th scope="row">勝率の突き合わせ</th><td>ランダムな相手に対する勝率を、169ハンドで計算し、<a href="/hands/">スターティングハンドの表</a>と比べました</td><td>AA 85.2%・最弱の32o 32.3%が一致</td></tr><tr><th scope="row">均衡の確認</th><td>SB側とBB側を別々に線形計画で解き、2つの値を比べました（1〜30BBを0.1BB刻みで291通り）</td><td>値の差は最大9e-16BB以下</td></tr><tr><th scope="row">公開値との照合</th><td>ホールデムリソースのハンドごとの境目3つと、jarvispokerの表を照らしました</td><td>3つとも一致（jarvispokerとは最大1.4ポイントの差）</td></tr><tr><th scope="row">乱数での照合</th><td>この戦略どおりに、配るところから勝負までを、5・10・15BBで各4億ハンド試しました</td><td>SBの期待値との差は標準誤差の1.2倍以内</td></tr></table></div><figcaption>※2026年11月30日に実行した結果です。</figcaption></figure>
 <p>※乱数での照合は、SBの期待値で、5BBが+0.0561（厳密な値+0.0562）、10BBが-0.0452（-0.0454）、15BBが-0.1269（-0.1272）でした。</p>
 
 <h2 id="h-src">参考にした資料</h2>
@@ -346,7 +355,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
   </ul>
 </nav>
 <footer>
-<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */

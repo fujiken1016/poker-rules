@@ -85,12 +85,21 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 .tw.nr th[scope=row]{white-space:nowrap}
 .ex{margin:0 0 6px;font-weight:700}
 </style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+</style>
 </head>
 <body>
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta">公開 2026年11月8日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<p class="meta"><span>公開 2026年11月8日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ポケットペアがフロップでセットになる確率｜手札別ヒット確率の早見表</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">ポケットペアがフロップでセットになる確率は11.76%（約8.5回に1回）です。リバーまで見ても19.2%で、セットマイニングは、完成したときにコール額の約7.5倍を勝ち取れないと、期待値がマイナスになります。AKやつながった手札のヒット確率も、全19,600通りで数えました。</p></div>
@@ -194,7 +203,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
   </ul>
 </nav>
 <footer>
-<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */

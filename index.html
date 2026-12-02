@@ -404,6 +404,12 @@ footer{font-size:.875rem}
 /* J936：孤立文字 */
 h1,h2,h3,p,li,th,td,caption,figcaption,label,a.cta,.back,.st,.sl-tools__t,.sl-tools__d,.sl-tools__lead{word-break:auto-phrase;line-break:strict;text-wrap:balance}
 </style>
+<style id="j1170">
+/* J1170 並べ比較(K96): トップ最下部のリンク33本を中央寄せのばらつき行から2列グリッドへ（左端を揃え・各48px） */
+footer>span{display:grid!important;grid-template-columns:1fr 1fr;gap:0 8px;text-align:left;max-width:520px;margin:12px auto 0!important}
+footer>span a{display:flex;align-items:center;min-height:48px;margin:0!important;padding:6px 8px;line-height:1.4;white-space:normal;word-break:auto-phrase;text-wrap:balance}
+@media(min-width:640px){footer>span{grid-template-columns:repeat(3,1fr);max-width:760px}}
+</style>
 </head>
 <body>
 <header class="hero">

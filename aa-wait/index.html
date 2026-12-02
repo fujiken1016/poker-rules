@@ -102,12 +102,21 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 .cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
 @media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
 </style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+</style>
 </head>
 <body>
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta">公開 2026年11月29日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<p class="meta"><span>公開 2026年11月29日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>AAは何ハンドに1回来る？100ハンドで来ない確率63.5%と、来ない時期の長さ</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">AAが配られるのは、約221ハンドに1回（0.45%）です。<b>100ハンド配られても、AAが1回も来ないのは63.5%</b>で、2回以上来るのは7.6%しかありません。1,000ハンドなら平均4.5回ですが、0回の人も1.1%います。数字は、二項分布と全部の場合の計算で出した厳密な値です（乱数で60億ハンドを配っても確かめました）。</p></div>
@@ -149,7 +158,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 
 <h2 id="h-first">最初のAAが来るまでに、何ハンドかかるか</h2>
 <p>最初のAAが来るまでの平均は221ハンドですが、半分の確率では153ハンド以内に来ます。平均より中央値が小さいのは、とても長く来ない場合が平均を押し上げるためです。</p>
-<div class="tw rw"><table><caption>最初のAAが来るまでに、何ハンドかかるか</caption><tr><th scope="col" style="white-space:nowrap">確率</th><th scope="col" style="white-space:nowrap">何ハンド以内に来るか</th></tr><tr><th scope="row">半分（50%）</th><td class="num">153ハンド</td></tr><tr><th scope="row">80%</th><td class="num">355ハンド</td></tr><tr><th scope="row">90%</th><td class="num">508ハンド</td></tr><tr><th scope="row">95%</th><td class="num">661ハンド</td></tr><tr><th scope="row">99%</th><td class="num">1,016ハンド</td></tr></table></div>
+<div class="tw fit rw"><table><caption>最初のAAが来るまでに、何ハンドかかるか</caption><tr><th scope="col" style="white-space:nowrap">確率</th><th scope="col" style="white-space:nowrap">何ハンド以内に来るか</th></tr><tr><th scope="row">半分（50%）</th><td class="num">153ハンド</td></tr><tr><th scope="row">80%</th><td class="num">355ハンド</td></tr><tr><th scope="row">90%</th><td class="num">508ハンド</td></tr><tr><th scope="row">95%</th><td class="num">661ハンド</td></tr><tr><th scope="row">99%</th><td class="num">1,016ハンド</td></tr></table></div>
 <p>※次のAAが来るまでのハンド数も、同じ値です。AAが来た直後から数え直しても、同じ分布です。</p>
 <figure><div class="bg"><p class="bn">50%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:13.91%"></i></span><span class="bv">153</span></div></div><div class="bg"><p class="bn">80%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:32.27%"></i></span><span class="bv">355</span></div></div><div class="bg"><p class="bn">90%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:46.18%"></i></span><span class="bv">508</span></div></div><div class="bg"><p class="bn">95%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.09%"></i></span><span class="bv">661</span></div></div><div class="bg"><p class="bn">99%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:92.36%"></i></span><span class="bv">1,016</span></div></div><figcaption>※最初のAAが来るまでのハンド数が、この数以下になる確率ごとの目安。バーは0〜1,100ハンド（数字はハンド数）。</figcaption></figure>
 <ul>
@@ -160,7 +169,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 
 <h2 id="h-dry">AAが来ない時期は、どのくらい続くか</h2>
 <p><b>1,000ハンド配られる間に、AAが来ない連続が221ハンド以上になる時期は97.8%の確率で含まれます。</b>ほぼ必ず、「長いこと来ない」時期があります。</p>
-<div class="tw rw"><table><caption>1,000ハンドの間に、AAが来ない連続が「N ハンド以上」になる時期が1回でもある確率</caption><tr><th scope="col" style="white-space:nowrap">来ない連続の長さ</th><th scope="col" style="white-space:nowrap">確率</th></tr><tr><th scope="row">221ハンド以上</th><td class="num">97.8%</td></tr><tr><th scope="row">300ハンド以上</th><td class="num">84.4%</td></tr><tr><th scope="row">400ハンド以上</th><td class="num">57.1%</td></tr><tr><th scope="row">500ハンド以上</th><td class="num">33.8%</td></tr><tr><th scope="row">700ハンド以上</th><td class="num">9.9%</td></tr><tr><th scope="row">1,000ハンド以上</th><td class="num">1.1%</td></tr></table></div>
+<div class="tw fit rw"><table><caption>1,000ハンドの間に、AAが来ない連続が「N ハンド以上」になる時期が1回でもある確率</caption><tr><th scope="col" style="white-space:nowrap">来ない連続の長さ</th><th scope="col" style="white-space:nowrap">確率</th></tr><tr><th scope="row">221ハンド以上</th><td class="num">97.8%</td></tr><tr><th scope="row">300ハンド以上</th><td class="num">84.4%</td></tr><tr><th scope="row">400ハンド以上</th><td class="num">57.1%</td></tr><tr><th scope="row">500ハンド以上</th><td class="num">33.8%</td></tr><tr><th scope="row">700ハンド以上</th><td class="num">9.9%</td></tr><tr><th scope="row">1,000ハンド以上</th><td class="num">1.1%</td></tr></table></div>
 <p>※連続の途中でAAが来たら、数え直します。1,000ハンドの最初から最後までのどこかに、その長さの空白があるかを数えています。</p>
 <figure><div class="bg"><p class="bn">221ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:97.78%"></i></span><span class="bv">97.8%</span></div></div><div class="bg"><p class="bn">400ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:57.06%"></i></span><span class="bv">57.1%</span></div></div><div class="bg"><p class="bn">500ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:33.79%"></i></span><span class="bv">33.8%</span></div></div><div class="bg"><p class="bn">700ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:9.86%"></i></span><span class="bv">9.9%</span></div></div><div class="bg"><p class="bn">1,000ハンド以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:1.07%"></i></span><span class="bv">1.1%</span></div></div><figcaption>※1,000ハンド配られる間に、AAが来ない連続がこの長さ以上になる確率。バーは0〜100%。</figcaption></figure>
 <ul>
@@ -243,7 +252,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
   </ul>
 </nav>
 <footer>
-<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */

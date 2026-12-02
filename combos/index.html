@@ -91,12 +91,21 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 .tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
 .tw.rw caption{white-space:normal;min-width:16em}
 </style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+</style>
 </head>
 <body>
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta">公開 2026年11月25日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<p class="meta"><span>公開 2026年11月25日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ポーカーのコンボ数は？AKは16通り、自分の手札で相手のハンドが何通り減るか</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">結論：AAは6通り、AKは16通りです。自分がAKoを持つと、相手のAAは3通り、AKは9通りに減ります。数字は、ポーカーの組み合わせを全部数え上げた計算です。自分がKKを持つと、相手のAAは6通りのままで、相手の手の合計だけが1,225通りに減るので、AAの確率は少し上がります。</p></div>
@@ -127,7 +136,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 
 <h2 id="h-base">何も見えていないときの数え方</h2>
 <p><strong>ポケットペアは6通り、スーテッドは4通り、オフスートは12通りで、合計は1,326通りです。</strong>カードは1つの数字に4枚（♠♥♦♣）あるので、AAは4枚から2枚を選ぶ組み合わせで6通りです。AKsは、同じマークのAとKを選ぶので4通りです。AKoは、違うマークのAとKを選ぶので4×3＝12通りです。</p>
-<div class="tw rw"><table><caption>スターティングハンド1326通りの内訳（169種類）</caption><tr><th scope="col">種類</th><th scope="col">1種類あたりの通り</th><th scope="col">種類数</th><th scope="col">通り数の合計</th></tr><tr><th scope="row">ポケットペア（AAなど）</th><td class="num">6</td><td class="num">13</td><td class="num">78</td></tr><tr><th scope="row">スーテッド（AKsなど）</th><td class="num">4</td><td class="num">78</td><td class="num">312</td></tr><tr><th scope="row">オフスート（AKoなど）</th><td class="num">12</td><td class="num">78</td><td class="num">936</td></tr><tr><th scope="row">合計</th><td class="num">―</td><td class="num">169</td><td class="num">1,326</td></tr></table></div>
+<div class="tw fit rw"><table><caption>スターティングハンド1326通りの内訳（169種類）</caption><tr><th scope="col">種類</th><th scope="col">1種類あたりの通り</th><th scope="col">種類数</th><th scope="col">通り数の合計</th></tr><tr><th scope="row">ポケットペア（AAなど）</th><td class="num">6</td><td class="num">13</td><td class="num">78</td></tr><tr><th scope="row">スーテッド（AKsなど）</th><td class="num">4</td><td class="num">78</td><td class="num">312</td></tr><tr><th scope="row">オフスート（AKoなど）</th><td class="num">12</td><td class="num">78</td><td class="num">936</td></tr><tr><th scope="row">合計</th><td class="num">―</td><td class="num">169</td><td class="num">1,326</td></tr></table></div>
 <p>※169種類は、ポケットペア13種類、スーテッド78種類、オフスート78種類です。通り数の合計は、78＋312＋936＝1,326です。</p>
 <p>AKは、AKsとAKoを合わせて16通りです。式にすると、Aが4枚、Kが4枚で、4×4＝16です。ここから、見えているカードを引いていくのが、ブロッカーの数え方です。</p>
 
@@ -166,7 +175,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 
 <h2 id="h-flush">フラッシュのブロッカー：A♥を持つと何が変わるか</h2>
 <p><strong>フロップがK♥9♥4♥のとき、相手がフラッシュを持てるのは45通りです。自分がハートを1枚持つと36通り、2枚持つと28通りに減ります。</strong>ハートは13枚で、3枚がフロップに出ているので、残りは10枚です。10枚から2枚を選ぶ組み合わせが、10×9÷2＝45通りです。</p>
-<div class="tw rw"><table><caption>フロップがK♥9♥4♥のとき、相手が持てるフラッシュの通り数</caption><tr><th scope="col">自分の手札</th><th scope="col">相手のフラッシュ</th><th scope="col">うちナッツ（A♥を含む）</th></tr><tr><th scope="row">何も見えていない（ボードだけ）</th><td class="num">45</td><td class="num">9</td></tr><tr><th scope="row">ハートなし（7♠7♦）</th><td class="num">45</td><td class="num">9</td></tr><tr><th scope="row">ハート1枚（7♥ 2♠）</th><td class="num">36</td><td class="num">8</td></tr><tr><th scope="row">ハート1枚がA♥（A♥ 2♠）</th><td class="num">36</td><td class="num">0</td></tr><tr><th scope="row">ハート2枚（7♥ 2♥）</th><td class="num">28</td><td class="num">7</td></tr><tr><th scope="row">ハート2枚にA♥（A♥ 2♥）</th><td class="num">28</td><td class="num">0</td></tr></table></div>
+<div class="tw fit rw"><table><caption>フロップがK♥9♥4♥のとき、相手が持てるフラッシュの通り数</caption><tr><th scope="col">自分の手札</th><th scope="col">相手のフラッシュ</th><th scope="col">うちナッツ（A♥を含む）</th></tr><tr><th scope="row">何も見えていない（ボードだけ）</th><td class="num">45</td><td class="num">9</td></tr><tr><th scope="row">ハートなし（7♠7♦）</th><td class="num">45</td><td class="num">9</td></tr><tr><th scope="row">ハート1枚（7♥ 2♠）</th><td class="num">36</td><td class="num">8</td></tr><tr><th scope="row">ハート1枚がA♥（A♥ 2♠）</th><td class="num">36</td><td class="num">0</td></tr><tr><th scope="row">ハート2枚（7♥ 2♥）</th><td class="num">28</td><td class="num">7</td></tr><tr><th scope="row">ハート2枚にA♥（A♥ 2♥）</th><td class="num">28</td><td class="num">0</td></tr></table></div>
 <p>※フラッシュは、ハートを2枚持つ手の通り数です（ストレートフラッシュの可能性は、このボードでは考えていません）。ナッツは、A♥を含む手です。</p>
 <ul>
 <li>A♥を持つと、相手のナッツフラッシュは0通りになります。フラッシュの総数は、7♥を持つ場合と同じ36通りで、減り方は変わりません。変わるのは、ナッツがなくなることです。</li>
@@ -240,7 +249,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
   </ul>
 </nav>
 <footer>
-<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
