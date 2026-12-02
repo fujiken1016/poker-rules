@@ -263,13 +263,13 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <p class="meta"><span>公開 2026年12月3日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ポーカーのα（アルファ）とは？ブラフの割合との違いを、ソルバーのリバーで測る</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">1/2ポットのベットで、αは33.3%、ベットする範囲のブラフの割合は25.0%、受ける側のMDFは66.7%です。この3つは別の数です。ソルバーのリバー7枚を測ると、ブラフ側の手は平均24.8%で、αの33.3%ではなく式の25.0%に合いました。※リバーで1回だけ打つ単純な場面の目安です。</p></div>
-<p>αは、勝つ見込み0%のブラフが損益ゼロになるために、相手が降りなければいけない割合です。<a href="/mdf/">MDF</a>はその裏返し（1−α）で、<a href="/value-bluff/">バリューとブラフの比率</a>の記事で使うブラフの割合は、また別の式です。</p><p>この記事は、その3つを「α」という1つの数でつなぎ、ソルバーで実際に測ります。用語を4つ、先に置きます。</p><ul><li>α（アルファ）：ブラフが得も損もしなくなる、相手の降りる割合。ベット額÷（ポット＋ベット額）</li><li>MDF（最低防衛頻度）：ベットを受ける側が、降りずに続けるべき割合。1−α</li><li>ブラフの割合：ベットする範囲のうち、ブラフが占める割合。受ける側のコールが損得なしになる割合</li><li>ブラフ側の手：この記事のソルバー測定では、ベットしてコールされたとき、勝率が50%未満の手（引き分けは0.5勝）</li></ul><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>にポットとベット額を入れてください。</p>
+<div class="key"><p class="lead">1/2ポットのベットで、αは33.3%、ベットする範囲のブラフの割合は25.0%、受ける側のMDFは66.7%です。この3つは別の数です。ソルバーのリバー7枚を測ると、ブラフ側の手は平均24.8%で、式の25.0%に近く（勝率10%未満で数えると23.7%）、αの33.3%とは合いませんでした。※リバーで1回だけ打つ単純な場面の目安です。</p></div>
+<p>αは、勝つ見込み0%のブラフが損益ゼロになるために、相手が降りなければいけない割合です。<a href="/mdf/">MDF</a>はその裏返し（1−α）で、<a href="/value-bluff/">バリューとブラフの比率</a>の記事で使うブラフの割合は、また別の式です。</p><p>この記事は、その3つを「α」という1つの数でつなぎ、ソルバーで実際に測ります。用語を4つ、先に置きます。</p><ul><li>α（アルファ）：ブラフが得も損もしなくなる、相手の降りる割合。ベット額÷（ポット＋ベット額）。「必要フォールド率」「必要FE」「損益ゼロの降りる割合」とも呼ばれます</li><li>MDF（最低防衛頻度）：ベットを受ける側が、降りずに続けるべき割合。1−α</li><li>ブラフの割合：ベットする範囲のうち、ブラフが占める割合。受ける側のコールが損得なしになる割合</li><li>ブラフ側の手：この記事のソルバー測定では、ベットしてコールされたとき、勝率が50%未満の手（引き分けは0.5勝）</li></ul><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>にポットとベット額を入れてください。</p>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-form">αと、そこから出る4つの値</a></li>
 <li><a href="#h-why">ブラフの割合がαにならない理由</a></li>
-<li><a href="#h-solver">ソルバーで測ると、ブラフ側の割合は</a></li>
+<li><a href="#h-solver">ブラフの割合をソルバーで測る</a></li>
 <li><a href="#h-two">ベットする手は勝率で二つに割れ、板や札では少し動く</a></li>
 <li><a href="#h-def">受ける側は、1−αより少なく続ける</a></li>
 <li><a href="#h-real">実際の1つのリバーで数える</a></li>
@@ -282,12 +282,13 @@ article p,article li,article figcaption{word-break:auto-phrase}
 </ol></nav>
 
 <h2 id="h-concl">先に結論です。</h2>
-<figure class="tiles "><div class="tl"><p class="tn">25.0%</p><p class="tt">1/2ポットのベットで、ベットする範囲のブラフの割合（式）。αの33.3%ではありません</p></div><div class="tl"><p class="tn">24.8%</p><p class="tt">ソルバーのリバー7枚（1/2ポット）で、ブラフ側の手が占めた割合の平均</p></div><div class="tl"><p class="tn">63.9%</p><p class="tt">BBが同じリバーのベットにコールで続けた割合の平均（MDFは66.7%）</p></div><figcaption>※式の計算と、ソルバーの実測（BTN対BB・100bb・レーキなし・リバーのベットは1/2ポット）。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">25.0%</p><p class="tt">1/2ポットのベットで、ベットする範囲のブラフの割合（式）。αの33.3%ではありません</p></div><div class="tl"><p class="tn">24.8%</p><p class="tt">ソルバーのリバー7枚（1/2ポット）で、ブラフ側の手が占めた割合の平均</p></div><div class="tl"><p class="tn">63.9%</p><p class="tt">BBが同じリバーのベットにコールで続けた割合の平均（通り数。重みつきなら61.9%。MDFは66.7%）</p></div><figcaption>※式の計算と、ソルバーの実測（BTN対BB・100bb・レーキなし・リバーのベットは1/2ポット）。</figcaption></figure>
 <ul>
 <li><b>バリュー1通りに混ぜてよいブラフは、α通りです。</b>1/2ポットならα＝1/3なので、バリュー3通りにブラフ1通りです。</li>
 <li>ベットする範囲のブラフの割合は、αではなく<b>α÷（1＋α）</b>です。1/2ポットは33.3%ではなく25.0%です。</li>
-<li>ソルバーのリバーでも、ブラフ側の手は式の値に近い割合でした（4つのベット額の平均で、式との差は-1.5〜+0.4ポイント）。</li>
-<li>受ける側は、MDF（1−α）より少し少なく続けました。1/2ポットで63.9%（MDF 66.7%）です。</li>
+<li>ソルバーのリバーでも、ブラフ側の手は式の値に近い割合でした（4つのベット額の平均で、式との差は-1.5〜+0.4ポイント。1/2ポットは24.8%、勝率10%未満に限ると23.7%）。αの33.3%とは合いません。</li>
+<li>ベットした手の75.2%は勝率50%以上のバリュー側ですが、そのうち勝率50〜70%の手が30.1%入っています。バリューを「ほぼ勝つ手」だけと読むと、数字がずれます。</li>
+<li>受ける側は、MDF（1−α）より少し少なく続けました。1/2ポットで63.9%（通り数。重みつきなら61.9%、複数ストリートのMDFの記事の値は62.3%）で、MDFは66.7%です。</li>
 </ul>
 <p>※リバーで1回だけベットする単純な場面の計算と、BTN対BB・100bbの1つの木の実測です。実戦の相手の癖は含みません。</p>
 
@@ -300,7 +301,6 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li>ブラフ：バリュー＝α：1。バリュー1通りに、ブラフα通り</li>
 </ul>
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>※式の計算。ポットを1とした、ベット額ごとの値。「ブラフの割合」は、ベットする範囲のうちブラフが占める割合。「ブラフ通り数」は、バリュー12通りに混ぜるブラフの通り数（12×α）</caption><tr><th scope="col">ベット額</th><th scope="col">α</th><th scope="col">MDF</th><th scope="col">ブラフの割合</th><th scope="col">ブラフ通り数</th></tr><tr><th scope="row">1/4ポット</th><td class="num">20.0%</td><td class="num">80.0%</td><td class="num">16.7%</td><td class="num">2.4通り</td></tr><tr><th scope="row">1/3ポット</th><td class="num">25.0%</td><td class="num">75.0%</td><td class="num">20.0%</td><td class="num">3.0通り</td></tr><tr><th scope="row">1/2ポット</th><td class="num">33.3%</td><td class="num">66.7%</td><td class="num">25.0%</td><td class="num">4.0通り</td></tr><tr><th scope="row">2/3ポット</th><td class="num">40.0%</td><td class="num">60.0%</td><td class="num">28.6%</td><td class="num">4.8通り</td></tr><tr><th scope="row">3/4ポット</th><td class="num">42.9%</td><td class="num">57.1%</td><td class="num">30.0%</td><td class="num">5.1通り</td></tr><tr><th scope="row">ポットサイズ</th><td class="num">50.0%</td><td class="num">50.0%</td><td class="num">33.3%</td><td class="num">6.0通り</td></tr><tr><th scope="row">ポットの1.5倍</th><td class="num">60.0%</td><td class="num">40.0%</td><td class="num">37.5%</td><td class="num">7.2通り</td></tr><tr><th scope="row">ポットの2倍</th><td class="num">66.7%</td><td class="num">33.3%</td><td class="num">40.0%</td><td class="num">8.0通り</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月3日の自作計算）</figcaption></figure>
-<figure><div class="bg"><p class="bn">1/2ポット・α</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:47.62%"></i></span><span class="bv">33.3%</span></div></div><div class="bg"><p class="bn">ポットサイズ・α</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:71.43%"></i></span><span class="bv">50.0%</span></div></div><div class="bg"><p class="bn">ポットの2倍・α</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:95.24%"></i></span><span class="bv">66.7%</span></div></div><div class="bg"><p class="bn">1/2ポット・ブラフの割合</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:35.71%"></i></span><span class="bv">25.0%</span></div></div><div class="bg"><p class="bn">ポットサイズ・ブラフの割合</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:47.62%"></i></span><span class="bv">33.3%</span></div></div><div class="bg"><p class="bn">ポットの2倍・ブラフの割合</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:57.14%"></i></span><span class="bv">40.0%</span></div></div><figcaption>※式の計算。αと、ベットする範囲のブラフの割合。バーは0〜70%。どのベット額でも、ブラフの割合のほうが小さい</figcaption></figure>
 <p>ブラフの割合は、どのベット額でも50%に届きません（ポットの2倍で40%）。<a href="/value-bluff/">バリューとブラフの比率</a>の記事の表と同じ値で、そちらは「実際のボードで通り数が足りるか」を数えています。</p>
 
 <h2 id="h-why">ブラフの割合がαにならない理由</h2>
@@ -315,11 +315,10 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>※式の計算。ポット100チップで、ブラフ（コール側が勝つ手）の割合を「式のx」にした場合と「α」にした場合に、バリューに負けてブラフに勝つ手でコールしたときの1回あたりの損益（チップ）。xのときは0</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">式のx</th><th scope="col" style="white-space:nowrap">αのとき</th><th scope="col" style="white-space:nowrap">コール損益</th></tr><tr><th scope="row">1/3ポット</th><td class="num">20.0%</td><td class="num">25.0%</td><td class="num">+8.3</td></tr><tr><th scope="row">1/2ポット</th><td class="num">25.0%</td><td class="num">33.3%</td><td class="num">+16.7</td></tr><tr><th scope="row">3/4ポット</th><td class="num">30.0%</td><td class="num">42.9%</td><td class="num">+32.1</td></tr><tr><th scope="row">ポットサイズ</th><td class="num">33.3%</td><td class="num">50.0%</td><td class="num">+50.0</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月3日の自作計算）</figcaption></figure>
 <p>1/2ポット（ポット100・ベット50）でブラフを33.3%混ぜると、コールするたびに+16.7チップです。ブラフが多すぎるので、受ける側は降りずにコールを続けるほうが得になります。</p>
 
-<h2 id="h-solver">ソルバーで測ると、ブラフ側の割合は</h2>
+<h2 id="h-solver">ブラフの割合をソルバーで測る</h2>
 <p>式が正しくても、実際のソルバーが同じ割合で打つとは限りません。リバーのベットの中身を、ソルバーで測りました。</p>
-<p>条件を先に書きます。BTN対BBの100bbで、BBはいつもチェック、BTNだけが各ストリートで同じ割合のベットを1種類（レイズなし）打ちます。測るのは、BTNがフロップとターンも打ってコールされ、リバーでもベットする場面です。板は、<a href="/multi-street-mdf/">複数ストリートのMDF</a>の記事と同じ7枚で、ベット額は33%・50%・75%・100%の4通りです。</p>
+<p>条件を先に書きます。BTN対BBの100bbで、BBはいつもチェック、BTNだけが各ストリートで同じ割合のベットを1種類（レイズなし）打ちます。測るのは、BTNがフロップとターンも打ってコールされ、リバーでもベットする場面です。板は、<a href="/multi-street-mdf/">複数ストリートのMDF</a>の記事と同じ7枚で、ベット額は33%・50%・75%・100%の4通りです。33%はポットの0.33倍（αは24.8%、MDFは75.2%）で、1/3ポットとほぼ同じです。</p>
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測（BTN対BB・100bb・レーキなし）。リバーのベットのうち、コールされたときの勝率が50%未満の手（ブラフ側）の割合。7枚の板×リバーの全札（各2,352通り）の、ベットした通り数で数えた値。「勝率10%未満」はほぼ勝てない手</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">式</th><th scope="col" style="white-space:nowrap">ソルバー</th><th scope="col" style="white-space:nowrap">7枚の範囲</th><th scope="col" style="white-space:nowrap">勝率10%未満</th></tr><tr><th scope="row">33%</th><td class="num">19.9%</td><td class="num">20.3%</td><td class="num">19.6〜20.8%</td><td class="num">19.6%</td></tr><tr><th scope="row">50%</th><td class="num">25.0%</td><td class="num">24.8%</td><td class="num">23.5〜25.7%</td><td class="num">23.7%</td></tr><tr><th scope="row">75%</th><td class="num">30.0%</td><td class="num">29.1%</td><td class="num">27.4〜30.3%</td><td class="num">27.6%</td></tr><tr><th scope="row">100%</th><td class="num">33.3%</td><td class="num">31.9%</td><td class="num">30.2〜33.3%</td><td class="num">30.1%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
-<figure><div class="bg"><p class="bn">33%・式</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:49.70%"></i></span><span class="bv">19.9%</span></div></div><div class="bg"><p class="bn">33%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:50.73%"></i></span><span class="bv">20.3%</span></div></div><div class="bg"><p class="bn">50%・式</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:62.50%"></i></span><span class="bv">25.0%</span></div></div><div class="bg"><p class="bn">50%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:61.90%"></i></span><span class="bv">24.8%</span></div></div><div class="bg"><p class="bn">75%・式</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:75.00%"></i></span><span class="bv">30.0%</span></div></div><div class="bg"><p class="bn">75%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:72.83%"></i></span><span class="bv">29.1%</span></div></div><div class="bg"><p class="bn">100%・式</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:83.33%"></i></span><span class="bv">33.3%</span></div></div><div class="bg"><p class="bn">100%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:79.70%"></i></span><span class="bv">31.9%</span></div></div><figcaption>※式の計算と、ソルバーの実測（7枚の平均）。ベットする範囲のうち、ブラフ側の割合（%）。バーは0〜40%</figcaption></figure>
 <p>1/2ポットは、式の25.0%に対して、7枚の平均が24.8%（23.5〜25.7%）です。αの33.3%に近い板は1枚もありません。</p>
 <p>4つのベット額を通して、7枚の板ごとの値と式の差は、-3.2〜+0.9ポイントでした。ベットが大きくなるほど、式より少なくなる板が増えます（ポットサイズは平均31.9%、式は33.3%）。理由は測っていません。</p>
 
@@ -340,15 +339,18 @@ article p,article li,article figcaption{word-break:auto-phrase}
 
 <h2 id="h-def">受ける側は、1−αより少なく続ける</h2>
 <p>αと表裏のMDFは、受ける側の目安です。BBがリバーのベットにコールで続けた割合を、MDFと並べます。</p>
-<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。7枚の平均（%）。「通り数」は、BBの手の通り数そのもので数えた、コールで続けた割合。「重みつき」は、相手の手と重ならない組み合わせの数で重みづけして数えた割合（ソルバーが出す normalized weights の合計）。右端は、複数ストリートのMDFの記事に載せた値</caption><tr><th scope="col">ベット額</th><th scope="col">MDF（式）</th><th scope="col">通り数</th><th scope="col">重みつき</th><th scope="col">MDFの記事</th></tr><tr><th scope="row">33%</th><td class="num">75.2%</td><td class="num">71.1%</td><td class="num">69.7%</td><td class="num">70.0%</td></tr><tr><th scope="row">50%</th><td class="num">66.7%</td><td class="num">63.9%</td><td class="num">61.9%</td><td class="num">62.3%</td></tr><tr><th scope="row">75%</th><td class="num">57.1%</td><td class="num">55.5%</td><td class="num">53.3%</td><td class="num">53.5%</td></tr><tr><th scope="row">100%</th><td class="num">50.0%</td><td class="num">48.9%</td><td class="num">46.1%</td><td class="num">46.3%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
-<figure><div class="bg"><p class="bn">33%・MDF</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:93.98%"></i></span><span class="bv">75.2%</span></div></div><div class="bg"><p class="bn">33%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:88.93%"></i></span><span class="bv">71.1%</span></div></div><div class="bg"><p class="bn">50%・MDF</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:83.33%"></i></span><span class="bv">66.7%</span></div></div><div class="bg"><p class="bn">50%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:79.86%"></i></span><span class="bv">63.9%</span></div></div><div class="bg"><p class="bn">75%・MDF</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:71.43%"></i></span><span class="bv">57.1%</span></div></div><div class="bg"><p class="bn">75%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:69.32%"></i></span><span class="bv">55.5%</span></div></div><div class="bg"><p class="bn">100%・MDF</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:62.50%"></i></span><span class="bv">50.0%</span></div></div><div class="bg"><p class="bn">100%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:61.16%"></i></span><span class="bv">48.9%</span></div></div><figcaption>※式の計算と、ソルバーの実測（7枚の平均・通り数）。BBがリバーのベットにコールで続けた割合（%）。バーは0〜80%</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。7枚の平均（%）。「通り数」は、BBの手の通り数そのもので数えた、コールで続けた割合。「重みつき」は、相手の手と重ならない組み合わせの数で重みづけして数えた割合（ソルバーが出す normalized weights の合計）。複数ストリートのMDFの記事の値は、本文に書きました</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">式</th><th scope="col" style="white-space:nowrap">通り数</th><th scope="col" style="white-space:nowrap">重みつき</th></tr><tr><th scope="row">33%</th><td class="num">75.2%</td><td class="num">71.1%</td><td class="num">69.7%</td></tr><tr><th scope="row">50%</th><td class="num">66.7%</td><td class="num">63.9%</td><td class="num">61.9%</td></tr><tr><th scope="row">75%</th><td class="num">57.1%</td><td class="num">55.5%</td><td class="num">53.3%</td></tr><tr><th scope="row">100%</th><td class="num">50.0%</td><td class="num">48.9%</td><td class="num">46.1%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
 <p>通り数で数えると、4つのベット額の全てで、MDFより1.1〜4.0ポイント少ない値でした。ベットが大きいほど差は小さくなります（33%で4.0、100%で1.1ポイント）。</p>
-<p>複数ストリートのMDFの記事に載せたリバーの値（1/2ポットで62.3%）とは、数え方が違います。あの記事は「重みつき」（相手の手と重ならない組み合わせで重みづけ）で、この記事は通り数そのものです。同じ読み出しで数え直すと61.9%で、記事の値と平均で最大0.3ポイント以内に戻りました。通り数との差は、板ごとに0.8〜6.3ポイントです。</p>
+<p>複数ストリートのMDFの記事に載せたリバーの値（1/2ポットで62.3%）とは、数え方が違います。あの記事は「重みつき」（相手の手と重ならない組み合わせで重みづけ）で、この記事は通り数そのものです。同じ読み出しで数え直すと61.9%で、記事の値との差は、ベット額ごとの7枚平均で最大0.3ポイント、板ごとでは最大0.5ポイントでした。</p>
+<ul>
+<li>同じ1/2ポットで、MDFとの差は、通り数で数えると2.8ポイント、重みつきで数えると4.7ポイントです。通り数との差は、板ごとに0.8〜6.3ポイントでした。どちらで数えても、MDFより少なく続けています。</li>
+<li>原典（GTO Wizard Blog「MDF &amp; Alpha」、Tombos21、2022-07-01）は、MDFを「ブラフに踏みつぶされないための、最低限の守る頻度」と説明し、ブラフの少ない（バリューが多い）相手には、MDFより少なく守ってよいとも書いています（原文：“You need to defend the minimum frequency to prevent getting run over by bluffs.”）。この木でソルバーがMDFより少なく続けたことは、その考え方と同じ向きですが、理由はこの記事では測っていません。</li>
+</ul>
 
 <h2 id="h-real">実際の1つのリバーで数える</h2>
 <p>平均の次は、1つのリバーの中身です。K♠7♦2♣のフロップに、ターンが3♥、リバーが9♣と落ち、BTNが3回とも1/2ポットを打つ流れと、T♠9♥7♠・2♣・3♦の流れを、手の種類別に数えます。</p>
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測（BTN対BB・1/2ポットを3回・100bb）。K♠7♦2♣のフロップ、ターン3♥、リバー9♣。BTNがリバーまで来た手の通り数（小数は、戦略の確率をかけた重みの合計）。「ベット」はリバーでベットする通り数、「ブラフ側」はそのうち、コールされたときの勝率が50%未満の通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">来た</th><th scope="col" style="white-space:nowrap">ベット</th><th scope="col" style="white-space:nowrap">ブラフ側</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">30.0</td><td class="num">30.0</td><td class="num">0.0</td></tr><tr><th scope="row">オーバーペア</th><td class="num">6.0</td><td class="num">6.0</td><td class="num">0.0</td></tr><tr><th scope="row">トップペア</th><td class="num">64.5</td><td class="num">48.0</td><td class="num">0.0</td></tr><tr><th scope="row">その他のペア</th><td class="num">40.4</td><td class="num">0.0</td><td class="num">0.0</td></tr><tr><th scope="row">その他のハイカード</th><td class="num">42.9</td><td class="num">25.5</td><td class="num">25.5</td></tr><tr><th scope="row">合計</th><td class="num">183.8</td><td class="num">109.5</td><td class="num">25.5</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
-<p>K♠7♦2♣の流れでは、BTNのベットは109.5通りで、バリュー側が84.0通り、ブラフ側が25.5通りです。ブラフ側は、J・T・8を持つ手（J♠T♠・J♠8♥など）で、全部がストレートドローを外した手でした。</p>
+<p>K♠7♦2♣の流れでは、BTNのベットは109.5通りで、バリュー側が84.0通り、ブラフ側が25.5通りです。ブラフ側は、J・T・8を持つ手（J♠T♠・J♠8♥など）で、リバーの9で4枚がつながりましたが、ストレートは完成しなかった手です。</p>
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測（BTN対BB・1/2ポットを3回・100bb）。T♠9♥7♠のフロップ、ターン2♣、リバー3♦。BTNがリバーまで来た手の通り数（小数は、戦略の確率をかけた重みの合計）。「ベット」はリバーでベットする通り数、「ブラフ側」はそのうち、コールされたときの勝率が50%未満の通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">来た</th><th scope="col" style="white-space:nowrap">ベット</th><th scope="col" style="white-space:nowrap">ブラフ側</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">45.0</td><td class="num">45.0</td><td class="num">0.0</td></tr><tr><th scope="row">オーバーペア</th><td class="num">24.0</td><td class="num">24.0</td><td class="num">0.0</td></tr><tr><th scope="row">トップペア</th><td class="num">63.0</td><td class="num">60.0</td><td class="num">0.0</td></tr><tr><th scope="row">その他のペア</th><td class="num">41.1</td><td class="num">0.0</td><td class="num">0.0</td></tr><tr><th scope="row">エースハイ</th><td class="num">25.8</td><td class="num">0.0</td><td class="num">0.0</td></tr><tr><th scope="row">その他のハイカード</th><td class="num">57.2</td><td class="num">42.1</td><td class="num">42.1</td></tr><tr><th scope="row">合計</th><td class="num">256.2</td><td class="num">171.1</td><td class="num">42.1</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>※式とソルバーの実測（通り数）。ベット額は1/2ポット（α＝1/3）。板の下の小さい字はターンとリバー。「式」は、バリューの通り数×α。「BB続行」は、BBのレンジのうちコールした通り数の割合で、MDF（66.7%）と比べる</caption><tr><th scope="col" style="white-space:nowrap">板</th><th scope="col" style="white-space:nowrap">バリュー</th><th scope="col" style="white-space:nowrap">式</th><th scope="col" style="white-space:nowrap">実測</th><th scope="col" style="white-space:nowrap">BB続行</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">3♥・9♣</span></th><td class="num">84.0</td><td class="num">28.0</td><td class="num">25.5</td><td class="num">65.9%</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">2♣・3♦</span></th><td class="num">129.0</td><td class="num">43.0</td><td class="num">42.1</td><td class="num">60.3%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
 <p>式では、バリュー84.0通りに、ブラフはα（1/3）をかけた28.0通りです。実測は25.5通りで、2.5通り少なく、BBの続けた割合も65.9%と、MDFの66.7%に近い値です。</p>
@@ -356,7 +358,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 
 <h2 id="h-ref">手本のページの数字と照らすと</h2>
 <p><b>手本のページは、αの式は同じですが、ブラフの割合の数字が分かれています。</b>同じ名前の列でも、式が違うページがあります。</p>
-<figure class="tf l2 rl3"><div class="tw rw"><table><caption>手本のページの数字と、式・ソルバーの実測の照合</caption><tr><th scope="col">手本の数字（出典）</th><th scope="col">式・実測</th></tr><tr><th scope="row">ブラフの割合＝ベット額÷（ベット額＋ポット）で、1/2ポットは33%、バリュー2対ブラフ1（Deuces Cracked「Frequencies & Balance」）</th><td class="num">この式の値は、αです。ベットする範囲のブラフの割合は式で25.0%、ソルバーの1/2ポットは24.8%（7枚で23.5〜25.7%）。33%に近い板はありません</td></tr><tr><th scope="row">bluff:value の列が、1/3ポットで1：3、1/2ポットで1：2、ポットで1：1（PokerSkill「Alpha」）</th><td class="num">ソルバーのブラフ側とバリュー側の比は、1/3ポット（33%で測定）が1：3.9、1/2ポットが1：3.0、ポットが1：2.1。式のブラフ：バリュー＝α：1（1/2ポットで1：3、ポットで1：2）に近く、表の列とは合いません。αの列（25.0%・33.3%・50.0%）は一致</td></tr><tr><th scope="row">ブラフの割合はB÷（P＋2B）で、1/2ポットが25%、ポットが33%（PokerSkill「Optimal Bluffing Frequency」）</th><td class="num">式と一致。ソルバーは1/2ポットで24.8%、ポットで31.9%</td></tr><tr><th scope="row">α＝リスク÷（リスク＋リワード）、MDF＝1−α、$100のポットに$60で α37.5%・MDF62.5%（note「【翻訳】MDF & Alpha」）</th><td class="num">式と一致（60÷160＝37.5%）。ブラフの割合の数字は載っていない（取得ツールの要約を通した確認）</td></tr></table></div><figcaption>※出典は、取得ツールの要約を通して確認した内容です。同じ名前の列でも、ページによって式が違うので、数字を使う前に、元の式がαか、B÷（P＋2B）かを確かめるのが安全です</figcaption></figure>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>手本のページの数字と、式・ソルバーの実測の照合</caption><tr><th scope="col">手本の数字（出典）</th><th scope="col">式・実測</th></tr><tr><th scope="row">ブラフの割合＝ベット額÷（ベット額＋ポット）で、1/2ポットは33%、バリュー2対ブラフ1（Deuces Cracked「Frequencies & Balance」）</th><td class="num">この式の値は、αです。ベットする範囲のブラフの割合は式で25.0%、ソルバーの1/2ポットは24.8%（7枚で23.5〜25.7%）。33%に近い板はありません</td></tr><tr><th scope="row">「Bluff share at this size」の列が、1/3ポットで1：3、1/2ポットで1：2、ポットで1：1（PokerSkill「Alpha」）</th><td class="num">ソルバーのブラフ側とバリュー側の比は、1/3ポット（33%で測定）が1：3.9、1/2ポットが1：3.0、ポットが1：2.1。式のブラフ：バリュー＝α：1（1/2ポットで1：3、ポットで1：2）に近く、表の列とは合いません。αの列（25.0%・33.3%・50.0%）は一致</td></tr><tr><th scope="row">ブラフの割合はB÷（P＋2B）で、1/2ポットが25%、ポットが33%（PokerSkill「Optimal Bluffing Frequency」）</th><td class="num">式と一致。ソルバーは1/2ポットで24.8%、ポットで31.9%</td></tr><tr><th scope="row">α＝リスク÷（リスク＋リワード）、MDF＝1−α、$100のポットに$60で α37.5%・MDF62.5%（note「【翻訳】MDF & Alpha」）</th><td class="num">式と一致（60÷160＝37.5%）。ブラフの割合の数字は載っていない（取得ツールの要約を通した確認）</td></tr></table></div><figcaption>※PokerSkillの2ページとGTO Wizardの原典は、2026-12-03に生のHTMLを取得して数字と原文を確認しました。noteとDeuces Crackedは、取得ツールの要約を通した確認です。同じ名前の列でも、ページによって式が違うので、数字を使う前に、元の式がαか、B÷（P＋2B）かを確かめるのが安全です</figcaption></figure>
 
 <h2 id="h-calc">αの計算機</h2>
 <p>ポットとベット額（チップ）を入れると、α・MDF・ブラフの割合が出ます。バリューの通り数を入れると、混ぜるブラフの通り数も出ます。</p>
@@ -366,9 +368,9 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <p id="a-n">ブラフの割合 25.0%／バリュー12通りに、ブラフ4.0通り</p>
 </div>
 <label for="a-p">ポット（チップ）</label>
-<input id="a-p" type="number" inputmode="decimal" min="1" max="100000" step="any" value="100">
+<input id="a-p" type="number" inputmode="decimal" min="0.1" max="100000" step="any" value="100">
 <label for="a-b">ベット額（チップ）</label>
-<input id="a-b" type="number" inputmode="decimal" min="1" max="100000" step="any" value="50">
+<input id="a-b" type="number" inputmode="decimal" min="0.1" max="100000" step="any" value="50">
 <label for="a-v">バリューの通り数</label>
 <input id="a-v" type="number" inputmode="decimal" min="1" max="1000" step="any" value="12">
 <p id="a-o">ベットはポットの50.0%です。</p>
@@ -379,8 +381,8 @@ var g=function(i){return document.getElementById(i)};
 function msg(t){g('a-f').textContent=t;g('a-n').textContent='';g('a-o').textContent=''}
 function calc(){
  var P=parseFloat(g('a-p').value),B=parseFloat(g('a-b').value),V=parseFloat(g('a-v').value);
- if(!(P>=1&&P<=100000)){msg('ポットは1〜100000の数字にしてください');return}
- if(!(B>=1&&B<=100000)){msg('ベット額は1〜100000の数字にしてください');return}
+ if(!(P>=0.1&&P<=100000)){msg('ポットは0.1〜100000の数字にしてください');return}
+ if(!(B>=0.1&&B<=100000)){msg('ベット額は0.1〜100000の数字にしてください');return}
  if(!(V>=1&&V<=1000)){msg('バリューの通り数は1〜1000の数字にしてください');return}
  var al=B/(P+B),x=B/(P+2*B),ev=al*(P+B)-(1-al)*B;
  g('a-f').textContent='α '+(al*100).toFixed(1)+'%（MDF '+((1-al)*100).toFixed(1)+'%）';
@@ -391,7 +393,7 @@ function calc(){
 calc();
 })();
 </script>
-<figure class="tf cp rl3"><div class="tw rw"><table><caption>計算機の入力例（ポット／ベット／バリュー）と、出る値</caption><tr><th scope="col" style="white-space:nowrap">入力</th><th scope="col" style="white-space:nowrap">α</th><th scope="col" style="white-space:nowrap">ブラフの割合</th><th scope="col" style="white-space:nowrap">ブラフ通り数</th></tr><tr><th scope="row">100／50／12</th><td class="num">33.3%</td><td class="num">25.0%</td><td class="num">4.0通り</td></tr><tr><th scope="row">100／100／12</th><td class="num">50.0%</td><td class="num">33.3%</td><td class="num">6.0通り</td></tr><tr><th scope="row">55／18／12</th><td class="num">24.7%</td><td class="num">19.8%</td><td class="num">3.0通り</td></tr><tr><th scope="row">100／200／12</th><td class="num">66.7%</td><td class="num">40.0%</td><td class="num">8.0通り</td></tr></table></div></figure>
+<figure class="tf cp rl3"><div class="tw rw"><table><caption>計算機の入力例（ポット／ベット／バリュー）と、出る値</caption><tr><th scope="col" style="white-space:nowrap">入力</th><th scope="col" style="white-space:nowrap">α</th><th scope="col" style="white-space:nowrap">ブラフ割合</th><th scope="col" style="white-space:nowrap">ブラフ数</th></tr><tr><th scope="row">100／50／12</th><td class="num">33.3%</td><td class="num">25.0%</td><td class="num">4.0通り</td></tr><tr><th scope="row">100／100／12</th><td class="num">50.0%</td><td class="num">33.3%</td><td class="num">6.0通り</td></tr><tr><th scope="row">55／18／12</th><td class="num">24.7%</td><td class="num">19.8%</td><td class="num">3.0通り</td></tr><tr><th scope="row">100／200／12</th><td class="num">66.7%</td><td class="num">40.0%</td><td class="num">8.0通り</td></tr></table></div></figure>
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この数字は、リバーで1回だけベットする単純な場面と、BTN対BB・100bbの1つの木の結果です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
 <figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">リバーのベットは1回で、レイズ・再ベットなし</th><td class="num">相手がレイズしてくると、αもMDFも変わります。この記事の木には、BBのレイズがありません</td></tr><tr><th scope="row">BBはフロップ・ターン・リバーを全部チェックし、BTNだけが同じ割合を打つ</th><td class="num">実際のBBは、チェックレイズやリードを混ぜます。この木は、1つの流れに絞ったものです</td></tr><tr><th scope="row">ベットの大きさは、1回の解で1種類</th><td class="num">2種類以上のサイズを混ぜた木では、サイズごとのブラフの割合は変わりえます。この記事では測っていません</td></tr><tr><th scope="row">BTNは594通り、BBは528通り（BTNのオープンにコールした手）の1つのレンジ・7枚の板</th><td class="num">BBの強い手（3ベットに回す手）はこの木に入っていません。板の7枚は代表で、出現頻度の重みはつけていません</td></tr><tr><th scope="row">ブラフ側＝コール時に勝率50%未満の手</th><td class="num">理論上のブラフ（勝つ見込み0%の手）とは違います。勝率10%未満に限ると、1/2ポットで23.7%と、式よりやや少ない値でした（表の右端の列）</td></tr><tr><th scope="row">2人のポット・レーキなし</th><td class="num">レーキがあるとブラフで取れる額が減ります。3人以上だと割合は変わります</td></tr><tr><th scope="row">ソルバーが両方とも最善で打つ</th><td class="num">実戦の相手の降りる割合が分かっているなら、αやMDFより、その相手に合わせた打ち方のほうが得なことがあります</td></tr></table></div></figure>
@@ -409,21 +411,22 @@ calc();
 <p>この記事の数字の「ブラフ側」は、勝率50%未満で数えた値です。勝つ見込み0%だけを数える定義では、1/2ポットで23.7%（勝率10%未満）でした。定義で数字は動くので、他のページの数字と比べるときは、定義を見てください。</p>
 
 <h2 id="h-src">参考にした資料</h2>
-<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">note「【翻訳】MDF & Alpha」</th><td class="num">α＝リスク÷（リスク＋リワード）、MDF＝1−α、$60のベットで α37.5%・MDF62.5%の例。GTO Wizardの報告でソルバーの降りる割合をMDFと比べる話。ブラフの割合の数字は載っていない</td></tr><tr><th scope="row">PokerSkill「Alpha」</th><td class="num">αの表（1/3ポット25.0%・1/2ポット33.3%・ポット50.0%）。bluff:value の列は、この記事の式と合わない</td></tr><tr><th scope="row">PokerSkill「Optimal Bluffing Frequency」</th><td class="num">ブラフの割合B÷（P＋2B）と、1/2ポット25%・ポット33%。受ける側の必要勝率と同じ式であること</td></tr><tr><th scope="row">Deuces Cracked「Frequencies & Balance」</th><td class="num">ブラフの割合をB÷（B＋P）とし、1/2ポットで33%・2対1とする説明（この記事の式とは違う）。広告系メディア</td></tr></table></div></figure>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">GTO Wizard Blog「MDF & Alpha」（Tombos21、2022-07-01）</th><td class="num">αとMDFの原典。α＝リスク÷（リスク＋リワード）、MDF＝1−α、MDFは「ブラフに踏みつぶされないための最低限の守る頻度」。ブラフの割合の数字は載っていない</td></tr><tr><th scope="row">note「【翻訳】MDF & Alpha」</th><td class="num">上の原典の日本語訳。α＝リスク÷（リスク＋リワード）、MDF＝1−α、$60のベットで α37.5%・MDF62.5%の例。GTO Wizardの報告でソルバーの降りる割合をMDFと比べる話。ブラフの割合の数字は載っていない</td></tr><tr><th scope="row">PokerSkill「Alpha」</th><td class="num">αの表（1/3ポット25.0%・1/2ポット33.3%・ポット50.0%）。「Bluff share at this size」の列は、この記事の式と合わない</td></tr><tr><th scope="row">PokerSkill「Optimal Bluffing Frequency」</th><td class="num">ブラフの割合B÷（P＋2B）と、1/2ポット25%・ポット33%。受ける側の必要勝率と同じ式であること</td></tr><tr><th scope="row">Deuces Cracked「Frequencies & Balance」</th><td class="num">ブラフの割合をB÷（B＋P）とし、1/2ポットで33%・2対1とする説明（この記事の式とは違う）。オンラインカジノのアフィリエイトを含むサイトのため、リンクは付けません</td></tr></table></div></figure>
 <ul class="src">
-<li>note「【翻訳】MDF & Alpha」（2026-12-03に開いた）：<a href="https://note.com/2022abc/n/nf1c748ca8e29" rel="noopener">https://note.com/2022abc/n/nf1c748ca8e29</a></li>
+<li>GTO Wizard Blog「MDF & Alpha」（Tombos21、2022-07-01。2026-12-03に開いた）：<a href="https://blog.gtowizard.com/mdf-alpha/" rel="noopener">https://blog.gtowizard.com/mdf-alpha/</a></li>
+<li>note「【翻訳】MDF & Alpha」（上の原典の翻訳。2026-12-03に開いた）：<a href="https://note.com/2022abc/n/nf1c748ca8e29" rel="noopener">https://note.com/2022abc/n/nf1c748ca8e29</a></li>
 <li>PokerSkill「Alpha (Poker)」（2026-12-03に開いた）：<a href="https://www.pokerskill.com/poker-glossary/alpha/" rel="noopener">https://www.pokerskill.com/poker-glossary/alpha/</a></li>
 <li>PokerSkill「Optimal Bluffing Frequency Formula」（2026-12-03に開いた）：<a href="https://www.pokerskill.com/blog/optimal-bluffing-frequency-formula/" rel="noopener">https://www.pokerskill.com/blog/optimal-bluffing-frequency-formula/</a></li>
-<li>Deuces Cracked「Frequencies and Balance」（2026-12-03に開いた）：<a href="https://www.deucescracked.com/learn/frequencies-and-balance" rel="noopener">https://www.deucescracked.com/learn/frequencies-and-balance</a></li>
+<li>Deuces Cracked「Frequencies and Balance」（2026-12-03に確認。リンクは付けません）</li>
 </ul>
-<p>上の4ページは、αの式と、ブラフの割合の数字の確認に使いました（取得ツールの要約を通して確認）。Deuces Cracked は広告系のメディアなので、おすすめではなく、数字の出所として挙げただけです。この記事の表（ソルバーのリバーのブラフ側の割合・勝率の分布・MDFとの比較・1つのリバーの手の内訳）は、載っておらず、自分で数えた値です。検索した範囲では、αとブラフの割合の違いを、ソルバーのリバーで測って並べた日本語のページは見つかりませんでした（網羅的な調査ではありません）。</p>
+<p>上の5ページは、αの式と、ブラフの割合の数字の確認に使いました。Deuces Cracked は、オンラインカジノのアフィリエイトを含むサイトのため、おすすめではなく、数字の出所として名前を挙げただけで、リンクは付けていません。この記事の表（ソルバーのリバーのブラフ側の割合・勝率の分布・MDFとの比較・1つのリバーの手の内訳）は、載っておらず、自分で数えた値です。検索した範囲では、αとブラフの割合の違いを、ソルバーのリバーで測って並べた日本語のページは見つかりませんでした（網羅的な調査ではありません）。</p>
 
 <h2 id="h-end">まとめと次の一歩</h2>
-<figure class="tiles "><div class="tl"><p class="tn">25.0%</p><p class="tt">1/2ポットのベットで、ベットする範囲のブラフの割合（式）。αの33.3%ではありません</p></div><div class="tl"><p class="tn">24.8%</p><p class="tt">ソルバーのリバー7枚（1/2ポット）で、ブラフ側の手が占めた割合の平均</p></div><div class="tl"><p class="tn">63.9%</p><p class="tt">BBが同じリバーのベットにコールで続けた割合の平均（MDFは66.7%）</p></div><figcaption>※式の計算と、ソルバーの実測（BTN対BB・100bb・レーキなし・リバーのベットは1/2ポット）。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">25.0%</p><p class="tt">1/2ポットのベットで、ベットする範囲のブラフの割合（式）。αの33.3%ではありません</p></div><div class="tl"><p class="tn">24.8%</p><p class="tt">ソルバーのリバー7枚（1/2ポット）で、ブラフ側の手が占めた割合の平均</p></div><div class="tl"><p class="tn">63.9%</p><p class="tt">BBが同じリバーのベットにコールで続けた割合の平均（通り数。重みつきなら61.9%。MDFは66.7%）</p></div><figcaption>※式の計算と、ソルバーの実測（BTN対BB・100bb・レーキなし・リバーのベットは1/2ポット）。</figcaption></figure>
 <ul>
 <li>αは、ブラフが損益ゼロになる相手の降りる割合です。MDFは1−αで、ブラフの割合はα÷（1＋α）、ブラフ：バリューはα：1です。</li>
-<li>ソルバーのリバーでは、ブラフ側の手は式に近い割合でした（1/2ポットで24.8%、式は25.0%）。αの値（33.3%）ではありません。</li>
-<li>受ける側は、MDFより少なく続けました（1/2ポットで63.9%、MDFは66.7%）。差は、ベットが小さいほど大きく出ました。</li>
+<li>ソルバーのリバーでは、ブラフ側の手は式に近い割合でした（1/2ポットで24.8%、式は25.0%。勝率10%未満で数えると23.7%）。αの値（33.3%）とは合いませんでした。</li>
+<li>受ける側は、MDFより少なく続けました（1/2ポットで通り数63.9%、重みつき61.9%、MDFは66.7%）。差は、ベットが小さいほど大きく出ました。</li>
 </ul>
 <p>次の1アクションは、計算機に、いつも打つベット額とバリューの通り数を入れて、混ぜるブラフの通り数を見ることです。続きは次の5本です。</p>
 <ul>
@@ -433,17 +436,17 @@ calc();
 <li><a href="/multi-street-mdf/">複数ストリートのMDF</a>：ベットを3回受けたときに、続ける割合です。</li>
 <li><a href="/donk-bet/">ドンクベットはいつ得か</a>：BBが先に打つ板と、αを使う必要フォールド率です。</li>
 </ul>
-<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
-<p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
+<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
 
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
 <li><strong>ポーカーのα（アルファ）とは何ですか？</strong><br>ベット額÷（ポット＋ベット額）で、勝つ見込み0%のブラフが損益ゼロになる、相手の降りる割合です。1/2ポットのベットで33.3%、ポットと同じ額で50%です。</li>
 <li><strong>αとMDFは、どう違いますか？</strong><br>MDFは1−αです。αはブラフを打つ側が「相手に降りてほしい割合」、MDFは受ける側が「降りずに続ける割合」で、足すと100%になります。</li>
-<li><strong>ブラフの割合は、αと同じですか？</strong><br>同じではありません。ベットする範囲のブラフの割合は、α÷（1＋α）です。1/2ポットはαが33.3%、ブラフの割合は25.0%で、ソルバーのリバー7枚の平均は24.8%でした。</li>
+<li><strong>ブラフの割合は、αと同じですか？</strong><br>同じではありません。ベットする範囲のブラフの割合は、α÷（1＋α）です。1/2ポットはαが33.3%、ブラフの割合は25.0%で、ソルバーのリバー7枚の平均は24.8%（勝率10%未満で数えると23.7%）でした。αの33.3%とは合いませんでした。</li>
 <li><strong>バリュー何通りに、ブラフを何通り混ぜますか？</strong><br>バリュー1通りに、ブラフα通りです。1/2ポットなら、バリュー12通りにブラフ4通り、ポットサイズなら6通りです。ブラフ候補が足りるかは、ボードごとに数える必要があります。</li>
 <li><strong>ソルバーでも、この式どおりに打っていますか？</strong><br>この記事の7枚のリバーでは、ブラフ側の割合が、式との差-3.2〜+0.9ポイントに収まりました。ただし、BTN対BB・100bb・リバーのベットが1種類・レイズなしの木での結果です。</li>
-<li><strong>ソルバーの受ける側は、MDFどおりに続けますか？</strong><br>この木では、MDFより少なく続けました。1/2ポットで平均63.9%（MDF 66.7%）で、ベットが小さいほど差が大きく出ました。</li>
+<li><strong>ソルバーの受ける側は、MDFどおりに続けますか？</strong><br>この木では、MDFより少なく続けました。1/2ポットで平均63.9%（通り数。重みつきなら61.9%、複数ストリートのMDFの記事の値は62.3%）で、MDFは66.7%です。ベットが小さいほど差が大きく出ました。</li>
 </ul>
 <p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
 </article>
