@@ -239,7 +239,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <p class="meta"><span>公開 2026年12月2日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ベットを3回受けたら、何%のハンドで続けるか（複数ストリートのMDF）</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">1/2ポットのベットをフロップ・ターン・リバーと3回受けるとき、最初のレンジのうち最後まで続けるのは、各ストリートのMDFを掛けて<b>29.6%</b>です。ポットと同じ額の3回なら<b>12.5%</b>です。ソルバーでBBを測ると、1/2ポット3回で最後まで続けたのは18.5〜24.4%と、掛け算の値より少なめでした（フロップで多めに降りるため）。※練習用の計算で、実戦の判断はこの数字だけでは決まりません。</p></div>
+<div class="key"><p class="lead">1/2ポットのベットをフロップ・ターン・リバーと3回受けるとき、最初のレンジのうち最後まで続けるのは、各ストリートのMDFを掛けて<b>29.6%</b>です。ポットと同じ額の3回なら<b>12.5%</b>です。ソルバーでBBを測ると、1/2ポット3回で最後まで続けたのは18.5〜24.4%と、掛け算の値より少なめでした（主にフロップで多めに降りるため。リバーも約4ポイント少なめ）。※練習用の計算で、実戦の判断はこの数字だけでは決まりません。</p></div>
 <p>MDF（最低防衛頻度）の式と、フロップでソルバーが実際に降りる量は、<a href="/mdf/">MDFの記事</a>で数えました。この記事は、その続きとして<b>ベットを何回も受けたとき、最後まで残る手の割合</b>に絞ります。</p><p>ブラフとバリューの比率は、<a href="/value-bluff/">リバーのバリューとブラフの比率</a>にあります。</p><p>先に打つ側の必要フォールド率は、<a href="/semi-bluff/">セミブラフの記事</a>にあります。この記事は、受ける側が3回のベットでどれだけ手を減らせるかを見ます。</p><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>に3回のベット額を入れてください。用語を2つ、先に置きます。</p><ul><li>MDF：ベットを受けたとき、降りずに続ける手の割合の下限（1÷（1＋ベット額÷ポット））</li><li>ストリート：フロップ・ターン・リバーの1回ごとのベットの場面</li></ul>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
@@ -276,6 +276,8 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li>1/2ポットなら、1回66.7%・2回44.4%・3回29.6%です。ポットと同じ額なら、50%・25%・12.5%です。</li>
 <li>ベットが小さいほど、残る割合は大きくなります。25%のベットを3回受けても、51.2%が残ります。</li>
 <li>ポットと同じ額を3回の値12.5%は、GTO Wizardの記事の例と同じです。ここでは、各ストリートのMDFを掛けて、最後に続ける幅を出しています。</li>
+<li>表の「33%」は、1/3ポット（33.3%）ではなく、33%ちょうどの値です。1/3ポットを3回なら、42.2%（223通り）です。</li>
+<li>払う額の合計がスタックを超える組み合わせは、実際には打てません。たとえば150%を3回は、払う額が最初のポットの31.5個ぶんになります。この表は式の値だけで、スタックの深さは見ていません。</li>
 </ul>
 
 <h2 id="h-funnel">レンジは3回で何通りに減るか</h2>
@@ -318,26 +320,27 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <ul>
 <li>4つのサイズの全てで、実測の3回は基準より少ない値でした。平均で、33%は34.9%（基準42.5%）、100%は8.9%（基準12.5%）です。</li>
 <li>フロップで基準より少なく続けたのは、33%で6枚、50%で7枚、75%で7枚、100%で7枚（各7枚中）です。ターンとリバーも、基準より少ない側に寄っていました（ターン 5・7・7・6枚、リバー 7・7・7・7枚）。</li>
+<li>ソルバーで測ったのは33〜100%の4サイズです。150%を3回は、払う額がポットの31.5個ぶん（この木のポット5.5bbなら約173bb）になり、スタック97.5bbを超えるので測っていません。</li>
 <li>理由はソルバーが示したものではなく、数字からの読みです。BTNのベットする手にもエクイティがあり、ブラフだけで構成されていないので、BBが基準より多く降りても、ブラフが一方的に得をするとは限りません。</li>
 <li>フロップのBBの降りは、<a href="/mdf/">MDFの記事</a>（BTNの33%のベットに30.5〜40.9%降りる）と、ほぼ同じ範囲です。この記事は木が違う（BBのチェックレイズと、BTNの75%のベットがない）ので、板ごとの値は一致しません。</li>
 </ul>
 
 <h2 id="h-hands">残るのは、どんな手か</h2>
 <p><b>通り数の次は、どの手が残るかです。</b>K♠7♦2♣のフロップに、ターンが3♥、リバーが9♣と落ち、BTNが3回とも1/2ポットを打つ流れで、BBの手を種類別に数えます。</p>
-<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板はK♠7♦2♣・3♥・9♣（ペアなし）。BBが降りずに続ける手の通り数（528通り換算）。「最初」は、ベットを受ける前のBBのレンジ。「フロップ」「ターン」「リバー」は、そのベットに続けたあとに残る通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">最初</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">43</td><td class="num">43</td><td class="num">40</td><td class="num">37</td></tr><tr><th scope="row">トップペア</th><td class="num">47</td><td class="num">47</td><td class="num">47</td><td class="num">47</td></tr><tr><th scope="row">2番目のペア</th><td class="num">84</td><td class="num">21</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">下位のペア</th><td class="num">120</td><td class="num">82</td><td class="num">82</td><td class="num">28</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">21</td><td class="num">21</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">エースハイ</th><td class="num">75</td><td class="num">38</td><td class="num">4</td><td class="num">1</td></tr><tr><th scope="row">エース以外のハイカード</th><td class="num">138</td><td class="num">13</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">合計</th><td class="num">528</td><td class="num">265</td><td class="num">173</td><td class="num">113</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板はK♠7♦2♣・3♥・9♣（ペアなし）。BBが降りずに続ける手の通り数（528通り換算）。「最初」は、ベットを受ける前のBBのレンジ。「フロップ」「ターン」「リバー」は、そのベットに続けたあとに残る通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">最初</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">43</td><td class="num">43</td><td class="num">40</td><td class="num">37</td></tr><tr><th scope="row">トップペア</th><td class="num">47</td><td class="num">47</td><td class="num">47</td><td class="num">47</td></tr><tr><th scope="row">2番目のペア</th><td class="num">84</td><td class="num">21</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">下位のペア</th><td class="num">120</td><td class="num">82</td><td class="num">82</td><td class="num">28</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">21</td><td class="num">21</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">エースハイ</th><td class="num">75</td><td class="num">38</td><td class="num">4</td><td class="num">1</td></tr><tr><th scope="row">エース以外のハイカード</th><td class="num">138</td><td class="num">13</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">合計</th><td class="num">528</td><td class="num">265</td><td class="num">173</td><td class="num">113</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）。四捨五入のため、各行の和と「合計」の行が1ずれることがあります</figcaption></figure>
 <ul>
-<li>トップペア以上（ツーペア以上・オーバーペア・トップペア）は、90通りのうち、リバー後に84通り（93%）が残ります。トップペアは47通り全部が最後まで続けます。</li>
+<li>トップペア以上（ツーペア以上・トップペア）は、90通りのうち、リバー後に84通り（93%）が残ります。トップペアは47通り全部が最後まで続けます。</li>
 <li>2番目以下のペア・ボードより下のポケットペアは、225通りから28通りに減ります。ハイカード（213通り）は、リバー後に1通りです。</li>
 <li>フロップで降りた手が多いのは、エース以外のハイカード（138→13）と、2番目のペア（84→21）です。この流れの合計は、528→265→173→113通りです。</li>
 </ul>
-<p>ここでの手の種類は、リバーまで札が出たあとの強さで分けています。そのため、フロップで降りた手の中には、ターン・リバーで強くなった手も入っています。つながった板（T♠9♥7♠）でも、同じ流れを見ます。</p>
-<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板はT♠9♥7♠・2♣・3♦（ペアなし）。同じ条件で、BBが降りずに続ける手の通り数（528通り換算）。各列は、そのベットに続けたあとに残る通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">最初</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">48</td><td class="num">30</td><td class="num">30</td><td class="num">30</td></tr><tr><th scope="row">トップペア</th><td class="num">60</td><td class="num">60</td><td class="num">60</td><td class="num">60</td></tr><tr><th scope="row">2番目のペア</th><td class="num">66</td><td class="num">66</td><td class="num">59</td><td class="num">36</td></tr><tr><th scope="row">下位のペア</th><td class="num">151</td><td class="num">67</td><td class="num">26</td><td class="num">8</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">22</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">エースハイ</th><td class="num">63</td><td class="num">18</td><td class="num">17</td><td class="num">6</td></tr><tr><th scope="row">エース以外のハイカード</th><td class="num">119</td><td class="num">74</td><td class="num">39</td><td class="num">2</td></tr><tr><th scope="row">合計</th><td class="num">528</td><td class="num">315</td><td class="num">231</td><td class="num">141</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<p>ここでの手の種類は、リバーまで札が出たあとの強さで分けています。そのため、フロップで降りた手の中には、ターン・リバーで強くなった手も入っています。K♠7♦2♣の流れは、ターンが3♥・リバーが9♣の1通りです。板別表（全ての札の平均）と数字が一致しないのは、そのためです。つながった板（T♠9♥7♠）でも、同じ流れを見ます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板はT♠9♥7♠・2♣・3♦（ペアなし）。同じ条件で、BBが降りずに続ける手の通り数（528通り換算）。各列は、そのベットに続けたあとに残る通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">最初</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">48</td><td class="num">30</td><td class="num">30</td><td class="num">30</td></tr><tr><th scope="row">トップペア</th><td class="num">60</td><td class="num">60</td><td class="num">60</td><td class="num">60</td></tr><tr><th scope="row">2番目のペア</th><td class="num">66</td><td class="num">66</td><td class="num">59</td><td class="num">36</td></tr><tr><th scope="row">下位のペア</th><td class="num">151</td><td class="num">67</td><td class="num">26</td><td class="num">8</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">22</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">エースハイ</th><td class="num">63</td><td class="num">18</td><td class="num">17</td><td class="num">6</td></tr><tr><th scope="row">エース以外のハイカード</th><td class="num">119</td><td class="num">74</td><td class="num">39</td><td class="num">2</td></tr><tr><th scope="row">合計</th><td class="num">528</td><td class="num">315</td><td class="num">231</td><td class="num">141</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）。四捨五入のため、各行の和と「合計」の行が1ずれることがあります</figcaption></figure>
 <ul>
-<li>ハイカード（181通り）は、フロップ後に93通り、リバー後に7通りです。フロップで、ハイカードの約半分が続けています（ドローがあるかどうかまでは分けていません）。</li>
+<li>ハイカード（182通り）は、フロップ後に92通り、リバー後に8通りです。フロップで、ハイカードの約半分が続けています（ドローがあるかどうかまでは分けていません）。</li>
 <li>トップペア（60通り）は全部、2番目のペアは66→36通りです。ツーペア以上は48→30通りで、減ったのはフロップです。</li>
 <li>この板の流れの合計は、528→315→231→141通りで、基準（352→235→156）より少ない側です。</li>
 </ul>
-<p>1つの板・1つの流れの結果です。ターンとリバーの札が変われば、残る手は変わります。</p>
+<p>1つの板・1つの流れ（ターン2♣・リバー3♦）の結果です。板別表（全ての札の平均）と数字が一致しないのは、そのためです。ターンとリバーの札が変われば、残る手は変わります。</p>
 
 <h2 id="h-ev">続ける割合が足りないと、ブラフはいくら得か</h2>
 <p><b>MDFちょうどで続ける相手には、何回打っても、ブラフは損も得もしません。</b>少しでも足りなくなると、回数を重ねるほど得が大きくなります。</p>
@@ -366,6 +369,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <input id="c-n0" type="number" inputmode="numeric" min="1" max="1326" step="1" value="528">
 <p id="c-o">BBが払う額の合計 3.50・最終ポット 8.0（最初のポットを1として）</p>
 <div id="c-t"></div>
+<p>※払う額の合計が、残りのスタックを超える組み合わせは、実際には打てません。計算機は式の値だけで、スタックの深さは見ていません。</p>
 </form>
 <script>
 (function(){
@@ -386,7 +390,7 @@ function calc(){
  g('c-f').textContent='最後まで続ける割合 '+(keep*100).toFixed(1)+'%（'+Math.round(n0*keep)+'通り）';
  g('c-n').textContent=line.join('／');
  g('c-o').textContent='BBが払う額の合計 '+paid.toFixed(2)+'・最終ポット '+P.toFixed(1)+'（最初のポットを1として）';
- g('c-t').innerHTML='<div class="tw"><table><caption>ベットごとの、MDFと、ここまで残る割合・通り数</caption><tr><th scope="col">ベット</th><th scope="col">MDF</th><th scope="col">残る</th></tr>'+rows+'</table></div>';
+ g('c-t').innerHTML='<div class="tw fit"><table><caption>ベットごとの、MDFと、ここまで残る割合・通り数</caption><tr><th scope="col">ベット</th><th scope="col">MDF</th><th scope="col">残る</th></tr>'+rows+'</table></div>';
 }
 ['c-s1','c-s2','c-s3','c-n0'].forEach(function(i){g(i).addEventListener('input',calc);g(i).addEventListener('change',calc)});
 calc();
@@ -395,7 +399,7 @@ calc();
 <figure class="tf l2"><div class="tw rw"><table><caption>計算機の入力例と、出る値（最初のレンジ528通り）</caption><tr><th scope="col">入力</th><th scope="col">残る割合</th><th scope="col">残る通り数</th></tr><tr><th scope="row">50% → 50% → 50%</th><td class="num">29.6%</td><td class="num">156</td></tr><tr><th scope="row">33% → 66% → 100%</th><td class="num">22.6%</td><td class="num">120</td></tr><tr><th scope="row">100% → 100% → 100%</th><td class="num">12.5%</td><td class="num">66</td></tr><tr><th scope="row">75% → 75%（2回）</th><td class="num">32.7%</td><td class="num">172</td></tr></table></div></figure>
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この数字は「ブラフが自動的に得をしない最低ライン」を、3回のベットに延ばしたものです。</b>置いた前提と、実戦でずれる向きを並べます。</p>
-<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">各ストリートで、そのとき残っているレンジのMDFだけ続ける</th><td class="num">ソルバーのBBは、フロップで多めに降り、3回で22.2%（1/2ポット）でした。MDFは、リバーのように次のカードがない場面で使いやすく、フロップ・ターンでは手の強さが変わるので、そのままは当てはまりません</td></tr><tr><th scope="row">ベットする側が、ブラフとバリューを正しい割合で持つ</th><td class="num">ブラフが足りない相手には、降りてよい割合が増えます。ブラフが多い相手には、MDFより多く続けたほうが得です。この記事の式は、相手の割合を見ません</td></tr><tr><th scope="row">BBはチェックだけ、BTNだけがベットする（レイズ・ドンクなし）</th><td class="num">チェックレイズやドンクがあると、続ける手の一部がレイズに回ります。続ける割合の数え方も変わります</td></tr><tr><th scope="row">ベット額は、そのときのポットに対する割合で、3回とも相手が続ける</th><td class="num">相手が降りた回で終わります。ポット額の変化は、続けたときだけ起きます</td></tr><tr><th scope="row">2人のポット、レーキなし、ソルバーは1つの木・7枚</th><td class="num">他の板、他のポジション、3人以上のポットは分かりません。BTNのベット額は1種類だけで、実戦のように複数のサイズは使っていません</td></tr><tr><th scope="row">残る手は、そのときに強い手から選ぶ</th><td class="num">ターンとリバーの札で、手の強さの並びは入れ替わります。この記事の「残る手」は、ソルバーの1つの流れで数えた例です</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">各ストリートで、そのとき残っているレンジのMDFだけ続ける</th><td class="num">ソルバーのBBは、主にフロップで多めに降り（リバーも約4ポイント少なめ）、3回で22.2%（1/2ポット）でした。MDFは、リバーのように次のカードがない場面で使いやすく、フロップ・ターンでは手の強さが変わるので、そのままは当てはまりません</td></tr><tr><th scope="row">ベットする側が、ブラフとバリューを正しい割合で持つ</th><td class="num">ブラフが足りない相手には、降りてよい割合が増えます。ブラフが多い相手には、MDFより多く続けたほうが得です。この記事の式は、相手の割合を見ません</td></tr><tr><th scope="row">BBはチェックだけ、BTNだけがベットする（レイズ・ドンクなし）</th><td class="num">チェックレイズやドンクがあると、続ける手の一部がレイズに回ります。続ける割合の数え方も変わります</td></tr><tr><th scope="row">ベット額は、そのときのポットに対する割合で、3回とも相手が続ける</th><td class="num">相手が降りた回で終わります。ポット額の変化は、続けたときだけ起きます</td></tr><tr><th scope="row">2人のポット、レーキなし、ソルバーは1つの木・7枚</th><td class="num">他の板、他のポジション、3人以上のポットは分かりません。BTNのベット額は1種類だけで、実戦のように複数のサイズは使っていません</td></tr><tr><th scope="row">残る手は、そのときに強い手から選ぶ</th><td class="num">ターンとリバーの札で、手の強さの並びは入れ替わります。この記事の「残る手」は、ソルバーの1つの流れで数えた例です</td></tr></table></div></figure>
 <ul>
 <li>受ける側の判断は、残る割合だけでなく、相手のレンジに対する自分の手のエクイティで決まります。ポットオッズとの関係は<a href="/bb-defense/">BBの必要勝率の記事</a>で数えました。</li>
 <li>打つ側のCベットの頻度は、<a href="/cbet/">Cベットの頻度早見表</a>にあります。</li>
@@ -409,15 +413,17 @@ calc();
 <li>ソルバー：BTN対BB（BBの528通り・BTNの594通り）、ポット5.5bb・スタック97.5bb、BBは常にチェック・BTNは各ストリート1種類のベット（レイズなし）の木を、7枚×4サイズで解きました。計算は2026年12月2日です。</li>
 <li>読み出し：BBが「降りる・コール」を選ぶ全ノード（フロップ1・ターン各札・リバー各札）で、降りる手の重みを足して続ける割合を出しました。3つのストリートの値は、ターン・リバーの全ての札の組（2,352通り）の平均です。</li>
 </ol>
-<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式の別実装</th><td class="num">①式（1÷（1＋s）の積）と②ポットを更新しながら「ポット÷（ポット＋ベット）」を掛ける実装が、乱数で作った300ケース（1〜4回・ベット額5〜300%）で、分数まで全て一致（不一致0）</td></tr><tr><th scope="row">ブラフの期待値</th><td class="num">MDFちょうどで続ける相手に、勝つ見込み0%のブラフを1〜4回打つ期待値が、300ケースで分数のまま0（不一致0）。実際に試行する実装（各30万回）で、MDFちょうどは0、10ポイント少なく続ける相手は式の値に一致（標準誤差の最大1.4倍）</td></tr><tr><th scope="row">出典の値</th><td class="num">GTO Wizardの記事の3つの値（ポットを3回→12.5%、$1300のオールインに$100のポット→約7%、ポット5.5bb・スタック97.5bb・残り2ストリートの幾何サイズ252%）が、式と一致</td></tr><tr><th scope="row">ソルバーが収束しているか</th><td class="num">全28回の解で、搾取可能性（最善応答で得られる量）が、ポットの0.20%以下（目標0.2%）</td></tr><tr><th scope="row">ソルバーの読み出し</th><td class="num">ソルバーが出した手ごとの降りる割合を書き出し、Pythonで続ける割合を数え直しました（K♠7♦2♣・T♠9♥7♠の2つの流れ）。フロップは一致し、ターンとリバーは0.6〜2.0ポイントのずれでした。ずれは、札の重なり（ターン・リバーの札を持つ手が消えること）の補正の違いによるものです</td></tr><tr><th scope="row">他記事と比較</th><td class="num">フロップの降りる割合が、MDFの記事（BTNの33%のベットに30.5〜40.9%降りる）とほぼ同じ範囲。木が違うので、板ごとの値は一致しない</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">入力例の4つで、計算機の値がこの記事のPythonの値と一致（実描画で確認）</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式の別実装</th><td class="num">①式（1÷（1＋s）の積）と②ポットを更新しながら「ポット÷（ポット＋ベット）」を掛ける実装が、乱数で作った300ケース（1〜4回・ベット額5〜300%）で、分数まで全て一致（不一致0）</td></tr><tr><th scope="row">ブラフの期待値</th><td class="num">MDFちょうどで続ける相手に、勝つ見込み0%のブラフを1〜4回打つ期待値が、300ケースで分数のまま0（不一致0）。実際に試行する実装（各30万回）で、MDFちょうどは0、10ポイント少なく続ける相手は式の値に一致（標準誤差の最大1.4倍）</td></tr><tr><th scope="row">出典の値</th><td class="num">GTO Wizardの記事の3つの値（ポットを3回→12.5%、$1300のオールインに$100のポット→約7%、ポット5.5bb・スタック97.5bb・残り2ストリートの幾何サイズ252%）が、式と一致</td></tr><tr><th scope="row">ソルバーが収束しているか</th><td class="num">全28回の解で、搾取可能性（最善応答で得られる量）の最大が、ポットの0.197%（目標は0.2%以下）</td></tr><tr><th scope="row">ソルバーの読み出し</th><td class="num">7枚のうち2つの流れだけ照合。フロップは一致し、ターンとリバーは0.6〜2.0ポイントずれた（下の説明）</td></tr><tr><th scope="row">他記事と比較</th><td class="num">フロップの降りる割合が、MDFの記事（BTNの33%のベットに30.5〜40.9%降りる）とほぼ同じ範囲。木が違うので、板ごとの値は一致しない</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">入力例の4つで、計算機の値がこの記事のPythonの値と一致（実描画で確認）</td></tr></table></div></figure>
+<p><b>ソルバーの読み出しのずれについて。</b>照合できたのは、7枚のうちK♠7♦2♣・T♠9♥7♠の2つの流れだけです。表の値は、ソルバーが出した各ノードの降りる手の重みから私が集計した値で、ソルバーが直接出した割合ではありません。Pythonで数え直すと、フロップは一致し、ターンとリバーは0.6〜2.0ポイントずれました。原因は札の重なり（ターン・リバーの札を持つ手が消えること）の扱いの違いと推測していますが、確かめていません。</p>
+<p>ずれが全部同じ向きで最大2.0ポイント出ても、3回の値（1/2ポットの平均22.2%）は最大約1.4ポイント動くだけです。基準29.6%を下回る結論は変わりません。</p>
 
 <h2 id="h-src">参考にした資料</h2>
-<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">GTO Wizard「Pot Geometry」</th><td class="num">各ストリートのMDFを掛けて、最後に続ける幅を出す考え方。ポットを3回で12.5%、$1300のオールインで約7%、5.5bbのポットで残り2ストリートの幾何サイズ252%（この記事の式と一致）</td></tr><tr><th scope="row">PokerStrategy（Dara O'Kearneyの幾何サイズの解説）</th><td class="num">3回のベットでスタックを入れ切る幾何サイズの考え方と、50bbの例（フロップ66%・ターン66%）</td></tr><tr><th scope="row">PokerSkill「Minimum Defense Frequency」</th><td class="num">MDFの式（ポット÷（ポット＋ベット））と、リバーで使いやすい指標という位置づけ</td></tr><tr><th scope="row">Upswing Poker「Minimum Defense Frequency」</th><td class="num">MDFの式と、100のポットに100のベットで50%の例。複数ストリートの掛け算は載っていない</td></tr><tr><th scope="row">PokerNews「Protecting Yourself From Triple Barrel Bluffs」</th><td class="num">3回続けて打たれる場面の守り方の説明。続ける割合の数字は載っていない</td></tr></table></div></figure>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">GTO Wizard「Pot Geometry」</th><td class="num">各ストリートのMDFを掛けて、最後に続ける幅を出す考え方。ポットを3回で12.5%、$1300のオールインで約7%、5.5bbのポットで残り2ストリートの幾何サイズ252%（この記事の式と一致）</td></tr><tr><th scope="row">PokerStrategy「Why we use geometric bet sizing」（Dara O'Kearney）</th><td class="num">3回のベットでスタックを入れ切る幾何サイズの考え方と、50bbの例（フロップ66%・ターン66%）</td></tr><tr><th scope="row">PokerSkill「Minimum Defense Frequency」</th><td class="num">MDFの式（ポット÷（ポット＋ベット））と、リバーで使いやすい指標という位置づけ</td></tr><tr><th scope="row">Upswing Poker「What does “MDF” mean in Poker?」</th><td class="num">MDFの式と、100のポットに100のベットで50%の例。複数ストリートの掛け算は載っていない</td></tr><tr><th scope="row">PokerNews「Protecting Yourself From Triple Barrel Bluffs」</th><td class="num">3回続けて打たれる場面の守り方の説明。続ける割合の数字は載っていない</td></tr></table></div></figure>
 <ul class="src">
 <li>GTO Wizard「Pot Geometry」（2026-12-02に開いた）：<a href="https://blog.gtowizard.com/pot-geometry/" rel="noopener">https://blog.gtowizard.com/pot-geometry/</a></li>
-<li>PokerStrategy「Geometric bet sizing」（Dara O'Kearney。2026-12-02に開いた）：<a href="https://www.pokerstrategy.com/?p=36850" rel="noopener">https://www.pokerstrategy.com/?p=36850</a></li>
+<li>PokerStrategy「Why we use geometric bet sizing」（Dara O'Kearney。2026-12-02に開いた）：<a href="https://www.pokerstrategy.com/?p=36850" rel="noopener">https://www.pokerstrategy.com/?p=36850</a></li>
 <li>PokerSkill「Minimum Defense Frequency」（2026-12-02に開いた）：<a href="https://www.pokerskill.com/poker-glossary/minimum-defense-frequency/" rel="noopener">https://www.pokerskill.com/poker-glossary/minimum-defense-frequency/</a></li>
-<li>Upswing Poker「Minimum Defense Frequency」（2026-12-02に開いた）：<a href="https://upswingpoker.com/minimum-defense-frequency-mdf/" rel="noopener">https://upswingpoker.com/minimum-defense-frequency-mdf/</a></li>
+<li>Upswing Poker「What does “MDF” mean in Poker?」（2026-12-02に開いた）：<a href="https://upswingpoker.com/glossary/minimum-defense-frequency-mdf/" rel="noopener">https://upswingpoker.com/glossary/minimum-defense-frequency-mdf/</a></li>
 <li>PokerNews「Protecting Yourself From Triple Barrel Bluffs」（2026-12-02に開いた）：<a href="https://www.pokernews.com/strategy/protecting-yourself-from-triple-barrel-bluffs-29868.htm" rel="noopener">https://www.pokernews.com/strategy/protecting-yourself-from-triple-barrel-bluffs-29868.htm</a></li>
 </ul>
 <p>上の5ページは、式と考え方の確認に使いました。この記事の表（ベット額別の3回の早見表・通り数・SPR別の幾何サイズ・ソルバーで測った3回の続ける割合・残る手の種類）は、載っておらず、自分で数えた値です。5ページとも取得ツールの要約を通して内容を確認したため、載っている数字は式で計算し直して照合しました。検索した範囲では、3回のベットを受けたときのBBの続ける割合を、ソルバーで測って掛け算の値と並べたページは見つかりませんでした（網羅的な調査ではありません）。</p>
@@ -426,7 +432,7 @@ calc();
 <figure class="tiles "><div class="tl"><p class="tn">29.6%→22.2%</p><p class="tt">1/2ポット3回：掛け算の値→ソルバー7枚の平均</p></div><div class="tl"><p class="tn">66.7→54.8%</p><p class="tt">フロップで続ける割合：基準→実測（7枚の平均）</p></div><div class="tl"><p class="tn">+0.51</p><p class="tt">各ストリートでMDFより10ポイント少なく続ける相手に、3回ブラフしたときの期待値（ポット比）</p></div><figcaption>※式の計算とソルバーの実測。</figcaption></figure>
 <ul>
 <li>3回のベットを受けて残る割合は、1回ごとのMDFの積です。1/2ポットで29.6%、ポットと同じ額で12.5%です。</li>
-<li>ソルバーのBBは、フロップで多めに降り、1/2ポット3回で平均22.2%でした。掛け算の値は、守る目標ではなく、降りすぎのときにブラフが得をする境目です。</li>
+<li>ソルバーのBBは、主にフロップで多めに降り、1/2ポット3回で平均22.2%でした。掛け算の値は、守る目標ではなく、降りすぎのときにブラフが得をする境目です。</li>
 <li>各ストリートで10ポイント多く降りると、3回のブラフは+0.51ポットぶん得になります。回数が増えるほど、降りすぎのコストが膨らみます。</li>
 </ul>
 <p>次の1アクションは、計算機に、いつも受けるベット額の組み合わせを入れて、最後に残る通り数を見ることです。続きは次の4本です。</p>
@@ -436,13 +442,13 @@ calc();
 <li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a>：打つ側の必要フォールド率です。</li>
 <li><a href="/check-raise/">チェックレイズは相手が何%降りれば得か</a>：レイズで返すときの必要フォールド率です。</li>
 </ul>
-<p>お金を賭けたゲームは、日本では賭博罪にあたることがあります。この記事の計算は、仮想チップでの練習用です。</p>
+<p>お金を賭けたゲームは、日本では賭博罪にあたることがあります。この記事の計算は、仮想チップでの練習用です。20歳未満の方は、賭けやカジノに関する記事は読まないでください。</p>
 <p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
 
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
 <li><strong>ベットを3回受けると、何%のハンドで続けますか？</strong><br>各ストリートのMDFを掛けます。1/2ポットなら66.7%×66.7%×66.7%＝29.6%、ポットと同じ額なら12.5%です。ベット額が違うときも、1÷（1＋ベット額÷ポット）の積です。</li>
-<li><strong>MDFは、ターンやリバーでも1回ずつ守るのですか？</strong><br>式の上では、各ストリートで残っているレンジのMDFだけ続けます。ただし、ソルバーのBBは、フロップでMDFより多く降りました。MDFはリバーのように次のカードがない場面で使いやすい指標です。</li>
+<li><strong>MDFは、ターンやリバーでも1回ずつ守るのですか？</strong><br>式の上では、各ストリートで残っているレンジのMDFだけ続けます。ただし、ソルバーのBBは、主にフロップでMDFより多く降りました。MDFはリバーのように次のカードがない場面で使いやすい指標です。</li>
 <li><strong>3回に分けると、1回で全部入れるより守る手は増えますか？</strong><br>SPR 6の幾何サイズでは、3回に分けると最後まで残す割合が21.3%、フロップで全部入れると14.3%です。分けるほうが、残す割合は約1.5倍になります。</li>
 <li><strong>相手がMDFより降りすぎているとき、ブラフはいくら得ですか？</strong><br>勝つ見込み0%の手で1/2ポットを3回打つと、各ストリート10ポイント少なく続ける相手には、ポット約0.51個ぶんの期待値です。MDFちょうどなら0です。</li>
 </ul>
