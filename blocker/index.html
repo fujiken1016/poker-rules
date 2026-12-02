@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/blocker/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。">
+<meta property="og:title" content="ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_blocker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_blocker.jpg">
+<meta property="og:description" content="ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/blocker/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る","description":"ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/blocker/","image":"https://rule.shoubu-lab.com/og_blocker.jpg","inLanguage":"ja","datePublished":"2026-12-03T14:00:00+09:00","dateModified":"2026-12-03T14:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ブロッカー","item":"https://rule.shoubu-lab.com/blocker/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1218 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1218 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月3日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ブロッカーは、自分の札で相手の通り数を減らす効果です。ソルバーのリバーを測ると、ブラフ手のBBの降りる割合は、1/2ポットで−4.4〜＋2.6ポイント動き、札の重なりを引かないとコールの判断が変わるBBの手は8.4%ありました。※BTN対BB・100bbの1つの木、リバー7通りの目安です。</p></div>
+<p>ブロッカーは、「自分が持っている札のせいで、相手がその札を使う組み合わせを持てなくなる」効果です。A♠を持てば、相手はA♠を含むフラッシュを持てません。数え方は引き算だけです。<a href="/combos/">コンボ数とブロッカー</a>の記事では、この引き算を最初と途中の局面で数えました。この記事は、最後のカードが出たあと（リバー）の1手ずつを、ソルバーで数えます。</p><p>この記事で使う言葉を、先に4つ置きます。</p><ul><li>ポットP・ベット額B：リバーのベットの前のポットと、ベットの額（s＝B÷P）</li><li>降りる割合f：自分が特定の2枚を持つとき、BBがリバーのベットに降りる割合。BBの手のうち、自分の札と重なる手を除いて数えます</li><li>札の重なりを引く／引かない：相手の手のうち、自分と同じ札を含む手を、数えないか、数えるか（数えるほうは、この記事の比較用の仮の数え方）</li><li>純ブラフ手：コールされたときの勝率が5%未満の手（引き分けは0.5勝）。ベットの得を、降りる割合だけで考えられる手です</li></ul><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>に、相手の通り数を入れてください。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-count">ブロッカーの数え方は、相手の通り数からの引き算</a></li>
+<li><a href="#h-bluff">ブラフする側：降りる割合は何ポイント動くか</a></li>
+<li><a href="#h-kind">塞ぐ手の種類で、向きが逆になる</a></li>
+<li><a href="#h-rule">ベットかチェックか：重なりを引いた数字でソルバーの判断を再現</a></li>
+<li><a href="#h-call">コールする側：同じ強さの手が、スートだけで割れる</a></li>
+<li><a href="#h-calc">ブロッカーの計算機</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">45→36通り</p><p class="tt">3スペードの板で、A♠を1枚持つと、相手のフラッシュの通り数（−20%。ナッツは9→0通り）</p></div><div class="tl"><p class="tn">−4.4〜＋2.6pt</p><p class="tt">1/2ポットで、ブラフ手に対するBBの降りる割合が、札の重なりで動いた幅（379手。ポット100なら1ポイントが1.5チップ）</p></div><div class="tl"><p class="tn">8.4%</p><p class="tt">1/2ポットで、札の重なりを引かないとコールの判断が変わるBBの手（782手中66手）。ブラフ側は5.8%</p></div><figcaption>※通り数は総当たりの計算、あとの2つはソルバーの実測（BTN対BB・100bb・レーキなし）。</figcaption></figure>
+<ul>
+<li><b>ブロッカーは、相手の通り数から引き算するだけです。</b>相手の続ける手と降りる手を、別々に数えます。</li>
+<li>ブラフする側は、<b>相手の続ける手を塞ぎ、降りる手を塞がない札</b>が有利です。ソルバーの純ブラフ手では、降りる割合の動きは1/2ポットで−3.1〜＋0.8ポイント（5〜95%点）で、中央値は−1.3ポイントでした。降りる手を塞ぐ札が多いと、マイナスに動きます。</li>
+<li>札の重なりを引いた3つの数字（降りる割合・勝率・チェック時の勝率）で、ソルバーのベットの判断を5,757手のうち0手のずれで再現できました。</li>
+<li>コールする側では、同じ強さの2手が、スートの違いだけで、コール（勝率25.5%）とフォールド（22.3%）に割れる例がありました。必要勝率は25.0%です。</li>
+<li>札の重なりを引かない数字だと、判断が変わる手は、ブラフ側で1.6〜6.9%、コール側で8.4〜14.9%でした。</li>
+</ul>
+<p>※リバー7通り×ベット額4つ＝28局面の数え方で、頻度の重みはつけていません。実戦の相手の癖は含みません。</p>
+
+<h2 id="h-count">ブロッカーの数え方は、相手の通り数からの引き算</h2>
+<p>相手の手の通り数は、「残っている札から2枚を選ぶ組み合わせ」です。自分の2枚と板の5枚を除いた45枚から、相手の2枚を選ぶので、全部で990通りです。</p>
+<ul>
+<li>相手のフラッシュ＝残っているスペードn枚から2枚＝n×（n−1）÷2通り</li>
+<li>板にスペードが3枚あると、残りは10枚で45通りです。自分がスペードを1枚持つと9枚で36通り、2枚持つと8枚で28通りです</li>
+</ul>
+<figure class="tf cp"><div class="tw rw"><table><caption>※板はQ♠J♥4♠8♦9♠（スペード3枚）。自分の2枚を見たあとの、相手の持ち方の通り数。相手の全通り数はどの行も990通りで、「10入り」は10を含む通り数（相手の手が何でもあり得るとして、総当たりで数えた値）</caption><tr><th scope="col" style="white-space:nowrap">自分の手</th><th scope="col" style="white-space:nowrap">フラッシュ</th><th scope="col" style="white-space:nowrap">うちA♠入り</th><th scope="col" style="white-space:nowrap">10入り</th></tr><tr><th scope="row">2♣3♣</th><td class="num">45（4.5%）</td><td class="num">9</td><td class="num">170</td></tr><tr><th scope="row">A♠2♣</th><td class="num">36（3.6%）</td><td class="num">0</td><td class="num">170</td></tr><tr><th scope="row">A♠K♠</th><td class="num">28（2.8%）</td><td class="num">0</td><td class="num">170</td></tr><tr><th scope="row">K♠7♠</th><td class="num">28（2.8%）</td><td class="num">7</td><td class="num">170</td></tr><tr><th scope="row">T♥7♣</th><td class="num">45（4.5%）</td><td class="num">9</td><td class="num">129</td></tr><tr><th scope="row">T♥T♣</th><td class="num">45（4.5%）</td><td class="num">9</td><td class="num">87</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月3日の自作計算）</figcaption></figure>
+<p>A♠を持つと、フラッシュは20%減り、ナッツ（A♠入り）は9通りから0通りになります。スペードを持たない手（2♣3♣）や、10を持つ手は、フラッシュの数を変えません。10を持つ手は、ストレートの通り数だけを減らします。</p>
+<p>この表は、相手が何でも持てる場合の数え方です。実際の相手は、ここまでのアクションで手が絞られているので、減る割合は変わります。そこで次の節から、ソルバーの出した相手の戦略を使って、1手ずつ数えます。</p>
+
+<h2 id="h-bluff">ブラフする側：降りる割合は何ポイント動くか</h2>
+<p>BBの手のうち、自分と札が重なる手は消えます。BBの全体の重みをR、続ける重みをC、消える手の重みを「続ける手b・降りる手g」とすると、BBの降りる割合は次の式です。</p>
+<ul>
+<li>札の重なりを引かない降りる割合＝1−C÷R</li>
+<li>自分の札で動いたあとの降りる割合f＝1−（C−b）÷（R−b−g）</li>
+<li>勝つ見込み0%のブラフの損益＝f×（P＋B）−B。fが1ポイント動くと、損益は（P＋B）÷100動きます</li>
+</ul>
+<p>ソルバーの7局面（7枚の板に、ターンとリバーを1通りずつ決めたもの）で、BTNのリバーの全手を数えました。純ブラフ手の、降りる割合のずれの幅です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>※ソルバーの実測。7枚の板×各ベット額の合計。「純ブラフ手」＝コールされたときの勝率が5%未満の手。差＝その手に対するBBの降りる割合−札の重なりを引かない平均の降りる割合（ポイント）。行見出しは、ベット額（ポットに対する%）</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">手の数</th><th scope="col" style="white-space:nowrap">5〜95%点</th><th scope="col" style="white-space:nowrap">最小〜最大</th></tr><tr><th scope="row">33%</th><td class="num">283</td><td class="num">−2.8〜＋1.1</td><td class="num">−6.1〜＋2.7</td></tr><tr><th scope="row">50%</th><td class="num">379</td><td class="num">−3.1〜＋0.8</td><td class="num">−4.4〜＋2.6</td></tr><tr><th scope="row">75%</th><td class="num">508</td><td class="num">−4.5〜＋2.4</td><td class="num">−10.4〜＋3.8</td></tr><tr><th scope="row">100%</th><td class="num">543</td><td class="num">−3.9〜＋3.2</td><td class="num">−9.1〜＋4.0</td></tr></table></div><figcaption>※ポット100チップのとき、降りる割合が1ポイント動くと、ブラフの損益は（P＋B）÷100＝1/3ポットで1.33・1/2で1.50・3/4で1.75・ポットで2.00チップ動きます。上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<p>1/2ポットでは、ずれは−4.4〜＋2.6ポイントで、プラスに動く手は22%だけでした。ポット100チップなら、1ポイントは1.5チップです。ブラフの損益ゼロの線（αは33.3%）に比べると小さい動きですが、札の重なりを引かない数字で判断すると、ベットとチェックの結論が変わる手が5.8%ありました（次々節で数えます）。</p>
+<p>プリフロップの<a href="/3bet-bluff/">3ベットブラフ</a>の記事では、手札のカードで動く量は1ポイント程度でした。リバーは相手の手がこのくらい絞られているので、動く幅が数ポイントまで広がります。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。1/2ポットの7局面。「降りる割合」＝札の重なりを引かない、BBの降りる割合の平均（式のα＝33.3%に近い値）。「差の幅」＝純ブラフ手の差の最小〜最大（ポイント）</caption><tr><th scope="col" style="white-space:nowrap">板とリバー</th><th scope="col" style="white-space:nowrap">降りる割合</th><th scope="col" style="white-space:nowrap">差の幅</th></tr><tr><th scope="row">J♠7♠3♠＋2♦9♠</th><td class="num">35.7%</td><td class="num">−3.2〜＋0.2</td></tr><tr><th scope="row">Q♠J♥4♠＋8♦9♠</th><td class="num">35.9%</td><td class="num">−3.8〜＋2.1</td></tr><tr><th scope="row">T♠9♥7♠＋2♣3♦</th><td class="num">39.7%</td><td class="num">−5.2〜＋2.6</td></tr><tr><th scope="row">K♠7♦2♣＋3♥9♣</th><td class="num">34.1%</td><td class="num">−2.0〜＋0.4</td></tr><tr><th scope="row">A♠8♦3♣＋9♥K♣</th><td class="num">33.9%</td><td class="num">−2.5〜＋0.2</td></tr><tr><th scope="row">5♠5♥3♦＋K♣J♦</th><td class="num">35.2%</td><td class="num">−2.0〜＋0.2</td></tr><tr><th scope="row">8♥6♦2♣＋7♠T♦</th><td class="num">46.3%</td><td class="num">−2.8〜＋0.5</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<p>BBの降りる割合の平均は、7局面で33.9%〜46.3%でした。式のα（33.3%）に近い局面と、離れた局面（8♥6♦2♣＋7♠T♦：46.3%）があります。</p>
+
+<h2 id="h-kind">塞ぐ手の種類で、向きが逆になる</h2>
+<p>降りる割合を上げるのは、BBの<b>続ける手</b>を塞ぐ札です。BBの<b>降りる手</b>を塞ぐ札は、降りる割合を下げます。Q♠J♥4♠8♦9♠・1/2ポットの4手で、消える手を分けて数えました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>※ソルバーの実測。Q♠J♥4♠8♦9♠、1/2ポット。BBの降りる割合の平均は35.9%。「続ける／降りる」＝BBの続ける手・降りる手のうち、自分の札で消える割合</caption><tr><th scope="col" style="white-space:nowrap">手／ソルバー</th><th scope="col" style="white-space:nowrap">降りる割合（差）</th><th scope="col" style="white-space:nowrap">続ける／降りる</th></tr><tr><th scope="row">A♣K♠<br>打つ</th><td class="num">36.8%（＋0.8）</td><td class="num">9.3%／5.9%</td></tr><tr><th scope="row">A♠A♣<br>チェック</th><td class="num">38.0%（＋2.1）</td><td class="num">11.1%／2.7%</td></tr><tr><th scope="row">K♦Q♥<br>チェック</th><td class="num">32.9%（−3.0）</td><td class="num">11.5%／22.5%</td></tr><tr><th scope="row">K♦K♣<br>チェック</th><td class="num">34.2%（−1.7）</td><td class="num">4.0%／10.8%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<ul>
+<li>A♣K♠は、BBの続ける手の9.3%、降りる手の5.9%を消します。降りる割合は36.8%（＋0.8ポイント）で、チェックしても勝てないので、ソルバーは毎回打ちます。</li>
+<li>K♦Q♥は、続ける手の11.5%に対して、降りる手の22.5%を消します。BBの降りる手には、Qを持つ手が52.5%、Kを持つ手が23.8%入っています（続ける手では27.4%と12.1%）。降りる割合は−3.0ポイントに下がり、ソルバーはチェックです。</li>
+<li>ポケットAは、降りる割合が＋2.1ポイント上がりますが、チェックでも25.1%勝つので、チェックです。次の節で、この比べ方を式にします。</li>
+</ul>
+
+<h2 id="h-rule">ベットかチェックか：重なりを引いた数字でソルバーの判断を再現</h2>
+<p>ポットを1、ベット額をsとして、ベットとチェックの得を並べます。ベットは、相手が降りれば＋1、コールされて勝てば＋（1＋s）、負ければ−sです。チェックは、勝てば＋1です。</p>
+<ul>
+<li>ベットの得＝f＋（1−f）×（e×（1＋2s）−s）。eは、BBの続ける手に対する勝率</li>
+<li>チェックの得＝d。dは、BBの全ての手に対する勝率（チェックして見せ合うとき）</li>
+<li>f・e・dは、どれも自分の札と重なるBBの手を除いて数えます</li>
+</ul>
+<p>この式で「ベットの得がチェックの得より大きければ打つ」と決めて、ソルバーのリバーの全手（7局面×4つのベット額）と比べました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>※ソルバーの実測と、式の突き合わせ。ベットとチェックの得の差が±0.01ポット以内の手は、混ぜる手とみなして除いた</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">判定</th><th scope="col" style="white-space:nowrap">ずれ</th><th scope="col" style="white-space:nowrap">除外</th></tr><tr><th scope="row">33%</th><td class="num">1,626</td><td class="num">0</td><td class="num">356</td></tr><tr><th scope="row">50%</th><td class="num">1,555</td><td class="num">0</td><td class="num">274</td></tr><tr><th scope="row">75%</th><td class="num">1,306</td><td class="num">0</td><td class="num">370</td></tr><tr><th scope="row">100%</th><td class="num">1,270</td><td class="num">0</td><td class="num">297</td></tr><tr><th scope="row">合計</th><td class="num">5,757</td><td class="num">0</td><td class="num">1,297</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<p>得の差が±0.01ポット以内の手を除いた5,757手で、ずれは0手でした。除いた1,297手は、ソルバーが打つ・チェックを混ぜている手です。</p>
+<p>では、札の重なりを引かないと、結論はどれだけ変わるのでしょうか。引かない数字（相手の手が自分と同じ札を持っていても数える）で同じ判断をして、変わる手の割合を数えました。</p>
+<figure><div class="bg"><p class="bn">ブラフ側・1/3ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:9.99%"></i></span><span class="bv">1.6%</span></div></div><div class="bg"><p class="bn">コール側・1/3ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:93.10%"></i></span><span class="bv">14.9%</span></div></div><div class="bg"><p class="bn">ブラフ側・1/2ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:36.17%"></i></span><span class="bv">5.8%</span></div></div><div class="bg"><p class="bn">コール側・1/2ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:52.75%"></i></span><span class="bv">8.4%</span></div></div><div class="bg"><p class="bn">ブラフ側・3/4ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:22.01%"></i></span><span class="bv">3.5%</span></div></div><div class="bg"><p class="bn">コール側・3/4ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:87.10%"></i></span><span class="bv">13.9%</span></div></div><div class="bg"><p class="bn">ブラフ側・ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:43.31%"></i></span><span class="bv">6.9%</span></div></div><div class="bg"><p class="bn">コール側・ポット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:72.44%"></i></span><span class="bv">11.6%</span></div></div><figcaption>※ソルバーの実測。札の重なりを引かない数字で判断すると、結論が変わる手の割合（%）。バーは0〜16%</figcaption></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>※ソルバーの実測。「変わる」＝札の重なりを引いた数字と引かない数字で、ベット（コール）かチェック（フォールド）かの結論が逆になる手。表は「変わる手の数／判定した手の数」（割合は上のグラフ）</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">ブラフ側</th><th scope="col" style="white-space:nowrap">コール側</th></tr><tr><th scope="row">33%</th><td class="num">26／1,626</td><td class="num">164／1,101</td></tr><tr><th scope="row">50%</th><td class="num">90／1,555</td><td class="num">66／782</td></tr><tr><th scope="row">75%</th><td class="num">46／1,306</td><td class="num">74／531</td></tr><tr><th scope="row">100%</th><td class="num">88／1,270</td><td class="num">43／371</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<p>ブラフ側で変わる手は1.6〜6.9%、コール側は8.4〜14.9%です。この7局面では、札の重なりが判断に効くのは、ブラフする側よりコールする側が多めでした。この差の理由は測っていません。</p>
+
+<h2 id="h-call">コールする側：同じ強さの手が、スートだけで割れる</h2>
+<p>コール側の式は、ポットオッズの記事（<a href="/potodds/">ポットオッズ</a>）と同じです。必要勝率＝B÷（P＋2B）。1/2ポットなら25.0%です。勝率は、BTNのベットの中の、自分に勝つ手と負ける手の割合から出ます。</p>
+<ul>
+<li>コールの得（降りたときとの差）＝e×（P＋2B）−B。勝率が1ポイント動くと、（P＋2B）÷100動きます</li>
+<li>自分の札で消えるBTNの手が、自分に勝つ手なら勝率が上がり、自分に負ける手なら下がります</li>
+</ul>
+<p>同じ板で、ショーダウンの強さがまったく同じ2手を並べると、スートの違いだけの効果が見えます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。1/2ポット（必要勝率25.0%）。同じ板で、同じ強さの2手を並べた。勝率は、札の重なりを引いた値。重なりを引かない勝率は、組ごとに同じ値（上から24.2%・24.9%・23.4%）</caption><tr><th scope="col" style="white-space:nowrap">板とリバー／手</th><th scope="col" style="white-space:nowrap">勝率</th><th scope="col" style="white-space:nowrap">コール率</th></tr><tr><th scope="row">J♠7♠3♠＋2♦9♠<br>4♠2♠</th><td class="num">25.5%</td><td class="num">100%</td></tr><tr><th scope="row">J♠7♠3♠＋2♦9♠<br>4♠4♣</th><td class="num">22.3%</td><td class="num">0%</td></tr><tr><th scope="row">Q♠J♥4♠＋8♦9♠<br>J♠9♥</th><td class="num">25.5%</td><td class="num">100%</td></tr><tr><th scope="row">Q♠J♥4♠＋8♦9♠<br>J♦9♣</th><td class="num">24.0%</td><td class="num">0%</td></tr><tr><th scope="row">5♠5♥3♦＋K♣J♦<br>A♣6♦</th><td class="num">25.3%</td><td class="num">84%</td></tr><tr><th scope="row">5♠5♥3♦＋K♣J♦<br>A♣8♣</th><td class="num">20.8%</td><td class="num">0%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<p>J♠7♠3♠＋2♦9♠（スペード4枚の板）の4♠2♠と4♠4♣は、どちらもJ・9・7・4・3のフラッシュで、強さは同じです。4♠2♠は、BTNのベットのうち、自分に勝つ手だけを4.9%消し、勝率は25.5%でコール。4♠4♣は、勝つ手を3.7%、負ける手を3.6%消し、勝率は22.3%で、必要勝率の25.0%に届かずフォールドです。</p>
+<p>Q♠J♥4♠＋8♦9♠は、J♠9♥とJ♦9♣がどちらもJのワンペアです。J♠を持つほうは、J♠を含むBTNの手（スペード2枚のフラッシュ）が消え、BTNのベットのうち自分に勝つ手を8.2%消すので（もう1手は4.1%）、勝率が25.5%と24.0%に分かれました。海外の解説（PokerNews）には、スペードを持つ10♠9♠はフォールド、持たない10♦9♦はコール、という同じ型の例があります。そちらは、スペードの札が相手のブラフ（外れたフラッシュドロー）を塞いで、コールが悪くなる向きです。この記事の2つの例は、消える手が相手のバリューで、コールがよくなる向きです。</p>
+
+<h2 id="h-calc">ブロッカーの計算機</h2>
+<p>1つ目は、ブラフする側です。相手のレンジの通り数と、自分の札で消える通り数を入れると、相手の降りる割合とブラフの損益が出ます。</p>
+<form class="calc" id="bcalc1" onsubmit="return false" aria-label="ブラフする側のブロッカー計算機">
+<div class="res" aria-live="polite">
+<p class="big" id="k1-f">降りる割合 35.5% → 35.9%</p>
+<p id="k1-n">ポット100チップあたりのブラフの損益 +3.2 → +3.9チップ</p>
+<p id="k1-o">損益ゼロの降りる割合（α）は 33.3% です。</p>
+</div>
+<label for="k1-r">相手のレンジの通り数（全体）</label>
+<input id="k1-r" type="number" inputmode="decimal" min="1" max="2000" step="any" value="155">
+<label for="k1-c">そのうち、続ける（コールする）通り数</label>
+<input id="k1-c" type="number" inputmode="decimal" min="0" max="2000" step="any" value="100">
+<label for="k1-b">自分の札で消える通り数：続ける手</label>
+<input id="k1-b" type="number" inputmode="decimal" min="0" max="2000" step="any" value="9">
+<label for="k1-g">自分の札で消える通り数：降りる手</label>
+<input id="k1-g" type="number" inputmode="decimal" min="0" max="2000" step="any" value="4">
+<label for="k1-s">ベット額（ポットに対する%）</label>
+<input id="k1-s" type="number" inputmode="decimal" min="5" max="500" step="any" value="50">
+</form>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>計算機の入力例（BBの全体／続ける／消える：続ける／消える：降りる／ベット額）と、出る値</caption><tr><th scope="col" style="white-space:nowrap">入力</th><th scope="col" style="white-space:nowrap">降りる割合</th><th scope="col" style="white-space:nowrap">損益</th></tr><tr><th scope="row">155/100/9/4/50</th><td class="num">35.5%→35.9%</td><td class="num">+3.2→+3.9</td></tr><tr><th scope="row">155/100/0/12/50</th><td class="num">35.5%→30.1%</td><td class="num">+3.2→-4.9</td></tr><tr><th scope="row">155/100/14/0/100</th><td class="num">35.5%→39.0%</td><td class="num">-29.0→-22.0</td></tr><tr><th scope="row">200/120/10/6/33</th><td class="num">40.0%→40.2%</td><td class="num">+20.2→+20.5</td></tr></table></div><figcaption>※ベット額は、ポットに対する%。損益の単位はチップ（ポットを100とした値）</figcaption></figure>
+<p>2つ目は、コールする側です。相手のベットの中の、バリューとブラフの通り数を入れます。ブラフに勝ち、バリューに負けるブラフキャッチャーで、コールの得が出ます。</p>
+<form class="calc" id="bcalc2" onsubmit="return false" aria-label="コールする側のブロッカー計算機">
+<div class="res" aria-live="polite">
+<p class="big" id="k2-f">ブラフの割合 29.4% → 20.0%</p>
+<p id="k2-n">ポット100チップあたりのコールの損益 +8.8 → -10.0チップ</p>
+<p id="k2-o">コールが損益ゼロになるブラフの割合は 25.0% です。</p>
+</div>
+<label for="k2-v">相手のベットの中のバリューの通り数</label>
+<input id="k2-v" type="number" inputmode="decimal" min="0" max="2000" step="any" value="24">
+<label for="k2-l">相手のベットの中のブラフの通り数</label>
+<input id="k2-l" type="number" inputmode="decimal" min="0" max="2000" step="any" value="10">
+<label for="k2-bv">自分の札で消えるバリューの通り数</label>
+<input id="k2-bv" type="number" inputmode="decimal" min="0" max="2000" step="any" value="0">
+<label for="k2-bl">自分の札で消えるブラフの通り数</label>
+<input id="k2-bl" type="number" inputmode="decimal" min="0" max="2000" step="any" value="4">
+<label for="k2-s">ベット額（ポットに対する%）</label>
+<input id="k2-s" type="number" inputmode="decimal" min="5" max="500" step="any" value="50">
+</form>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>計算機の入力例（バリュー／ブラフ／消える：バリュー／消える：ブラフ／ベット額）と、出る値</caption><tr><th scope="col" style="white-space:nowrap">入力</th><th scope="col" style="white-space:nowrap">ブラフの割合</th><th scope="col" style="white-space:nowrap">損益</th></tr><tr><th scope="row">24/10/0/4/50</th><td class="num">29.4%→20.0%</td><td class="num">+8.8→-10.0</td></tr><tr><th scope="row">24/10/4/0/50</th><td class="num">29.4%→33.3%</td><td class="num">+8.8→+16.7</td></tr><tr><th scope="row">30/12/3/3/100</th><td class="num">28.6%→25.0%</td><td class="num">-14.3→-25.0</td></tr><tr><th scope="row">20/8/2/1/33</th><td class="num">28.6%→28.0%</td><td class="num">+14.4→+13.5</td></tr></table></div><figcaption>※ベット額は、ポットに対する%。損益の単位はチップ（ポットを100とした値）</figcaption></figure>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+function num(i){var v=g(i).value;return v===''?NaN:parseFloat(v)}
+function pct(x){return (x*100).toFixed(1)+'%'}
+function sgn(x){return (x>=0?'+':'')+x.toFixed(1)}
+function c1(){
+ var R=num('k1-r'),C=num('k1-c'),b=num('k1-b'),h=num('k1-g'),s=num('k1-s')/100;
+ var m=null;
+ if(!(R>=1&&R<=2000))m='全体の通り数は1〜2000の数字にしてください';
+ else if(!(C>=0&&C<=R))m='続ける通り数は、0から全体までの数字にしてください';
+ else if(!(b>=0&&b<=C))m='消える通り数（続ける手）は、0から続ける通り数までにしてください';
+ else if(!(h>=0&&h<=R-C))m='消える通り数（降りる手）は、0から降りる通り数までにしてください';
+ else if(!(R-b-h>0))m='消えたあとに、相手の手が残るようにしてください';
+ else if(!(s>=0.05&&s<=5))m='ベット額は、ポットの5〜500%にしてください';
+ if(m){g('k1-f').textContent=m;g('k1-n').textContent='';g('k1-o').textContent='';return}
+ var f0=1-C/R,f1=1-(C-b)/(R-b-h),ev=function(f){return (f*(1+s)-s)*100};
+ g('k1-f').textContent='降りる割合 '+pct(f0)+' → '+pct(f1)+'（'+sgn((f1-f0)*100)+'ポイント）';
+ g('k1-n').textContent='ポット100チップあたりのブラフの損益 '+sgn(ev(f0))+' → '+sgn(ev(f1))+'チップ';
+ g('k1-o').textContent='損益ゼロの降りる割合（α）は '+pct(s/(1+s))+' です。';
+}
+function c2(){
+ var V=num('k2-v'),L=num('k2-l'),bv=num('k2-bv'),bl=num('k2-bl'),s=num('k2-s')/100;
+ var m=null;
+ if(!(V>=0&&V<=2000&&L>=0&&L<=2000&&V+L>=1))m='バリューとブラフの通り数は、合計1以上・各2000以下にしてください';
+ else if(!(bv>=0&&bv<=V))m='消えるバリューは、0からバリューの通り数までにしてください';
+ else if(!(bl>=0&&bl<=L))m='消えるブラフは、0からブラフの通り数までにしてください';
+ else if(!(V+L-bv-bl>0))m='消えたあとに、相手のベットが残るようにしてください';
+ else if(!(s>=0.05&&s<=5))m='ベット額は、ポットの5〜500%にしてください';
+ if(m){g('k2-f').textContent=m;g('k2-n').textContent='';g('k2-o').textContent='';return}
+ var x0=L/(V+L),x1=(L-bl)/(V+L-bv-bl),ev=function(x){return (x*(1+2*s)-s)*100};
+ g('k2-f').textContent='ブラフの割合 '+pct(x0)+' → '+pct(x1)+'（'+sgn((x1-x0)*100)+'ポイント）';
+ g('k2-n').textContent='ポット100チップあたりのコールの損益 '+sgn(ev(x0))+' → '+sgn(ev(x1))+'チップ';
+ g('k2-o').textContent='コールが損益ゼロになるブラフの割合は '+pct(s/(1+2*s))+' です。'+(ev(x1)>=0?'重なりを引いたあとも、コールは得です。':'重なりを引いたあとは、コールは損です。');
+}
+['k1-r','k1-c','k1-b','k1-g','k1-s'].forEach(function(i){g(i).addEventListener('input',c1);g(i).addEventListener('change',c1)});
+['k2-v','k2-l','k2-bv','k2-bl','k2-s'].forEach(function(i){g(i).addEventListener('input',c2);g(i).addEventListener('change',c2)});
+c1();c2();
+})();
+</script>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p><b>この数字は、BTN対BB・100bbの1つの木と、リバー7通りの結果です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">7枚の板に、ターンとリバーを1通りずつ決めた7局面×ベット額4つ＝28局面</th><td class="num">板もリバーの札も代表で、出現頻度の重みはつけていません。「ブロッカーはこれだけ動く」ではなく、「この7局面ではこれだけ動いた」です</td></tr><tr><th scope="row">BBはいつもチェック、BTNは各ストリートで1種類のベット。レイズなし</th><td class="num">BBのレイズやリードがあると、ブラフ側もコール側も数字が変わります</td></tr><tr><th scope="row">BBは、ソルバーの出した戦略で固定。降りる割合fは、その戦略をBTNの手ごとに数え直した値</th><td class="num">実際の相手が、ソルバーと違う続け方をするなら、降りる割合も変わります</td></tr><tr><th scope="row">純ブラフ手＝コールされたときの勝率が5%未満の手</th><td class="num">5%の線は私が決めた値です。ベットの判断の再現は、この線を使わず全手で行いました</td></tr><tr><th scope="row">「札の重なりを引かない」数字は、相手の手が自分と同じ札を持っていても数えた、この記事の仮の数え方</th><td class="num">実戦のミスを再現したものではありません。重なりの効果の大きさを見るための比較です</td></tr><tr><th scope="row">2人のポット・レーキなし</th><td class="num">3人以上だと、塞ぐ相手の手が増え、動く量は変わります</td></tr></table></div></figure>
+<ul>
+<li>相手のコンボを数える基本は、<a href="/combos/">コンボ数とブロッカー</a>の記事にあります。</li>
+<li>ブラフが得になる降りる割合（α）と、ブラフの割合の違いは、<a href="/alpha/">α（アルファ）</a>の記事です。</li>
+<li>バリューとブラフの通り数が足りるかは、<a href="/value-bluff/">リバーのバリューとブラフの比率</a>の記事で数えています。</li>
+<li>先に、プリフロップの手札で動く量は<a href="/3bet-bluff/">3ベットブラフ</a>の記事にあります。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>式は分数と総当たりで数え、別の実装で突き合わせました。ソルバーの値は、オープンソースのGTOソルバー（postflop-solver）の手元ビルドで解いた結果です。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>この記事の数え方の一覧</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">ソルバー</th><td class="num">BTN対BB（ポット5.5bb・スタック97.5bb）。BBは全ストリートでチェックのみ、BTNは各ストリートで1種類のベット（33%・50%・75%・100%のどれか。レイズなし）。7枚の板×4サイズ＝28回を、搾取可能性0.020%以下まで解いた（2026年12月3日）</td></tr><tr><th scope="row">読み出し</th><td class="num">BTNがフロップとターンでベット→コールされたあと、指定した1通りのターンとリバーで、BTNの全手のベットの頻度・勝率と、BBの全手の重み・コールの確率を読んだ（BTN 154〜330手、BB 92〜292手）</td></tr><tr><th scope="row">局面</th><td class="num">J♠7♠3♠＋2♦9♠／Q♠J♥4♠＋8♦9♠／T♠9♥7♠＋2♣3♦／K♠7♦2♣＋3♥9♣／A♠8♦3♣＋9♥K♣／5♠5♥3♦＋K♣J♦／8♥6♦2♣＋7♠T♦。型ごとに手で選んだ代表で、出現頻度の重みはつけていない</td></tr><tr><th scope="row">降りる割合f</th><td class="num">BBの全手のうち、自分の札と重ならない手だけで、続ける重み÷全体の重みを数え、1から引いた値。BBの戦略（手ごとのコール確率）は固定</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>確認した項目と、その結果</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">通り数の式</th><td class="num">表の6つの持ち札で、総当たり（残り45枚の990通りを全部調べる）と式（n×（n−1）÷2）が、フラッシュ・ナッツ・10を含む通り数の全てで一致</td></tr><tr><th scope="row">降りる割合の別実装</th><td class="num">ビットマスクと分数で数えた降りる割合が、1/2ポットの7局面の全手（BTN 1,829手）で、浮動小数点の誤差の範囲（最大の差が1e-15未満）で一致</td></tr><tr><th scope="row">勝率の別実装</th><td class="num">ソルバーが出した勝率と、Pythonの評価器で数えたコールレンジに対する勝率が、28局面のベットした全手で、最大0.00005の差で一致</td></tr><tr><th scope="row">ベットの判断</th><td class="num">式のベットの得（札の重なりを引く）と、ソルバーのベット頻度。得の差が±0.01ポットを超える5,757手で、ずれ0手</td></tr><tr><th scope="row">コールの判断</th><td class="num">勝率と必要勝率の差が1ポイント以上のBBの2,785手のうち、勝率の大小とコール（50%超）が合わなかったのは3手です。T♠9♥7♠・3/4ポットのQ♠T（3つの組み合わせ）で、勝率28.5%と必要勝率30.0%の差が1.5ポイントなのに、コール率が57%でした。原因は特定できていません</td></tr><tr><th scope="row">乱数</th><td class="num">降りる割合の式を、乱数40万回の試行でも確認（全体150・続ける99・消える手20と4の例で、乱数0.3725、式0.3730）。損益の式は、1通りずつ足し合わせる別実装と、300ケースで分数のまま一致</td></tr><tr><th scope="row">ソルバーが収束しているか</th><td class="num">28回の解で、搾取可能性の最大がポットの0.020%</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">入力例の4つ×2つの計算機で、実描画の値がこの記事のPythonの値と一致（公開前と、公開後の本番で確認）</td></tr></table></div></figure>
+<p>この記事の「札の重なりを引かない数字」は、比較のために作った仮の数え方で、独立した検証ではありません。ソルバーの判断との一致は、式がソルバーと同じ構造（得の比較）だから出る面があり、「ソルバーが正しい」ことの確認でもありません。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">PokerNews「Blockers - Are You Using this Crucial Poker Concept Correctly?」（Calum Grant、GTO Wizard協力、2025-01-17）</th><td class="num">リバーのブラフキャッチで、スペードを持つ10♠9♠はフォールド、持たない10♦9♦はコールという例。「相手のブラフを塞ぐとコールが悪くなる」という考え方。通り数や頻度の数字は載っていない</td></tr><tr><th scope="row">PokerNews「Using Blockers in No-Limit Hold'em: A Quick Review」（Martin Harris、2018-10-26）</th><td class="num">バリューを塞ぐ札と、ブラフを塞ぐ札を分ける説明。Q♦Q♠がフラッシュドローのブラフを塞ぐ例</td></tr><tr><th scope="row">Card Player「Using Blockers When Bluffing」（Ryan Fee、2017-03-09）</th><td class="num">AKを持つと相手のAA・KKが12通りから6通りに減る数え方。ブラフ候補は、相手の続ける手を塞ぎ、ショーダウンの価値が小さい手から選ぶ</td></tr><tr><th scope="row">note「【翻訳】A Beginner's Guide to Poker Combinatorics」</th><td class="num">1,326通りの内訳と、カード除去の3つの効果（ボードのデッドカード・ブロッカー・カードバンチング）。この記事はブロッカーだけを扱う</td></tr></table></div></figure>
+<ul class="src">
+<li>PokerNews「Blockers - Are You Using this Crucial Poker Concept Correctly?」（2026-12-03に開いた）：<a href="https://www.pokernews.com/strategy/understanding-blockers-in-poker-46531.htm" rel="noopener">https://www.pokernews.com/strategy/understanding-blockers-in-poker-46531.htm</a></li>
+<li>PokerNews「Using Blockers in No-Limit Hold'em: A Quick Review」（2026-12-03に開いた）：<a href="https://www.pokernews.com/strategy/using-blockers-in-no-limit-hold-em-a-quick-review-32463.htm" rel="noopener">https://www.pokernews.com/strategy/using-blockers-in-no-limit-hold-em-a-quick-review-32463.htm</a></li>
+<li>Card Player「Using Blockers When Bluffing」（2026-12-03に開いた）：<a href="https://www.cardplayer.com/cardplayer-poker-magazines/66351-cppt-bestbet-jacksonville-30-6/articles/23011-using-blockers-when-bluffing" rel="noopener">https://www.cardplayer.com/cardplayer-poker-magazines/66351-cppt-bestbet-jacksonville-30-6/articles/23011-using-blockers-when-bluffing</a></li>
+<li>note「【翻訳】A Beginner's Guide to Poker Combinatorics」（2026-12-03に開いた）：<a href="https://note.com/2022abc/n/n16688a8f1e54" rel="noopener">https://note.com/2022abc/n/n16688a8f1e54</a></li>
+</ul>
+<p>上の4ページは、取得ツールの要約を通して読みました（原文を一語ずつ確認したものではありません）。この記事の表（ソルバーのリバーの降りる割合・消える手の割合・ベットの判断の再現・同じ強さの2手の比較）は、載っておらず、自分で数えた値です。検索した範囲では、ブロッカーの効果をソルバーの解で1手ずつ数えた日本語のページは見つかりませんでした（網羅ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">45→36通り</p><p class="tt">3スペードの板で、A♠を1枚持つと、相手のフラッシュの通り数（−20%。ナッツは9→0通り）</p></div><div class="tl"><p class="tn">−4.4〜＋2.6pt</p><p class="tt">1/2ポットで、ブラフ手に対するBBの降りる割合が、札の重なりで動いた幅（379手。ポット100なら1ポイントが1.5チップ）</p></div><div class="tl"><p class="tn">8.4%</p><p class="tt">1/2ポットで、札の重なりを引かないとコールの判断が変わるBBの手（782手中66手）。ブラフ側は5.8%</p></div><figcaption>※通り数は総当たりの計算、あとの2つはソルバーの実測（BTN対BB・100bb・レーキなし）。</figcaption></figure>
+<ul>
+<li>ブロッカーは、相手の通り数から引き算するだけです。相手の続ける手と降りる手を、別々に数えます。</li>
+<li>ブラフする側は、続ける手を塞ぎ、降りる手を塞がない札を選びます。1/2ポットで、降りる割合は−4.4〜＋2.6ポイント動き、チェックで勝てる手（ポケットA）では、その動きよりチェックの価値が大きくなりました。</li>
+<li>コールする側は、消える手が自分に勝つ手か負ける手かを数えます。同じ強さの2手が、スートだけでコールとフォールドに割れました。</li>
+</ul>
+<p>次の1アクションは、計算機に、リバーで迷った局面の通り数を入れて、札の重なりで降りる割合（コールの勝率）がどう動くかを見ることです。続きは次の5本です。</p>
+<ul>
+<li><a href="/combos/">ポーカーのコンボ数とブロッカー</a>：相手の手の通り数を、最初の局面で数えます。</li>
+<li><a href="/alpha/">α（アルファ）とは？</a>：ブラフが損益ゼロになる降りる割合と、ブラフの割合の違いです。</li>
+<li><a href="/value-bluff/">リバーのバリューとブラフの比率</a>：実際のボードで、ブラフ候補の通り数が足りるかを数えます。</li>
+<li><a href="/3bet-bluff/">3ベットブラフは何%降りれば得か</a>：プリフロップで、手札のカードがどれだけ動くかです。</li>
+<li><a href="/potodds/">ポットオッズと必要勝率</a>：コール側の必要勝率の出し方です。</li>
+</ul>
+<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ポーカーのブロッカーとは何ですか？</strong><br>自分が持っている札のせいで、相手がその札を含む手を持てなくなる効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに、A♠入りのナッツフラッシュは9通りから0通りになります。</li>
+<li><strong>ブラフにはどんな札のブロッカーが向きますか？</strong><br>相手の続ける手を塞ぎ、降りる手を塞がない札です。ソルバーの7局面（1/2ポット）では、ブラフ手に対するBBの降りる割合が、札の重なりで−4.4〜＋2.6ポイント動きました。降りる手を塞ぐ札（Q・Kなど）は、降りる割合を下げます。</li>
+<li><strong>ブロッカーを持っていれば、必ずブラフしてよいですか？</strong><br>いいえ。ポケットAは降りる割合が上がりましたが、チェックでも25.1%勝つので、ソルバーはチェックでした。ベットの得とチェックの得を比べて決めます。この7局面では、その比べ方で5,757手のうち0手のずれで、ソルバーのベットを再現できました。</li>
+<li><strong>ブロッカーで降りる割合は何ポイント動きますか？</strong><br>この7局面の1/2ポットでは、−4.4〜＋2.6ポイントです（純ブラフ手379手）。ポット100チップなら1ポイントが1.5チップです。プリフロップの3ベットブラフでは1ポイント程度でした。</li>
+<li><strong>コールするときも、ブロッカーは効きますか？</strong><br>効きます。1/2ポットでは、札の重なりを引かない数字だとコールの判断が変わるBBの手が8.4%ありました（782手中66手）。同じフラッシュの4♠2♠と4♠4♣が、勝率25.5%（コール）と22.3%（フォールド）に割れた例もあります。</li>
+<li><strong>この数字はどの場面のものですか？</strong><br>BTN対BB・100bb・レーキなしで、リバーのベットが1種類・レイズなしの木での、7枚の板×4つのベット額の結果です。板とリバーは代表で、頻度の重みはつけていません。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</body>
+</html>
