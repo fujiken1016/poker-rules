@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る</title>
+<title>ポーカーのブロッカーとは？効果をソルバーのリバーで数える</title>
 <link rel="canonical" href="https://rule.shoubu-lab.com/blocker/">
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。">
-<meta property="og:title" content="ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る">
+<meta property="og:title" content="ポーカーのブロッカーとは？効果をソルバーのリバーで数える">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_blocker.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/blocker/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのブロッカーとは？札の重なりで動く数字を、ソルバーのリバーで測る","description":"ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/blocker/","image":"https://rule.shoubu-lab.com/og_blocker.jpg","inLanguage":"ja","datePublished":"2026-12-03T14:00:00+09:00","dateModified":"2026-12-03T14:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのブロッカーとは？効果をソルバーのリバーで数える","description":"ブロッカーは、自分の札で相手の手の通り数が減る効果です。3スペードの板でA♠を持つと、相手のフラッシュは45通りから36通りに。ソルバーのリバー28通りで、降りる割合とコールの判断がどれだけ動くかを1手ずつ数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/blocker/","image":"https://rule.shoubu-lab.com/og_blocker.jpg","inLanguage":"ja","datePublished":"2026-12-03T14:00:00+09:00","dateModified":"2026-12-03T14:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ブロッカー","item":"https://rule.shoubu-lab.com/blocker/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -316,7 +316,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 
 <h2 id="h-kind">塞ぐ手の種類で、向きが逆になる</h2>
 <p>降りる割合を上げるのは、BBの<b>続ける手</b>を塞ぐ札です。BBの<b>降りる手</b>を塞ぐ札は、降りる割合を下げます。Q♠J♥4♠8♦9♠・1/2ポットの4手で、消える手を分けて数えました。</p>
-<figure class="tf cp"><div class="tw rw"><table><caption>※ソルバーの実測。Q♠J♥4♠8♦9♠、1/2ポット。BBの降りる割合の平均は35.9%。「続ける／降りる」＝BBの続ける手・降りる手のうち、自分の札で消える割合</caption><tr><th scope="col" style="white-space:nowrap">手／ソルバー</th><th scope="col" style="white-space:nowrap">降りる割合（差）</th><th scope="col" style="white-space:nowrap">続ける／降りる</th></tr><tr><th scope="row">A♣K♠<br>ベット</th><td class="num">36.8%（＋0.8）</td><td class="num">9.3%／5.9%</td></tr><tr><th scope="row">A♠A♣<br>チェック</th><td class="num">38.0%（＋2.1）</td><td class="num">11.1%／2.7%</td></tr><tr><th scope="row">K♦Q♥<br>チェック</th><td class="num">32.9%（−3.0）</td><td class="num">11.5%／22.5%</td></tr><tr><th scope="row">K♦K♣<br>チェック</th><td class="num">34.2%（−1.7）</td><td class="num">4.0%／10.8%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>※ソルバーの実測。Q♠J♥4♠8♦9♠、1/2ポット。BBの降りる割合の平均は35.9%で、カッコは平均との差（ポイント）。「続ける／降りる」＝BBの続ける手・降りる手のうち、自分の札で消える割合</caption><tr><th scope="col" style="white-space:nowrap">手</th><th scope="col" style="white-space:nowrap">降りる割合</th><th scope="col" style="white-space:nowrap">続ける／降りる</th></tr><tr><th scope="row">A♣K♠<br>ベット</th><td class="num">36.8%<br>（＋0.8）</td><td class="num">9.3%／5.9%</td></tr><tr><th scope="row">A♠A♣<br>チェック</th><td class="num">38.0%<br>（＋2.1）</td><td class="num">11.1%／2.7%</td></tr><tr><th scope="row">K♦Q♥<br>チェック</th><td class="num">32.9%<br>（−3.0）</td><td class="num">11.5%／22.5%</td></tr><tr><th scope="row">K♦K♣<br>チェック</th><td class="num">34.2%<br>（−1.7）</td><td class="num">4.0%／10.8%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月3日の計算）</figcaption></figure>
 <ul>
 <li>A♣K♠は、BBの続ける手の9.3%、降りる手の5.9%を消します。降りる割合は36.8%（＋0.8ポイント）で、チェックしても勝てないので、ソルバーは毎回打ちます。</li>
 <li>K♦Q♥は、続ける手の11.5%に対して、降りる手の22.5%を消します。BBの降りる手には、Qを持つ手が52.5%、Kを持つ手が23.8%入っています（続ける手では27.4%と12.1%）。降りる割合は−3.0ポイントに下がり、ソルバーはチェックです。</li>
