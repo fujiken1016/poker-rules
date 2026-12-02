@@ -270,7 +270,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li><a href="#h-count">ブロッカーの数え方は、相手の通り数からの引き算</a></li>
 <li><a href="#h-bluff">ブラフする側：降りる割合は何ポイント動くか</a></li>
 <li><a href="#h-kind">塞ぐ手の種類で、向きが逆になる</a></li>
-<li><a href="#h-rule">ベットかチェックか：ブロッカーを考慮した数字でソルバーの判断を再現</a></li>
+<li><a href="#h-rule">ベットかチェックか：式でソルバーの判断を再現</a></li>
 <li><a href="#h-call">コールする側：同じ強さの手が、スートだけで割れる</a></li>
 <li><a href="#h-calc">ブロッカーの計算機</a></li>
 <li><a href="#h-limit">この数字の使いどころと限界</a></li>
@@ -323,7 +323,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li>Q♠J♥4♠8♦9♠の例では、ポケットAは降りる割合が＋2.1ポイント上がりますが、チェックでも25.1%勝つ（A♣K♠は0%、K♦Q♥は20.7%）ので、チェックです。次の節で、この比べ方を式にします。</li>
 </ul>
 
-<h2 id="h-rule">ベットかチェックか：ブロッカーを考慮した数字でソルバーの判断を再現</h2>
+<h2 id="h-rule">ベットかチェックか：式でソルバーの判断を再現</h2>
 <p>ポットを1、ベット額をsとして、ベットとチェックの得を並べます。ベットは、相手が降りれば＋1、コールされて勝てば＋（1＋s）、負ければ−sです。チェックは、勝てば＋1です。</p>
 <ul>
 <li>ベットの得＝f＋（1−f）×（e×（1＋2s）−s）。eは、BBの続ける手に対する勝率</li>
