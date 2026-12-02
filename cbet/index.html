@@ -17,7 +17,7 @@
 <meta property="og:description" content="Cベット（コンティニュエーションベット）の意味と、BTN対BB・100bbの代表的なフロップ7枚をソルバーで解いた頻度。打つ割合は51.1〜79.5%、サイズは33%と75%の2つ。板ごとの表と、前提条件つき。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/cbet/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットとは？フロップで打つ頻度は板で変わる｜BTN対BBの7枚で51〜80%","description":"Cベット（コンティニュエーションベット）の意味と、BTN対BB・100bbの代表的なフロップ7枚をソルバーで解いた頻度。打つ割合は51.1〜79.5%、サイズは33%と75%の2つ。板ごとの表と、前提条件つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet/","inLanguage":"ja","datePublished":"2026-11-16T15:00:00+09:00","dateModified":"2026-11-16T15:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットとは？フロップで打つ頻度は板で変わる｜BTN対BBの7枚で51〜80%","description":"Cベット（コンティニュエーションベット）の意味と、BTN対BB・100bbの代表的なフロップ7枚をソルバーで解いた頻度。打つ割合は51.1〜79.5%、サイズは33%と75%の2つ。板ごとの表と、前提条件つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet/","inLanguage":"ja","datePublished":"2026-11-16T15:00:00+09:00","dateModified":"2026-12-02T16:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cベット（コンティニュエーションベット）とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"プリフロップでレイズして主導権を持った側が、フロップでもベットすることです。手札がボードに当たったかどうかは問いません。"}},{"@type":"Question","name":"Cベットはフロップで何%くらい打ちますか？","acceptedAnswer":{"@type":"Answer","text":"BTN対BB・100bb・2人のポットで、代表7枚をソルバーで解いたところ、51.1〜79.5%でした（最多はK72の79.5%、最少はJ73の51.1%）。板によって大きく変わります。"}},{"@type":"Question","name":"Cベットは毎回打つものですか？","acceptedAnswer":{"@type":"Answer","text":"この7枚では、毎回は打ちませんでした。最も多い板でも79.5%で、少なくとも20.5%はチェックです。"}},{"@type":"Question","name":"Cベットのサイズは、ポットの何%がよいですか？","acceptedAnswer":{"@type":"Answer","text":"33%と75%の2つから選ばせた結果、33%が多い板がK72・A83・QJ4・553、75%が多い板がT97・862・J73でした。板によって変わります。"}},{"@type":"Question","name":"この数字は、3人以上のポットでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えません。2人のポット（BTNとBB）の数字です。3人以上の局面や、3ベットしたポットは含んでいません。"}}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -139,7 +139,7 @@ footer a{margin:0}
 <li>BTNがフロップでベットする割合（Cベット頻度）は、7枚の板で<b>51.1〜79.5%</b>。最多はK72（K♠7♦2♣）の79.5%、最少はJ73（J♠7♠3♠）の51.1%です。7枚の単純平均は64.2%、中央値は60.9%でした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li>どの板でも、少なくとも20.5%はチェックします。「プリフロップでレイズしたら毎回打つ」という結果にはなりませんでした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li>サイズは33%と75%の2つから選ばせました。33%が多い板はK72・A83・QJ4・553、75%が多い板はT97・862・J73です（862は36.1%と38.2%でほぼ半々）。<span style="white-space:nowrap">（ソルバー実測）</span></li>
-<li>BBが先にベットする（ドンク）のは、553の4.7%を除くと0〜0.3%でした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
+<li>BBが先にベットする（ドンク）のは、553の4.7%を除くと0〜0.3%でした。<span style="white-space:nowrap">（ソルバー実測）</span>先に打つ板・手・額は<a href="/donk-bet/">ドンクベットの記事</a>で、30枚の板で解き直しました。</li>
 </ul>
 <p>※BTNが2.5bbでオープンし、BBがコールした2人のポット（100bb・レーキなし）の数字です。3人以上のポットや、3ベットしたポットは含みません。</p>
 
@@ -197,10 +197,11 @@ footer a{margin:0}
 <li>サイズは板で寄ります。33%が多いのはK72・A83・QJ4・553、75%が多いのはT97・862・J73です。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li>覚えるなら小数点ではなく、「板によって頻度もサイズも変わる」という向きです。</li>
 </ul>
-<p>次の1アクションは、<a href="https://shoubu-lab.com/flop/">フロップのCベット頻度早見表</a>で7枚を見比べて、サイズが33%から75%に変わる境目を自分の目で確かめることです。続きは次の2本です。</p>
+<p>次の1アクションは、<a href="https://shoubu-lab.com/flop/">フロップのCベット頻度早見表</a>で7枚を見比べて、サイズが33%から75%に変わる境目を自分の目で確かめることです。続きは次の3本です。</p>
 <ul class="rl">
 <li><a href="/mdf/">MDF（最低防衛頻度）とは？ソルバーの降りがずれる板</a></li>
 <li><a href="/3bet-pot-cbet/">3ベットポットのCベット頻度</a></li>
+<li><a href="/donk-bet/">ドンクベットはいつ得か？BBが先に打つ板と手</a>：BBが先に打つ頻度を、30枚の板・手の種類・額ごとに測りました。</li>
 </ul>
 <p><a class="cta" href="/">実戦モードで試してみる</a></p>
 

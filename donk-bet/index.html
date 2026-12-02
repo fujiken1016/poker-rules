@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ドンクベットはいつ得か｜BBが先に打つ板と手をソルバーで実測</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/donk-bet/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="BBが先にベットするドンクは、ソルバーで30枚の板を解くと、33%のベットでは26枚でほぼ0%、A♠5♥3♦などAが1枚で低い板だけ最大6.5%。打つ手・減る額・額を変えたときの頻度の実測表と、必要フォールド率の式。">
+<meta property="og:title" content="ドンクベットはいつ得か｜BBが先に打つ板と手をソルバーで実測">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_donk_bet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_donk_bet.jpg">
+<meta property="og:description" content="BBが先にベットするドンクは、ソルバーで30枚の板を解くと、33%のベットでは26枚でほぼ0%、A♠5♥3♦などAが1枚で低い板だけ最大6.5%。打つ手・減る額・額を変えたときの頻度の実測表と、必要フォールド率の式。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/donk-bet/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ドンクベットはいつ得か｜BBが先に打つ板と手をソルバーで実測","description":"BBが先にベットするドンクは、ソルバーで30枚の板を解くと、33%のベットでは26枚でほぼ0%、A♠5♥3♦などAが1枚で低い板だけ最大6.5%。打つ手・減る額・額を変えたときの頻度の実測表と、必要フォールド率の式。","mainEntityOfPage":"https://rule.shoubu-lab.com/donk-bet/","image":"https://rule.shoubu-lab.com/og_donk_bet.jpg","inLanguage":"ja","datePublished":"2026-12-02T18:00:00+09:00","dateModified":"2026-12-02T18:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ドンクベット","item":"https://rule.shoubu-lab.com/donk-bet/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1192 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.calc .tw{margin:8px 0 0}
+.calc .tw table{min-width:0}
+.calc .tw th,.calc .tw td{white-space:normal}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+article>ol{padding-left:1.7em}
+article>ol>li{margin:0 0 8px}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:auto;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1192 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.calc .tw{margin:8px 0 0}
+.calc .tw table{min-width:0}
+.calc .tw th,.calc .tw td{white-space:normal}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+article>ol{padding-left:1.7em}
+article>ol>li{margin:0 0 8px}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:auto;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月2日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ドンクベットはいつ得か？BBが先に打つ板と手を、ソルバーで測る</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">BBが先にベットする（ドンクベット）頻度は、33%のベットでソルバーを30枚の板で解くと、<b>26枚でほぼ0%</b>でした。例外は、A♠5♥3♦のようにAが1枚で低い2枚の板で、6.5%です。額を75%にすると、654でも3.7%打ちます。BBの全部の手で先に33%を打つと、チェックに比べてポットが平均4.6%減ります。※練習用の計算で、実戦の判断はこの数字だけでは決まりません。</p></div>
+<p>ドンクベットは、直前にレイズした相手（ここではBTN）に対して、ポジションの不利なBBが、チェックせずに先にベットすることです。<a href="/cbet/">Cベットの頻度</a>の記事では、BBが先に打つ頻度を「0〜0.3%（553だけ4.7%）」と載せました。この記事は、その続きとして<b>どの板で、どの手が、いくらで先に打つのか</b>を数えます。</p><p>用語を2つ、先に置きます。</p><ul><li>ドンクベット：フロップで、BBがBTNより先にベットすること（BTNがチェックで回したあとの「ベット」は、プローブベットといい、この記事の対象外です）</li><li>必要フォールド率（必要FE）：勝つ見込み0%のブラフが損益ゼロになる、相手が降りる割合</li></ul><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>にポットとドンクの額を入れてください。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-fe">必要フォールド率と、レイズされたときの必要勝率</a></li>
+<li><a href="#h-solver">ソルバーで測ると、頻度と損は</a></li>
+<li><a href="#h-bars">30枚の板で、減る額の大小を見ると</a></li>
+<li><a href="#h-where">先に打つ板と、打つ手</a></li>
+<li><a href="#h-size">ドンクの額を変えると</a></li>
+<li><a href="#h-hand">手の種類ごとの損</a></li>
+<li><a href="#h-board">手本の記事の主張と照らすと</a></li>
+<li><a href="#h-calc">ドンクの必要FE計算機</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">6.5%</p><p class="tt">ソルバーで測った、BBが先にベットする頻度の最大（30枚）</p></div><div class="tl"><p class="tn">4.6%</p><p class="tt">全部のハンドで先に打ったときの、チェックより減るポットの割合（30枚の平均）</p></div><div class="tl"><p class="tn">24.8%</p><p class="tt">33%のドンクで、勝つ見込み0%のブラフが損益ゼロになる降りる割合（式）</p></div><figcaption>※ソルバーの実測（BTN対BB・100bb・レーキなし・BBのドンクは33%）と、式の計算。ポットは5.5bb。</figcaption></figure>
+<ul>
+<li><b>33%のドンクは、30枚のうち26枚でほぼ打ちません。</b>頻度は0.14%以下です。</li>
+<li>打つのは、Aが1枚で低い2枚の板です。A♠5♥3♦で6.5%、A♠4♥2♦で5.3%。打つ手は、ペア・ドロー・KQのようなハイカードが混ざります。</li>
+<li>額を大きくすると、654のような低くつながった板でも打ちます（75%で3.7%）。</li>
+<li>全部の手で先に33%を打つと、チェックよりポットが平均4.6%（0.25bb）減ります。ドローなしのハイカードが最も損で、トップペアが最も小さい損です。</li>
+</ul>
+<p>※仮想チップを使った練習用の計算で、お金を賭けて勝つ方法ではありません。</p>
+
+<h2 id="h-fe">必要フォールド率と、レイズされたときの必要勝率</h2>
+<p><b>ブラフのドンクが得になる降りる割合は、ドンク額÷（ポット＋ドンク額）です。</b>勝つ見込み0%の手で打ったとき、相手が降りればポットを取り、続けられれば打った額を失う、という損益から出ます。</p>
+<p class="eq"><b>必要FE ＝ ドンク額 ÷（ポット ＋ ドンク額）</b></p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※式の計算。ドンクの額は、そのときのポットに対する割合。レイズは3倍（ドンク額の3倍まで上げる）</caption><tr><th scope="col">ドンク額</th><th scope="col">必要FE</th><th scope="col">コール側の必要勝率</th><th scope="col">レイズ後の必要勝率</th></tr><tr><th scope="row">25%</th><td class="num">20.0%</td><td class="num">16.7%</td><td class="num">20.0%</td></tr><tr><th scope="row">33%</th><td class="num">24.8%</td><td class="num">19.9%</td><td class="num">22.1%</td></tr><tr><th scope="row">50%</th><td class="num">33.3%</td><td class="num">25.0%</td><td class="num">25.0%</td></tr><tr><th scope="row">66%</th><td class="num">39.8%</td><td class="num">28.4%</td><td class="num">26.6%</td></tr><tr><th scope="row">75%</th><td class="num">42.9%</td><td class="num">30.0%</td><td class="num">27.3%</td></tr><tr><th scope="row">100%</th><td class="num">50.0%</td><td class="num">33.3%</td><td class="num">28.6%</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月2日の自作計算）</figcaption></figure>
+<figure><div class="bg"><p class="bn">25%のドンク</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:33.33%"></i></span><span class="bv">20.0%</span></div></div><div class="bg"><p class="bn">33%のドンク</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:41.35%"></i></span><span class="bv">24.8%</span></div></div><div class="bg"><p class="bn">50%のドンク</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:55.56%"></i></span><span class="bv">33.3%</span></div></div><div class="bg"><p class="bn">66%のドンク</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:66.27%"></i></span><span class="bv">39.8%</span></div></div><div class="bg"><p class="bn">75%のドンク</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:71.43%"></i></span><span class="bv">42.9%</span></div></div><div class="bg"><p class="bn">100%のドンク</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:83.33%"></i></span><span class="bv">50.0%</span></div></div><figcaption>※式の計算。勝つ見込み0%のブラフのドンクが損益ゼロになる、相手が降りる割合（%）。バーは0〜60%</figcaption></figure>
+<ul>
+<li>ポットの33%を打つと、相手が24.8%降りれば損益ゼロです。ポットと同じ額なら50%です。</li>
+<li>ただし、ドンクを打たれたBTNは、降りるか続けるかのほかに、レイズもできます。3倍にレイズされると、BBが続けるのに必要な勝率は、33%のドンクで22.1%です。</li>
+<li>レイズされて降りると、打った額がそのまま損になります。ブラフのドンクは、続けられても、レイズされて降りても、同じ額を失います。</li>
+<li>ここまでは、手の強さを見ない式です。次の節から、実際のソルバーが、手ごとにどれだけ損と見ているかを見ます。</li>
+</ul>
+
+<h2 id="h-solver">ソルバーで測ると、頻度と損は</h2>
+<p><b>BBが先にベットできる木で、30枚の板を解きました。</b>BTNは33%または75%でCベットでき、BBは33%のドンクと3倍のチェックレイズが使えます。ターン・リバーはBTNだけがベットします。同じレンジ・同じ木で、板だけを変えています。</p>
+<p>BBの最初の動きは「チェック」か「33%のドンク」の2択です。ドンクの頻度は、26枚が0.14%以下で、4枚だけが1%を超えました。</p>
+<p>頻度が0に近い板では、「先に打ったら何が起きるか」を、解の中の枝の値から読みます。BBの全ての手が、チェックの代わりに33%を打ったとしたときの、手ごとの期待値の差を数えました。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測（BTN対BB・100bb・レーキなし）。損の小さい順に30枚。「打つ頻度」は、BBが先に33%を打つ頻度。「減る額」は、BBの全ての手で先に33%を打ったとき、チェックに比べて減るポットの割合。「損小の手」は、先に打っても減る額がポットの1%以内の手の割合。「勝率」は、フロップでオールインしたときのBBレンジ全体の勝率</caption><tr><th scope="col" style="white-space:nowrap">板</th><th scope="col" style="white-space:nowrap">打つ頻度</th><th scope="col" style="white-space:nowrap">減る額</th><th scope="col" style="white-space:nowrap">損小の手</th><th scope="col" style="white-space:nowrap">勝率</th></tr><tr><th scope="row">A♠4♥2♦<span class="cm">Aハイ・ホイール</span></th><td class="num">5.34%</td><td class="num">1.8%</td><td class="num">47%</td><td class="num">47.0%</td></tr><tr><th scope="row">A♠5♥3♦<span class="cm">Aハイ・ホイール</span></th><td class="num">6.45%</td><td class="num">1.9%</td><td class="num">53%</td><td class="num">47.5%</td></tr><tr><th scope="row">A♠3♦2♣<span class="cm">Aハイ・ホイール</span></th><td class="num">1.08%</td><td class="num">2.0%</td><td class="num">50%</td><td class="num">46.2%</td></tr><tr><th scope="row">A♠5♠3♦<span class="cm">Aハイ・同スート2</span></th><td class="num">1.45%</td><td class="num">2.5%</td><td class="num">46%</td><td class="num">47.4%</td></tr><tr><th scope="row">A♥6♣4♦<span class="cm">Aハイ・低い</span></th><td class="num">0.0%</td><td class="num">2.8%</td><td class="num">44%</td><td class="num">46.1%</td></tr><tr><th scope="row">6♠5♥4♦<span class="cm">低くつながる</span></th><td class="num">0.12%</td><td class="num">3.2%</td><td class="num">46%</td><td class="num">50.4%</td></tr><tr><th scope="row">K♠7♦2♣<span class="cm">Kハイ</span></th><td class="num">0.0%</td><td class="num">3.5%</td><td class="num">37%</td><td class="num">46.9%</td></tr><tr><th scope="row">6♠5♠4♦<span class="cm">低くつながる・同スート2</span></th><td class="num">0.0%</td><td class="num">3.7%</td><td class="num">37%</td><td class="num">50.1%</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">0.0%</td><td class="num">3.8%</td><td class="num">43%</td><td class="num">45.2%</td></tr><tr><th scope="row">7♠5♠2♠<span class="cm">同スート3</span></th><td class="num">0.0%</td><td class="num">4.0%</td><td class="num">40%</td><td class="num">48.1%</td></tr><tr><th scope="row">K♠5♥3♦<span class="cm">Kハイ・低い</span></th><td class="num">0.0%</td><td class="num">4.0%</td><td class="num">38%</td><td class="num">47.1%</td></tr><tr><th scope="row">8♠8♥5♦<span class="cm">ペア板（中）</span></th><td class="num">0.0%</td><td class="num">4.2%</td><td class="num">28%</td><td class="num">45.9%</td></tr><tr><th scope="row">K♠K♥3♦<span class="cm">ペア板（高）</span></th><td class="num">0.0%</td><td class="num">4.4%</td><td class="num">37%</td><td class="num">45.5%</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">0.0%</td><td class="num">4.6%</td><td class="num">40%</td><td class="num">47.2%</td></tr><tr><th scope="row">7♠6♥3♦<span class="cm">低くつながる</span></th><td class="num">0.0%</td><td class="num">4.7%</td><td class="num">33%</td><td class="num">47.4%</td></tr><tr><th scope="row">7♠7♥2♦<span class="cm">ペア板（中）</span></th><td class="num">0.14%</td><td class="num">4.8%</td><td class="num">39%</td><td class="num">47.8%</td></tr><tr><th scope="row">7♠5♥2♦<span class="cm">低い板</span></th><td class="num">0.0%</td><td class="num">4.8%</td><td class="num">33%</td><td class="num">48.2%</td></tr><tr><th scope="row">T♠5♥2♦<span class="cm">Tハイ</span></th><td class="num">0.0%</td><td class="num">5.2%</td><td class="num">24%</td><td class="num">45.5%</td></tr><tr><th scope="row">9♠9♥4♦<span class="cm">ペア板（中）</span></th><td class="num">0.0%</td><td class="num">5.3%</td><td class="num">21%</td><td class="num">44.4%</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">0.0%</td><td class="num">5.3%</td><td class="num">15%</td><td class="num">43.2%</td></tr><tr><th scope="row">4♠3♥2♦<span class="cm">最も低い</span></th><td class="num">0.0%</td><td class="num">5.6%</td><td class="num">32%</td><td class="num">47.4%</td></tr><tr><th scope="row">Q♠5♥3♦<span class="cm">Qハイ・低い</span></th><td class="num">0.0%</td><td class="num">5.6%</td><td class="num">31%</td><td class="num">45.6%</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">0.0%</td><td class="num">5.7%</td><td class="num">18%</td><td class="num">46.8%</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板（低）</span></th><td class="num">0.0%</td><td class="num">5.8%</td><td class="num">29%</td><td class="num">46.6%</td></tr><tr><th scope="row">8♠7♥6♦<span class="cm">中くつながる</span></th><td class="num">0.0%</td><td class="num">5.8%</td><td class="num">33%</td><td class="num">46.9%</td></tr><tr><th scope="row">K♠Q♥J♦<span class="cm">高いつながり</span></th><td class="num">0.0%</td><td class="num">6.1%</td><td class="num">32%</td><td class="num">43.6%</td></tr><tr><th scope="row">9♠8♥7♦<span class="cm">中くつながる</span></th><td class="num">0.0%</td><td class="num">6.4%</td><td class="num">33%</td><td class="num">45.8%</td></tr><tr><th scope="row">J♠8♥5♦<span class="cm">Jハイ</span></th><td class="num">0.0%</td><td class="num">6.5%</td><td class="num">24%</td><td class="num">45.0%</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながる・同スート2</span></th><td class="num">0.0%</td><td class="num">7.3%</td><td class="num">27%</td><td class="num">45.6%</td></tr><tr><th scope="row">Q♠9♥4♦<span class="cm">Qハイ</span></th><td class="num">0.0%</td><td class="num">7.8%</td><td class="num">25%</td><td class="num">42.7%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+
+<h2 id="h-bars">30枚の板で、減る額の大小を見ると</h2>
+<p>上の表の「減る額」を、小さい順に棒で並べます。</p>
+<figure><div class="bg"><p class="bn">A♠4♥2♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:22.70%"></i></span><span class="bv">1.8%</span></div></div><div class="bg"><p class="bn">A♠5♥3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:24.30%"></i></span><span class="bv">1.9%</span></div></div><div class="bg"><p class="bn">A♠3♦2♣</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:24.50%"></i></span><span class="bv">2.0%</span></div></div><div class="bg"><p class="bn">A♠5♠3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:31.64%"></i></span><span class="bv">2.5%</span></div></div><div class="bg"><p class="bn">A♥6♣4♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:34.91%"></i></span><span class="bv">2.8%</span></div></div><div class="bg"><p class="bn">6♠5♥4♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:39.70%"></i></span><span class="bv">3.2%</span></div></div><div class="bg"><p class="bn">K♠7♦2♣</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:43.32%"></i></span><span class="bv">3.5%</span></div></div><div class="bg"><p class="bn">6♠5♠4♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:45.75%"></i></span><span class="bv">3.7%</span></div></div><div class="bg"><p class="bn">A♠8♦3♣</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:47.73%"></i></span><span class="bv">3.8%</span></div></div><div class="bg"><p class="bn">7♠5♠2♠</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:49.61%"></i></span><span class="bv">4.0%</span></div></div><div class="bg"><p class="bn">K♠5♥3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:49.84%"></i></span><span class="bv">4.0%</span></div></div><div class="bg"><p class="bn">8♠8♥5♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:52.66%"></i></span><span class="bv">4.2%</span></div></div><div class="bg"><p class="bn">K♠K♥3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:54.93%"></i></span><span class="bv">4.4%</span></div></div><div class="bg"><p class="bn">J♠7♠3♠</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.00%"></i></span><span class="bv">4.6%</span></div></div><div class="bg"><p class="bn">7♠6♥3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.93%"></i></span><span class="bv">4.7%</span></div></div><div class="bg"><p class="bn">7♠7♥2♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.32%"></i></span><span class="bv">4.8%</span></div></div><div class="bg"><p class="bn">7♠5♥2♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.34%"></i></span><span class="bv">4.8%</span></div></div><div class="bg"><p class="bn">T♠5♥2♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:65.61%"></i></span><span class="bv">5.2%</span></div></div><div class="bg"><p class="bn">9♠9♥4♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:65.75%"></i></span><span class="bv">5.3%</span></div></div><div class="bg"><p class="bn">Q♠J♥4♠</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:66.68%"></i></span><span class="bv">5.3%</span></div></div><div class="bg"><p class="bn">4♠3♥2♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.05%"></i></span><span class="bv">5.6%</span></div></div><div class="bg"><p class="bn">Q♠5♥3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.07%"></i></span><span class="bv">5.6%</span></div></div><div class="bg"><p class="bn">8♥6♦2♣</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:70.93%"></i></span><span class="bv">5.7%</span></div></div><div class="bg"><p class="bn">5♠5♥3♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:72.05%"></i></span><span class="bv">5.8%</span></div></div><div class="bg"><p class="bn">8♠7♥6♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:72.68%"></i></span><span class="bv">5.8%</span></div></div><div class="bg"><p class="bn">K♠Q♥J♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:76.80%"></i></span><span class="bv">6.1%</span></div></div><div class="bg"><p class="bn">9♠8♥7♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:79.45%"></i></span><span class="bv">6.4%</span></div></div><div class="bg"><p class="bn">J♠8♥5♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:81.05%"></i></span><span class="bv">6.5%</span></div></div><div class="bg"><p class="bn">T♠9♥7♠</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:90.64%"></i></span><span class="bv">7.3%</span></div></div><div class="bg"><p class="bn">Q♠9♥4♦</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:97.45%"></i></span><span class="bv">7.8%</span></div></div><figcaption>※ソルバーの実測。BBの全ての手で先に33%を打ったときに、チェックより減るポットの割合（%）。バーは0〜8%</figcaption></figure>
+<ul>
+<li>全部の手で先に打つと、チェックよりポットの1.8〜7.8%（平均4.6%）減ります。ポット5.5bbなら、0.10〜0.43bb（平均0.25bb）です。</li>
+<li>最も減りが小さいのはA♠4♥2♦（Aハイ・低い（ホイール））の1.8%、最も大きいのはQ♠9♥4♦（Qハイ）の7.8%です。</li>
+<li>先に打っても減りがポットの1%以内の手は、30枚の平均でBBのレンジの34%です。残りは、それより大きく減ります。</li>
+<li>BBのフロップでの勝率は、42.7〜50.4%です。50%以上の板は2枚です（相関-0.51：BBの勝率が高い板ほど、減る額が小さい傾向です）。</li>
+</ul>
+
+<h2 id="h-where">先に打つ板と、打つ手</h2>
+<p><b>先に打つ頻度が1%を超えたのは、4枚だけです。</b>どれもAが1枚で、残り2枚が低い板です。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。BBが先に33%を打つ頻度が1%以上の板。「頻度」は、先に打つ頻度。右の3列は、先に打たれたBTNの応手（降りる・コール・3倍にレイズ）の頻度。必要FEは33%のドンクで24.8%</caption><tr><th scope="col" style="white-space:nowrap">板</th><th scope="col" style="white-space:nowrap">頻度</th><th scope="col" style="white-space:nowrap">降りる</th><th scope="col" style="white-space:nowrap">コール</th><th scope="col" style="white-space:nowrap">レイズ</th></tr><tr><th scope="row">A♠5♥3♦<span class="cm">Aハイ・ホイール</span></th><td class="num">6.5%</td><td class="num">14.9%</td><td class="num">51.3%</td><td class="num">33.8%</td></tr><tr><th scope="row">A♠4♥2♦<span class="cm">Aハイ・ホイール</span></th><td class="num">5.3%</td><td class="num">17.9%</td><td class="num">45.1%</td><td class="num">37.0%</td></tr><tr><th scope="row">A♠5♠3♦<span class="cm">Aハイ・同スート2</span></th><td class="num">1.5%</td><td class="num">15.1%</td><td class="num">49.1%</td><td class="num">35.8%</td></tr><tr><th scope="row">A♠3♦2♣<span class="cm">Aハイ・ホイール</span></th><td class="num">1.1%</td><td class="num">17.5%</td><td class="num">40.5%</td><td class="num">41.9%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>A♠5♥3♦で、BBは6.5%先に打ちます。打たれたBTNは、14.9%降り、51.3%コールし、33.8%を3倍にレイズします。</li>
+<li>33%のドンクの必要FEは24.8%です。この板でBTNが降りるのは14.9%で、必要FEを下回ります。必要FEは勝つ見込み0%の手の基準なので、ペアやドローなど勝つ見込みのある手が混ざる打ち方では、降りる割合が下回っても成り立ちえます。</li>
+<li>先に打つほうが、解の許容誤差（ポットの0.1%）を超えて期待値が高い手は、この板でBBのレンジの5.6%です。</li>
+</ul>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。A♠5♥3♦のフロップで、BBの手の種類ごとの、先に33%を打つ確率。「構成比」はBBのレンジに占める割合、「打つ確率」はその種類の手が先に打つ割合、「打つ手の中の割合」は先に打つ手全体に占める割合</caption><tr><th scope="col">手の種類</th><th scope="col">構成比</th><th scope="col">打つ確率</th><th scope="col">打つ手の中の割合</th></tr><tr><th scope="row">ストレート以上</th><td class="num">0.9%</td><td class="num">17.0%</td><td class="num">2.4%</td></tr><tr><th scope="row">セット・トリップス</th><td class="num">1.4%</td><td class="num">27.9%</td><td class="num">5.9%</td></tr><tr><th scope="row">ツーペア</th><td class="num">3.9%</td><td class="num">14.3%</td><td class="num">8.6%</td></tr><tr><th scope="row">トップペア</th><td class="num">16.3%</td><td class="num">6.4%</td><td class="num">16.1%</td></tr><tr><th scope="row">2番手以下ペア</th><td class="num">9.3%</td><td class="num">10.7%</td><td class="num">15.4%</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">4.1%</td><td class="num">15.3%</td><td class="num">9.7%</td></tr><tr><th scope="row">両面ストレートドロー</th><td class="num">1.8%</td><td class="num">22.5%</td><td class="num">6.3%</td></tr><tr><th scope="row">ガットショット</th><td class="num">8.8%</td><td class="num">6.0%</td><td class="num">8.1%</td></tr><tr><th scope="row">ドローなしのハイカード</th><td class="num">53.7%</td><td class="num">3.3%</td><td class="num">27.5%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>打つ手の中で最も多いのは、ドローなしのハイカード（打つ手の28%）です。ペアの手（トップペア・それより下のペア・ポケットペア）を合わせると、打つ手の41%です。</li>
+<li>ドローなしのハイカードでは、K♥Q♦のようなKQの手が、93%の確率で先に打ちます（KQ 12通りの平均）。KJは21%、K7は2%で、ほとんどのハイカードは打ちません。</li>
+<li>理由の読みです。KQは、BTNが持つAK・AQを減らす手です。ドローなしのハイカード260通りで、「BTNのAK・AQの組み合わせのうち、自分の札と重なる量」と、打つ確率の相関は0.55でした。ソルバーが理由を示したわけではなく、確かめたのは相関だけです。</li>
+</ul>
+
+<h2 id="h-size">ドンクの額を変えると</h2>
+<p><b>額を大きくすると、低くつながった板でも先に打ちます。</b>BBが先に打てる額を、板ごとに33%・50%・75%の1種類にして解き直しました。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。BBが先に打てる額を、板ごとに1種類（33%・50%・75%）にして解いた、先に打つ頻度。「―」は解いていない</caption><tr><th scope="col" style="white-space:nowrap">板</th><th scope="col" style="white-space:nowrap">33%</th><th scope="col" style="white-space:nowrap">50%</th><th scope="col" style="white-space:nowrap">75%</th></tr><tr><th scope="row">A♠5♥3♦<span class="cm">Aハイ・ホイール</span></th><td class="num">6.5%</td><td class="num">6.6%</td><td class="num">4.3%</td></tr><tr><th scope="row">6♠5♥4♦<span class="cm">低くつながる</span></th><td class="num">0.1%</td><td class="num">1.9%</td><td class="num">3.7%</td></tr><tr><th scope="row">6♠5♠4♦<span class="cm">低くつながる・同スート2</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">2.0%</td></tr><tr><th scope="row">8♠8♥5♦<span class="cm">ペア板（中）</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">K♠7♦2♣<span class="cm">Kハイ</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">7♠6♥3♦<span class="cm">低くつながる</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">8♠7♥6♦<span class="cm">中くつながる</span></th><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td></tr><tr><th scope="row">9♠8♥7♦<span class="cm">中くつながる</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">4♠3♥2♦<span class="cm">最も低い</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">7♠5♥2♦<span class="cm">低い板</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板（低）</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながる・同スート2</span></th><td class="num">0.0%</td><td class="num">―</td><td class="num">0.0%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>654（6♠5♥4♦）は、33%で0.1%、50%で1.9%、75%で3.7%です。額が大きいほど打ちます。</li>
+<li>876・987・K72は、75%でも0%です。額を大きくして打つ板は、解いた範囲では654・6♠5♠4♦・A♠5♥3♦でした。</li>
+<li>解き直した板で頻度が最も高いのは、A♠5♥3♦の6.6%（50%）です。</li>
+</ul>
+
+<h2 id="h-hand">手の種類ごとの損</h2>
+<p><b>先に打つほうが損の手がほとんどです。</b>手の種類ごとに、チェックから先に打つ33%に替えたときの減りを、30枚で平均しました。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。30枚の板の平均。「減る額」は、その種類の手が、チェックの代わりに先に33%を打ったとき、平均で減るポットの割合（BBのその手の重みで平均）。「割合」は、BBのレンジのうち、その種類の手が占める割合</caption><tr><th scope="col">手の種類</th><th scope="col">割合</th><th scope="col">減る額</th></tr><tr><th scope="row">ストレート以上</th><td class="num">1.4%</td><td class="num">−1.8%</td></tr><tr><th scope="row">セット・トリップス</th><td class="num">2.3%</td><td class="num">−1.2%</td></tr><tr><th scope="row">ツーペア</th><td class="num">3.9%</td><td class="num">−1.8%</td></tr><tr><th scope="row">トップペア</th><td class="num">10.5%</td><td class="num">−0.6%</td></tr><tr><th scope="row">2番手以下ペア</th><td class="num">12.2%</td><td class="num">−1.0%</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">3.7%</td><td class="num">−3.3%</td></tr><tr><th scope="row">コンボドロー（フラッシュ＋ストレート）</th><td class="num">0.5%</td><td class="num">−0.8%</td></tr><tr><th scope="row">フラッシュドロー</th><td class="num">1.7%</td><td class="num">−1.4%</td></tr><tr><th scope="row">両面ストレートドロー</th><td class="num">4.3%</td><td class="num">−2.3%</td></tr><tr><th scope="row">ガットショット</th><td class="num">9.9%</td><td class="num">−4.6%</td></tr><tr><th scope="row">エースハイ</th><td class="num">11.0%</td><td class="num">−4.3%</td></tr><tr><th scope="row">ドローなしのハイカード</th><td class="num">38.4%</td><td class="num">−8.2%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<figure><div class="bg"><p class="bn">トップペア</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:5.13%"></i></span><span class="bv">0.6%</span></div></div><div class="bg"><p class="bn">コンボドロー（フラッシュ＋ストレート）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:6.43%"></i></span><span class="bv">0.8%</span></div></div><div class="bg"><p class="bn">2番手以下ペア</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:8.15%"></i></span><span class="bv">1.0%</span></div></div><div class="bg"><p class="bn">セット・トリップス</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:10.19%"></i></span><span class="bv">1.2%</span></div></div><div class="bg"><p class="bn">フラッシュドロー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:11.41%"></i></span><span class="bv">1.4%</span></div></div><div class="bg"><p class="bn">ストレート以上</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:15.04%"></i></span><span class="bv">1.8%</span></div></div><div class="bg"><p class="bn">ツーペア</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:15.36%"></i></span><span class="bv">1.8%</span></div></div><div class="bg"><p class="bn">両面ストレートドロー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:19.16%"></i></span><span class="bv">2.3%</span></div></div><div class="bg"><p class="bn">ボードより下のポケットペア</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:27.69%"></i></span><span class="bv">3.3%</span></div></div><div class="bg"><p class="bn">エースハイ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:36.10%"></i></span><span class="bv">4.3%</span></div></div><div class="bg"><p class="bn">ガットショット</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:38.07%"></i></span><span class="bv">4.6%</span></div></div><div class="bg"><p class="bn">ドローなしのハイカード</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:68.19%"></i></span><span class="bv">8.2%</span></div></div><figcaption>※ソルバーの実測（30枚の平均）。先に33%を打ったとき、チェックより減るポットの割合（%）。バーは0〜12%</figcaption></figure>
+<ul>
+<li>最も減りが小さいのは、トップペア（0.6%）です。30枚の平均では、チェックより損でした。</li>
+<li>ツーペア以上・セットなどの強い手は、平均1.6%の減りです。強い手は、先に打つより、チェックして相手のベットに上げるほうが得、という結果です。</li>
+<li>ドローなしのハイカードは8.2%、エースハイは4.3%、ガットショットは4.6%減ります。ブラフとして先に打つと、最も損が大きい手です。</li>
+<li>ドロー（フラッシュドロー1.4%・両面ストレートドロー2.3%）は、ハイカードより損が小さく、強い手と同じ程度です。</li>
+</ul>
+<p>この表は、解の「ドンクの枝」の値を読んだものです。BBがほぼ打たない枝なので、そこでのBTNの動きは精度が保証されません。BTNの応手が最善より甘ければ、BBのドンクの期待値は高く出ます。そのため、減る額は「少なくともこれだけ」と読みます。</p>
+
+<h2 id="h-board">手本の記事の主張と照らすと</h2>
+<p><b>手本の記事は、低くつながった板やペア板でドンクを使い、AハイとKハイは避けると説明しています。</b>板のグループごとの平均を見てから、主張を実測と並べます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板のグループごとの平均。「枚」は解いた板の数。「減る額」は、BBの全ての手で先に33%を打ったとき、チェックより減るポットの割合</caption><tr><th scope="col">板のグループ</th><th scope="col">枚</th><th scope="col">減る額</th><th scope="col">BBの勝率</th></tr><tr><th scope="row">Aが1枚で低い2枚（A53など）</th><td class="num">5</td><td class="num">2.2%</td><td class="num">46.9%</td></tr><tr><th scope="row">低くつながる板</th><td class="num">5</td><td class="num">4.7%</td><td class="num">48.1%</td></tr><tr><th scope="row">低い板（つながらない）</th><td class="num">3</td><td class="num">5.4%</td><td class="num">47.5%</td></tr><tr><th scope="row">ペア板（低〜中）</th><td class="num">4</td><td class="num">5.0%</td><td class="num">46.2%</td></tr><tr><th scope="row">ペア板（高）</th><td class="num">1</td><td class="num">4.4%</td><td class="num">45.5%</td></tr><tr><th scope="row">J・Q・Tハイ、K・Qハイで低い板</th><td class="num">5</td><td class="num">5.8%</td><td class="num">45.2%</td></tr><tr><th scope="row">A・Kハイ</th><td class="num">2</td><td class="num">3.6%</td><td class="num">46.1%</td></tr><tr><th scope="row">高いつながり</th><td class="num">1</td><td class="num">6.1%</td><td class="num">43.6%</td></tr><tr><th scope="row">同スート2</th><td class="num">2</td><td class="num">6.3%</td><td class="num">44.4%</td></tr><tr><th scope="row">同スート3</th><td class="num">2</td><td class="num">4.3%</td><td class="num">47.6%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>最も減りが小さいグループはAが1枚で低い2枚（A53など）（2.2%）、最も大きいグループは同スート2（6.3%）です。</li>
+<li>減りが最も小さい板（A♠4♥2♦・A♠5♥3♦）は、実際に先に打つ板と重なります。654は減りが3.2%で中位ですが、額を大きくすると打ちます。</li>
+</ul>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>手本の記事の主張と、ソルバーの実測の照合</caption><tr><th scope="col">手本の主張（出典）</th><th scope="col">実測</th></tr><tr><th scope="row">BBは通常、ほぼチェックする（PokerStrategy）</th><td class="num">30枚中26枚で0.14%以下。一致</td></tr><tr><th scope="row">654・876のような低くつながった板では、先に打つことがある（PokerStrategy・Deuces Cracked）</th><td class="num">654（6♠5♥4♦）は、33%で0.1%、50%で1.9%、75%で3.7%。額を大きくすると打つ。876・987・763・432は、33%・75%とも0%に近い</td></tr><tr><th scope="row">ペア板で打つ（Deuces Cracked）</th><td class="num">ペア板（低〜中）は最大0.1%で、ほぼ0%。減る額は平均5.0%（全体の平均4.6%）</td></tr><tr><th scope="row">AハイやKハイの板では避ける（Deuces Cracked）</th><td class="num">A83・K72は0.01%以下で、一致。ただし、Aが1枚で低い2枚の板（A♠5♥3♦・A♠4♥2♦）では6.5%・5.3%と、33%でも最も打つ板でした</td></tr><tr><th scope="row">セット・ツーペア・ストレートの強い手で打つ（Deuces Cracked）</th><td class="num">強い手の平均は1.6%の減りで、チェックのほうが得（先に打つ板では、強い手も打つ手に入る）</td></tr><tr><th scope="row">トップペアなどの守る手は、ドローを払わせるために打つ（Deuces Cracked）</th><td class="num">トップペアの減りは0.6%で、手の種類の中で最も小さい側。先に打つ板では、打つ手の約41%がペアの手</td></tr><tr><th scope="row">フラッシュドロー・両面ストレートドローはセミブラフで打つ（Deuces Cracked）</th><td class="num">フラッシュドロー1.4%・両面ストレートドロー2.3%の減り。ハイカードより小さいが、チェックより損</td></tr><tr><th scope="row">ドローのない手は避ける（Deuces Cracked）</th><td class="num">ドローなしのハイカードは平均8.2%の減りで、最も大きい。一致。ただし、先に打つ板では、KQのような特定のハイカードを打つ</td></tr></table></div><figcaption>※出典は、取得ツールの要約を通して確認した内容です。実測は、この記事のソルバー（BBのコールレンジ・100bb・2人のポット）の値です</figcaption></figure>
+
+<h2 id="h-calc">ドンクの必要FE計算機</h2>
+<p>ポットとドンクの額（チップ）を入れると、必要FE、コールする側の必要勝率、レイズされたときの必要勝率が出ます。</p>
+<form class="calc" id="ccalc" onsubmit="return false" aria-label="ドンクベットの必要FEの計算機">
+<div class="res" id="c-out" aria-live="polite">
+<p class="big" id="c-f">必要FE 24.8%</p>
+<p id="c-n">コールする側の必要勝率 19.9%／3倍にレイズされたとき 22.1%</p>
+</div>
+<label for="c-p">ポット（チップ）</label>
+<input id="c-p" type="number" inputmode="decimal" min="1" max="100000" step="any" value="55">
+<label for="c-b">ドンクの額（チップ）</label>
+<input id="c-b" type="number" inputmode="decimal" min="1" max="100000" step="any" value="18">
+<label for="c-k">レイズの倍率</label>
+<select id="c-k"><option value="2.5">2.5倍</option><option value="3" selected>3倍</option><option value="4">4倍</option></select>
+<p id="c-o">ドンクはポットの32.7%です。</p>
+<div id="c-t"></div>
+</form>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+function msg(t){g('c-f').textContent=t;g('c-n').textContent='';g('c-o').textContent='';g('c-t').innerHTML=''}
+function calc(){
+ var P=parseFloat(g('c-p').value),B=parseFloat(g('c-b').value),k=parseFloat(g('c-k').value);
+ if(!(P>=1&&P<=100000)){msg('ポットは1〜100000の数字にしてください');return}
+ if(!(B>=1&&B<=100000)){msg('ドンクの額は1〜100000の数字にしてください');return}
+ var fe=B/(P+B),eq=B/(P+2*B),R=k*B,call=R-B,after=P+B+R+call,er=call/after;
+ g('c-f').textContent='必要FE '+(fe*100).toFixed(1)+'%';
+ g('c-n').textContent='コールする側の必要勝率 '+(eq*100).toFixed(1)+'%／'+k+'倍にレイズされたとき '+(er*100).toFixed(1)+'%';
+ g('c-o').textContent='ドンクはポットの'+(B/P*100).toFixed(1)+'%です。レイズ後の額は'+R.toFixed(0)+'、続けるのに必要な追加は'+call.toFixed(0)+'（レイズ後のポット'+after.toFixed(0)+'）。';
+ g('c-t').innerHTML='<div class="tw fit"><table><caption>損益の内訳（チップ）</caption><tr><th scope="col">結果</th><th scope="col">BBの損益</th></tr><tr><th scope="row">相手が降りる（ブラフ）</th><td class="num">+'+P.toFixed(0)+'</td></tr><tr><th scope="row">コールされて負ける</th><td class="num">−'+B.toFixed(0)+'</td></tr><tr><th scope="row">レイズされて降りる</th><td class="num">−'+B.toFixed(0)+'</td></tr></table></div>';
+}
+['c-p','c-b','c-k'].forEach(function(i){g(i).addEventListener('input',calc);g(i).addEventListener('change',calc)});
+calc();
+})();
+</script>
+<figure class="tf cp rl3"><div class="tw rw"><table><caption>計算機の入力例と、出る値</caption><tr><th scope="col">入力（ポット／ドンク／レイズ）</th><th scope="col">必要FE</th><th scope="col">コールする側</th><th scope="col">レイズ時</th></tr><tr><th scope="row">55／18／3倍</th><td class="num">24.7%</td><td class="num">19.8%</td><td class="num">22.1%</td></tr><tr><th scope="row">100／50／3倍</th><td class="num">33.3%</td><td class="num">25.0%</td><td class="num">25.0%</td></tr><tr><th scope="row">100／100／3倍</th><td class="num">50.0%</td><td class="num">33.3%</td><td class="num">28.6%</td></tr><tr><th scope="row">55／41／2.5倍</th><td class="num">42.7%</td><td class="num">29.9%</td><td class="num">23.7%</td></tr></table></div></figure>
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p><b>この数字は、BTN対BB・100bb・2人のポットの、1つの木での結果です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">BBのレンジは、BTNのオープンにコールする528通り（コールする手だけ）</th><td class="num">この528通りに入らない強い手（77以上のペア・AK・AQなど）は、この木にありません。BB側のレンジが弱めに偏るため、BBが先に打つ場面は少なめに出る可能性があります。実際のBBは、3ベットしなかった強い手も持ちます</td></tr><tr><th scope="row">フロップのBBの動きは、チェックか33%のドンク</th><td class="num">他のサイズ（25%・50%・75%・100%）は一部の板だけで確かめました。サイズを混ぜた木は解いていません</td></tr><tr><th scope="row">ターン・リバーはBTNだけがベットする（ドンク・BBのベットなし）</th><td class="num">ターンで先に打つ（ターンのドンク・プローブベット）は別の場面です。フロップのチェックのあとにBBが打つ頻度は、この記事では測っていません</td></tr><tr><th scope="row">ドンクの枝のBTNの動きは、解が出した値</th><td class="num">ほぼ使われない枝なので、精度は保証されません。BTNの応手が最善でないと、BBのドンクの値は実際より高く出ます。そのため、減る額は「少なくともこれだけ」です</td></tr><tr><th scope="row">2人のポット・レーキなし・100bb・1つのレンジ</th><td class="num">3人以上のポット、3ベットポット、浅いスタック（トーナメント）では、ドンクの頻度は変わります。どちらに動くかは、この記事では測っていません</td></tr><tr><th scope="row">相手（BTN）が、ソルバーのように最善で応じる</th><td class="num">実戦のBTNが、いつも最善で応じるとは限りません。降りすぎる・弱い手で続けすぎるといったくせが分かっているなら、ソルバーの「打たない」より、打つほうが得な場面はあります</td></tr></table></div></figure>
+<ul>
+<li>相手がドンクに降りすぎる、または続ける手が弱いと分かっているときは、この記事の損より、実際の得のほうが大きくなりえます。判断は、まず相手の降りる割合を見ることです。</li>
+<li>Cベットを受ける側の守る割合は、<a href="/mdf/">MDFの記事</a>にあります。</li>
+<li>ベットを3回受けるときの守る割合は、<a href="/multi-street-mdf/">複数ストリートのMDF</a>にあります。</li>
+<li>BBが続ける勝率の目安は、<a href="/bb-defense/">BBの必要勝率の記事</a>で数えています。</li>
+<li>板ごとの手の当たり方は、<a href="/board-texture/">ボードの出方の記事</a>にあります。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>式は分数で数え、別の実装と乱数で突き合わせました。ソルバーの値は、オープンソースのGTOソルバー（postflop-solver）の手元ビルドで解いた結果です。</p>
+<ol>
+<li>式：必要FE＝ドンク額÷（ポット＋ドンク額）。コール後の必要勝率＝コール額÷（コール後のポット）。</li>
+<li>ソルバー：BTN対BB（BBの528通り・BTNの594通り）、ポット5.5bb・スタック97.5bb。フロップはBBが33%のドンクと3倍のレイズ、BTNが33%・75%と3倍のレイズ。ターンはBTNが66%、リバーはBTNが75%（レイズなし）。30枚を、搾取可能性がポットの0.1%以下になるまで解きました。計算は2026年12月2日です。</li>
+<li>読み出し：フロップのBBの最初のノードで、チェックとドンクの頻度、手ごとの期待値（チェックを選んだとき・ドンクを選んだとき）を読みました。</li>
+</ol>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式の別実装</th><td class="num">必要FEと「レイズされたとき必要な勝率」を、①分数の式と、②チップの損益を結果ごとに足して二分法で損益ゼロの点を探す方法で出し、49ケースで一致（不一致0）。損益ゼロの降りる割合で実際に試行する実装（各40万回）で、平均損益は0に近い値（最大−0.002）</td></tr><tr><th scope="row">ソルバーが収束しているか</th><td class="num">全30回の解で、搾取可能性（最善応答で得られる量）の最大が、ポットの0.100%（目標は0.1%）</td></tr><tr><th scope="row">BBの勝率（別実装）</th><td class="num">解のBB・BTNの手（重み）から、自作のPython評価器で、フロップ後のターン・リバーを乱数で12万回ずつ引いて、BBのレンジ全体の勝率を数え直しました。7枚で、ソルバーの値と標準誤差の最大1.8倍以内で一致（6s5h4d 50.1%（ソルバー50.4%）；8s7h6d 46.7%（ソルバー46.9%）；Ks7d2c 46.7%（ソルバー46.9%）；KsQhJd 43.6%（ソルバー43.6%）；Ts9h7s 45.4%（ソルバー45.6%）；KsKh3d 45.6%（ソルバー45.5%）；As5h3d 47.6%（ソルバー47.5%））</td></tr><tr><th scope="row">より細かく解き直し</th><td class="num">目標を0.1%から0.02%に厳しくして解き直すと、A♠5♥3♦の先に打つ頻度は6.5%から6.1%に、全部の手で打ったときに減る額はポットの1.9%から1.7%になりました。6♠5♥4♦は0.1%から0.0%です。結論は変わりませんが、数字は±0.5ポイント程度の幅で読んでください。</td></tr><tr><th scope="row">Cベット記事</th><td class="num">「Cベットの頻度」の記事では、553のBBのドンクが4.7%でした。この記事の解（搾取可能性0.1%以下）では、553は0.0%でした。どちらも「ほぼ打たない」で、4.7%は解の細かさによる揺れの範囲と考えられます（確かめていません）</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">入力例の4つで、計算機の値がこの記事のPythonの値と一致（実描画で確認）</td></tr></table></div></figure>
+<h2 id="h-src">参考にした資料</h2>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">PokerStrategy「When to donk bet」</th><td class="num">BBは通常チェックし、654・876のような低くつながった板で先に打つことが多いという説明。UTG対BBの40bbの例で、654のUTGのレンジ優位が51.1%。頻度の数字は載っていない</td></tr><tr><th scope="row">Deuces Cracked「Donk Betting Poker Strategy」</th><td class="num">低くつながった板・中ペア板・ターンの特定のカードが向き、A・Kハイは避ける。25〜33%の小さい額と66〜75%の大きい額の使い分け。頻度の数字は載っていない</td></tr><tr><th scope="row">Deuces Cracked「Poker Donk Bet Strategy Guide」</th><td class="num">低くつながる板・ペア板での先打ち。強い手と、ドローのセミブラフ。数字は載っていない</td></tr><tr><th scope="row">PokerNews「GTO Wizard Review: Mateos vs Ponakovs」</th><td class="num">Q♥5♠5♦で、ソルバーはBBのチェックを96%と推奨（先に打つ頻度は明記なし）。BTN対BB・BBは16.4bb・BTNは68.2bbのトーナメントの場面で、この記事の100bbとは条件が違う</td></tr></table></div></figure>
+<ul class="src">
+<li>PokerStrategy「When to donk bet」（2026-12-02に開いた）：<a href="https://www.pokerstrategy.com/news/content/When-to-donk-bet_128635/" rel="noopener">https://www.pokerstrategy.com/news/content/When-to-donk-bet_128635/</a></li>
+<li>Deuces Cracked「Donk Betting Poker Strategy: When to Lead Into the Aggressor」（2026-12-02に開いた）：<a href="https://www.deucescracked.com/blog/donk-betting-poker-strategy-when-to-lead-into-aggressor-2026" rel="noopener">https://www.deucescracked.com/blog/donk-betting-poker-strategy-when-to-lead-into-aggressor-2026</a></li>
+<li>Deuces Cracked「Poker Donk Bet Strategy Guide」（2026-12-02に開いた）：<a href="https://www.deucescracked.com/blog/poker-donk-bet-strategy-guide-2026" rel="noopener">https://www.deucescracked.com/blog/poker-donk-bet-strategy-guide-2026</a></li>
+<li>PokerNews「GTO Wizard Review: Mateos vs Ponakovs GGMillion$ Duel」（2026-12-02に開いた）：<a href="https://www.pokernews.com/strategy/gto-wizard-review-mateos-vs-ponakovs-ggmillion-duel-50297.htm" rel="noopener">https://www.pokernews.com/strategy/gto-wizard-review-mateos-vs-ponakovs-ggmillion-duel-50297.htm</a></li>
+</ul>
+<p>上の4ページは、考え方と、どんな板で先に打つと言われているかの確認に使いました。4ページとも取得ツールの要約を通して内容を確認しています。この記事の表（板別の頻度と減る額・手の種類別の減る額・サイズ別・必要FEの早見表）は載っておらず、自分で数えた値です。検索した範囲では、全部の手で先に打ったときの減る額を、板30枚・手の種類別にソルバーで測って並べた日本語のページは見つかりませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">6.5%</p><p class="tt">ソルバーで測った、BBが先にベットする頻度の最大（30枚）</p></div><div class="tl"><p class="tn">4.6%</p><p class="tt">全部のハンドで先に打ったときの、チェックより減るポットの割合（30枚の平均）</p></div><div class="tl"><p class="tn">24.8%</p><p class="tt">33%のドンクで、勝つ見込み0%のブラフが損益ゼロになる降りる割合（式）</p></div><figcaption>※ソルバーの実測（BTN対BB・100bb・レーキなし・BBのドンクは33%）と、式の計算。ポットは5.5bb。</figcaption></figure>
+<ul>
+<li>33%のドンクは、30枚のうち26枚でほぼ0%、Aが1枚で低い板だけ6.5%まで打ちます。額を大きくすると、654でも3.7%（75%）打ちます。</li>
+<li>全部の手で先に33%を打つと、チェックよりポットが平均4.6%（0.25bb）減ります。減りが小さいのはトップペアなどのペアの手、大きいのはドローなしのハイカードです。</li>
+<li>必要FEの式は、ドンク額÷（ポット＋ドンク額）です。33%で24.8%ですが、レイズされて降りる場合も、打った額を失います。</li>
+</ul>
+<p>次の1アクションは、計算機に、いつも打つドンクの額を入れて、必要FEと、レイズされたときの必要勝率を確かめることです。続きは次の4本です。</p>
+<ul>
+<li><a href="/cbet/">Cベットの頻度早見表</a>：BTNのベット頻度と、BBが先に打つ頻度です。</li>
+<li><a href="/check-raise/">チェックレイズは相手が何%降りれば得か</a>：先に打たずにチェックして上げる場合の必要フォールド率です。</li>
+<li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a>：ドローで先に打つときの必要フォールド率です。</li>
+<li><a href="/multi-street-mdf/">複数ストリートのMDF</a>：打たれる側の、守る割合です。</li>
+</ul>
+<p>お金を賭けたゲームは、日本では賭博罪にあたることがあります。この記事の計算は、仮想チップでの練習用です。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ドンクベットとは何ですか？</strong><br>BBが、直前にレイズしたBTNなどに対して、チェックせずに先にベットすることです。BTNがチェックで回したあとのベットは、プローブベットといい、別の場面です。</li>
+<li><strong>ドンクベットは損ですか？</strong><br>この記事のソルバーでは、33%のドンクは30枚のうち26枚でほぼ0%で、Aが1枚で低い板だけ最大6.5%でした。BBの全部の手で先に33%を打つと、チェックよりポットが平均4.6%減ります。ただし、BBのコールレンジ・100bb・2人のポットでの結果です。</li>
+<li><strong>ドンクベットの必要フォールド率は？</strong><br>勝つ見込み0%のブラフなら、ドンク額÷（ポット＋ドンク額）です。33%で24.8%、1/2ポットで33.3%、ポットと同じ額で50%です。レイズされた場合は、続けるのに必要な勝率が別にかかります。</li>
+<li><strong>どの手でドンクベットをしますか？</strong><br>先に打つ頻度が高い板（A♠5♥3♦など）では、ペア・ドロー・セット以上・KQのようなハイカードが混ざって打ちます。30枚の平均では、減りが最も小さいのはトップペア、最も大きいのはドローなしのハイカードです。手本の記事は、強い手・守る手・ドローを挙げていますが、頻度の数字は載っていません。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</body>
+</html>
