@@ -157,9 +157,9 @@ article>ol>li{margin:0 0 8px}
 .tf.l2 .tw::before{display:none}
 .tf.l2 .tw{overflow-x:visible}
 .tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
-.tf.l2 .tw caption{display:block;position:static;width:auto;margin:0 0 8px}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
 .tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
-.tf.l2 .tw tr:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.tf.l2 .tw tr:first-of-type{display:none}
 .tf.l2 .tw tr:nth-of-type(2){border-top:0}
 .tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
 .tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
@@ -251,9 +251,9 @@ article>ol>li{margin:0 0 8px}
 .tf.l2 .tw::before{display:none}
 .tf.l2 .tw{overflow-x:visible}
 .tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
-.tf.l2 .tw caption{display:block;position:static;width:auto;margin:0 0 8px}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
 .tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
-.tf.l2 .tw tr:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.tf.l2 .tw tr:first-of-type{display:none}
 .tf.l2 .tw tr:nth-of-type(2){border-top:0}
 .tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
 .tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
@@ -411,7 +411,7 @@ calc();
 <figure class="tf cp rl3"><div class="tw rw"><table><caption>計算機の入力例と、出る値</caption><tr><th scope="col">入力（ポット／ドンク／レイズ）</th><th scope="col">必要FE</th><th scope="col">コールする側</th><th scope="col">レイズ時</th></tr><tr><th scope="row">55／18／3倍</th><td class="num">24.7%</td><td class="num">19.8%</td><td class="num">22.1%</td></tr><tr><th scope="row">100／50／3倍</th><td class="num">33.3%</td><td class="num">25.0%</td><td class="num">25.0%</td></tr><tr><th scope="row">100／100／3倍</th><td class="num">50.0%</td><td class="num">33.3%</td><td class="num">28.6%</td></tr><tr><th scope="row">55／41／2.5倍</th><td class="num">42.7%</td><td class="num">29.9%</td><td class="num">23.7%</td></tr></table></div></figure>
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この数字は、BTN対BB・100bb・2人のポットの、1つの木での結果です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
-<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">BBのレンジは、BTNのオープンにコールする528通り（コールする手だけ）</th><td class="num">この528通りに入らない強い手（77以上のペア・AK・AQなど）は、この木にありません。BB側のレンジが弱めに偏るため、BBが先に打つ場面は少なめに出る可能性があります。実際のBBは、3ベットしなかった強い手も持ちます</td></tr><tr><th scope="row">フロップのBBの動きは、チェックか33%のドンク</th><td class="num">他のサイズ（25%・50%・75%・100%）は一部の板だけで確かめました。サイズを混ぜた木は解いていません</td></tr><tr><th scope="row">ターン・リバーはBTNだけがベットする（ドンク・BBのベットなし）</th><td class="num">ターンで先に打つ（ターンのドンク・プローブベット）は別の場面です。フロップのチェックのあとにBBが打つ頻度は、この記事では測っていません</td></tr><tr><th scope="row">ドンクの枝のBTNの動きは、解が出した値</th><td class="num">ほぼ使われない枝なので、精度は保証されません。BTNの応手が最善でないと、BBのドンクの値は実際より高く出ます。そのため、減る額は「少なくともこれだけ」です</td></tr><tr><th scope="row">2人のポット・レーキなし・100bb・1つのレンジ</th><td class="num">3人以上のポット、3ベットポット、浅いスタック（トーナメント）では、ドンクの頻度は変わります。どちらに動くかは、この記事では測っていません</td></tr><tr><th scope="row">相手（BTN）が、ソルバーのように最善で応じる</th><td class="num">実戦のBTNが、いつも最善で応じるとは限りません。降りすぎる・弱い手で続けすぎるといったくせが分かっているなら、ソルバーの「打たない」より、打つほうが得な場面はあります</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">BBのレンジは、BTNのオープンにコールする528通り（コールする手だけ）</th><td class="num">この528通りに入らない強い手（77以上のペア・AK・AQなど）は、この木にありません。BB側のレンジが弱めに偏るため、BBが先に打つ場面は少なめに出る可能性があります。実際のBBは、3ベットしなかった強い手も持ちます</td></tr><tr><th scope="row">フロップのBBは、チェックか33%のドンク</th><td class="num">他のサイズ（25%・50%・75%・100%）は一部の板だけで確かめました。サイズを混ぜた木は解いていません</td></tr><tr><th scope="row">ターン・リバーはBTNだけがベットする（ドンク・BBのベットなし）</th><td class="num">ターンで先に打つ（ターンのドンク・プローブベット）は別の場面です。フロップのチェックのあとにBBが打つ頻度は、この記事では測っていません</td></tr><tr><th scope="row">ドンクの枝のBTNの動きは、解が出した値</th><td class="num">ほぼ使われない枝なので、精度は保証されません。BTNの応手が最善でないと、BBのドンクの値は実際より高く出ます。そのため、減る額は「少なくともこれだけ」です</td></tr><tr><th scope="row">2人のポット・レーキなし・100bb・1つのレンジ</th><td class="num">3人以上のポット、3ベットポット、浅いスタック（トーナメント）では、ドンクの頻度は変わります。どちらに動くかは、この記事では測っていません</td></tr><tr><th scope="row">相手（BTN）が、ソルバーのように最善で応じる</th><td class="num">実戦のBTNが、いつも最善で応じるとは限りません。降りすぎる・弱い手で続けすぎるといったくせが分かっているなら、ソルバーの「打たない」より、打つほうが得な場面はあります</td></tr></table></div></figure>
 <ul>
 <li>相手がドンクに降りすぎる、または続ける手が弱いと分かっているときは、この記事の損より、実際の得のほうが大きくなりえます。判断は、まず相手の降りる割合を見ることです。</li>
 <li>Cベットを受ける側の守る割合は、<a href="/mdf/">MDFの記事</a>にあります。</li>
