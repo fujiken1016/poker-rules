@@ -17,7 +17,7 @@
 <meta property="og:description" content="バブルでは、同じオールインでも必要な勝率が上がる。4人残り・3人入賞・同じスタックなら65.2%。ICM（Malmuth-Harville方式）で、人数・賞金・スタック・ブラインド別に数えた早見表と計算機。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/icm-bubble/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ICMとは？バブルで必要な勝率を計算｜ポットオッズより何%高いか","description":"バブルでは、同じオールインでも必要な勝率が上がる。4人残り・3人入賞・同じスタックなら65.2%。ICM（Malmuth-Harville方式）で、人数・賞金・スタック・ブラインド別に数えた早見表と計算機。","mainEntityOfPage":"https://rule.shoubu-lab.com/icm-bubble/","image":"https://rule.shoubu-lab.com/og_icm.jpg","inLanguage":"ja","datePublished":"2026-12-02T03:13:14+09:00","dateModified":"2026-12-02T03:13:14+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ICMとは？バブルで必要な勝率を計算｜ポットオッズより何%高いか","description":"バブルでは、同じオールインでも必要な勝率が上がる。4人残り・3人入賞・同じスタックなら65.2%。ICM（Malmuth-Harville方式）で、人数・賞金・スタック・ブラインド別に数えた早見表と計算機。","mainEntityOfPage":"https://rule.shoubu-lab.com/icm-bubble/","image":"https://rule.shoubu-lab.com/og_icm.jpg","inLanguage":"ja","datePublished":"2026-12-02T03:13:14+09:00","dateModified":"2026-12-02T14:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ICMとバブルの必要勝率","item":"https://rule.shoubu-lab.com/icm-bubble/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -137,10 +137,95 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 .calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
 .calc label{display:block;font-weight:700;margin:0 0 4px}
 .calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
-.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 2px}
 .calc .res p{margin:0 0 6px}
 .calc .res p:last-child{margin:0}
-.calc .big{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.calc .big{font-size:1.25rem;font-weight:700;color:var(--gold)}
+.calc .res p{font-size:.9375rem;line-height:1.5}
+.calc .res p.big{font-size:1.25rem}
+html{scroll-padding-top:128px;scroll-padding-bottom:128px}
+.calc .tw{margin:8px 0 0}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+.calc .tw table{min-width:0}
+.calc .tw th,.calc .tw td{white-space:normal}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1169 */
+.lc svg{max-width:560px}
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 2px}
+.calc .res p{margin:0 0 6px}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem;font-weight:700;color:var(--gold)}
+.calc .res p{font-size:.9375rem;line-height:1.5}
+.calc .res p.big{font-size:1.25rem}
+html{scroll-padding-top:128px;scroll-padding-bottom:128px}
 .calc .tw{margin:8px 0 0}
 .tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
 .tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
@@ -159,10 +244,10 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta">公開 2026年12月2日｜<a href="/about">勝負ラボ（Shoubu Lab）個人運営</a>｜学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></p>
+<p class="meta"><span>公開 2026年12月2日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ICMとは？バブルでオールインに必要な勝率はいくつか</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">賞金が順位で決まるトーナメントでは、チップは賞金と同じ割合で増減しません。4人残り・上位3人入賞・同じスタックなら、全部を賭けたコールに必要な勝率は<b>65.2%</b>で、チップの損得だけなら50%です。※ICM（Malmuth-Harville方式）の計算で、ブラインド・アンティ・相手の手の読みは含みません。</p></div>
+<div class="key"><p class="lead">賞金が順位で決まるトーナメントでは、チップは賞金と同じ割合で増減しません。4人残り・上位3人入賞・同じスタックなら、全部を賭けたコールに必要な勝率は<b>65.2%</b>で、チップの損得だけなら50%です。※ICM（Independent Chip Model。Malmuth-Harville方式）の計算で、ブラインド・アンティ・相手の手の読みは含みません。出典の一つ（PokerStrategy）は同じ4人の例で67%としていますが、その表の数字からは64.9%で、この記事は65.2%です（詳しくは参考資料の節）。</p></div>
 <p>ICMの説明は多くのサイトにあります。この記事は、ICMの式を実際に動かして、<b>人数・賞金・スタック・ブラインド別に、必要な勝率を表にして数える</b>ことに絞ります。</p><p>ヘッズアップのプッシュ／フォールドは<a href="/push-fold/">プッシュ／フォールド表の記事</a>、ポットオッズの基本は<a href="/potodds/">ポットオッズの記事</a>にあります。この記事は、その2本が入れていない「賞金の配分」を足した続きです。</p><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>に、いまのスタックと賞金を入れてください。用語を3つ、先に置きます。</p><ul><li>ICM：チップの割合から各順位になる確率を作り、賞金を掛けて足す計算モデル（Independent Chip Model）</li><li>必要勝率：コールして勝つ確率がこれ以上なら、賞金の期待値が増える割合</li><li>バブルファクター（BF）：負けて失う賞金÷勝って増える賞金。BFが大きいほど、コールは慎重になる</li></ul>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
@@ -172,7 +257,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li><a href="#h-stack">自分と相手のスタックで変わる</a></li>
 <li><a href="#h-others">他の人のスタックでも変わる</a></li>
 <li><a href="#h-dead">ブラインドとアンティで下がる</a></li>
-<li><a href="#h-calc">計算機</a></li>
+<li><a href="#h-calc">ICM計算機（バブルの必要勝率）</a></li>
 <li><a href="#h-limit">この数字の使いどころと限界</a></li>
 <li><a href="#h-how">数え方と、確かめたこと</a></li>
 <li><a href="#h-src">参考にした資料</a></li>
@@ -191,7 +276,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <h2 id="h-model">ICMの計算：チップから順位の確率を作る</h2>
 <p><b>1位になる確率は、全チップに対する自分のチップの割合です。</b>2位以下は、すでに決まった上位の人のチップを除いて、同じ考え方を繰り返します。</p>
 <p class="eq"><b>上位の人が決まっているときに、自分がその次の順位になる確率 ＝ 自分のチップ ÷（全チップ － 上位の人のチップの合計）</b></p>
-<p>Wikipediaの例（A・B・Cが5000・3000・2000チップ、賞金が1位70・2位30・3位0）で、6通りの順位を並べます。</p>
+<p>Wikipediaの例（A・B・Cのチップの割合が50・30・20%、賞金が1位70・2位30・3位0。ここでは5000・3000・2000チップに置き換えます）で、6通りの順位を並べます。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>※ICMの計算。A・B・Cのスタックは5000・3000・2000チップ。「A→B→C」は、Aが1位・Bが2位・Cが3位。1位の確率はチップの割合、2位の確率は「1位が決まった残り」のチップの割合</caption><tr><th scope="col">順位</th><th scope="col">確率の式</th><th scope="col">確率</th></tr><tr><th scope="row">A→B→C</th><td class="num">5000÷10000×3000÷5000</td><td class="num">30.0%</td></tr><tr><th scope="row">B→A→C</th><td class="num">3000÷10000×5000÷7000</td><td class="num">21.4%</td></tr><tr><th scope="row">A→C→B</th><td class="num">5000÷10000×2000÷5000</td><td class="num">20.0%</td></tr><tr><th scope="row">C→A→B</th><td class="num">2000÷10000×5000÷8000</td><td class="num">12.5%</td></tr><tr><th scope="row">B→C→A</th><td class="num">3000÷10000×2000÷7000</td><td class="num">8.6%</td></tr><tr><th scope="row">C→B→A</th><td class="num">2000÷10000×3000÷8000</td><td class="num">7.5%</td></tr></table></div></figure>
 <ul>
 <li>Aが2位になる確率は、「Bが1位」の0.214と「Cが1位」の0.125を足した0.339です。賞金は 70×0.5＋30×0.339＝45.2 になります。</li>
@@ -248,8 +333,8 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <figure class="tf cp"><div class="tw rw"><table><caption>※ICMの計算。4人残り・賞金50・30・20・0。自分と相手は2000チップずつ（合計4000）、他の2人で残りの4000を分ける。自分が相手のオールインにコール</caption><tr><th scope="col">他の2人</th><th scope="col">降りる</th><th scope="col">勝つ</th><th scope="col">BF</th><th scope="col">必要<br>勝率</th></tr><tr><th scope="row">2000・2000</th><td class="num">25.0</td><td class="num">38.3</td><td class="num">1.88</td><td class="num">65.2%</td></tr><tr><th scope="row">2500・1500</th><td class="num">25.3</td><td class="num">38.4</td><td class="num">1.92</td><td class="num">65.8%</td></tr><tr><th scope="row">3000・1000</th><td class="num">26.1</td><td class="num">38.7</td><td class="num">2.08</td><td class="num">67.5%</td></tr><tr><th scope="row">3500・500</th><td class="num">27.8</td><td class="num">39.2</td><td class="num">2.44</td><td class="num">71.0%</td></tr><tr><th scope="row">3900・100</th><td class="num">30.1</td><td class="num">39.8</td><td class="num">3.09</td><td class="num">75.6%</td></tr></table></div></figure>
 <ul>
 <li>他の2人が2000・2000なら65.2%です。他の1人が3900、もう1人が100になると、75.6%まで上がります。</li>
-<li>100チップの人は、次のブラインドで飛ぶ可能性が高いです。自分が降りて待てば、その人が先に飛んで、順位が1つ上がります。この「待つ価値」が、必要勝率を押し上げます。</li>
-<li>ただしICMは、100チップの人が実際に飛ぶ確率をチップの割合（100÷8000＝1.25%）から作ります。ブラインドの支払いは計算に入っていません。</li>
+<li>他の1人が100チップだと、ICMの式では、その人が4位（賞金0）になる確率が92.5%です。実質、残りの3人で賞金50・30・20を分ける形に近づき、自分が降りたときの賞金は25.0から30.1に上がります。</li>
+<li>負けて0になる損（30.1）が、勝って増える賞金（9.7）の3.1倍になるので、必要勝率が75.6%まで上がります。ICMは、チップの割合だけから順位の確率を作る計算で、ブラインドの支払いは入っていません。</li>
 </ul>
 
 <h2 id="h-dead">ブラインドとアンティで下がる</h2>
@@ -261,25 +346,25 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li>ブラインドが重いほど、降り続けるコストが大きくなります。<a href="/blind-cost/">降り続けると何BB減るか</a>の記事で数えました。ICMは、その将来のコストを含みません。</li>
 </ul>
 
-<h2 id="h-calc">計算機</h2>
+<h2 id="h-calc">ICM計算機（バブルの必要勝率）</h2>
 <p>スタック（2〜9人）、賞金、コールする人とオールインした人の番号、すでにポットにあるチップを入れると、各人の賞金の期待値と必要勝率が出ます。</p>
 <form class="calc" id="ccalc" onsubmit="return false" aria-label="ICMの必要勝率の計算機">
+<div class="res" id="c-out" aria-live="polite">
+<p class="big" id="c-f">必要勝率 65.2%（BF 1.88）</p>
+<p id="c-n">賞金：降りる 25.00／勝つ 38.33／負ける 0.00</p>
+</div>
 <label for="c-st">スタック（スペースかカンマで区切る）</label>
-<input id="c-st" type="text" inputmode="numeric" autocomplete="off" value="4000 4000 4000 4000">
+<input id="c-st" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="4000 4000 4000 4000">
 <label for="c-pz">賞金（1位から。入賞しない順位は書かなくてよい）</label>
-<input id="c-pz" type="text" inputmode="decimal" autocomplete="off" value="50 30 20">
+<input id="c-pz" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="50 30 20">
 <label for="c-h">コールする人（スタックの何番目）</label>
 <input id="c-h" type="number" inputmode="numeric" min="1" max="9" step="1" value="1">
 <label for="c-v">オールインした人（何番目）</label>
 <input id="c-v" type="number" inputmode="numeric" min="1" max="9" step="1" value="2">
 <label for="c-d">すでにポットにあるチップ（ブラインド・アンティなど）</label>
 <input id="c-d" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="0">
-<div class="res" id="c-out" aria-live="polite">
-<p class="big" id="c-f">必要勝率 65.2%（BF 1.88）</p>
-<p id="c-n">賞金：降りる 25.00／勝つ 38.33／負ける 0.00</p>
 <p id="c-o">賭けるチップ 4000・チップの損得だけなら 50.0%</p>
 <div id="c-t"></div>
-</div>
 </form>
 <script>
 (function(){
@@ -324,7 +409,7 @@ calc();
 
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この数字は「ICMというモデルで、賞金の期待値が増えるコールの境目」です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
-<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">順位の確率は、チップの割合だけで決まる（全員の実力が同じ）</th><td class="num">実力差があると、順位の確率は変わります。Wikipediaは、3人以上では順位の確率が不正確になりうるが、期待賞金は近似として十分とされる、と書いています</td></tr><tr><th scope="row">ブラインド・アンティ・位置を見ない</th><td class="num">次のハンド以降の支払いと位置は含みません。バブルでブラインドが重いと、降り続けるコストでICMの必要勝率より緩くなる場面があります</td></tr><tr><th scope="row">コールは勝つか負けるかの2通り</th><td class="num">引き分けやサイドポット、3人以上のオールインは数えていません</td></tr><tr><th scope="row">賞金は固定の順位表</th><td class="num">ノックアウトの賞金やサテライトの特典があると、賞金の価値が変わります</td></tr><tr><th scope="row">相手の手の勝率は別に求める</th><td class="num">この記事の必要勝率と、相手のオールインの範囲に対する自分のハンドの勝率を比べて、初めてコールの判断になります。範囲の勝率はこの記事では扱いません</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">順位の確率は、チップの割合だけで決まる（全員の実力が同じ）</th><td class="num">実力差があると、順位の確率は変わります。Wikipediaは、3人以上では順位の確率が不正確になりうるが、期待賞金は近似として十分とされる、と書いています</td></tr><tr><th scope="row">ブラインド・アンティ・位置を見ない</th><td class="num">次のハンド以降の支払いと位置は含みません。バブルでブラインドが重いと、降り続けるコストでICMの必要勝率より緩くなる場面があります</td></tr><tr><th scope="row">降りると、ポットのチップは相手が取る。入力するスタックは、ブラインドやアンティを払ったあとの残り</th><td class="num">計算機は、この置き方で降りる・勝つ・負けるのスタックを作ります。ポットのチップが他の人にも分かれる場合や、サイドポットのある場合は、そのままは合いません</td></tr><tr><th scope="row">コールは勝つか負けるかの2通り</th><td class="num">引き分けやサイドポット、3人以上のオールインは数えていません</td></tr><tr><th scope="row">賞金は固定の順位表</th><td class="num">ノックアウトの賞金やサテライトの特典があると、賞金の価値が変わります</td></tr><tr><th scope="row">相手の手の勝率は別に求める</th><td class="num">この記事の必要勝率と、相手のオールインの範囲に対する自分のハンドの勝率を比べて、初めてコールの判断になります。範囲の勝率はこの記事では扱いません</td></tr></table></div></figure>
 <ul>
 <li>必要勝率は、相手のオールインの範囲に対する勝率と比べて使います。範囲の考え方は、<a href="/hand-range/">スターティングハンド上位10%・20%・30%</a>の記事にあります。</li>
 <li>勝ち負けのばらつきは、<a href="/allin-variance/">オールインを何回やれば期待値どおりに</a>の記事で数えました。ICMは、そのばらつきを賞金の形で見るモデルです。</li>
@@ -336,10 +421,10 @@ calc();
 <li>1位の確率はチップの割合、2位以降は「上位の人を除いた残りのチップ」の割合として、全ての順位の並びの確率を出し、賞金を掛けて足しました。</li>
 <li>降りる・勝つ・負けるの3通りで、スタックを入れ替えた賞金を出し、必要勝率とBFを出しました。コールして飛んだ人は、残りの人数の次の順位の賞金を取ります。</li>
 </ol>
-<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">3つの別の実装で一致</th><td class="num">①全順位を数え上げる実装 ②「上位k人の集合」の確率で進める実装（順番を持たない別の経路）が、乱数で作った300ケース（飛んだ人が1人いるケースを含む）で分数まで全て一致（不一致0）。各ケースで賞金の合計も一致</td></tr><tr><th scope="row">実際に順位を抽選して平均</th><td class="num">③1位から順に、チップに比例した確率で抽選する実装で、6つの構成を400,000回ずつ。全員の賞金の期待値の差は、標準誤差の最大1.9倍</td></tr><tr><th scope="row">出典の値と比べる</th><td class="num">Wikipedia・PokerListings・PokerStrategyの例。PokerListingsの12個の値は全て1ドル以内（11個は四捨五入で一致）。PokerStrategyは、4人・各4000の降りる25・負ける0・BF約1.9、6人の降りる16.7・勝つ20、8000・4000×3の3つの値が一致。差が出たのは、勝つ38.5（この記事は38.3）、必要勝率67%（同65.2%）、3人・各3000のBF 1.7（同じ表の降りる33・勝つ55からは1.5）、6人のBF 5.1（同5.00）。原因は未確認</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">7つの入力（3人全員入賞・5人入賞・65と35の2人入賞を含む）で、計算機の値がPythonの値と一致（実描画で確認）。不正な入力は、エラー文が出る</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">3つの別の実装で一致</th><td class="num">①全順位を数え上げる実装 ②「上位k人の集合」の確率で進める実装（順番を持たない別の経路）が、乱数で作った300ケース（飛んだ人が1人いるケースを含む）で分数まで全て一致（不一致0）。各ケースで賞金の合計も一致</td></tr><tr><th scope="row">実際に順位を抽選して平均</th><td class="num">③1位から順に、チップに比例した確率で抽選する実装で、6つの構成を400,000回ずつ。全員の賞金の期待値の差は、統計誤差の範囲内（標準誤差の最大1.9倍）</td></tr><tr><th scope="row">出典の値と比べる</th><td class="num">Wikipedia・PokerListings・PokerStrategyの例。PokerListingsの12個の値は全て1ドル以内（11個は四捨五入で一致）。PokerStrategyは、4人・各4000の降りる25・負ける0・BF約1.9、6人の降りる16.7・勝つ20、8000・4000×3の3つの値が一致。差が出たのは次の点です。Wikipediaは整数で表示した値（C 22.6が22）。PokerStrategyは、勝つ38.5（この記事は38.3。この差だけは原因が未確認）、4人の必要勝率67%（同じ表の25÷38.5からは64.9%で、出典の中で食い違い）、3人・各3000のBF 1.7（同じページの別の節にはBF 1.5とあり、出典の中で食い違い。この記事は1.5）、6人のBF 5.1（出典の別の節は5.4で、この記事は5.00）</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">7つの入力（3人全員入賞・5人入賞・65と35の2人入賞を含む）で、計算機の値がPythonの値と一致（実描画で確認）。不正な入力は、エラー文が出る</td></tr></table></div></figure>
 
 <h2 id="h-src">参考にした資料</h2>
-<figure class="tf l2 rl3"><div class="tw rw"><table><caption>※出典の値と、この記事の計算の照合（数字は賞金の単位のまま）</caption><tr><th scope="col">出典</th><th scope="col">例と、出典の値→この記事の値</th></tr><tr><th scope="row">Wikipedia</th><td class="num">5000・3000・2000チップ、賞金70・30。出典はA≈45・B≈32・C≈22→45.2・32.3・22.6（Cは0.6ずれる。原因は未確認）</td></tr><tr><th scope="row">PokerListings</th><td class="num">4人のSNG、賞金225・135・90。ヒーローが降りる／勝つは、出典が≈$101／≈$159（必要勝率は約64%）→$101.4／$158.5（64.0%）</td></tr><tr><th scope="row">PokerStrategy</th><td class="num">4人・各4000・賞金50・30・20。出典は降りる25・勝つ38.5・BF 1.9→25.0・38.3・BF 1.88</td></tr><tr><th scope="row">PokerStrategy</th><td class="num">6人・各2250・賞金各20×5。出典は降りる16.7・勝つ20（必要勝率83%）→16.7・20.0（83.3%）</td></tr><tr><th scope="row">PokerStrategy</th><td class="num">最大スタックがコールする例。8000・4000・4000・4000、賞金50・30・20。出典は降りる33・負ける22.33・勝つ41→33・22.33・41</td></tr></table></div></figure>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>※出典の値と、この記事の計算の照合（数字は賞金の単位のまま）</caption><tr><th scope="col">出典</th><th scope="col">例と、出典の値→この記事の値</th></tr><tr><th scope="row">Wikipedia</th><td class="num">チップの割合が50・30・20%（この記事は5000・3000・2000チップに置き換え）、賞金70・30。出典はA≈45・B≈32・C≈22→45.2・32.3・22.6（出典は整数で表示した値で、Cは22.6が22と書かれている）</td></tr><tr><th scope="row">PokerListings</th><td class="num">9人のSNGの残り4人、賞金225・135・90（出典はブラインド150/300・アンティ25の決定時点のスタックで、この記事の「ブラインドなし」とは別の条件。賞金はこのスタックのまま計算）。ヒーローが降りる／勝つは、出典が≈$101／≈$159（必要勝率は約64%）→$101.4／$158.5（64.0%）</td></tr><tr><th scope="row">PokerStrategy</th><td class="num">4人・各4000・賞金50・30・20。出典は降りる25・勝つ38.5・BF 1.9（必要勝率は67%と書かれているが、25÷38.5からは64.9%）→25.0・38.3・BF 1.88</td></tr><tr><th scope="row">PokerStrategy</th><td class="num">6人・各2250・賞金各20×5。出典は降りる16.7・勝つ20（必要勝率83%）→16.7・20.0（83.3%）</td></tr><tr><th scope="row">PokerStrategy</th><td class="num">最大スタックがコールする例。8000・4000・4000・4000、賞金50・30・20。出典は降りる33・負ける22.33・勝つ41→33・22.33・41</td></tr></table></div></figure>
 <ul class="src">
 <li>Wikipedia「Independent Chip Model」（2026-12-02に開いた。式と、5000・3000・2000チップの例、限界の説明）：<a href="https://en.wikipedia.org/wiki/Independent_Chip_Model" rel="noopener">https://en.wikipedia.org/wiki/Independent_Chip_Model</a></li>
 <li>PokerListings「How to Play Profitably On a Tournament Bubble Using ICM」（2026-12-02に開いた。4人のSNGで、降りる・勝つ・負けるの賞金から必要勝率を出す例）：<a href="https://www.pokerlistings.com/poker-strategies/tournament-nl-holdem/how-to-play-most-profitably-on-the-bubble-with-the-help-of-icm" rel="noopener">https://www.pokerlistings.com/poker-strategies/tournament-nl-holdem/how-to-play-most-profitably-on-the-bubble-with-the-help-of-icm</a></li>
@@ -360,6 +445,7 @@ calc();
 <li><a href="/potodds/">ポットオッズの計算</a>：必要勝率の基本の式です。</li>
 <li><a href="/blind-cost/">降り続けると何BB減る？</a>：ブラインドの重さです。</li>
 </ul>
+<p>お金を賭けたゲームは、日本では賭博罪にあたることがあります。この記事の計算は、仮想チップでの練習用です。</p>
 <p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
 
 <h2 id="h-faq">よくある質問</h2>
@@ -386,7 +472,7 @@ calc();
   </ul>
 </nav>
 <footer>
-<a href="/">ホーム</a>｜<a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
