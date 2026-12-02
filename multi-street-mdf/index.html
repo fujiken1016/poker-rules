@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>複数ストリートのMDF｜ベットを3回受けると何%のハンドが残るか</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/multi-street-mdf/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ベットを何回も受けたとき、最後まで続けるハンドの割合は、各ストリートのMDFを掛け合わせた値。1/2ポット3回で29.6%、ポット3回で12.5%。ソルバーで測ったBBの実際の続ける割合（7枚×4サイズ）と並べた早見表と計算機。">
+<meta property="og:title" content="複数ストリートのMDF｜ベットを3回受けると何%のハンドが残るか">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_mdf_streets.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_mdf_streets.jpg">
+<meta property="og:description" content="ベットを何回も受けたとき、最後まで続けるハンドの割合は、各ストリートのMDFを掛け合わせた値。1/2ポット3回で29.6%、ポット3回で12.5%。ソルバーで測ったBBの実際の続ける割合（7枚×4サイズ）と並べた早見表と計算機。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/multi-street-mdf/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"複数ストリートのMDF｜ベットを3回受けると何%のハンドが残るか","description":"ベットを何回も受けたとき、最後まで続けるハンドの割合は、各ストリートのMDFを掛け合わせた値。1/2ポット3回で29.6%、ポット3回で12.5%。ソルバーで測ったBBの実際の続ける割合（7枚×4サイズ）と並べた早見表と計算機。","mainEntityOfPage":"https://rule.shoubu-lab.com/multi-street-mdf/","image":"https://rule.shoubu-lab.com/og_mdf_streets.jpg","inLanguage":"ja","datePublished":"2026-12-02T16:30:00+09:00","dateModified":"2026-12-02T16:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"複数ストリートのMDF","item":"https://rule.shoubu-lab.com/multi-street-mdf/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1181 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.calc .tw{margin:8px 0 0}
+.calc .tw table{min-width:0}
+.calc .tw th,.calc .tw td{white-space:normal}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1181 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.calc .tw{margin:8px 0 0}
+.calc .tw table{min-width:0}
+.calc .tw th,.calc .tw td{white-space:normal}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月2日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ベットを3回受けたら、何%のハンドで続けるか（複数ストリートのMDF）</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">1/2ポットのベットをフロップ・ターン・リバーと3回受けるとき、最初のレンジのうち最後まで続けるのは、各ストリートのMDFを掛けて<b>29.6%</b>です。ポットと同じ額の3回なら<b>12.5%</b>です。ソルバーでBBを測ると、1/2ポット3回で最後まで続けたのは18.5〜24.4%と、掛け算の値より少なめでした（フロップで多めに降りるため）。※練習用の計算で、実戦の判断はこの数字だけでは決まりません。</p></div>
+<p>MDF（最低防衛頻度）の式と、フロップでソルバーが実際に降りる量は、<a href="/mdf/">MDFの記事</a>で数えました。この記事は、その続きとして<b>ベットを何回も受けたとき、最後まで残る手の割合</b>に絞ります。</p><p>ブラフとバリューの比率は、<a href="/value-bluff/">リバーのバリューとブラフの比率</a>にあります。</p><p>先に打つ側の必要フォールド率は、<a href="/semi-bluff/">セミブラフの記事</a>にあります。この記事は、受ける側が3回のベットでどれだけ手を減らせるかを見ます。</p><p>すぐ数字を出したい方は、<a href="#h-calc">計算機</a>に3回のベット額を入れてください。用語を2つ、先に置きます。</p><ul><li>MDF：ベットを受けたとき、降りずに続ける手の割合の下限（1÷（1＋ベット額÷ポット））</li><li>ストリート：フロップ・ターン・リバーの1回ごとのベットの場面</li></ul>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-formula">掛け算の式と早見表</a></li>
+<li><a href="#h-funnel">レンジは3回で何通りに減るか</a></li>
+<li><a href="#h-size">サイズが違うとき、全部入れるとき</a></li>
+<li><a href="#h-solver">ソルバーで測ると、続ける割合は</a></li>
+<li><a href="#h-solver2">ベット額を変えて測ると</a></li>
+<li><a href="#h-hands">残るのは、どんな手か</a></li>
+<li><a href="#h-ev">続ける割合が足りないと、ブラフはいくら得か</a></li>
+<li><a href="#h-calc">3回のMDF計算機</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">29.6%</p><p class="tt">1/2ポットのベットを3回受けて、最後まで続ける割合（MDFを掛けた値）</p></div><div class="tl"><p class="tn">12.5%</p><p class="tt">ポットと同じ額のベットを3回受けたとき。1回ごとのMDFは50%</p></div><div class="tl"><p class="tn">18.5〜24.4%</p><p class="tt">ソルバーで測った、BBが1/2ポット3回を受けて最後まで続けた割合（7枚）</p></div><figcaption>※式の計算と、ソルバーの実測（BTN対BB・100bb）。BBが続けるのは、コールでもレイズでも構いませんが、この実測ではレイズなしの木です。</figcaption></figure>
+<ul>
+<li><b>最後まで続ける割合は、各ストリートのMDFの積です。</b>1/2ポットの3回は、66.7%×66.7%×66.7%＝29.6%です。</li>
+<li>BBのレンジ528通りなら、フロップ後に352通り、ターン後に235通り、リバー後に156通りです。ポットと同じ額の3回なら、リバーに残るのは66通りです。</li>
+<li>ソルバーのBBは、フロップで掛け算の値より多く降りました。1/2ポットでは、7枚の平均でフロップの続ける割合が54.8%（基準66.7%）です。</li>
+<li>掛け算の値は「ブラフが自動的に得をしない下限」で、実戦で守る目標ではありません（限界の節）。</li>
+</ul>
+<p>※仮想チップを使った練習用の計算で、お金を賭けて勝つ方法ではありません。</p>
+
+<h2 id="h-formula">掛け算の式と早見表</h2>
+<p><b>1回ごとのMDFは、そのときのポットに対するベット額の割合 s から、1÷（1＋s）で出ます。</b>相手が続けた分だけポットは増えるので、2回目・3回目の s は、増えたあとのポットに対する割合です。</p>
+<p class="eq"><b>最後まで続ける割合 ＝ 1÷（1＋s1） × 1÷（1＋s2） × 1÷（1＋s3）</b></p>
+<figure class="tf cp"><div class="tw rw"><table><caption>※式の計算。ベット額は、そのときのポットに対する割合。3回とも同じ割合で、相手が毎回続けたときの値</caption><tr><th scope="col">ベット額</th><th scope="col">1回</th><th scope="col">2回</th><th scope="col">3回</th><th scope="col">528通りなら</th></tr><tr><th scope="row">25%</th><td class="num">80.0%</td><td class="num">64.0%</td><td class="num">51.2%</td><td class="num">270通り</td></tr><tr><th scope="row">33%</th><td class="num">75.2%</td><td class="num">56.5%</td><td class="num">42.5%</td><td class="num">224通り</td></tr><tr><th scope="row">50%</th><td class="num">66.7%</td><td class="num">44.4%</td><td class="num">29.6%</td><td class="num">156通り</td></tr><tr><th scope="row">75%</th><td class="num">57.1%</td><td class="num">32.7%</td><td class="num">18.7%</td><td class="num">99通り</td></tr><tr><th scope="row">100%</th><td class="num">50.0%</td><td class="num">25.0%</td><td class="num">12.5%</td><td class="num">66通り</td></tr><tr><th scope="row">150%</th><td class="num">40.0%</td><td class="num">16.0%</td><td class="num">6.4%</td><td class="num">34通り</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月2日の自作計算）</figcaption></figure>
+<figure><div class="bg"><p class="bn">25%のベットを3回</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:51.20%"></i></span><span class="bv">51.2%</span></div></div><div class="bg"><p class="bn">33%のベットを3回</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:42.51%"></i></span><span class="bv">42.5%</span></div></div><div class="bg"><p class="bn">50%のベットを3回</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:29.63%"></i></span><span class="bv">29.6%</span></div></div><div class="bg"><p class="bn">75%のベットを3回</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:18.66%"></i></span><span class="bv">18.7%</span></div></div><div class="bg"><p class="bn">100%のベットを3回</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:12.50%"></i></span><span class="bv">12.5%</span></div></div><div class="bg"><p class="bn">150%のベットを3回</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:6.40%"></i></span><span class="bv">6.4%</span></div></div><figcaption>※式の計算。ベットを3回受けて、最後まで続ける割合（%）。バーは0〜100%</figcaption></figure>
+<ul>
+<li>1/2ポットなら、1回66.7%・2回44.4%・3回29.6%です。ポットと同じ額なら、50%・25%・12.5%です。</li>
+<li>ベットが小さいほど、残る割合は大きくなります。25%のベットを3回受けても、51.2%が残ります。</li>
+<li>ポットと同じ額を3回の値12.5%は、GTO Wizardの記事の例と同じです。ここでは、各ストリートのMDFを掛けて、最後に続ける幅を出しています。</li>
+</ul>
+
+<h2 id="h-funnel">レンジは3回で何通りに減るか</h2>
+<p><b>割合は、通り数にすると実感しやすくなります。</b>当サイトのBB（BTNのオープンにコールするレンジ）は528通りです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>※式の計算。BBのレンジ528通りが、同じ割合のベットを受けるたびにMDFだけ続けるときの通り数（四捨五入）</caption><tr><th scope="col" style="white-space:nowrap"></th><th scope="col" style="white-space:nowrap">33%</th><th scope="col" style="white-space:nowrap">50%</th><th scope="col" style="white-space:nowrap">75%</th><th scope="col" style="white-space:nowrap">100%</th></tr><tr><th scope="row">受ける前</th><td class="num">528</td><td class="num">528</td><td class="num">528</td><td class="num">528</td></tr><tr><th scope="row">フロップ後</th><td class="num">397</td><td class="num">352</td><td class="num">302</td><td class="num">264</td></tr><tr><th scope="row">ターン後</th><td class="num">298</td><td class="num">235</td><td class="num">172</td><td class="num">132</td></tr><tr><th scope="row">リバー後</th><td class="num">224</td><td class="num">156</td><td class="num">99</td><td class="num">66</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月2日の自作計算）</figcaption></figure>
+<ul>
+<li>1/2ポットの3回なら、528→352→235→156通りです。リバーまで残るのは、3分の1に満たない数です。</li>
+<li>75%のベットの3回なら、99通りです。リバーでは、最初の18.7%のレンジだけが残ります。</li>
+<li>この数字は、最初のレンジのうち<b>最後まで残す手の数の下限</b>です。どの手を残すかは、次の節以降で見ます。</li>
+</ul>
+
+<h2 id="h-size">サイズが違うとき、全部入れるとき</h2>
+<p><b>3回のベット額が違っても、残る割合は同じ式で出ます。</b>掛け合わせるだけなので、順番を入れ替えても、残る割合は変わりません。</p>
+<figure class="tf cp rl3"><div class="tw rw"><table><caption>※式の計算。最初のポットを1とする。各行の下の小さい字は、1回ごとのMDF。「払う額」は、3回とも続けたときにBBがコールで払う額の合計。「最終ポット」は、3回目のコール後のポット</caption><tr><th scope="col">ベット（ポット比）</th><th scope="col">残る</th><th scope="col">払う額</th><th scope="col">最終ポット</th></tr><tr><th scope="row">1/2 → 1/2 → 1/2<span class="cm">66.7% → 66.7% → 66.7%（MDF）</span></th><td class="num">29.6%</td><td class="num">3.50</td><td class="num">8.0</td></tr><tr><th scope="row">1/3 → 1/2 → ポット<span class="cm">75.0% → 66.7% → 50.0%（MDF）</span></th><td class="num">25.0%</td><td class="num">4.50</td><td class="num">10.0</td></tr><tr><th scope="row">ポット → 1/2 → 1/3<span class="cm">50.0% → 66.7% → 75.0%（MDF）</span></th><td class="num">25.0%</td><td class="num">4.50</td><td class="num">10.0</td></tr><tr><th scope="row">1/3 → 2/3 → ポット<span class="cm">75.0% → 60.0% → 50.0%（MDF）</span></th><td class="num">22.5%</td><td class="num">5.33</td><td class="num">11.7</td></tr><tr><th scope="row">2/3 → 2/3 → 2/3<span class="cm">60.0% → 60.0% → 60.0%（MDF）</span></th><td class="num">21.6%</td><td class="num">5.85</td><td class="num">12.7</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月2日の自作計算）</figcaption></figure>
+<ul>
+<li>「1/3→1/2→ポット」と「ポット→1/2→1/3」は、どちらも残る割合が25.0%です。1回ごとのMDFを掛けるだけなので、順序は関係ありません。</li>
+<li>払う額の合計と最終ポットも、順序を入れ替えて同じです。ポットは、1回ごとに（1＋2s）倍になるので、掛ける順序が変わっても積は同じです。</li>
+</ul>
+<p>スタックが決まっているときは、リバーでちょうどオールインになる割合で、3回とも同じ割合で打つ方法があります（幾何サイズ）。割合 s は、(1＋2s)の3乗＝1＋2×SPR から出ます。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>※式の計算。SPR（フロップのポットに対する、残りのスタックの倍率）。3回とも同じ割合で打ち、相手が毎回続けて、リバーでちょうどオールインになる割合。「1回で入れる」は、フロップでスタック全部を賭けたときのMDF</caption><tr><th scope="col">SPR</th><th scope="col">1回の割合</th><th scope="col">1回のMDF</th><th scope="col">3回で残る</th><th scope="col">1回で入れる</th></tr><tr><th scope="row">2</th><td class="num">35%</td><td class="num">73.8%</td><td class="num">40.2%</td><td class="num">33.3%</td></tr><tr><th scope="row">4</th><td class="num">54%</td><td class="num">64.9%</td><td class="num">27.4%</td><td class="num">20.0%</td></tr><tr><th scope="row">6</th><td class="num">68%</td><td class="num">59.7%</td><td class="num">21.3%</td><td class="num">14.3%</td></tr><tr><th scope="row">10</th><td class="num">88%</td><td class="num">53.2%</td><td class="num">15.1%</td><td class="num">9.1%</td></tr><tr><th scope="row">15</th><td class="num">107%</td><td class="num">48.3%</td><td class="num">11.3%</td><td class="num">6.3%</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月2日の自作計算）</figcaption></figure>
+<ul>
+<li>SPR 6なら、1回の割合は68%で、MDFは1回59.7%、3回で21.3%が残ります。</li>
+<li>フロップで一度に全部入れると、MDFは14.3%です。3回に分けるほうが、残す割合は1.5倍になります。</li>
+<li>GTO Wizardの記事は、ポット5.5bb・スタック97.5bb・残り2ストリートの例で252%を挙げており、この式の値（252%）と一致しました。</li>
+</ul>
+
+<h2 id="h-solver">ソルバーで測ると、続ける割合は</h2>
+<p><b>式は「ちょうどMDFで続ける」前提の値です。</b>実際のソルバーが、3回のベットにどれだけ続けるかを測りました。</p>
+<p>置いた条件を先に書きます。BTN対BBの100bbで、BBはいつもチェック、BTNだけが各ストリートでベットします（レイズ・ドンクなし）。ベットは、フロップ・ターン・リバーとも同じ割合の1種類。板は、<a href="/mdf/">MDFの記事</a>と同じ7枚です。測るのは、BTNが3回続けてベットする流れで、BBが各ストリートで降りずにコールした割合です。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測（BTN対BB・100bb・レーキなし）。BBは常にチェック、BTNは各ストリート50%のベットだけ（レイズなし）。表の％は、ベットを受けたBBのうち、降りずにコールした割合。「3回」は3つを掛けた値</caption><tr><th scope="col">板</th><th scope="col">フロップ</th><th scope="col">ターン</th><th scope="col">リバー</th><th scope="col">3回</th></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">52.1%</td><td class="num">65.6%</td><td class="num">61.8%</td><td class="num">21.1%</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">46.6%</td><td class="num">63.3%</td><td class="num">62.7%</td><td class="num">18.5%</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">59.8%</td><td class="num">64.4%</td><td class="num">63.5%</td><td class="num">24.4%</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">59.7%</td><td class="num">66.5%</td><td class="num">61.2%</td><td class="num">24.3%</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">56.0%</td><td class="num">64.1%</td><td class="num">62.5%</td><td class="num">22.4%</td></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">50.1%</td><td class="num">66.1%</td><td class="num">62.1%</td><td class="num">20.6%</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">59.2%</td><td class="num">65.0%</td><td class="num">62.1%</td><td class="num">23.9%</td></tr><tr><th scope="row">基準（MDF）</th><td class="num">66.7%</td><td class="num">66.7%</td><td class="num">66.7%</td><td class="num">29.6%</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>1/2ポットの3回は、7枚で18.5〜24.4%（平均22.2%）で、基準29.6%を7枚全部で下回りました。</li>
+<li>フロップの続ける割合は、7枚で46.6〜59.8%です。ターンは63.3〜66.5%、リバーは61.2〜63.5%です。</li>
+<li>最も続けなかったのは、A♠8♦3♣のフロップ（46.6%）です。最も続けたのは、5♠5♥3♦のフロップ（59.8%）です。</li>
+</ul>
+<h2 id="h-solver2">ベット額を変えて測ると</h2>
+<p><b>ベット額を4通りにしても、実測の3回は基準より少ない値でした。</b>7枚の平均を並べます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。7枚の平均（%）。左から、フロップ・ターン・リバーで続けた割合、「3回」は7枚それぞれで3つを掛けた値の平均です。式の値は次の図に並べます（1回ごとのMDFは、33%が75.2%・50%が66.7%・75%が57.1%・100%が50.0%）</caption><tr><th scope="col" style="white-space:nowrap">ベット額</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th><th scope="col" style="white-space:nowrap">3回</th></tr><tr><th scope="row">33%</th><td class="num">66.9%</td><td class="num">74.6%</td><td class="num">70.0%</td><td class="num">34.9%</td></tr><tr><th scope="row">50%</th><td class="num">54.8%</td><td class="num">65.0%</td><td class="num">62.3%</td><td class="num">22.2%</td></tr><tr><th scope="row">75%</th><td class="num">45.4%</td><td class="num">55.6%</td><td class="num">53.5%</td><td class="num">13.5%</td></tr><tr><th scope="row">100%</th><td class="num">39.4%</td><td class="num">48.7%</td><td class="num">46.3%</td><td class="num">8.9%</td></tr></table></div></figure>
+<figure><div class="bg"><p class="bn">33%・基準</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:85.01%"></i></span><span class="bv">42.5%</span></div></div><div class="bg"><p class="bn">33%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:69.85%"></i></span><span class="bv">34.9%</span></div></div><div class="bg"><p class="bn">50%・基準</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:59.26%"></i></span><span class="bv">29.6%</span></div></div><div class="bg"><p class="bn">50%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:44.35%"></i></span><span class="bv">22.2%</span></div></div><div class="bg"><p class="bn">75%・基準</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:37.32%"></i></span><span class="bv">18.7%</span></div></div><div class="bg"><p class="bn">75%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:27.00%"></i></span><span class="bv">13.5%</span></div></div><div class="bg"><p class="bn">100%・基準</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:25.00%"></i></span><span class="bv">12.5%</span></div></div><div class="bg"><p class="bn">100%・ソルバー</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:17.73%"></i></span><span class="bv">8.9%</span></div></div><figcaption>※基準＝式の計算。ソルバー＝7枚の平均の実測。ベットを3回受けて最後まで続ける割合（%）。バーは0〜50%</figcaption></figure>
+<ul>
+<li>4つのサイズの全てで、実測の3回は基準より少ない値でした。平均で、33%は34.9%（基準42.5%）、100%は8.9%（基準12.5%）です。</li>
+<li>フロップで基準より少なく続けたのは、33%で6枚、50%で7枚、75%で7枚、100%で7枚（各7枚中）です。ターンとリバーも、基準より少ない側に寄っていました（ターン 5・7・7・6枚、リバー 7・7・7・7枚）。</li>
+<li>理由はソルバーが示したものではなく、数字からの読みです。BTNのベットする手にもエクイティがあり、ブラフだけで構成されていないので、BBが基準より多く降りても、ブラフが一方的に得をするとは限りません。</li>
+<li>フロップのBBの降りは、<a href="/mdf/">MDFの記事</a>（BTNの33%のベットに30.5〜40.9%降りる）と、ほぼ同じ範囲です。この記事は木が違う（BBのチェックレイズと、BTNの75%のベットがない）ので、板ごとの値は一致しません。</li>
+</ul>
+
+<h2 id="h-hands">残るのは、どんな手か</h2>
+<p><b>通り数の次は、どの手が残るかです。</b>K♠7♦2♣のフロップに、ターンが3♥、リバーが9♣と落ち、BTNが3回とも1/2ポットを打つ流れで、BBの手を種類別に数えます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板はK♠7♦2♣・3♥・9♣（ペアなし）。BBが降りずに続ける手の通り数（528通り換算）。「最初」は、ベットを受ける前のBBのレンジ。「フロップ」「ターン」「リバー」は、そのベットに続けたあとに残る通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">最初</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">43</td><td class="num">43</td><td class="num">40</td><td class="num">37</td></tr><tr><th scope="row">トップペア</th><td class="num">47</td><td class="num">47</td><td class="num">47</td><td class="num">47</td></tr><tr><th scope="row">2番目のペア</th><td class="num">84</td><td class="num">21</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">下位のペア</th><td class="num">120</td><td class="num">82</td><td class="num">82</td><td class="num">28</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">21</td><td class="num">21</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">エースハイ</th><td class="num">75</td><td class="num">38</td><td class="num">4</td><td class="num">1</td></tr><tr><th scope="row">エース以外のハイカード</th><td class="num">138</td><td class="num">13</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">合計</th><td class="num">528</td><td class="num">265</td><td class="num">173</td><td class="num">113</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>トップペア以上（ツーペア以上・オーバーペア・トップペア）は、90通りのうち、リバー後に84通り（93%）が残ります。トップペアは47通り全部が最後まで続けます。</li>
+<li>2番目以下のペア・ボードより下のポケットペアは、225通りから28通りに減ります。ハイカード（213通り）は、リバー後に1通りです。</li>
+<li>フロップで降りた手が多いのは、エース以外のハイカード（138→13）と、2番目のペア（84→21）です。この流れの合計は、528→265→173→113通りです。</li>
+</ul>
+<p>ここでの手の種類は、リバーまで札が出たあとの強さで分けています。そのため、フロップで降りた手の中には、ターン・リバーで強くなった手も入っています。つながった板（T♠9♥7♠）でも、同じ流れを見ます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※ソルバーの実測。板はT♠9♥7♠・2♣・3♦（ペアなし）。同じ条件で、BBが降りずに続ける手の通り数（528通り換算）。各列は、そのベットに続けたあとに残る通り数</caption><tr><th scope="col" style="white-space:nowrap">手の種類</th><th scope="col" style="white-space:nowrap">最初</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">48</td><td class="num">30</td><td class="num">30</td><td class="num">30</td></tr><tr><th scope="row">トップペア</th><td class="num">60</td><td class="num">60</td><td class="num">60</td><td class="num">60</td></tr><tr><th scope="row">2番目のペア</th><td class="num">66</td><td class="num">66</td><td class="num">59</td><td class="num">36</td></tr><tr><th scope="row">下位のペア</th><td class="num">151</td><td class="num">67</td><td class="num">26</td><td class="num">8</td></tr><tr><th scope="row">ボードより下のポケットペア</th><td class="num">22</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">エースハイ</th><td class="num">63</td><td class="num">18</td><td class="num">17</td><td class="num">6</td></tr><tr><th scope="row">エース以外のハイカード</th><td class="num">119</td><td class="num">74</td><td class="num">39</td><td class="num">2</td></tr><tr><th scope="row">合計</th><td class="num">528</td><td class="num">315</td><td class="num">231</td><td class="num">141</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月2日の計算）</figcaption></figure>
+<ul>
+<li>ハイカード（181通り）は、フロップ後に93通り、リバー後に7通りです。フロップで、ハイカードの約半分が続けています（ドローがあるかどうかまでは分けていません）。</li>
+<li>トップペア（60通り）は全部、2番目のペアは66→36通りです。ツーペア以上は48→30通りで、減ったのはフロップです。</li>
+<li>この板の流れの合計は、528→315→231→141通りで、基準（352→235→156）より少ない側です。</li>
+</ul>
+<p>1つの板・1つの流れの結果です。ターンとリバーの札が変われば、残る手は変わります。</p>
+
+<h2 id="h-ev">続ける割合が足りないと、ブラフはいくら得か</h2>
+<p><b>MDFちょうどで続ける相手には、何回打っても、ブラフは損も得もしません。</b>少しでも足りなくなると、回数を重ねるほど得が大きくなります。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>※式の計算。最初のポットを1とする。BTNが、勝つ見込みが0%の手で、1/2ポットを3回打ち続ける。相手（BB）は各ストリートで表の割合だけ続け、降りたらBTNがポットを取る。「期待値」は、BTNの平均の純増（ポット何個ぶんか）</caption><tr><th scope="col" style="white-space:nowrap">続け方</th><th scope="col" style="white-space:nowrap">フロップ</th><th scope="col" style="white-space:nowrap">ターン</th><th scope="col" style="white-space:nowrap">リバー</th><th scope="col" style="white-space:nowrap">得</th></tr><tr><th scope="row">MDFちょうど</th><td class="num">66.7%</td><td class="num">66.7%</td><td class="num">66.7%</td><td class="num">+0.00</td></tr><tr><th scope="row">各−5ポイント</th><td class="num">61.7%</td><td class="num">61.7%</td><td class="num">61.7%</td><td class="num">+0.28</td></tr><tr><th scope="row">各−10ポイント</th><td class="num">56.7%</td><td class="num">56.7%</td><td class="num">56.7%</td><td class="num">+0.51</td></tr><tr><th scope="row">ソルバー実測の平均</th><td class="num">54.8%</td><td class="num">65.0%</td><td class="num">62.3%</td><td class="num">+0.30</td></tr></table></div><figcaption>※上の表の数字は、式で計算した値です（2026年12月2日の自作計算）</figcaption></figure>
+<ul>
+<li>MDFちょうどなら期待値は0です。各ストリートで10ポイント少なく続けるだけで、3回で+0.51（ポット0.51個ぶん）になります。</li>
+<li>ソルバーのBBの平均で置き換えた値は+0.30です。ただし、ソルバーのBTNの3回のベットは、勝つ見込みが0%のブラフだけではないので、この値がBTNの実際の得ではありません。</li>
+<li>「受ける側がMDFより降りすぎると、先に打つ側が得をする」関係を、3回のベットの積み上げで見た数字です。1回ごとの式は<a href="/semi-bluff/">セミブラフの記事</a>にあります。</li>
+<li>打つ側のブラフの割合は、<a href="/value-bluff/">バリューとブラフの比率の記事</a>にあります。</li>
+</ul>
+
+<h2 id="h-calc">3回のMDF計算機</h2>
+<p>3回分のベット額（そのときのポットに対する割合）と、最初のレンジの通り数を入れると、1回ごとのMDF、最後まで続ける割合、残る通り数が出ます。2回目・3回目は「なし」にもできます。</p>
+<form class="calc" id="ccalc" onsubmit="return false" aria-label="複数ストリートのMDFの計算機">
+<div class="res" id="c-out" aria-live="polite">
+<p class="big" id="c-f">最後まで続ける割合 29.6%（156通り）</p>
+<p id="c-n">1回目 66.7%／2回目 66.7%／3回目 66.7%</p>
+</div>
+<label for="c-s1">1回目（フロップ）のベット額</label>
+<select id="c-s1"><option value="25">25%</option><option value="33">33%</option><option value="50" selected>50%</option><option value="66">66%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select>
+<label for="c-s2">2回目（ターン）のベット額</label>
+<select id="c-s2"><option value="">なし</option><option value="25">25%</option><option value="33">33%</option><option value="50" selected>50%</option><option value="66">66%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select>
+<label for="c-s3">3回目（リバー）のベット額</label>
+<select id="c-s3"><option value="">なし</option><option value="25">25%</option><option value="33">33%</option><option value="50" selected>50%</option><option value="66">66%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select>
+<label for="c-n0">最初のレンジの通り数</label>
+<input id="c-n0" type="number" inputmode="numeric" min="1" max="1326" step="1" value="528">
+<p id="c-o">BBが払う額の合計 3.50・最終ポット 8.0（最初のポットを1として）</p>
+<div id="c-t"></div>
+</form>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+function msg(t){g('c-f').textContent=t;g('c-n').textContent='';g('c-o').textContent='';g('c-t').innerHTML=''}
+function calc(){
+ var s=[g('c-s1').value,g('c-s2').value,g('c-s3').value].map(function(v){return v===''?null:parseFloat(v)/100});
+ var n0=parseFloat(g('c-n0').value);
+ if(!(n0>=1&&n0<=1326)){msg('通り数は1〜1326の数字にしてください');return}
+ var keep=1,P=1,paid=0,rows='',names=['フロップ','ターン','リバー'],i,line=[];
+ for(i=0;i<3;i++){
+  if(s[i]===null)continue;
+  var B=s[i]*P,m=P/(P+B);keep*=m;paid+=B;P+=2*B;
+  line.push((i+1)+'回目 '+(m*100).toFixed(1)+'%');
+  rows+='<tr><th scope="row">'+names[i]+' '+Math.round(s[i]*100)+'%</th><td class="num">'+(m*100).toFixed(1)+'%</td><td class="num">'+(keep*100).toFixed(1)+'%・'+Math.round(n0*keep)+'通り</td></tr>';
+ }
+ if(!line.length){msg('ベット額を1つ以上選んでください');return}
+ g('c-f').textContent='最後まで続ける割合 '+(keep*100).toFixed(1)+'%（'+Math.round(n0*keep)+'通り）';
+ g('c-n').textContent=line.join('／');
+ g('c-o').textContent='BBが払う額の合計 '+paid.toFixed(2)+'・最終ポット '+P.toFixed(1)+'（最初のポットを1として）';
+ g('c-t').innerHTML='<div class="tw"><table><caption>ベットごとの、MDFと、ここまで残る割合・通り数</caption><tr><th scope="col">ベット</th><th scope="col">MDF</th><th scope="col">残る</th></tr>'+rows+'</table></div>';
+}
+['c-s1','c-s2','c-s3','c-n0'].forEach(function(i){g(i).addEventListener('input',calc);g(i).addEventListener('change',calc)});
+calc();
+})();
+</script>
+<figure class="tf l2"><div class="tw rw"><table><caption>計算機の入力例と、出る値（最初のレンジ528通り）</caption><tr><th scope="col">入力</th><th scope="col">残る割合</th><th scope="col">残る通り数</th></tr><tr><th scope="row">50% → 50% → 50%</th><td class="num">29.6%</td><td class="num">156</td></tr><tr><th scope="row">33% → 66% → 100%</th><td class="num">22.6%</td><td class="num">120</td></tr><tr><th scope="row">100% → 100% → 100%</th><td class="num">12.5%</td><td class="num">66</td></tr><tr><th scope="row">75% → 75%（2回）</th><td class="num">32.7%</td><td class="num">172</td></tr></table></div></figure>
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p><b>この数字は「ブラフが自動的に得をしない最低ライン」を、3回のベットに延ばしたものです。</b>置いた前提と、実戦でずれる向きを並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">各ストリートで、そのとき残っているレンジのMDFだけ続ける</th><td class="num">ソルバーのBBは、フロップで多めに降り、3回で22.2%（1/2ポット）でした。MDFは、リバーのように次のカードがない場面で使いやすく、フロップ・ターンでは手の強さが変わるので、そのままは当てはまりません</td></tr><tr><th scope="row">ベットする側が、ブラフとバリューを正しい割合で持つ</th><td class="num">ブラフが足りない相手には、降りてよい割合が増えます。ブラフが多い相手には、MDFより多く続けたほうが得です。この記事の式は、相手の割合を見ません</td></tr><tr><th scope="row">BBはチェックだけ、BTNだけがベットする（レイズ・ドンクなし）</th><td class="num">チェックレイズやドンクがあると、続ける手の一部がレイズに回ります。続ける割合の数え方も変わります</td></tr><tr><th scope="row">ベット額は、そのときのポットに対する割合で、3回とも相手が続ける</th><td class="num">相手が降りた回で終わります。ポット額の変化は、続けたときだけ起きます</td></tr><tr><th scope="row">2人のポット、レーキなし、ソルバーは1つの木・7枚</th><td class="num">他の板、他のポジション、3人以上のポットは分かりません。BTNのベット額は1種類だけで、実戦のように複数のサイズは使っていません</td></tr><tr><th scope="row">残る手は、そのときに強い手から選ぶ</th><td class="num">ターンとリバーの札で、手の強さの並びは入れ替わります。この記事の「残る手」は、ソルバーの1つの流れで数えた例です</td></tr></table></div></figure>
+<ul>
+<li>受ける側の判断は、残る割合だけでなく、相手のレンジに対する自分の手のエクイティで決まります。ポットオッズとの関係は<a href="/bb-defense/">BBの必要勝率の記事</a>で数えました。</li>
+<li>打つ側のCベットの頻度は、<a href="/cbet/">Cベットの頻度早見表</a>にあります。</li>
+<li>3ベットポットでの頻度は、<a href="/3bet-pot-cbet/">3ベットポットのCベットの記事</a>にあります。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>式は分数で数え、別の実装と乱数で突き合わせました。ソルバーの値は、オープンソースのGTOソルバー（postflop-solver）の手元ビルドで解いた結果です。</p>
+<ol>
+<li>式：各ストリートのMDF＝ポット÷（ポット＋ベット額）を、ポットを実際に更新しながら掛け合わせました。</li>
+<li>ソルバー：BTN対BB（BBの528通り・BTNの594通り）、ポット5.5bb・スタック97.5bb、BBは常にチェック・BTNは各ストリート1種類のベット（レイズなし）の木を、7枚×4サイズで解きました。計算は2026年12月2日です。</li>
+<li>読み出し：BBが「降りる・コール」を選ぶ全ノード（フロップ1・ターン各札・リバー各札）で、降りる手の重みを足して続ける割合を出しました。3つのストリートの値は、ターン・リバーの全ての札の組（2,352通り）の平均です。</li>
+</ol>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式の別実装</th><td class="num">①式（1÷（1＋s）の積）と②ポットを更新しながら「ポット÷（ポット＋ベット）」を掛ける実装が、乱数で作った300ケース（1〜4回・ベット額5〜300%）で、分数まで全て一致（不一致0）</td></tr><tr><th scope="row">ブラフの期待値</th><td class="num">MDFちょうどで続ける相手に、勝つ見込み0%のブラフを1〜4回打つ期待値が、300ケースで分数のまま0（不一致0）。実際に試行する実装（各30万回）で、MDFちょうどは0、10ポイント少なく続ける相手は式の値に一致（標準誤差の最大1.4倍）</td></tr><tr><th scope="row">出典の値</th><td class="num">GTO Wizardの記事の3つの値（ポットを3回→12.5%、$1300のオールインに$100のポット→約7%、ポット5.5bb・スタック97.5bb・残り2ストリートの幾何サイズ252%）が、式と一致</td></tr><tr><th scope="row">ソルバーが収束しているか</th><td class="num">全28回の解で、搾取可能性（最善応答で得られる量）が、ポットの0.20%以下（目標0.2%）</td></tr><tr><th scope="row">ソルバーの読み出し</th><td class="num">ソルバーが出した手ごとの降りる割合を書き出し、Pythonで続ける割合を数え直しました（K♠7♦2♣・T♠9♥7♠の2つの流れ）。フロップは一致し、ターンとリバーは0.6〜2.0ポイントのずれでした。ずれは、札の重なり（ターン・リバーの札を持つ手が消えること）の補正の違いによるものです</td></tr><tr><th scope="row">他記事と比較</th><td class="num">フロップの降りる割合が、MDFの記事（BTNの33%のベットに30.5〜40.9%降りる）とほぼ同じ範囲。木が違うので、板ごとの値は一致しない</td></tr><tr><th scope="row">計算機を実際の画面で</th><td class="num">入力例の4つで、計算機の値がこの記事のPythonの値と一致（実描画で確認）</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">GTO Wizard「Pot Geometry」</th><td class="num">各ストリートのMDFを掛けて、最後に続ける幅を出す考え方。ポットを3回で12.5%、$1300のオールインで約7%、5.5bbのポットで残り2ストリートの幾何サイズ252%（この記事の式と一致）</td></tr><tr><th scope="row">PokerStrategy（Dara O'Kearneyの幾何サイズの解説）</th><td class="num">3回のベットでスタックを入れ切る幾何サイズの考え方と、50bbの例（フロップ66%・ターン66%）</td></tr><tr><th scope="row">PokerSkill「Minimum Defense Frequency」</th><td class="num">MDFの式（ポット÷（ポット＋ベット））と、リバーで使いやすい指標という位置づけ</td></tr><tr><th scope="row">Upswing Poker「Minimum Defense Frequency」</th><td class="num">MDFの式と、100のポットに100のベットで50%の例。複数ストリートの掛け算は載っていない</td></tr><tr><th scope="row">PokerNews「Protecting Yourself From Triple Barrel Bluffs」</th><td class="num">3回続けて打たれる場面の守り方の説明。続ける割合の数字は載っていない</td></tr></table></div></figure>
+<ul class="src">
+<li>GTO Wizard「Pot Geometry」（2026-12-02に開いた）：<a href="https://blog.gtowizard.com/pot-geometry/" rel="noopener">https://blog.gtowizard.com/pot-geometry/</a></li>
+<li>PokerStrategy「Geometric bet sizing」（Dara O'Kearney。2026-12-02に開いた）：<a href="https://www.pokerstrategy.com/?p=36850" rel="noopener">https://www.pokerstrategy.com/?p=36850</a></li>
+<li>PokerSkill「Minimum Defense Frequency」（2026-12-02に開いた）：<a href="https://www.pokerskill.com/poker-glossary/minimum-defense-frequency/" rel="noopener">https://www.pokerskill.com/poker-glossary/minimum-defense-frequency/</a></li>
+<li>Upswing Poker「Minimum Defense Frequency」（2026-12-02に開いた）：<a href="https://upswingpoker.com/minimum-defense-frequency-mdf/" rel="noopener">https://upswingpoker.com/minimum-defense-frequency-mdf/</a></li>
+<li>PokerNews「Protecting Yourself From Triple Barrel Bluffs」（2026-12-02に開いた）：<a href="https://www.pokernews.com/strategy/protecting-yourself-from-triple-barrel-bluffs-29868.htm" rel="noopener">https://www.pokernews.com/strategy/protecting-yourself-from-triple-barrel-bluffs-29868.htm</a></li>
+</ul>
+<p>上の5ページは、式と考え方の確認に使いました。この記事の表（ベット額別の3回の早見表・通り数・SPR別の幾何サイズ・ソルバーで測った3回の続ける割合・残る手の種類）は、載っておらず、自分で数えた値です。5ページとも取得ツールの要約を通して内容を確認したため、載っている数字は式で計算し直して照合しました。検索した範囲では、3回のベットを受けたときのBBの続ける割合を、ソルバーで測って掛け算の値と並べたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">29.6%→22.2%</p><p class="tt">1/2ポット3回：掛け算の値→ソルバー7枚の平均</p></div><div class="tl"><p class="tn">66.7→54.8%</p><p class="tt">フロップで続ける割合：基準→実測（7枚の平均）</p></div><div class="tl"><p class="tn">+0.51</p><p class="tt">各ストリートでMDFより10ポイント少なく続ける相手に、3回ブラフしたときの期待値（ポット比）</p></div><figcaption>※式の計算とソルバーの実測。</figcaption></figure>
+<ul>
+<li>3回のベットを受けて残る割合は、1回ごとのMDFの積です。1/2ポットで29.6%、ポットと同じ額で12.5%です。</li>
+<li>ソルバーのBBは、フロップで多めに降り、1/2ポット3回で平均22.2%でした。掛け算の値は、守る目標ではなく、降りすぎのときにブラフが得をする境目です。</li>
+<li>各ストリートで10ポイント多く降りると、3回のブラフは+0.51ポットぶん得になります。回数が増えるほど、降りすぎのコストが膨らみます。</li>
+</ul>
+<p>次の1アクションは、計算機に、いつも受けるベット額の組み合わせを入れて、最後に残る通り数を見ることです。続きは次の4本です。</p>
+<ul>
+<li><a href="/mdf/">MDFとは？ベット額別の早見表</a>：1回のベットのMDFと、ソルバーの降りる量です。</li>
+<li><a href="/value-bluff/">リバーのバリューとブラフの比率</a>：打つ側の、ブラフの割合です。</li>
+<li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a>：打つ側の必要フォールド率です。</li>
+<li><a href="/check-raise/">チェックレイズは相手が何%降りれば得か</a>：レイズで返すときの必要フォールド率です。</li>
+</ul>
+<p>お金を賭けたゲームは、日本では賭博罪にあたることがあります。この記事の計算は、仮想チップでの練習用です。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ベットを3回受けると、何%のハンドで続けますか？</strong><br>各ストリートのMDFを掛けます。1/2ポットなら66.7%×66.7%×66.7%＝29.6%、ポットと同じ額なら12.5%です。ベット額が違うときも、1÷（1＋ベット額÷ポット）の積です。</li>
+<li><strong>MDFは、ターンやリバーでも1回ずつ守るのですか？</strong><br>式の上では、各ストリートで残っているレンジのMDFだけ続けます。ただし、ソルバーのBBは、フロップでMDFより多く降りました。MDFはリバーのように次のカードがない場面で使いやすい指標です。</li>
+<li><strong>3回に分けると、1回で全部入れるより守る手は増えますか？</strong><br>SPR 6の幾何サイズでは、3回に分けると最後まで残す割合が21.3%、フロップで全部入れると14.3%です。分けるほうが、残す割合は約1.5倍になります。</li>
+<li><strong>相手がMDFより降りすぎているとき、ブラフはいくら得ですか？</strong><br>勝つ見込み0%の手で1/2ポットを3回打つと、各ストリート10ポイント少なく続ける相手には、ポット約0.51個ぶんの期待値です。MDFちょうどなら0です。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+</body>
+</html>
