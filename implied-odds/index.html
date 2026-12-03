@@ -202,7 +202,7 @@ footer a{margin:0}
 <li>全部入れたあとは、最後まで数えた勝つ確率で、勝つか負けるかが決まります。</li>
 <li>強い役にならなかったら、降りてコール額を失います（実現率の節で、この置き方を外します）。</li>
 </ul>
-<figure class="tf tier cp"><div class="tw rw"><table><caption>100BBで3BBレイズをコールし、相手が半分の確率で残りを入れてくるときの4つの結果（87s・外したら降りる。損益はコール額を1とした値）</caption><tr><th scope="col" style="white-space:nowrap">結果</th><th scope="col" style="white-space:nowrap">確率</th><th scope="col" style="white-space:nowrap">損益</th></tr><tr><th scope="row">当てなかった（降りる）</th><td class="num">94.4%</td><td class="num">-1.0</td></tr><tr><th scope="row">当てたが、払われない</th><td class="num">2.8%</td><td class="num">+1.5</td></tr><tr><th scope="row">当てて、全部入れて勝つ</th><td class="num">2.4%</td><td class="num">+33.8</td></tr><tr><th scope="row">当てて、全部入れて負ける</th><td class="num">0.4%</td><td class="num">-33.3</td></tr><tr><th scope="row">1回あたりの期待値</th><td class="num"></td><td class="num">-0.22</td></tr></table></div></figure>
+<figure class="tf tier cp"><div class="tw rw"><table><caption>100BBで3BBレイズをコールし、相手が半分の確率で残りを入れてくるときの4つの結果（87s・外したら降りる。損益はコール額を1とした値）</caption><tr><th scope="col" style="white-space:nowrap">結果</th><th scope="col" style="white-space:nowrap">確率</th><th scope="col" style="white-space:nowrap">損益</th></tr><tr><th scope="row">当てなかった（降りる）</th><td class="num">94.4%</td><td class="num">−1.0</td></tr><tr><th scope="row">当てたが、払われない</th><td class="num">2.8%</td><td class="num">+1.5</td></tr><tr><th scope="row">当てて、全部入れて勝つ</th><td class="num">2.4%</td><td class="num">+33.8</td></tr><tr><th scope="row">当てて、全部入れて負ける</th><td class="num">0.4%</td><td class="num">−33.3</td></tr><tr><th scope="row">1回あたりの期待値</th><td class="num"></td><td class="num">−0.22</td></tr></table></div></figure>
 <p>必要なスタックは、期待値を0とおいて解くと出ます。コール額を1として、p は強い役になる確率、q は勝つ確率、m はポットの大きさ（ここでは2.5）です。</p>
 <p class="eq"><b>必要なスタック ＝ （1 － p × m × （1 － f × （1 － q））） ÷ （p × f × （2q － 1））</b></p>
 <ul>
@@ -301,7 +301,7 @@ function calc(){
 calc();
 })();
 </script>
-<figure class="tf cp"><div class="tw rw"><table><caption>計算機の入力例と、出る値（ハンドは87s・コール額3BB・ポット7.5BB・スタック97BB・相手が払う確率50%）</caption><tr><th scope="col" style="white-space:nowrap">実現率</th><th scope="col" style="white-space:nowrap">期待値</th><th scope="col" style="white-space:nowrap">必要なスタック</th></tr><tr><th scope="row">0%</th><td class="num">-0.6BB</td><td class="num">43.0倍</td></tr><tr><th scope="row">70%</th><td class="num">+1.0BB</td><td class="num">15.3倍</td></tr><tr><th scope="row">80%</th><td class="num">+1.3BB</td><td class="num">11.4倍</td></tr><tr><th scope="row">90%</th><td class="num">+1.5BB</td><td class="num">7.4倍</td></tr></table></div></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>計算機の入力例と、出る値（ハンドは87s・コール額3BB・ポット7.5BB・スタック97BB・相手が払う確率50%）</caption><tr><th scope="col" style="white-space:nowrap">実現率</th><th scope="col" style="white-space:nowrap">期待値</th><th scope="col" style="white-space:nowrap">必要なスタック</th></tr><tr><th scope="row">0%</th><td class="num">−0.6BB</td><td class="num">43.0倍</td></tr><tr><th scope="row">70%</th><td class="num">+1.0BB</td><td class="num">15.3倍</td></tr><tr><th scope="row">80%</th><td class="num">+1.3BB</td><td class="num">11.4倍</td></tr><tr><th scope="row">90%</th><td class="num">+1.5BB</td><td class="num">7.4倍</td></tr></table></div></figure>
 
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この数字は「相手がボタンの上位20%、1対1、強い役はフロップで決まる」という単純な場面の目安です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
