@@ -39,3 +39,10 @@ ul.rl{list-style:none;padding-left:0}
 ul.rl li{margin-bottom:0}
 ul.rl a{display:inline-block;min-height:48px;padding:10px 0;line-height:1.6}
 h1,h2,h3,p,li,th,td,caption,figcaption,label,a.cta,.back,.sl-tools__t,.sl-tools__d,.sl-tools__lead{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+
+/* ===== WP-7（J1259・2026-12-04）共有CSS保留の解禁分。末尾追記のみ＝戻し方はこのブロックを削除（＋ HTML の table-num.js の行は無害） =====
+   J1237 T1（三線表：縦罫線を透明にして横罫線だけ見せる＝罫線の幅は残すので列幅・折り返しは変わらない。数値列の右揃えは table-num.js・等幅数字は付けない＝列幅が変わり折り返しが増えるため）／J1170（本文行間 1.8→1.75・h2 下余白 12→20＝手本 PokerCoaching/GTO Wizard） */
+th,td{border-left-color:transparent;border-right-color:transparent}
+th{border-bottom:2px solid var(--line2)}
+p,li{line-height:1.75}
+h2{margin-bottom:20px}
