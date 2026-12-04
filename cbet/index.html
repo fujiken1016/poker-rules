@@ -17,7 +17,7 @@
 <meta property="og:description" content="Cベット（コンティニュエーションベット）の意味と、BTN対BB・100bbの代表的なフロップ7枚をソルバーで解いた頻度。打つ割合は51.1〜79.5%、サイズは33%と75%の2つ。板ごとの表と、前提条件つき。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/cbet/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットとは？フロップで打つ頻度は板で変わる｜BTN対BBの7枚で51〜80%","description":"Cベット（コンティニュエーションベット）の意味と、BTN対BB・100bbの代表的なフロップ7枚をソルバーで解いた頻度。打つ割合は51.1〜79.5%、サイズは33%と75%の2つ。板ごとの表と、前提条件つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet/","inLanguage":"ja","datePublished":"2026-11-16T15:00:00+09:00","dateModified":"2026-12-04T18:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットとは？フロップで打つ頻度は板で変わる｜BTN対BBの7枚で51〜80%","description":"Cベット（コンティニュエーションベット）の意味と、BTN対BB・100bbの代表的なフロップ7枚をソルバーで解いた頻度。打つ割合は51.1〜79.5%、サイズは33%と75%の2つ。板ごとの表と、前提条件つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet/","inLanguage":"ja","datePublished":"2026-11-16T15:00:00+09:00","dateModified":"2026-12-04T23:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cベット（コンティニュエーションベット）とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"プリフロップでレイズして主導権を持った側が、フロップでもベットすることです。手札がボードに当たったかどうかは問いません。"}},{"@type":"Question","name":"Cベットはフロップで何%くらい打ちますか？","acceptedAnswer":{"@type":"Answer","text":"BTN対BB・100bb・2人のポットで、代表7枚をソルバーで解いたところ、51.1〜79.5%でした（最多はK72の79.5%、最少はJ73の51.1%）。板によって大きく変わります。"}},{"@type":"Question","name":"Cベットは毎回打つものですか？","acceptedAnswer":{"@type":"Answer","text":"この7枚では、毎回は打ちませんでした。最も多い板でも79.5%で、少なくとも20.5%はチェックです。"}},{"@type":"Question","name":"Cベットのサイズは、ポットの何%がよいですか？","acceptedAnswer":{"@type":"Answer","text":"33%と75%の2つから選ばせた結果、33%が多い板がK72・A83・QJ4・553、75%が多い板がT97・862・J73でした。板によって変わります。"}},{"@type":"Question","name":"この数字は、3人以上のポットでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えません。2人のポット（BTNとBB）の数字です。3人以上の局面や、3ベットしたポットは含んでいません。"}}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -84,6 +84,7 @@ h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 @media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
 .src li{overflow-wrap:anywhere}
 .tw.nr th[scope=row]{white-space:nowrap}
+.tw.fit.st th,.tw.fit.st td{padding:10px 5px}
 .ex{margin:0 0 6px;font-weight:700}
 /* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
 .tw.rw th,.tw.rw td{white-space:normal}
@@ -139,8 +140,8 @@ footer a{margin:0}
 <li>BTNがフロップでベットする割合（Cベット頻度）は、7枚の板で<b>51.1〜79.5%</b>。最多はK72（K♠7♦2♣）の79.5%、最少はJ73（J♠7♠3♠）の51.1%です。7枚の単純平均は64.2%、中央値は60.9%でした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li>どの板でも、少なくとも20.5%はチェックします。「プリフロップでレイズしたら毎回打つ」という結果にはなりませんでした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li>サイズは33%と75%の2つから選ばせました。33%が多い板はK72・A83・QJ4・553、75%が多い板はT97・862・J73です（862は36.1%と38.2%でほぼ半々）。<span style="white-space:nowrap">（ソルバー実測）</span></li>
-<li>BBが先にベットする（ドンク）のは、553の4.7%を除くと0〜0.3%でした。<span style="white-space:nowrap">（ソルバー実測）</span>なお、2026年12月2日に別のソルバーの手元ビルドで同じ木を解き直すと、553は0.0%、J73も0.0%で、4.7%と0.3%は再現できませんでした（原因は特定できていません）。先に打つ板・手・額は<a href="/donk-bet/">ドンクベットの記事</a>にあります。</li>
-<li>2026年12月4日に、別のソルバー（手元ビルド）で、同じレンジ・同じサイズ・ターン・リバーの木を解き直すと、ベット合計は7枚の平均で86.3%（この表は64.2%）になり、33%と75%の寄り方も一致しませんでした。ドンク33%を足しても、精度を0.3%にしても再現できず、原因は特定できていません。この表は2026年10月18日の解の値です。くわしくは<a href="/cbet-size/">Cベットのサイズは1つで足りる？</a>にあります。<span style="white-space:nowrap">（ソルバー実測）</span></li>
+<li>BBが先にベットする（ドンク）のは、553の4.7%を除くと0〜0.3%でした。<span style="white-space:nowrap">（ソルバー実測）</span>なお、2026年12月2日に別のソルバーの手元ビルドで同じ木を解き直すと、553は0.0%、J73も0.0%で、4.7%と0.3%は再現できませんでした（原因は特定できていません）。12月4日に、BBがターン・リバーで先に打てる木にしても、553は0.05%で、4.7%は再現できませんでした（J73は0.5%）。先に打つ板・手・額は<a href="/donk-bet/">ドンクベットの記事</a>にあります。</li>
+<li>2026年12月4日に、別のソルバー（手元ビルド）で解き直して、頻度の食い違いの原因が分かりました。<b>ターン・リバーでBBも先にベットできる木</b>（ターン66%・リバー75%）にすると、ベット合計は7枚の平均で63.1%（この表は64.2%）になり、BBの応手も表と近い値になりました。BBが先に打てない木では、同じ平均が86.3%です。この表の解は、BBがターン・リバーで先に打てる木だったと考えられます（当時の入力画面の記録が残っていないので、断定はしません）。くわしくは<a href="#h-cond">前提が変わると</a>と<a href="/cbet-size/">Cベットのサイズは1つで足りる？</a>にあります。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 </ul>
 <p>※BTNが2.5bbでオープンし、BBがコールした2人のポット（100bb・レーキなし）の数字です。3人以上のポットや、3ベットしたポットは含みません。</p>
 
@@ -170,8 +171,11 @@ footer a{margin:0}
 <ul>
 <li><b>レーキがあると、少し減ります。</b>K72でレーキ5%（上限3bb）を入れると、BTNのCベットは79.5%から76.0%に下がりました（−3.5ポイント）。ただし、レーキありの計算は収束が遅く、誤差が0.59%ポットまでしか詰められていません。差の一部は、計算の残りかもしれません。</li>
 <li><b>ターン以降にレイズを入れても、フロップはほぼ同じでした。</b>この記事の木はターン・リバーのレイズ無しの簡略版です。K72の1枚だけ、レイズ入りで測り直すと、BBのチェックレイズは19.4%から19.6%に動いただけでした（Cベットの合計は79.5%→76.5%）。他の板は測っていません。<span style="white-space:nowrap">（ソルバー実測）</span></li>
+<li><b>ターン・リバーでBBが先に打てるかどうかで、フロップの頻度が大きく変わります。</b>同じレンジ・同じサイズで、BBがターン・リバーで先にベットできない木にすると、BTNのベット合計は7枚の平均で86.3%に上がります（この表は64.2%）。BBもターン66%・リバー75%で先に打てる木にすると63.1%で、板ごとの差は最大6.7ポイントでした。BBの応手（降り・コール・チェックレイズ）も、33%のベットへは最大3.8ポイント（553のチェックレイズ）、75%のベットへは最大1.3ポイントの差で、表の値と重なりました。BBが先に打てない木では、K72で33%のベットへの降りが45.7%（表は34.1%）と、11ポイント以上ずれます。なぜ頻度がこれほど動くのかは、測っていません。ブラウザ版との細かい違いや、解く精度（今回の再現は0.3%）による揺れも残るので、一致は「近い」という範囲の話です。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li><b>3ベットしたポットでは、別の数字になります。</b>同じK72で、3ベットした側のCベットは100%でした。<span style="white-space:nowrap">（ソルバー実測）</span>くわしくは<a href="/3bet-pot-cbet/">3ベットポットのCベット</a>です。</li>
 </ul>
+<div class="tw st rw fit"><table><caption>木の違いとBTNのベット合計（％）。33%・75%の2サイズ。ターン・リバーでBBが先に打てるかどうかの違い</caption><tr><th scope="col">板</th><th scope="col">この表</th><th scope="col">BBは<br>打てない</th><th scope="col">BBも<br>打てる</th></tr><tr><th scope="row">K♠7♦2♣<br><span class="sub">高い板</span></th><td class="num">79.5</td><td class="num">82.3</td><td class="num">81.7</td></tr><tr><th scope="row">8♥6♦2♣<br><span class="sub">低い板</span></th><td class="num">74.3</td><td class="num">89.7</td><td class="num">78.0</td></tr><tr><th scope="row">Q♠J♥4♠<br><span class="sub">同スート2</span></th><td class="num">70.9</td><td class="num">94.3</td><td class="num">68.9</td></tr><tr><th scope="row">5♠5♥3♦<br><span class="sub">ペア板</span></th><td class="num">60.9</td><td class="num">84.5</td><td class="num">59.5</td></tr><tr><th scope="row">A♠8♦3♣<br><span class="sub">Aハイ</span></th><td class="num">60.5</td><td class="num">85.9</td><td class="num">53.8</td></tr><tr><th scope="row">T♠9♥7♠<br><span class="sub">つながり</span></th><td class="num">52.5</td><td class="num">84.7</td><td class="num">52.9</td></tr><tr><th scope="row">J♠7♠3♠<br><span class="sub">同スート3</span></th><td class="num">51.1</td><td class="num">82.4</td><td class="num">47.1</td></tr><tr><th scope="row">7枚の平均</th><td class="num"><b>64.2</b></td><td class="num">86.3</td><td class="num"><b>63.1</b></td></tr></table></div>
+<p>※「BBは打てない」は、ターン・リバーでBBが先にベットできない木。「BBも打てる」は、ターン66%・リバー75%でBBも先にベットできる木で、「この表」との差は板ごとに最大6.7ポイント（平均−1.1）です。2026年12月4日の手元ビルドの計算で、BBも打てる木は精度0.3%・ドンク33%あり、BBが打てない木は精度0.05%・ドンクなしです。上の表の数字は、ソルバーで解いた実測値です。</p>
 
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <ul>
@@ -183,7 +187,7 @@ footer a{margin:0}
 
 <h2 id="h-how">この数字の数え方</h2>
 <p>数字は、僕がオープンソースのGTOソルバー（ブラウザ版 postflop-solver／WASM）で解いた結果です。計算したのは2026年10月18日。レンジは当サイトのプリフロップ表で、誤差は0.3%ポット以下まで解きました。解いた結果の表から、フロップの最初の分岐を読んでいます。</p>
-<p>条件は、6人卓キャッシュ・100bb・BTNが2.5bbでオープンしBBがコール（ポット5.5bb・残り97.5bb）。BTNのオープンは594通り（44.8%）、BBのコールは528通り（39.8%）で、混合戦略の手は重みづけして数えています。ベットの木は、フロップがBTN 33%・75%（BBのドンクは33%、レイズは3倍）、ターンが66%、リバーが75%で、ターン・リバーのレイズは無しです。</p>
+<p>条件は、6人卓キャッシュ・100bb・BTNが2.5bbでオープンしBBがコール（ポット5.5bb・残り97.5bb）。BTNのオープンは594通り（44.8%）、BBのコールは528通り（39.8%）で、混合戦略の手は重みづけして数えています。ベットの木は、フロップがBTN 33%・75%（BBのドンクは33%、レイズは3倍）、ターンが66%、リバーが75%で、ターン・リバーのレイズは無しです。ターン・リバーは、BBも先にベットできる木だったと考えられます（再現の根拠は「前提が変わると」の節）。</p>
 <p>確かめたこと。①BBの応手の降り・コール・チェックレイズは、全ての板で合計が100%（丸めの範囲）。②BTNの33%と75%の頻度を足すと、Cベット合計と一致（小数第1位の丸めの範囲）。③この道具は、ターン・リバーの局面で、別に作った自前のソルバーと結果が一致することを確かめてあります。フロップの数字そのものは、別のソルバーとは照らし合わせていません。</p>
 
 <h2 id="h-src">参考にした資料</h2>
