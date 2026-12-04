@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cベットのサイズは1つで足りる？7つのフロップの期待値の差をソルバーで測る</title>
+<title>Cベットのサイズは1つで足りる？期待値の差（ポット比）を7つのフロップで測る</title>
 <link rel="canonical" href="https://rule.shoubu-lab.com/cbet-size/">
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るかを、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%（ポットに対して）、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。">
-<meta property="og:title" content="Cベットのサイズは1つで足りる？7つのフロップの期待値の差をソルバーで測る">
+<meta name="description" content="BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るか（ポットに対する%）を、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。">
+<meta property="og:title" content="Cベットのサイズは1つで足りる？期待値の差（ポット比）を7つのフロップで測る">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_cbet_size.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://rule.shoubu-lab.com/og_cbet_size.jpg">
-<meta property="og:description" content="BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るかを、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%（ポットに対して）、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。">
+<meta property="og:description" content="BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るか（ポットに対する%）を、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/cbet-size/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットのサイズは1つで足りる？7つのフロップの期待値の差をソルバーで測る","description":"BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るかを、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%（ポットに対して）、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet-size/","image":"https://rule.shoubu-lab.com/og_cbet_size.jpg","inLanguage":"ja","datePublished":"2026-12-04T14:00:00+09:00","dateModified":"2026-12-04T14:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットのサイズは1つで足りる？期待値の差（ポット比）を7つのフロップで測る","description":"BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るか（ポットに対する%）を、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet-size/","image":"https://rule.shoubu-lab.com/og_cbet_size.jpg","inLanguage":"ja","datePublished":"2026-12-04T14:00:00+09:00","dateModified":"2026-12-04T14:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"Cベットのサイズ","item":"https://rule.shoubu-lab.com/cbet-size/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -261,9 +261,9 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <main>
 <article>
 <p class="meta"><span>公開 2026年12月4日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
-<h1>Cベットのサイズは1つでよい？ソルバーで7つの板を測る</h1>
+<h1>Cベットのサイズは1つでよい？ポット比の差を7つの板で測る</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
-<div class="key"><p class="lead">BTNがフロップのCベットを1つのサイズに絞ったとき、基準（33・50・75・100%の4つが使える木）との期待値の差は、7つのフロップの平均で、50%だけなら0.7%、33%だけなら1.2%、100%だけなら1.1%（ポットに対して）でした。フロップでベットしない場合の差は7.4%で、サイズの選び方による差の6倍以上です。ただし、板ごとに見ると、損の少ないサイズは逆向きになります。</p></div>
+<div class="key"><p class="lead">BTNがフロップのCベットを1つのサイズに絞ったとき、基準（33・50・75・100%の4つが使える木）との期待値の差は、この7つのフロップの平均で、50%だけなら0.7%、33%だけなら1.2%、100%だけなら1.1%（ポットに対して）でした。フロップでベットしない場合の差は7.4%で、サイズの選び方による差の6倍以上です。ただし、板ごとに見ると、損の少ないサイズは逆向きになります。</p></div>
 <p>Cベットは、プリフロップでレイズした側が、フロップでもベットすることです。ソルバーは板ごとに33%や75%など複数のサイズを混ぜますが、実戦で毎回混ぜるのは難しく、1つに絞る人もいます。この記事は、「1つに絞ると、期待値がどれだけ減るか」を、同じ木でベット額の選び方だけを変えて数えます。</p><ul><li>BTN・BB：BTNはボタン（最後に動く席）、BBはビッグブラインド（先にチェックする席）</li><li>木：ベットや応手の選択肢を、順番に並べた設定。木が違うと、ソルバーの答えも変わる</li><li>ソルバー：最適な打ち方を計算するソフト</li><li>期待値：BTNのレンジ全体が、ポット5.5bb（55チップ）のうち、平均していくら取れるか。BBの取り分は、ポットからBTNの取り分を引いた値</li><li>差：基準の期待値−その選び方の期待値。単位はポットに対する%（5.5bb＝100%）</li><li>基準：フロップで33・50・75・100%の4つが使える木</li><li>α：B÷（P＋B）。勝つ見込み0%のブラフが損益ゼロになる降りる割合（<a href="/alpha/">α（アルファ）の記事</a>）</li></ul><p>ベット額ごとの必要フォールド率や、受ける側の必要勝率だけを知りたい方は、<a href="/potodds/">ポットオッズ</a>と<a href="/mdf/">MDF</a>の記事の表が早いです。</p>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
@@ -271,6 +271,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li><a href="#h-ev">選び方ごとの、期待値の差</a></li>
 <li><a href="#h-board">損の少ないサイズは板で変わる</a></li>
 <li><a href="#h-mix">Cベット記事と、頻度が違う</a></li>
+<li><a href="#h-tot">ベット合計も違う（原因は未特定）</a></li>
 <li><a href="#h-resp">サイズが大きいほど、降りが増える</a></li>
 <li><a href="#h-bb">差をbbに直すと</a></li>
 <li><a href="#h-limit">この数字の使いどころと限界</a></li>
@@ -286,13 +287,15 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li><b>33%と75%の2つが使えれば、4つ全部にほぼ並ぶ。</b>差は平均0.2%で、4枚は0.1%未満、3枚（8♥6♦2♣・Q♠J♥4♠・T♠9♥7♠）は0.3〜0.5%でした。</li>
 <li><b>向きは板で逆になる。</b>K♠7♦2♣では33%だけの差が0.2%・100%だけが1.3%。T♠9♥7♠では33%だけが2.5%・100%だけが0.2%です。</li>
 <li><b>ベットしないほうが、ずっと損。</b>フロップでチェックだけにすると、差は5.4〜10.6%（平均7.4%）でした。</li>
+<li>Cベットの記事の頻度とは一致しません（ベット合計は、7枚の平均で22.0ポイント高い）。原因は特定できていません。くわしくは「ベット合計も違う」の節です。</li>
 <li>この結果は、BBが最善で応じる単純な木（ターン・リバーのサイズは固定、BBはベットもレイズもしない）での値です。実戦の相手の癖は含みません。</li>
 </ul>
 <p>※7つのフロップ×7通りの選び方＝49の木を解きました。差が0.1%（5.5bbのポットで0.006bb）未満の違いは、解の精度の範囲なので、同じとみなします。</p>
 
 <h2 id="h-setup">何を比べたか</h2>
 <p>同じ場面・同じレンジ・同じターンとリバーで、フロップのBTNのベット額の選び方だけを変えて解きました。BBは、どの木でも最善の応じ方に解き直します。</p>
-<figure class="tf l2"><div class="tw rw"><table><caption>この記事で解いた木（すべて同じ条件で、フロップのBTNのベット額だけを変えた）</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">場面</th><td class="num">BTN（ボタン）がレイズ、BB（ビッグブラインド）がコールした2人のポット。ポット5.5bb・スタック97.5bb・レーキなし</td></tr><tr><th scope="row">レンジ</th><td class="num">自作。BBが528通り・BTNが594通り</td></tr><tr><th scope="row">フロップ</th><td class="num">BBは最初にチェック。BTNのベットに、降りる・コール・3倍にレイズ（チェックレイズ）ができる。BBが先に打つ（ドンク）ことはできない</td></tr><tr><th scope="row">フロップのBTNのベット額</th><td class="num">選び方を7通りに変える（下の表）。いずれの木も、チェックはできる</td></tr><tr><th scope="row">ターン・リバー</th><td class="num">BTNは、ターンはポットの66%、リバーは75%だけ打てる（打たなくてもよい）。BBはベットもレイズもできない</td></tr><tr><th scope="row">板</th><td class="num">7つのフロップ（Cベットの記事と同じ板）。解く精度は、どの木も搾取可能性0.05%以下</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事で解いた木（すべて同じ条件で、フロップのBTNのベット額だけを変えた）</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">場面</th><td class="num">BTN（ボタン）がレイズ、BB（ビッグブラインド）がコールした2人のポット。ポット5.5bb・スタック97.5bb・レーキなし</td></tr><tr><th scope="row">レンジ</th><td class="num">自作（Cベットの記事と同じ）。6人卓・BTNが2.5bbでオープン・BBがコールした想定で、BTNのオープンが594通り（44.8%）、BBのコールが528通り（39.8%）。上位何%にあたるかは、<a href="/hand-range/">スターティングハンドの累積表</a>で見られます</td></tr><tr><th scope="row">フロップ</th><td class="num">BBは最初にチェック。BTNのベットに、降りる・コール・3倍にレイズ（チェックレイズ）ができる。BBが先に打つ（ドンク）ことはできない</td></tr><tr><th scope="row">フロップのBTNのベット額</th><td class="num">選び方を7通りに変える（下の表）。いずれの木も、チェックはできる</td></tr><tr><th scope="row">ターン・リバー</th><td class="num">BTNは、ターンはポットの66%、リバーは75%だけ打てる（打たなくてもよい）。BBはベットもレイズもできない</td></tr><tr><th scope="row">板</th><td class="num">7つのフロップ（Cベットの記事と同じ板。高い板・低い板・同スート・ペア板などの型別に選んだ代表で、出現頻度の重みはつけていない）。解く精度は、どの木も搾取可能性0.05%以下</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
+<p>基準の木で、BTNの期待値は、7枚の平均で、ポット55チップのうち39.9チップ（ポットの72.5%）です。この記事の「差」は、この値からの引き算を、ポット55チップで割った%です。</p>
 <p>選び方は7通りです。4つ全部（基準）／33%と75%の2つ／33%だけ／50%だけ／75%だけ／100%だけ／ベットしない。33%と75%の2つは、Cベットの記事と同じ選択肢です。</p>
 <p>BBは、どの木でも最善に応じ直します。サイズが偏ったことを読まれて狙われる損も、この差に含まれます。</p>
 
@@ -311,24 +314,32 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <p>板ごとに、1つに絞った4通りと、2サイズの差を並べました。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>板ごとの、基準との差（単位：ポットに対する%）。1つに絞った4通りと、33%・75%の2つ（右端）</caption><tr><th scope="col" style="white-space:nowrap">板</th><th scope="col" style="white-space:nowrap">33%</th><th scope="col" style="white-space:nowrap">50%</th><th scope="col" style="white-space:nowrap">75%</th><th scope="col" style="white-space:nowrap">100%</th><th scope="col" style="white-space:nowrap">2つ</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">0.2</td><td class="num">0.2</td><td class="num">0.6</td><td class="num">1.3</td><td class="num">0.0</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">2.3</td><td class="num">1.3</td><td class="num">0.7</td><td class="num">0.7</td><td class="num">0.5</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">0.4</td><td class="num">0.7</td><td class="num">1.2</td><td class="num">1.4</td><td class="num">0.0</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">1.0</td><td class="num">0.4</td><td class="num">1.2</td><td class="num">2.1</td><td class="num">0.0</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">0.6</td><td class="num">0.1</td><td class="num">0.4</td><td class="num">1.0</td><td class="num">0.0</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">1.4</td><td class="num">0.9</td><td class="num">0.8</td><td class="num">0.6</td><td class="num">0.3</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">2.5</td><td class="num">1.1</td><td class="num">0.3</td><td class="num">0.2</td><td class="num">0.3</td></tr></table></div><figcaption>※差＝基準の期待値−その選び方の期待値。数字が小さいほど、基準に近い選び方。上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
 <ul>
-<li>小さいサイズ（33・50%）で差が最小の板：K♠7♦2♣（33%）・A♠8♦3♣（33%）・5♠5♥3♦（50%）・J♠7♠3♠（50%）。</li>
-<li>大きいサイズ（75・100%）で差が最小の板：8♥6♦2♣（100%）・Q♠J♥4♠（100%）・T♠9♥7♠（100%）。</li>
+<li>小さいサイズ（33・50%）で差が最小の板：K♠7♦2♣（33・50%）・A♠8♦3♣（33%）・5♠5♥3♦（50%）・J♠7♠3♠（50%）。</li>
+<li>大きいサイズ（75・100%）で差が最小の板：8♥6♦2♣（75・100%）・Q♠J♥4♠（100%）・T♠9♥7♠（75・100%）。複数のサイズが並ぶ板は、差が0.1%未満の同じとみなせるサイズです。</li>
 <li>板ごとに損の少ない1サイズを選べたとすると、差の平均は0.4%です（50%だけに固定した場合は0.7%）。差の最大は、50%固定で1.3%（8♥6♦2♣）、板ごとに選んだ場合で0.7%です。ただし、これは結果を見てから選んだ値で、実戦で板から選べる保証ではありません。</li>
 </ul>
 <p>33%だけで差が最も大きい板は、T♠9♥7♠（2.5%）です。100%だけで最も大きい板は、5♠5♥3♦（2.1%）です。小さいサイズがよい板と、大きいサイズがよい板が、はっきり分かれました。</p>
 
 <h2 id="h-mix">Cベット記事と、頻度が違う</h2>
-<p>2サイズが使える木では、BTNが各サイズを打つ頻度は次のとおりです。Cベットの記事（2026年10月の別の解）の値と並べます。</p>
+<p>2サイズが使える木で、BTNが各サイズを打つ頻度は次のとおりです。Cベットの記事（2026年10月の別の解）の値と並べます。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>33%と75%の2つが使える木で、BTNがフロップで各サイズを打つ頻度（単位：%）。この記事の解と、Cベットの記事の解の比較</caption><tr><th scope="col">板</th><th scope="col">今回<br>33%</th><th scope="col">今回<br>75%</th><th scope="col">記事<br>33%</th><th scope="col">記事<br>75%</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">55.6</td><td class="num">26.6</td><td class="num">79.2</td><td class="num">0.3</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">34.7</td><td class="num">55.0</td><td class="num">36.1</td><td class="num">38.2</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">63.0</td><td class="num">23.0</td><td class="num">57.5</td><td class="num">3.0</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">34.7</td><td class="num">49.8</td><td class="num">34.2</td><td class="num">26.7</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">37.0</td><td class="num">45.4</td><td class="num">17.7</td><td class="num">33.4</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">40.6</td><td class="num">53.8</td><td class="num">53.0</td><td class="num">17.9</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">10.9</td><td class="num">73.8</td><td class="num">9.7</td><td class="num">42.8</td></tr></table></div><figcaption>※頻度は、BTNのレンジ全体のうち、そのサイズで打つ手の割合。「記事」は、Cベットの記事の値（2026年10月の別の解）。上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
-<p>頻度は、記事の値と一致しません。K♠7♦2♣の75%は、今回26.6%、記事では0.3%です。Q♠J♥4♠では、記事は33%が多い（53.0%対17.9%）のに対し、今回は75%が多く（53.8%対40.6%）、上の1サイズの表でも、100%だけの差（0.6%）が33%だけ（1.4%）より小さくなりました。原因は特定できていません。考えられるのは、木の設定の違い（記事の木が、ターン以降の設定まで同じかは確認できていません）と、2つのサイズの期待値がほぼ同じ板では混ぜ方が揺れやすいことです（推測）。</p>
-<p>頻度が大きく違っても、期待値はほとんど動きません。K♠7♦2♣では、33%だけの木と2サイズの木の差は0.20%で、2サイズの木は75%を26.6%も打っています。頻度の多いほうが得、とは言えません。</p>
+<p>頻度は、記事の値と一致しません。K♠7♦2♣の75%は、今回26.6%、記事では0.3%です。Q♠J♥4♠では、記事は33%が多い（53.0%対17.9%）のに対し、今回は75%が多く（53.8%対40.6%）、上の1サイズの表でも、100%だけの差（0.6%）が33%だけ（1.4%）より小さくなりました。記事の「サイズは板で1つに寄る」という書き方は、今回の解では当てはまりません（2サイズの木は、7枚のどの板でも、33%も75%も10%以上打ちました）。</p>
+
+<h2 id="h-tot">ベット合計も違う（原因は未特定）</h2>
+<p>ベットする合計の頻度も、大きく違います。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>33%と75%の2つが使える木で、BTNがフロップでベットする合計の頻度（単位：%）。この記事の解と、Cベットの記事の解の比較</caption><tr><th scope="col">板</th><th scope="col">今回</th><th scope="col">記事</th><th scope="col">差<br>（pt）</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">82.3</td><td class="num">79.5</td><td class="num">+2.8</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">89.7</td><td class="num">74.3</td><td class="num">+15.4</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">85.9</td><td class="num">60.5</td><td class="num">+25.4</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">84.5</td><td class="num">60.9</td><td class="num">+23.6</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">82.4</td><td class="num">51.1</td><td class="num">+31.3</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">94.3</td><td class="num">70.9</td><td class="num">+23.4</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">84.7</td><td class="num">52.5</td><td class="num">+32.2</td></tr><tr><th scope="row">7枚の平均</th><td class="num">86.3</td><td class="num">64.2</td><td class="num">+22.0</td></tr></table></div><figcaption>※差の単位はポイント（今回−記事）。「記事」は、Cベットの記事の「ベット合計」（2026年10月の別の解）。上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
+<p>7枚の平均は、今回が86.3%、記事が64.2%で、差は22.0ポイントです。J♠7♠3♠は31.3ポイント、T♠9♥7♠は32.2ポイント、K♠7♦2♣は2.8ポイントです。</p>
+<p>木の違いを、記事の本文で確認しました。レンジの人数は同じ（BTN594通り・BB528通り）、ポットとスタックも同じ（5.5bb・97.5bb）、ターン66%・リバー75%・ターン以降のレイズなしも同じです。違うのは、記事の木はBBのドンク（先打ち）が33%で打てたことと、解く精度が0.3%（今回は0.05%）だったことです。J♠7♠3♠とT♠9♥7♠の2枚で、解き直して確かめました。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>記事の木の条件に合わせて解き直したときの、BTNのベット合計の頻度（単位：%）。33%と75%の2つが使える木</caption><tr><th scope="col">設定</th><th scope="col">J♠7♠3♠</th><th scope="col">T♠9♥7♠</th></tr><tr><th scope="row">今回の木（ドンクなし・精度0.05%）</th><td class="num">82.4</td><td class="num">84.7</td></tr><tr><th scope="row">ドンク33%を足す（精度0.05%）</th><td class="num">82.1</td><td class="num">84.5</td></tr><tr><th scope="row">ドンク33%を足す・精度0.3%</th><td class="num">82.8</td><td class="num">85.6</td></tr><tr><th scope="row">ドンクなし・精度0.3%</th><td class="num">82.7</td><td class="num">85.0</td></tr><tr><th scope="row">オールイン関連の設定を既定値に（ドンク33%・精度0.3%）</th><td class="num">81.7</td><td class="num">81.9</td></tr><tr><th scope="row">Cベットの記事の値</th><td class="num">51.1</td><td class="num">52.5</td></tr></table></div><figcaption>※ドンク＝BBが先にベットすること。上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
+<p>ドンクを足しても、精度を0.3%に緩めても、オールインの設定を既定値にしても、ベット合計は82〜86%で、記事の約51〜53%にはなりませんでした。記事の値は、この解き直しでは再現できていません。記事の解は別のソルバー（ブラウザ版）で、設定の細部は確認できません。原因は特定できていないので、どちらの頻度が実戦の目安として正しいかは、この記事では決められません。</p>
+<p>この記事の主張（サイズの選び方による差）は、すべて今回の木の中の比較です。記事の頻度とは直接つながりません。K♠7♦2♣では、33%だけの木と2サイズの木の差は0.20%で、2サイズの木は75%を26.6%打っています。33%だけに絞っても差が小さかったので、この板では、頻度の多いサイズが得だとは言えません。</p>
 
 <h2 id="h-resp">サイズが大きいほど、降りが増える</h2>
 <p>1つのサイズだけの木で、BTNが打つ割合と、打たれたBBの応手を7枚で平均しました。</p>
 <figure class="tf cp"><div class="tw rw"><table><caption>1つのサイズだけの木で、BTNが打つ頻度と、打たれたBBの応手（7つのフロップの平均・%）。右端は式のα</caption><tr><th scope="col">ベット額</th><th scope="col">打つ</th><th scope="col">降りる</th><th scope="col">コール</th><th scope="col">レイズ</th><th scope="col">式のα</th></tr><tr><th scope="row">33%</th><td class="num">90.7</td><td class="num">37.8</td><td class="num">56.6</td><td class="num">5.6</td><td class="num">24.8</td></tr><tr><th scope="row">50%</th><td class="num">82.4</td><td class="num">49.0</td><td class="num">43.1</td><td class="num">8.0</td><td class="num">33.3</td></tr><tr><th scope="row">75%</th><td class="num">73.1</td><td class="num">58.6</td><td class="num">32.3</td><td class="num">9.1</td><td class="num">42.9</td></tr><tr><th scope="row">100%</th><td class="num">64.1</td><td class="num">65.0</td><td class="num">26.5</td><td class="num">8.5</td><td class="num">50.0</td></tr></table></div><figcaption>※「打つ」＝BTNのレンジ全体のうちベットする割合。「降りる」「コール」「レイズ」＝ベットを受けたBBの応手（BBの手の重みつき）。式のα＝B÷（P＋B）＝勝つ見込み0%のブラフが損益ゼロになる降りる割合。上の表の数字は、ソルバーで解いた実測値です（2026年12月4日の計算）</figcaption></figure>
 <ul>
 <li>サイズが大きいほど、BTNが打つ割合は下がります（33%で90.7%、100%で64.1%）。</li>
-<li>BBが降りる割合は、33%で37.8%、100%で65.0%です。式のα（24.8%・50.0%）より高い値でした。BTNのレンジのほうが、ベットに対して強い手が多いためと考えられますが、そこまでは測っていません。</li>
+<li>BBが降りる割合は、33%で37.8%、100%で65.0%です。式のα（24.8%・50.0%）より高い値でした。理由は、この記事では測っていません。</li>
 <li>チェックレイズは、どのサイズでも6〜9%程度でした。</li>
 </ul>
 <p>αの式と、受ける側の守り方は、<a href="/alpha/">α（アルファ）とブラフの割合の違い</a>、<a href="/mdf/">MDF（最低防衛頻度）</a>の記事にあります。ベット額を変えたときの、必要フォールド率と必要勝率の早見表は、<a href="/potodds/">ポットオッズ</a>の記事の表が使えます。</p>
@@ -341,11 +352,12 @@ article p,article li,article figcaption{word-break:auto-phrase}
 
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この数字は、BTN対BB・100bbの1つの木と、7つのフロップの結果です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
-<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">7つのフロップは、板のタイプ別に選んだ代表で、出現頻度の重みはつけていません</th><td class="num">平均は、全フロップの平均ではありません。板の種類で向きが逆になるので、自分のよく出る板で見てください</td></tr><tr><th scope="row">フロップ以外のサイズは固定（ターン66%・リバー75%）。BBはターン・リバーでベットもレイズもしない</th><td class="num">ターン・リバーでもサイズを選べる実戦では、差が変わります。BBの先打ち（ドンク）やレイズがあると、さらに変わります</td></tr><tr><th scope="row">BBは、各木で最善に応じる（ソルバーの解）</th><td class="num">実際の相手が、ベット額に合わせて最善に応じ直すとは限りません。相手の癖に合わせて選ぶ（搾取）場合は、この数字は当てはまりません</td></tr><tr><th scope="row">基準は、33・50・75・100%の4つが使える木</th><td class="num">オーバーベット（ポットより大きい額）やレイズ後の額は、測っていません。基準が4つなので、「2つで足りる」は4つまでの範囲の話です</td></tr><tr><th scope="row">BTN対BBの単独レイズポット・100bb・レーキなし</th><td class="num">3ベットポット、浅いスタック、3人以上のポットは含みません。3ベットポットは<a href="/3bet-pot-cbet/">別の記事</a>で頻度を測っています</td></tr><tr><th scope="row">期待値の差は、BTNのレンジ全体の平均</th><td class="num">1つの手の損得ではありません。1手ごとのサイズ選びは、この記事では測っていません</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">7つのフロップは、板のタイプ別に選んだ代表で、出現頻度の重みはつけていません</th><td class="num">平均は、全フロップの平均ではありません。板の種類で向きが逆になるので、自分のよく出る板で見てください</td></tr><tr><th scope="row">Cベットの記事と、頻度（ベット合計）が一致しない</th><td class="num">7枚の平均で22ポイント違い、原因は未特定です。ソルバーや木の細部が違えば、差の大きさも変わりうるので、この記事の数字は、今回の木とソルバーの結果として読んでください</td></tr><tr><th scope="row">フロップ以外のサイズは固定（ターン66%・リバー75%）。BBはターン・リバーでベットもレイズもしない</th><td class="num">ターン・リバーでもサイズを選べる実戦では、差が変わります。BBの先打ち（ドンク）やレイズがあると、さらに変わります</td></tr><tr><th scope="row">BBは、各木で最善に応じる（ソルバーの解）</th><td class="num">実際の相手が、ベット額に合わせて最善に応じ直すとは限りません。相手の癖に合わせて選ぶ（搾取）場合は、この数字は当てはまりません</td></tr><tr><th scope="row">基準は、33・50・75・100%の4つが使える木</th><td class="num">オーバーベット（ポットより大きい額）やレイズ後の額は、測っていません。基準が4つなので、「2つで足りる」は4つまでの範囲の話です</td></tr><tr><th scope="row">BTN対BBの単独レイズポット・100bb・レーキなし</th><td class="num">3ベットポット、浅いスタック、3人以上のポットは含みません。3ベットポットは<a href="/3bet-pot-cbet/">別の記事</a>で頻度を測っています</td></tr><tr><th scope="row">期待値の差は、BTNのレンジ全体の平均</th><td class="num">1つの手の損得ではありません。1手ごとのサイズ選びは、この記事では測っていません</td></tr></table></div></figure>
+<p>Galfondらは、サイズを絞っても、実戦ではほとんど影響しないと書いています。この記事の50%だけの差（0.7%）は、1回あたり0.038bb、1000回で38bbです。これを小さいとみるか、大きいとみるかは、この数字だけでは決められません。木の中では最善に応じるBBが相手で、実戦の相手が同じように応じるとは限らないからです。</p>
 
 <h2 id="h-how">数え方と、確かめたこと</h2>
 <p>期待値は、ソルバー（自分でビルドしたpostflop-solver）が出す、BTNのレンジ全体の期待値です。差は、基準の木との引き算で出しました。確かめたことを並べます。</p>
-<figure class="tf l2"><div class="tw rw"><table><caption>確かめたことと、結果</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">BTNとBBの期待値の合計が、ポットに一致するか</th><td class="num">49の木すべてで、合計は55.000チップ（最大のずれ0.000チップ）</td></tr><tr><th scope="row">木の解き方の精度</th><td class="num">搾取可能性は、全49の木で、ポットの0.050%以下。精度を5倍に上げて（0.01%）9つの木を解き直すと、BTNの期待値は最大0.005チップ（ポットの0.01%）しか動かなかった</td></tr><tr><th scope="row">選択肢が多い木のほうが期待値が低くならないか</th><td class="num">63組（2サイズ≧33%だけ・75%だけ、4つ全部≧ほかのすべて）のうち、含む側が下回ったのは2組で、最大0.007チップ（ポットの0.01%）</td></tr><tr><th scope="row">式（α）</th><td class="num">表のαは、分数で出した値。損益がちょうど0になることを分数で確認し、乱数40万回の平均は、ポット100あたり最大0.13チップ（標準誤差0.1〜0.2）</td></tr><tr><th scope="row">期待値そのものの別実装</th><td class="num">行っていません。期待値は、ソルバー1本の値です。上の3つは整合性の確認で、独立した検証ではありません</td></tr></table></div></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたことと、結果</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">BTNとBBの期待値の合計が、ポットに一致するか</th><td class="num">49の木すべてで、合計は55.000チップ（最大のずれ0.000チップ）</td></tr><tr><th scope="row">木の解き方の精度</th><td class="num">搾取可能性は、全49の木で、ポットの0.050%以下。精度を5倍に上げて（0.01%）9つの木を解き直すと、BTNの期待値は最大0.005チップ（ポットの0.01%）しか動かなかった</td></tr><tr><th scope="row">選択肢が多い木のほうが期待値が低くならないか</th><td class="num">63組（9通りの比較×7枚。2サイズ≧33%だけ・75%だけ・チェックだけ、4つ全部≧2サイズ・33%だけ・50%だけ・75%だけ・100%だけ・チェックだけ）のうち、含む側が下回ったのは2組で、最大0.007チップ（ポットの0.01%）</td></tr><tr><th scope="row">式（α）</th><td class="num">表のαは、分数で出した値。損益がちょうど0になることを分数で確認し、乱数40万回の平均は、ポット100あたり最大0.13チップ（標準誤差0.1〜0.2）</td></tr><tr><th scope="row">期待値そのものの別実装</th><td class="num">行っていません。期待値は、ソルバー1本の値です。上の3つは整合性の確認で、独立した検証ではありません</td></tr></table></div></figure>
 
 <h2 id="h-src">参考にした資料</h2>
 <figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">Phil Galfond「Simplify your strategy」（2023-08-08）</th><td class="num">サイズを1つに絞ると、理論上は期待値が少し減るが、実戦ではほとんど影響しないという考え方。数字は載っていない</td></tr><tr><th scope="row">Phil Galfond「Exploiting GTO bet sizing」（2024-02-13）</th><td class="num">ソルバーが15のサイズを使うところを3つで打っても、ほとんど失わないという考え方。1つに絞ると、レンジが偏って狙われやすくなる、という注意</td></tr><tr><th scope="row">Card Player「James Sweeney on GTO Poker: Why One Bet Size Doesn't Fit All」（2022-10-13）</th><td class="num">ソルバーが2つのサイズを混ぜるとき、頻度が偏っていても、2つの期待値は等しい、という説明。リバーの例で、複数のサイズが要る理由</td></tr><tr><th scope="row">Speaker Deck「IP small betについての検証」（waho_pk、2025-07-13）</th><td class="num">リバーで小さいサイズを足したときの期待値の差が0.01〜0.03程度で、減るとは言えなかった検証。フロップではなくリバー</td></tr></table></div></figure>
@@ -382,10 +394,10 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
 <li><strong>Cベットのサイズは、1つに絞ってよいですか？</strong><br>この記事の条件（BTN対BB・100bb・7つのフロップ）では、1つに絞った差は、ポットに対して平均で0.7〜1.2%でした（50%だけで0.7%）。ポット5.5bbなら、50%だけで1回あたり0.038bbです。ただし板で向きが逆になり、板によっては差が2.5%まで広がりました。</li>
-<li><strong>どのサイズを1つに決めるのがよいですか？</strong><br>7枚の平均では50%だけの差が最小（0.7%）でした。ただし、K♠7♦2♣・A♠8♦3♣・5♠5♥3♦・J♠7♠3♠では小さいサイズ、8♥6♦2♣・Q♠J♥4♠・T♠9♥7♠では大きいサイズの差が最小でした。板で選べるなら、板ごとに選んだ差の平均は0.4%です。</li>
+<li><strong>どのサイズを1つに決めるのがよいですか？</strong><br>7枚の平均では、50%だけ（0.7%）と75%だけ（0.7%）がほぼ同じで、差の最小でした（2つの差は0.05%）。ただし、K♠7♦2♣・A♠8♦3♣・5♠5♥3♦・J♠7♠3♠では小さいサイズ、8♥6♦2♣・Q♠J♥4♠・T♠9♥7♠では大きいサイズの差が最小でした。板で選べるなら、板ごとに選んだ差の平均は0.4%です。</li>
 <li><strong>フロップでチェックだけにすると、どれくらい損ですか？</strong><br>基準との差は、平均7.4%（5.4〜10.6%）でした。ポット5.5bbなら、1回あたり0.407bb、1000回で407bbです。</li>
 <li><strong>33%と75%の2つを使い分ければ、十分ですか？</strong><br>4つ全部（33・50・75・100%）が使える木との差は、平均0.2%でした。4枚は0.1%未満ですが、8♥6♦2♣・Q♠J♥4♠・T♠9♥7♠では0.3〜0.5%の差が残りました。測ったのは4サイズまでで、オーバーベットなどは含みません。</li>
-<li><strong>ソルバーが2つのサイズを混ぜるとき、頻度の多いほうが得ですか？</strong><br>そうとは限りません。頻度が偏っていても、2つの期待値はほぼ同じことがあります。この記事でも、33%と75%の頻度はCベットの記事と一致しない板がありましたが、頻度が違っても期待値はほとんど動きませんでした。</li>
+<li><strong>ソルバーが2つのサイズを混ぜるとき、頻度の多いほうが得ですか？</strong><br>そうとは限りません。頻度が偏っていても、2つの期待値はほぼ同じことがあります。この記事でも、K♠7♦2♣の2サイズの木は75%を26.6%打っていますが、33%だけにしても差は0.20%でした。なお、頻度はCベットの記事の値と一致しませんでした（原因は特定できていません）。</li>
 <li><strong>この数字はどの場面のものですか？</strong><br>BTN対BB・100bb・レーキなしの単独レイズポットで、フロップのBTNのベット額だけを変えた木の結果です。ターンは66%、リバーは75%に固定し、BBはターン・リバーでベットもレイズもしません。実戦の相手の癖は含みません。</li>
 </ul>
 <p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
