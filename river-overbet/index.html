@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リバーのオーバーベットは何割？BTN対BBを7つの板で測定</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/river-overbet/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="BTN対BB・100bbのリバーで、ポットの150%（オーバーベット）を足すと期待値がどれだけ増えるかを、ソルバーで7つの板×4通りのベット額で測りました。75%だけの木に足すと、平均でポットの0.8%。150%を打つ割合は19.5〜34.4%、ブラフの割合は式37.5%に対して実測35.7%でした。">
+<meta property="og:title" content="リバーのオーバーベットは何割？BTN対BBを7つの板で測定">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_river_overbet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_river_overbet.jpg">
+<meta property="og:description" content="BTN対BB・100bbのリバーで、ポットの150%（オーバーベット）を足すと期待値がどれだけ増えるかを、ソルバーで7つの板×4通りのベット額で測りました。75%だけの木に足すと、平均でポットの0.8%。150%を打つ割合は19.5〜34.4%、ブラフの割合は式37.5%に対して実測35.7%でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/river-overbet/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"リバーのオーバーベットは何割？BTN対BBを7つの板で測定","description":"BTN対BB・100bbのリバーで、ポットの150%（オーバーベット）を足すと期待値がどれだけ増えるかを、ソルバーで7つの板×4通りのベット額で測りました。75%だけの木に足すと、平均でポットの0.8%。150%を打つ割合は19.5〜34.4%、ブラフの割合は式37.5%に対して実測35.7%でした。","mainEntityOfPage":"https://rule.shoubu-lab.com/river-overbet/","image":"https://rule.shoubu-lab.com/og_river_overbet.jpg","inLanguage":"ja","datePublished":"2026-12-11T23:30:00+09:00","dateModified":"2026-12-11T23:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"リバーのオーバーベット","item":"https://rule.shoubu-lab.com/river-overbet/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1227 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1227 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月11日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>リバーのオーバーベットは何割打つ？BTN対BBを7つの板で測る</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">リバーのBTNが、75%だけでなく150%（ポットの1.5倍）も使えると、BTNの期待値は、この7つのフロップの平均で、ポットの0.8%増えます（板ごとに0.5〜1.0%）。リバーまで進んだ流れでは、BTNは、19.5〜34.4%の場面で150%を選びました。打った手のうちブラフの割合は、式の37.5%に近い35.7%でした。</p></div>
+<p>オーバーベットは、ポットより大きい額で打つベットです。この記事は、リバーのBTNの選べるベット額に、ポットの150%を足すと、BTNの期待値がどれだけ増えるか、どの手で打つかを、ソルバーで数えます。</p><ul><li>BTN・BB：BTNはボタン（最後に動く席）、BBはビッグブラインド（先にチェックする席）</li><li>オーバーベット：ポットより大きい額のベット。この記事では、リバーのポット211チップ（38.4bb）に対する150%（317チップ）</li><li>木：ベットや応手の選択肢を、順番に並べた設定。木が違うと、ソルバーの答えも変わる</li><li>ソルバー：最適な打ち方を計算するソフト</li><li>期待値：BTNのレンジ全体が、ポット5.5bb（55チップ）のうち、平均していくら取れるか</li><li>増え方：足した木の期待値−75%だけの木の期待値。単位はポットに対する%（5.5bb＝100%）</li><li>α：B÷（P＋B）。勝つ見込み0%のブラフが損益ゼロになる降りる割合（<a href="/alpha/">α（アルファ）の記事</a>）</li></ul><p>ベット額ごとの必要フォールド率や、受ける側の必要勝率だけを知りたい方は、<a href="/potodds/">ポットオッズ</a>と<a href="/mdf/">MDF</a>の記事の表が早いです。Cベットのサイズは、<a href="/cbet-size/">Cベットのサイズの記事</a>で数えています。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-setup">何を比べたか</a></li>
+<li><a href="#h-theory">式で出す、サイズ別の数字</a></li>
+<li><a href="#h-freq">150%を打つ割合は、板でどう違う</a></li>
+<li><a href="#h-ev">150%を足すと、期待値はどれだけ増えるか</a></li>
+<li><a href="#h-meas">ブラフ割合と降りる割合は、式に合うか</a></li>
+<li><a href="#h-hand">どの手で打つか</a></li>
+<li><a href="#h-bb">増え方をbbに直すと</a></li>
+<li><a href="#h-use">実戦での使いどころ</a></li>
+<li><a href="#h-limit">この数字の限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">0.8%</p><p class="tt">75%だけの木に150%を足したときの、BTNの期待値の増え方の平均（ポットに対して）。1回あたり0.044bb、1000回で44bb</p></div><div class="tl"><p class="tn">19.5〜34.4%</p><p class="tt">3つのベット額が使える木で、リバーのBTNが150%を選ぶ割合の範囲。最大はA♠8♦3♣、最小は8♥6♦2♣</p></div><div class="tl"><p class="tn">35.7%</p><p class="tt">150%で打った手のうち、コールされたときの勝率が50%未満の手（ブラフ）の割合の平均。式では37.5%</p></div><figcaption>※ソルバーの実測（BTN対BB・100bb・レーキなし）。7つのフロップの単純平均で、頻度の重みはつけていません。</figcaption></figure>
+<ul>
+<li><b>150%を足すと、期待値は増える。</b>75%だけの木に足すと、7枚の平均でポットの0.8%（0.5〜1.0%）、ポット5.5bbなら1回あたり0.044bbです。33%も使える木に足しても、増え方は0.5〜1.0%で、ほぼ同じでした。</li>
+<li><b>150%を選ぶのは、リバーの19.5〜34.4%。</b>最も多いのはA♠8♦3♣（34.4%）、最も少ないのは8♥6♦2♣（19.5%）です。どの板でも、まったく打たない板はありませんでした。</li>
+<li><b>ブラフの割合は、式にほぼ合う。</b>150%で打った手のうち、コールされると勝率が50%未満の手は、実測で平均35.7%（32.5〜36.9%）、式は37.5%です。BBが降りる割合は実測61.5%、式は60.0%でした。</li>
+<li><b>打つ手は、役がはっきり分かれる。</b>A♠8♦3♣のJ♥Q♣の例では、ペアのない手の72.2%が150%で打つ手で、ストレート以上は100%が150%でした。弱いペアの51.9%も150%に入ります。</li>
+<li>この結果は、BBが最善で応じる単純な木（BBはリバーでレイズしない・ターンのサイズは固定）での値です。実戦の相手の癖は含みません。200%以上やオールインは測っていません。</li>
+</ul>
+<p>※7つのフロップ×4通りの選び方＝28の木を解きました。差が0.2%（5.5bbのポットで0.011bb）未満の違いは、解の精度の範囲なので、同じとみなします。</p>
+
+<h2 id="h-setup">何を比べたか</h2>
+<p>同じ場面・同じレンジ・同じフロップとターンで、リバーのBTNのベット額の選び方だけを変えて解きました。BBは、どの木でも最善の応じ方に解き直します。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事で解いた木（すべて同じ条件で、リバーのBTNのベット額の選び方だけを変えた）</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">場面</th><td class="num">BTN（ボタン）がレイズ、BB（ビッグブラインド）がコールした2人のポット。ポット5.5bb・スタック97.5bb・レーキなし</td></tr><tr><th scope="row">レンジ</th><td class="num">自作（Cベットの記事と同じ）。BTNが594通り、BBが528通り。<a href="/hand-range/">スターティングハンドの累積表</a>で上位何%にあたるか見られます</td></tr><tr><th scope="row">フロップ</th><td class="num">BBはチェックだけ。BTNは、チェック・33%・75%のどれか。BBはBTNのベットに、降りる・コール・3倍にレイズ（チェックレイズ）ができる</td></tr><tr><th scope="row">ターン</th><td class="num">BBは、チェックか66%で先に打てる。BTNは、BBがチェックしたら66%で打てる（打たなくてもよい）</td></tr><tr><th scope="row">リバーのBTN</th><td class="num">選び方を4通りに変える（下の表）。BBがチェックしたとき、BTNは、チェックするか、選んだ額で打つ</td></tr><tr><th scope="row">リバーのBB</th><td class="num">チェックか、75%で先に打てる。BTNのベットを受けたら、降りるかコール（レイズはできない）</td></tr><tr><th scope="row">板</th><td class="num">7つのフロップ（Cベットの記事と同じ板）。出現頻度の重みはつけていない。解く精度は、どの木も搾取可能性0.1%以下（ポット比）</td></tr><tr><th scope="row">数える対象</th><td class="num">フロップでBTNが33%で打ち、BBがコール、ターンでBBがチェックしてBTNが66%、BBがコール、リバーでBBがチェックした流れ（主線）の、全リバー（2,352通り）。期待値だけは、木全体（すべての流れ）の値</td></tr></table></div><figcaption>※上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<figure class="tf l2"><div class="tw rw"><table><caption>リバーのBTNのベット額の選び方（4通り）</caption><tr><th scope="col">木</th><th scope="col">使えるベット額</th></tr><tr><th scope="row">75%だけ</th><td class="num">ポットの75%（158チップ）だけ。基準</td></tr><tr><th scope="row">33%と75%</th><td class="num">ポットの33%と75%（70・158チップ）</td></tr><tr><th scope="row">75%と150%</th><td class="num">ポットの75%と150%（158・317チップ）</td></tr><tr><th scope="row">33%・75%・150%の3つ</th><td class="num">ポットの33%・75%・150%（70・158・317チップ）</td></tr></table></div><figcaption>※どの木も、BTNはチェックできる。リバーのポットは211チップ（38.4bb）で、150%は317チップ。スタック975チップのうち、リバーで残るのは約900チップなので、317チップのベットは全額ではない。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<p>基準の「75%だけ」の木で、BTNの期待値は、7枚の平均で、ポット55チップのうち35.6チップ（ポットの64.7%）です。この記事の「増え方」は、足した木の期待値から、この木の期待値を引き、ポット55チップで割った%です。</p>
+
+<h2 id="h-theory">式で出す、サイズ別の数字</h2>
+<p>ベット額が大きいほど、ブラフが損益ゼロになる降りる割合（α）は上がり、BBが続けなければならない割合（MDF）は下がります。式で出した値は次のとおりです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>ベット額ごとの、式で出した数字（ポット100に対して）</caption><tr><th scope="col">ベット額</th><th scope="col">ブラフ割合<br>（＝コールの必要勝率）</th><th scope="col">降りる割合<br>（α）</th><th scope="col">続ける割合<br>（MDF）</th></tr><tr><th scope="row">33%</th><td class="num">19.9</td><td class="num">24.8</td><td class="num">75.2</td></tr><tr><th scope="row">75%</th><td class="num">30.0</td><td class="num">42.9</td><td class="num">57.1</td></tr><tr><th scope="row">100%</th><td class="num">33.3</td><td class="num">50.0</td><td class="num">50.0</td></tr><tr><th scope="row">150%</th><td class="num">37.5</td><td class="num">60.0</td><td class="num">40.0</td></tr><tr><th scope="row">200%</th><td class="num">40.0</td><td class="num">66.7</td><td class="num">33.3</td></tr></table></div><figcaption>※ブラフ割合＝s÷（1＋2s）、降りる割合＝s÷（1＋s）、続ける割合＝1÷（1＋s）（sはベット額÷ポット）。単位は%。上の表の数字は、式で計算した値です（2026年12月11日の自作計算）</figcaption></figure>
+<ul>
+<li>150%のブラフ割合は37.5%、75%は30.0%です。額が大きいほど、ブラフを増やしても釣り合います。</li>
+<li>BBがコールに必要な勝率も、同じ数字です。150%のベットをコールするなら、勝率が37.5%以上あればよく、75%なら30.0%以上です。</li>
+<li>BBが続ける割合は、150%で40.0%、75%で57.1%です。150%に対しては、降りる手が多くなります。</li>
+</ul>
+<p>式は、勝つ手が必ず勝ち、ブラフが必ず負ける前提の計算です。ソルバーの実測は、この前提から少しずれます（後の節）。</p>
+
+<h2 id="h-freq">150%を打つ割合は、板でどう違う</h2>
+<p>リバーまで進んだ流れ（フロップ33%→ターン66%→リバーBBチェック）の全リバーで、BTNが各額を打つ割合を、7つの板で数えました。</p>
+<figure><div class="bg"><p class="bn">A♠8♦3♣　Aハイ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:85.97%"></i></span><span class="bv">34.4%</span></div></div><div class="bg"><p class="bn">J♠7♠3♠　同スート3</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:74.16%"></i></span><span class="bv">29.7%</span></div></div><div class="bg"><p class="bn">K♠7♦2♣　高い板</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:67.04%"></i></span><span class="bv">26.8%</span></div></div><div class="bg"><p class="bn">Q♠J♥4♠　同スート2</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:62.31%"></i></span><span class="bv">24.9%</span></div></div><div class="bg"><p class="bn">5♠5♥3♦　ペア板</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:57.09%"></i></span><span class="bv">22.8%</span></div></div><div class="bg"><p class="bn">T♠9♥7♠　つながり</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:53.80%"></i></span><span class="bv">21.5%</span></div></div><div class="bg"><p class="bn">8♥6♦2♣　低い板</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:48.64%"></i></span><span class="bv">19.5%</span></div></div><figcaption>※ソルバーの実測。33%・75%・150%の3つが使える木で、リバーのBTNが150%を打つ割合（%）。バーは0〜40%</figcaption></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>リバーでBTNが150%を打つ割合と、ベット合計の割合（単位：%）。3つの木の値と、75%だけの木のベット合計</caption><tr><th scope="col">板</th><th scope="col">150%</th><th scope="col">合計</th><th scope="col">75%だけ</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">26.8</td><td class="num">63.7</td><td class="num">55.3</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">19.5</td><td class="num">68.1</td><td class="num">58.1</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">24.9</td><td class="num">66.6</td><td class="num">58.8</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">22.8</td><td class="num">62.4</td><td class="num">54.4</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">34.4</td><td class="num">69.6</td><td class="num">62.6</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">21.5</td><td class="num">63.4</td><td class="num">53.6</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">29.7</td><td class="num">64.2</td><td class="num">55.7</td></tr></table></div><figcaption>※「150%」「合計」＝33%・75%・150%の3つが使える木で、BTNのレンジ全体のうち、150%で打つ割合と、どの額でも打つ割合の合計。「75%だけ」＝75%だけの木の、ベット合計。割合は、主線の全リバーで、リバーに着く確率で重みづけ。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<ul>
+<li>3つの木では、A♠8♦3♣で34.4%、8♥6♦2♣で19.5%でした。ベット合計は62.4〜69.6%です。</li>
+<li>150%を足すと、75%だけだった頻度の一部が150%に移ります。A♠8♦3♣では、75%だけの木で62.6%だった75%が、75%と150%の木では、75%が29.3%、150%が34.6%になりました。</li>
+<li>150%を足しても、チェックの割合はあまり変わりません（A♠8♦3♣で37.4%→36.1%）。</li>
+</ul>
+<p>板で頻度が違う理由は、この記事では測っていません。次の節の手の種類の表で、どの手が150%を選ぶかを見ます。</p>
+
+<h2 id="h-ev">150%を足すと、期待値はどれだけ増えるか</h2>
+<p>75%だけの木を基準に、33%を足した木・150%を足した木・両方を足した木で、BTNの期待値の増え方を数えました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>「75%だけ」の木に、右の額を足したときの、BTNの期待値の増え方（単位：ポットに対する%）</caption><tr><th scope="col">板</th><th scope="col">33%</th><th scope="col">150%</th><th scope="col">33%＋150%</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">0.3</td><td class="num">0.8</td><td class="num">1.2</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">0.6</td><td class="num">1.0</td><td class="num">1.6</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">0.4</td><td class="num">0.8</td><td class="num">1.2</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">0.5</td><td class="num">0.7</td><td class="num">1.2</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">0.3</td><td class="num">0.9</td><td class="num">1.2</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">0.4</td><td class="num">0.8</td><td class="num">1.2</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.9</td></tr><tr><th scope="row">7枚の平均</th><td class="num">0.4</td><td class="num">0.8</td><td class="num">1.2</td></tr></table></div><figcaption>※増え方＝その木の期待値−75%だけの木の期待値（ポット5.5bb＝100%）。差が0.2%未満はソルバーの精度（0.1%）の範囲で、同じとみなす。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<ul>
+<li>150%を足した増え方は、平均0.8%（0.5〜1.0%）です。最も増えるのは8♥6♦2♣（1.0%）、最も小さいのはJ♠7♠3♠（0.5%）です。</li>
+<li>33%を足した増え方は、平均0.4%です。150%を足した増え方より小さいものの、33%と150%の両方を足すと、平均1.2%で、2つの合計（1.2%）に近い値になりました。</li>
+<li>33%が使える木に150%を足したときの増え方は、平均0.8%で、75%だけの木に足したとき（0.8%）とほぼ同じです。</li>
+</ul>
+<p>7枚すべてで、150%を足した増え方は0.2%を超えました。精度（0.1%）の2倍を超えているので、増えたと言える大きさです。上位2枚は、精度を上げて解き直しました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>上位2枚を、精度を2倍に上げて解き直した（搾取可能性0.05%）。「33%・75%・150%の3つ」と「75%だけ」の期待値の差（ポットに対する%）</caption><tr><th scope="col">板</th><th scope="col">通常（0.1%）</th><th scope="col">解き直し（0.05%）</th></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">1.62</td><td class="num">1.62</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">1.25</td><td class="num">1.25</td></tr></table></div><figcaption>※差が0.2%を超えて動かなければ、精度の範囲に収まっている。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<p>解き直しで動いた差は最大0.002%で、精度の範囲に収まりました（解き直した搾取可能性は0.049%以下）。</p>
+
+<h2 id="h-meas">ブラフ割合と降りる割合は、式に合うか</h2>
+<p>150%の木で、BTNが各額で打った手の勝率と、BBの降りる割合を集計し、式と並べました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>ブラフ割合：式と実測の比較（実測は、そのベット額が使える木すべての平均と範囲・単位：%）</caption><tr><th scope="col">ベット額</th><th scope="col">式</th><th scope="col">実測</th></tr><tr><th scope="row">33%</th><td class="num">19.9</td><td class="num">20.8<span class="cm">19.2〜21.8</span></td></tr><tr><th scope="row">75%</th><td class="num">30.0</td><td class="num">29.5<span class="cm">26.3〜31.9</span></td></tr><tr><th scope="row">150%</th><td class="num">37.5</td><td class="num">35.7<span class="cm">32.5〜36.9</span></td></tr></table></div><figcaption>※「ブラフ」＝コールされたときの勝率が50%未満の手（ベットした手のうちの割合）。実測は、33%が14本・75%が28本・150%が14本の木（板×木）の平均で、下の小さい字は範囲。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<figure class="tf cp"><div class="tw rw"><table><caption>降りる割合：式と実測の比較（実測は、ベットを受けたBBが降りる割合・単位：%）</caption><tr><th scope="col">ベット額</th><th scope="col">式</th><th scope="col">実測</th></tr><tr><th scope="row">33%</th><td class="num">24.8</td><td class="num">26.8<span class="cm">25.8〜27.8</span></td></tr><tr><th scope="row">75%</th><td class="num">42.9</td><td class="num">44.7<span class="cm">44.2〜45.5</span></td></tr><tr><th scope="row">150%</th><td class="num">60.0</td><td class="num">61.5<span class="cm">61.0〜61.8</span></td></tr></table></div><figcaption>※式は、上の式の表の「降りる割合」（α）。実測は、そのベット額が使える木すべての平均と、下の小さい字は範囲。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<ul>
+<li>150%のブラフ割合は、実測の平均が式より1.8ポイント低い値です。75%は0.5ポイント低く、33%は0.9ポイント高い値でした。どの額も、平均は式から2ポイント以内です（板ごとには、75%で26.3〜31.9%と開きがあります）。</li>
+<li>BBが降りる割合は、150%で61.5%（式60.0%）、75%で44.7%（式42.9%）、33%で26.8%（式24.8%）です。どの額も、式より2ポイント前後高い値でした。</li>
+<li>実測は、ソルバーが引き分けや、少し勝つ手もブラフに混ぜるため、式と完全には一致しません。「コールされたときの勝率が50%未満」は、式の「ブラフ」の近似です。</li>
+</ul>
+<p>150%は、75%より、ブラフが多く、降りる手も多い額です。それでも、式から大きく外れた使い方はしていません。</p>
+
+<h2 id="h-hand">どの手で打つか</h2>
+<p>A♠8♦3♣の1つの板で、リバーのカード別に、BTNの全ハンドの打ち方を出しました（75%と150%が使える木）。150%を選ぶ割合が高い場面と低い場面の例です。</p>
+<h3>ターンJ♥・リバーQ♣（150%を選ぶ割合が高い例）</h3>
+<p>A・J・Qが並び、手にKと10があると、ストレート（10〜A）になる場面です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>A♠8♦3♣ → ターンJ♥ → リバーQ♣：BTNの手の種類ごとの打ち方</caption><tr><th scope="col">手の種類</th><th scope="col">チェック</th><th scope="col">75%</th><th scope="col">150%</th></tr><tr><th scope="row">ストレート以上<span class="cm">割合14.1%・勝率99%</span></th><td class="num">0.0</td><td class="num">0.0</td><td class="num">100.0</td></tr><tr><th scope="row">セット・ツーペア<span class="cm">割合32.2%・勝率95%</span></th><td class="num">0.0</td><td class="num">6.2</td><td class="num">93.8</td></tr><tr><th scope="row">トップペア以上<span class="cm">割合14.9%・勝率80%</span></th><td class="num">13.2</td><td class="num">84.6</td><td class="num">2.2</td></tr><tr><th scope="row">それ以下のペア<span class="cm">割合26.8%・勝率14%</span></th><td class="num">42.2</td><td class="num">5.9</td><td class="num">51.9</td></tr><tr><th scope="row">ペアなし<span class="cm">割合12.0%・勝率0%</span></th><td class="num">0.0</td><td class="num">27.8</td><td class="num">72.2</td></tr><tr><th scope="row">全体<span class="cm">勝率60%</span></th><td class="num">13.3</td><td class="num">19.5</td><td class="num">67.2</td></tr></table></div><figcaption>※チェック・75%・150%の単位は%で、その手の種類の中で各アクションを選ぶ割合。手の種類の下の「割合」＝BTNのレンジ全体に占める割合、「勝率」＝BBのチェック後のレンジに対する平均勝率。役の分類は自作の判定で、ソルバーとは無関係。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<ul>
+<li>このリバーで、BTNは全体の67.2%で150%を打ちます。</li>
+<li>ストレート以上の手は14.1%で、100%が150%を選びます。</li>
+<li>ペアなしの手は12.0%で、72.2%が150%、0.0%がチェックです。</li>
+</ul>
+<h3>ターン5♠・リバー2♦（150%を選ぶ割合が低い例）</h3>
+<p>A・2・3・5が並び、手に4があると、ストレート（A〜5）になる場面です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>A♠8♦3♣ → ターン5♠ → リバー2♦：BTNの手の種類ごとの打ち方</caption><tr><th scope="col">手の種類</th><th scope="col">チェック</th><th scope="col">75%</th><th scope="col">150%</th></tr><tr><th scope="row">ストレート以上<span class="cm">割合8.9%・勝率97%</span></th><td class="num">0.0</td><td class="num">0.0</td><td class="num">100.0</td></tr><tr><th scope="row">セット・ツーペア<span class="cm">割合22.2%・勝率86%</span></th><td class="num">0.0</td><td class="num">97.7</td><td class="num">2.3</td></tr><tr><th scope="row">トップペア以上<span class="cm">割合25.3%・勝率75%</span></th><td class="num">85.6</td><td class="num">14.4</td><td class="num">0.0</td></tr><tr><th scope="row">それ以下のペア<span class="cm">割合17.5%・勝率14%</span></th><td class="num">81.7</td><td class="num">4.3</td><td class="num">14.0</td></tr><tr><th scope="row">ペアなし<span class="cm">割合26.1%・勝率0%</span></th><td class="num">55.2</td><td class="num">32.3</td><td class="num">12.5</td></tr><tr><th scope="row">全体<span class="cm">勝率49%</span></th><td class="num">50.3</td><td class="num">34.5</td><td class="num">15.2</td></tr></table></div><figcaption>※チェック・75%・150%の単位は%で、その手の種類の中で各アクションを選ぶ割合。手の種類の下の「割合」＝BTNのレンジ全体に占める割合、「勝率」＝BBのチェック後のレンジに対する平均勝率。役の分類は自作の判定で、ソルバーとは無関係。上の表の数字は、ソルバーで解いた実測値です（2026年12月11日の計算）</figcaption></figure>
+<ul>
+<li>このリバーで、BTNが150%を打つのは全体の15.2%で、チェックが50.3%です。</li>
+<li>ストレート以上は8.9%で、100%が150%を選びます。</li>
+<li>ペアなしの手は26.1%で、12.5%が150%、55.2%がチェックです。</li>
+</ul>
+<p>この2つの表は、1つの板の2つのリバーの例で、他の板や他のリバーに当てはめられるとは限りません。このほか、指定した板で全リバー（2,352通り）を数えた結果でも、150%を選ぶ割合は、リバーで0〜80%と、大きく開きました。</p>
+
+<h2 id="h-bb">増え方をbbに直すと</h2>
+<p>増え方は、ポットに対する%で測りました。ポット5.5bbのとき、1%は0.055bbです。フロップに着いた回数に直します。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>平均の増え方を、フロップに着いた回数に直した値（bb）</caption><tr><th scope="col" style="white-space:nowrap">足す額</th><th scope="col" style="white-space:nowrap">1回</th><th scope="col" style="white-space:nowrap">100回</th><th scope="col" style="white-space:nowrap">1000回</th></tr><tr><th scope="row">150%を足す（75%と150%）</th><td class="num">0.044</td><td class="num">4.4</td><td class="num">44</td></tr><tr><th scope="row">33%と150%を足す（3つ）</th><td class="num">0.067</td><td class="num">6.7</td><td class="num">67</td></tr><tr><th scope="row">33%を足す（33%と75%）</th><td class="num">0.023</td><td class="num">2.3</td><td class="num">23</td></tr></table></div><figcaption>※「1回」＝BTNがレイズ、BBがコールしたポットで、BTNのレンジ全体が7つのフロップの平均で増やす期待値。ポット5.5bb。実戦の手や相手の癖は含まない。上の表の数字は、ソルバーの実測を、ポット5.5bbで換算した値です（2026年12月11日の計算）</figcaption></figure>
+<p>150%を足すと、1000回で44bbの増え方です。この増え方は、BTNのレンジ全体の平均です。1つの手や、1つの板では、これより大きくも小さくもなります。</p>
+
+<h2 id="h-use">実戦での使いどころ</h2>
+<ul>
+<li><b>打つ側。</b>この例では、150%は、強い手（ストレート以上・セット・ツーペア）と、勝率の低い手（ペアなし・弱いペア）に分かれました。トップペア以上の手は、75%かチェックに回っています。ブラフの割合は、式の37.5%が目安です。</li>
+<li><b>受ける側。</b>150%に対しては、勝率が37.5%以上ある手で続けるのが、式の目安です。降りる割合は、60.0%ほどが目安です。75%の目安（勝率30.0%以上・降りる42.9%）より、降りる手が増えます。</li>
+<li><b>練習の目安。</b>板を決めて、リバーのカードごとに、強い手・ブラフの手・中くらいの手を数える練習が向きます。150%を打つ割合は、板のタイプで19〜34%と開きました。</li>
+</ul>
+<p>相手が、ベット額に合わせて最善に応じ直すとは限りません。ここでの数字は、練習用の目安で、相手の癖に合わせるときは当てはまりません。関連する記事は次のとおりです。</p>
+<ul>
+<li>ブラフの作り方：<a href="/value-bluff/">バリューとブラフの割合</a></li>
+<li>受ける側の守り方：<a href="/mdf/">MDF</a></li>
+<li>ベットを続けたときの守り方：<a href="/multi-street-mdf/">複数ストリートのMDF</a></li>
+<li>板の種類：<a href="/board-texture/">板のタイプ</a></li>
+</ul>
+
+<h2 id="h-limit">この数字の限界</h2>
+<p><b>この数字は、BTN対BB・100bbの1つの木と、7つのフロップの結果です。</b>置いた前提と、実戦でずれる向きを並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事が置いた前提と、実戦でずれる向き</caption><tr><th scope="col">置いた前提</th><th scope="col">実戦では</th></tr><tr><th scope="row">7つのフロップは、板のタイプ別に選んだ代表で、出現頻度の重みはつけていません</th><td class="num">平均は、全フロップの平均ではありません。自分のよく出る板で見てください</td></tr><tr><th scope="row">ベット額は、33%・75%・150%の3つまで。200%以上・オールインは測っていません</th><td class="num">さらに大きい額を足すと、150%の頻度や増え方は変わります。Cベットのサイズの記事でも、オーバーベットは測っていません</td></tr><tr><th scope="row">頻度とブラフ割合は、主線（フロップ33%→ターン66%→リバーBBチェック）の全リバー</th><td class="num">他の流れ（フロップ75%・BBのチェックレイズなど）のリバーは含みません。期待値だけは、木全体の値です</td></tr><tr><th scope="row">BBはリバーでBTNのベットにレイズできない。ターンはBTN66%・BB66%に固定</th><td class="num">レイズがあると、大きいベットの得は減ります。ターンのサイズも選べる実戦では、差が変わります</td></tr><tr><th scope="row">BBは、各木で最善に応じる（ソルバーの解）</th><td class="num">実際の相手が、最善に応じるとは限りません。相手の癖に合わせて選ぶ場合は、この数字は当てはまりません</td></tr><tr><th scope="row">BTN対BBの単独レイズポット・100bb・レーキなし</th><td class="num">3ベットポット、浅いスタック、3人以上のポットは含みません</td></tr><tr><th scope="row">期待値の増え方は、BTNのレンジ全体の平均</th><td class="num">1つの手の損得ではありません。手の種類の表は、1つの板の2つのリバーの例です</td></tr></table></div></figure>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>期待値は、ソルバー（自分でビルドしたpostflop-solver）が出す、BTNのレンジ全体の期待値です。増え方は、木どうしの引き算で出しました。確かめたことを並べます。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>確かめたことと、結果</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">BTNとBBの期待値の合計が、ポットに一致するか</th><td class="num">28の木すべてで、合計は55.000チップ（最大のずれ0.000チップ）</td></tr><tr><th scope="row">木の解き方の精度</th><td class="num">搾取可能性は、全28の木で、ポットの0.100%以下。上位2枚を0.05%で解き直すと、差は最大0.002%しか動かなかった</td></tr><tr><th scope="row">同じ木を2回解いたときの再現</th><td class="num">降りる割合の集計が計算できなかった8本（集計の不具合）を、修正後に解き直した。期待値は、小数第4位まで同じ（5♠5♥3♦・A♠8♦3♣・T♠9♥7♠の8本）</td></tr><tr><th scope="row">式</th><td class="num">表の式は、分数で出した値。損益がちょうど0になることを分数で確認し、乱数40万回の平均は、ポット100あたり最大0.28チップ（標準誤差0.1〜0.2）</td></tr><tr><th scope="row">期待値そのものの別実装</th><td class="num">行っていません。期待値は、ソルバー1本の値です。上の4つは整合性の確認で、独立した検証ではありません</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>出典と、この記事で使った点</caption><tr><th scope="col">出典</th><th scope="col">使った点</th></tr><tr><th scope="row">PokerNews「Overbetting the River Against Capped Ranges」</th><td class="num">相手のレンジに強い手がないとき（キャップされたレンジ）に、オーバーベットが選ばれやすいという考え方。数字は金額だけで、頻度や期待値は載っていない</td></tr><tr><th scope="row">PokerNews「Bryn Kenney Bets Nearly Twice the Pot」</th><td class="num">トーナメントの1ハンドで、ポットの180%がソルバーで最も期待値が高く、ポット比の100%・50%との差は小さいという例。板別の頻度は載っていない</td></tr><tr><th scope="row">Card Player「High Stakes Review: SeaLlama vs KraciFisk」（2025-08）</th><td class="num">リバーのオーバーベットのバリューに強いフラッシュ、ブラフにA♠を含む手が使われたという定性的な説明。頻度や期待値は載っていない</td></tr><tr><th scope="row">PokerStrategy「Game Theory Optimal Play with Chenny8888」</th><td class="num">リバーのオーバーベットを扱う動画の紹介ページ。数字は載っていない</td></tr></table></div></figure>
+<ul class="src">
+<li>PokerNews「Overbetting the River Against Capped Ranges」（2026-12-11に開いた）：<a href="https://www.pokernews.com/strategy/overbetting-the-river-against-capped-ranges-29141.htm" rel="noopener">https://www.pokernews.com/strategy/overbetting-the-river-against-capped-ranges-29141.htm</a></li>
+<li>PokerNews「Bryn Kenney Bets Nearly Twice the Pot」（2026-12-11に開いた）：<a href="https://www.pokernews.com/strategy/bryn-kenney-bets-nearly-twice-the-pot-would-you-call-52872.htm" rel="noopener">https://www.pokernews.com/strategy/bryn-kenney-bets-nearly-twice-the-pot-would-you-call-52872.htm</a></li>
+<li>Card Player「High Stakes Review: SeaLlama vs KraciFisk」（2026-12-11に開いた）：<a href="https://www.cardplayer.com/poker-news/high-stakes-review-seallama-kracifisk-river-overbets-august-2025" rel="noopener">https://www.cardplayer.com/poker-news/high-stakes-review-seallama-kracifisk-river-overbets-august-2025</a></li>
+<li>PokerStrategy「Game Theory Optimal Play with Chenny8888」（2026-12-11に開いた）：<a href="https://www.pokerstrategy.com/news/content/Game-Theory-Optimal-Play-with-Chenny8888-Gold_49331/" rel="noopener">https://www.pokerstrategy.com/news/content/Game-Theory-Optimal-Play-with-Chenny8888-Gold_49331/</a></li>
+</ul>
+<p>上の4ページは、記事の主張を確認するために開きました。どれも、リバーのオーバーベットを足したときの期待値の増え方を、板ごとの数字で示したものではありません（検索した範囲での結果で、網羅ではありません）。この記事の表（頻度・増え方・式との比較・手の種類）は、載っておらず、自分で解いた値です。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">0.8%</p><p class="tt">75%だけの木に150%を足したときの、BTNの期待値の増え方の平均（ポットに対して）。1回あたり0.044bb、1000回で44bb</p></div><div class="tl"><p class="tn">19.5〜34.4%</p><p class="tt">3つのベット額が使える木で、リバーのBTNが150%を選ぶ割合の範囲。最大はA♠8♦3♣、最小は8♥6♦2♣</p></div><div class="tl"><p class="tn">35.7%</p><p class="tt">150%で打った手のうち、コールされたときの勝率が50%未満の手（ブラフ）の割合の平均。式では37.5%</p></div><figcaption>※ソルバーの実測（BTN対BB・100bb・レーキなし）。7つのフロップの単純平均で、頻度の重みはつけていません。</figcaption></figure>
+<ul>
+<li>リバーのBTNに150%を足すと、期待値は、7つのフロップの平均でポットの0.8%（ポット5.5bbで1回あたり0.044bb）増えました。</li>
+<li>150%を選ぶ割合は、リバーの19.5〜34.4%で、板によって開きがあります。</li>
+<li>ブラフの割合は実測35.7%（式37.5%）、BBが降りる割合は61.5%（式60.0%）で、式に近い値でした。</li>
+<li>150%は、強い手と、勝率の低い手に分かれて打たれ、トップペア以上の手は75%かチェックに回りました（1つの板の例）。</li>
+</ul>
+<p>次の1アクションは、よく出る板を1つ決めて、リバーのカードごとに、自分の強い手・ブラフの手・中くらいの手を数え、150%の候補を選ぶ練習をすることです。続きは次の7本です。</p>
+<ul>
+<li><a href="/value-bluff/">バリューとブラフの割合</a>：ベット額ごとの、ブラフを混ぜる割合の式です。</li>
+<li><a href="/mdf/">MDF（最低防衛頻度）とは？</a>：ベット額別に、何%残って続けるかを数えます。</li>
+<li><a href="/multi-street-mdf/">複数ストリートのMDF</a>：ベットを3回続けたとき、相手に何%残るかです。</li>
+<li><a href="/cbet-size/">Cベットのサイズは1つで足りる？</a>：フロップで、サイズを1つに絞った差を数えます。</li>
+<li><a href="/board-texture/">板のタイプ別の見方</a>：高い板・低い板・同スートなどの違いです。</li>
+<li><a href="/alpha/">α（アルファ）とブラフの割合の違い</a>：ベット額別の、ブラフが損益ゼロになる降りる割合です。</li>
+<li><a href="/potodds/">ポットオッズと必要勝率</a>：コール側の必要勝率の出し方です。</li>
+</ul>
+<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。2025年9月25日に施行された改正ギャンブル等依存症対策基本法（令和7年法律第76号）は、オンラインカジノへ誘導する情報の発信を禁じています。この記事は、そうした場所へ誘導しません。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>リバーのオーバーベットは、どれくらいの割合で打つのですか？</strong><br>この記事の条件（BTN対BB・100bb・7つのフロップ）で、33%・75%・150%が使える木では、リバーのBTNが150%を選ぶ割合は19.5〜34.4%でした（A♠8♦3♣が最大）。主線（フロップ33%→ターン66%→リバーBBチェック）のリバーでの割合で、他の流れは含みません。</li>
+<li><strong>オーバーベットを足すと、期待値はどれだけ増えますか？</strong><br>75%だけの木に150%を足すと、BTNの期待値は7枚の平均でポットの0.8%（0.5〜1.0%）増えました。ポット5.5bbなら1回あたり0.044bb、1000回で44bbです。BBが最善に応じる木の値で、相手の癖は含みません。</li>
+<li><strong>オーバーベットのブラフは、どれくらい混ぜますか？</strong><br>式では、ポットの150%のブラフ割合は37.5%です。ソルバーの実測では、150%で打った手のうち、コールされたときの勝率が50%未満の手は平均35.7%（32.5〜36.9%）でした。</li>
+<li><strong>150%のベットに、BBはどれくらい降りますか？</strong><br>式では、ポットの150%のベットに対して、BBが降りる割合は60.0%、続ける割合は40.0%です。ソルバーの実測では、降りる割合は平均61.5%でした。75%の実測は44.7%です。</li>
+<li><strong>どんな手でオーバーベットしますか？</strong><br>A♠8♦3♣のJ♥Q♣の例では、ストレート以上の手は100%、ペアなしの手は72.2%、弱いペアは51.9%が150%を選び、トップペア以上の手は2.2%でした。1つの板の1つのリバーの例で、他の板には当てはまらないことがあります。</li>
+<li><strong>この数字はどの場面のものですか？</strong><br>BTN対BB・100bb・レーキなしの単独レイズポットで、リバーのBTNのベット額の選び方だけを変えた木の結果です。BBはリバーでレイズせず、ターンのサイズは固定です。実戦の相手の癖は含みません。200%以上やオールインは測っていません。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
