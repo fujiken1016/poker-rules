@@ -17,7 +17,7 @@
 <meta property="og:description" content="BTNのオープンにBBが3ベットし、BTNがコールしたポット（100bb）を、代表的なフロップ7枚でソルバーで解いた結果。BBのCベットは73.1〜100.0%、通常ポットのBTNより19〜36ポイント高い板が6枚。サイズの向きの比較も。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/3bet-pot-cbet/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカー3ベットポットのCベット頻度｜7枚で73〜100%、通常ポットより高い板が6枚","description":"BTNのオープンにBBが3ベットし、BTNがコールしたポット（100bb）を、代表的なフロップ7枚でソルバーで解いた結果。BBのCベットは73.1〜100.0%、通常ポットのBTNより19〜36ポイント高い板が6枚。サイズの向きの比較も。","mainEntityOfPage":"https://rule.shoubu-lab.com/3bet-pot-cbet/","inLanguage":"ja","datePublished":"2026-11-16T15:00:00+09:00","dateModified":"2026-12-04T18:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカー3ベットポットのCベット頻度｜7枚で73〜100%、通常ポットより高い板が6枚","description":"BTNのオープンにBBが3ベットし、BTNがコールしたポット（100bb）を、代表的なフロップ7枚でソルバーで解いた結果。BBのCベットは73.1〜100.0%、通常ポットのBTNより19〜36ポイント高い板が6枚。サイズの向きの比較も。","mainEntityOfPage":"https://rule.shoubu-lab.com/3bet-pot-cbet/","inLanguage":"ja","datePublished":"2026-11-16T15:00:00+09:00","dateModified":"2026-12-12T05:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3ベットポットでは、Cベットを何%打ちますか？","acceptedAnswer":{"@type":"Answer","text":"BTN対BB・100bbで、3ベットしたBBのフロップのベット頻度は、代表7枚で73.1〜100.0%（中央値83.6%）でした。K72では100%です。"}},{"@type":"Question","name":"3ベットポットのCベットは、通常のポットより多いですか？","acceptedAnswer":{"@type":"Answer","text":"7枚のうち6枚（K72・A83・T97・QJ4・553・J73）で、19〜36ポイント高くなりました。862は-1.2ポイントでほぼ同じでした。"}},{"@type":"Question","name":"3ベットポットのCベットは、大きく打ちますか、小さく打ちますか？","acceptedAnswer":{"@type":"Answer","text":"板によります。頻度が高いほうのサイズは、K72・T97・553・J73の4枚で通常のポットと逆向きでした。K72・553・862は75%が多く、A83・J73などは33%が多くなりました。"}},{"@type":"Question","name":"3ベットされた側は、フロップのベットにどれくらい降りますか？","acceptedAnswer":{"@type":"Answer","text":"33%のベットには13.1〜34.0%、75%のベットには34.5〜52.2%降りました。"}},{"@type":"Question","name":"この数字は、他のポジションの3ベットポットにも使えますか？","acceptedAnswer":{"@type":"Answer","text":"そのままは使えません。BTNのオープンにBBが3ベットした形の数字です。UTGなど他のポジション、4ベットのポット、3人以上のポットは含んでいません。"}}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -111,7 +111,7 @@ footer a{margin:0}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta"><span>公開 2026年11月16日・更新 2026年12月4日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<p class="meta"><span>公開 2026年11月16日・更新 2026年12月12日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>3ベットポットでは、Cベットをどれくらい打つのか？ソルバーで解いた7枚の頻度</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">BTNのオープンにBBが3ベットしてBTNがコールしたポット（残り89bb）で、3ベットしたBBがフロップで打つ割合は、7枚の板で73.1〜100.0%（中央値83.6%）でした。通常のポットでBTNが打つ割合（51.1〜79.5%）より19〜36ポイント高い板が6枚、ほぼ同じ板が1枚（862）です。</p></div>
@@ -211,11 +211,12 @@ footer a{margin:0}
 <li>サイズの向きは、板で割れます。K72・T97・553・J73の4枚は、通常のポットと逆でした。</li>
 <li>受けるBTNの降りは、33%のベットに13〜34%です。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 </ul>
-<p>次の1アクションは、<a href="/cbet/">通常のポットの表</a>と見比べて、自分がいつも使うサイズが、板によって変わることを確かめることです。続きは次の3本です。</p>
+<p>次の1アクションは、<a href="/cbet/">通常のポットの表</a>と見比べて、自分がいつも使うサイズが、板によって変わることを確かめることです。続きは次の4本です。</p>
 <ul class="rl">
 <li><a href="/mdf/">MDF（最低防衛頻度）とは？ソルバーの降りがずれる板</a></li>
 <li><a href="https://shoubu-lab.com/flop/">フロップのCベット頻度早見表</a></li>
 <li><a href="/cbet-size/">Cベットのサイズは1つで足りる？</a>：通常のポットで、サイズを1つに絞った差を、7つの板で数えました。</li>
+<li><a href="/spr/">SPRとは？全額コールの必要勝率と、手別にコールできる上限</a>：SPR約4（3ベットポット）の必要勝率44.4%と、ベット後のSPRの下がり方です。</li>
 </ul>
 <p><a class="cta" href="/">実戦モードで試してみる</a></p>
 
@@ -245,7 +246,7 @@ footer a{margin:0}
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月4日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月12日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
 <a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
