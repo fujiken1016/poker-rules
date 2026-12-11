@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レンジアドバンテージとは？BTN対BBの全フロップ22,100通りで数えた結果</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/range-advantage/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="レンジアドバンテージ（レンジ全体の勝率の差）とナッツアドバンテージ（強い手の割合の差）を、BTN対BBの全22,100通りのフロップで数えました。BTNの平均勝率は54.5%、BBが上回るのは0.2%。ツーペア以上はBBが多い板が10.9%。">
+<meta property="og:title" content="レンジアドバンテージとは？BTN対BBの全フロップ22,100通りで数えた結果">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_range_advantage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_range_advantage.jpg">
+<meta property="og:description" content="レンジアドバンテージ（レンジ全体の勝率の差）とナッツアドバンテージ（強い手の割合の差）を、BTN対BBの全22,100通りのフロップで数えました。BTNの平均勝率は54.5%、BBが上回るのは0.2%。ツーペア以上はBBが多い板が10.9%。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/range-advantage/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"レンジアドバンテージとは？BTN対BBの全フロップ22,100通りで数えた結果","description":"レンジアドバンテージ（レンジ全体の勝率の差）とナッツアドバンテージ（強い手の割合の差）を、BTN対BBの全22,100通りのフロップで数えました。BTNの平均勝率は54.5%、BBが上回るのは0.2%。ツーペア以上はBBが多い板が10.9%。","mainEntityOfPage":"https://rule.shoubu-lab.com/range-advantage/","image":"https://rule.shoubu-lab.com/og_range_advantage.jpg","inLanguage":"ja","datePublished":"2026-12-12T04:30:00+09:00","dateModified":"2026-12-12T04:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"レンジアドバンテージ","item":"https://rule.shoubu-lab.com/range-advantage/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1353 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1353 */
+.calc{background:var(--panel);border-radius:16px;padding:16px;margin:8px 0 16px}
+.calc label{display:block;font-weight:700;margin:0 0 4px}
+.calc input,.calc select{display:block;width:100%;min-height:48px;padding:8px 12px;font-size:16px;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;margin:0 0 14px}
+.calc .res{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:8px;z-index:2;border:1px solid var(--line2)}
+.calc .res p{margin:0 0 6px;font-size:.9375rem;line-height:1.5}
+.calc .res p:last-child{margin:0}
+.calc .big{font-size:1.25rem!important;font-weight:700;color:var(--gold)}
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月12日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>レンジアドバンテージとは？BTN対BBの全フロップで数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">BTNがオープンしBBがコールしたポットで、フロップ全22,100通り（同じ形をまとめた1,755型）のエクイティ（最後まで引き切った勝率）を数えました。BTNの平均は54.5%、板ごとでは49.8〜57.6%で、BBが上回るのは2型（48通り・0.2%）だけです。一方、ツーペア以上を持つ割合が0.5ポイントを超えてBBのほうが多い板は、171型（2,400通り・10.9%）ありました。</p></div>
+<p>レンジアドバンテージは、「この板では、どちらのレンジ全体が強いか」を言い表す言葉です。ナッツアドバンテージは、「強い手を、どちらが多く持つか」のことです。解説では、前者は打つ頻度に、後者はベットの大きさに効くと説明されます。ただ、確認した3つの解説ページには、板ごとの勝率を表にした数字は載っていませんでした。そこで、当サイトのソルバー記事と同じレンジを使い、全部の板で数えました。</p><ul><li>BTN・BB：BTNはボタン（最後に動く席）、BBはビッグブラインド（先にチェックする席）</li><li>フロップ：最初に配られる共通の3枚。「板」とも呼ぶ</li><li>エクイティ：最後まで札を配りきったとき、勝つ割合（引き分けは半分）</li><li>型：スートを入れ替えると同じになる板をまとめたもの。全22,100通りが1,755型</li><li>2P+（ツーペア以上）：ツーペア・スリーカード・ストレート・フラッシュなど、ワンペアより強い役ができている手</li></ul><p>Cベットの頻度とサイズについて、ソルバーの実測は次の2本に載せています。</p><ul><li>頻度：<a href="/cbet/">Cベットの記事</a></li><li>サイズ：<a href="/cbet-size/">サイズの記事</a></li></ul><p>この記事は、その手前の「板ごとのレンジの強さ」を数えます。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-def">言葉の意味と、数え方</a></li>
+<li><a href="#h-avg">全フロップの平均と、ばらつき</a></li>
+<li><a href="#h-type">板の型ごとの違い</a></li>
+<li><a href="#h-low">BBが上回る板</a></li>
+<li><a href="#h-nut">ナッツアドバンテージは、別の動きをする</a></li>
+<li><a href="#h-seven">Cベットの7枚と並べる</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">54.5%</p><p class="tt">BTNの平均エクイティ。1,755型を出現数で重み付け。板ごとの範囲は49.8〜57.6%</p></div><div class="tl"><p class="tn">0.2%</p><p class="tt">BBのエクイティが上回る板の割合（48／22,100通り・2型）。5♥4♦3♣など低くつながった板だけ</p></div><div class="tl"><p class="tn">10.9%</p><p class="tt">ツーペア以上の割合でBBが0.5 pt超多い板（2,400／22,100通り・171型）。エクイティとは別の動き</p></div><figcaption>※BTN対BB・単独レイズポットの全フロップ。BBは「コールだけ」のレンジ（定義は次の節）。</figcaption></figure>
+<ul>
+<li><b>BTNのレンジが、ほぼ全部の板で強い。</b>平均エクイティは54.5%（中央値54.5%）。1,755型のうち1,753型でBTNが50%を超え、BBが上回るのは2型（48通り）でした。</li>
+<li><b>ただし差は小さい。</b>全22,100通りの83.9%が52〜56%に入り、最小は49.8%、最大は57.6%です。</li>
+<li><b>BBが上回る板は、低くつながった板。</b>5♥4♦3♣と6♥5♦4♣（どちらもレインボー）で、BTNのエクイティは49.8%でした。</li>
+<li><b>ナッツ優位は別の動き。</b>ツーペア以上の割合は、平均でBTNが9.5%、BBが7.8%。BTNのエクイティが上の板でも、2,352通り（10.6%）ではBBのほうがツーペア以上を多く持ちます。</li>
+<li><b>Cベット記事の7枚で見ると</b>、エクイティと打つ頻度の相関は0.10（ほぼ無関係）、ツーペア以上の割合の差と大きいサイズ（75%）の割合の相関は0.78でした。7枚だけの値で、一般則ではありません。</li>
+<li>BBのレンジは、77以上のペアやAKなどを含まない「コールだけ」のレンジです。含めて数えれば、結果は変わります（「この数字の使いどころと限界」の節）。</li>
+</ul>
+<p>※全フロップを数え上げた値です。「エクイティ」は、チェックやベットをせず最後まで札を配りきったときの勝率で、実戦で取れる割合（エクイティ実現）とは別です。</p>
+
+<h2 id="h-def">言葉の意味と、数え方</h2>
+<p>数えた条件を、先に表にします。ここを揃えないと、他の記事の数字とは比べられません。</p>
+<figure class="tf l2"><div class="tw rw"><table><caption>この記事で数えたもの（すべて同じ条件）</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">場面</th><td class="num">BTNが2.5bbでオープン、BBがコールした2人のポット。ポット5.5bb・レーキなし。ターン・リバーは全部の札を配る（ベットは考えない）</td></tr><tr><th scope="row">レンジ</th><td class="num">Cベットの記事と同じ。BTNは594通り分（44.8%）、BBは528通り分（39.8%）。混ぜる手は重みをつけて数える。<a href="/hand-range/">スターティングハンドの累積表</a>で上位何%かを見られる</td></tr><tr><th scope="row">BBの手</th><td class="num">コールだけのレンジ。77以上のポケットペア、AK・AQ・AJ・ATs、KQs・KJs・KTs、QJs・QTs、JTs・T9sなどは入っていない（プリフロップで別の選択に回る手として除かれていると考えられる。この記事では、その分け方の当否は検証していない）</td></tr><tr><th scope="row">フロップ</th><td class="num">全22,100通りを1,755型にまとめ、出現数（1型あたり4〜24通り）で重み付けして平均する。出現数の重みは、1,755型を単純平均した値との差が0.1 pt（54.5と54.4）</td></tr><tr><th scope="row">エクイティ</th><td class="num">2人の手が決まったとき、ターン・リバーの組を全部（45枚から2枚＝990通り）配り、勝ち1・引き分け0.5で平均。レンジ同士では、札がかぶらない組み合わせだけを重み付けで平均</td></tr><tr><th scope="row">レンジアドバンテージ</th><td class="num">BTNのエクイティが50%を超えること（2人なので、BBの値は100%−BTNの値）</td></tr><tr><th scope="row">ナッツアドバンテージ</th><td class="num">強い手を持つ割合の差。この記事では、PokerStrategyの説明に合わせてツーペア以上（2P+）を主に使い、ストレート以上（S+）とトップペア以上（TP+）も並べる</td></tr><tr><th scope="row">割合の分母</th><td class="num">そのフロップの3枚とかぶらない手の重みの合計（かぶる手はレンジから除く）。トップペア以上は、ツーペア以上に加えて、手札の1枚が板の最高位と同じ札（トップペア）か、板より上のポケットペア（オーバーペア）</td></tr></table></div><figcaption>※数字は、全フロップを数え上げた値です（2026年12月11日の計算。乱数は使っていません）</figcaption></figure>
+<p>「ナッツ」は本来、その板で作れる最強の役のことです。ここではもっと広く、ツーペア以上を「強い手」と数えます。PokerStrategyの解説が、ナッツアドバンテージを、ツーペア以上など非常に強い手をどれだけ作れるかのこととして説明しているのに合わせました。</p>
+
+<h2 id="h-avg">全フロップの平均と、ばらつき</h2>
+<p>22,100通りのフロップを、BTNのエクイティで区切って並べました。</p>
+<figure><div class="bg"><p class="bn">48〜50%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.36%"></i></span><span class="bv">0.2%</span></div></div><div class="bg"><p class="bn">50〜52%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:6.06%"></i></span><span class="bv">3.6%</span></div></div><div class="bg"><p class="bn">52〜54%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:50.53%"></i></span><span class="bv">30.3%</span></div></div><div class="bg"><p class="bn">54〜56%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:89.26%"></i></span><span class="bv">53.6%</span></div></div><div class="bg"><p class="bn">56〜58%</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:20.45%"></i></span><span class="bv">12.3%</span></div></div><figcaption>※BTNのエクイティ別に、全22,100通りのフロップの何%があるか（バーは0〜60%）</figcaption></figure>
+<p>中心は54〜56%で、53.6%がここに入ります。BBが上回る48〜50%は、48通り（0.2%）だけです。型ごとの単純平均は54.4%で、出現数で重み付けした54.5%との差は0.1ポイントでした。</p>
+<p>いちばん高い板と低い板を、5型ずつ並べます。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>BTNのエクイティが最も高い板と最も低い板（各5型）</caption><tr><th scope="col">板</th><th scope="col">通り数</th><th scope="col">BTN<br>エクイティ</th><th scope="col">2P+<br>BTN</th><th scope="col">2P+<br>BB</th></tr><tr><th scope="row">Q♦Q♥9♣</th><td class="num">12</td><td class="num">57.6</td><td class="num">38.6</td><td class="num">27.6</td></tr><tr><th scope="row">Q♥T♦5♣</th><td class="num">24</td><td class="num">57.5</td><td class="num">3.9</td><td class="num">3.0</td></tr><tr><th scope="row">Q♥T♦6♣</th><td class="num">24</td><td class="num">57.5</td><td class="num">4.3</td><td class="num">3.0</td></tr><tr><th scope="row">Q♥J♦9♣</th><td class="num">24</td><td class="num">57.4</td><td class="num">13.5</td><td class="num">10.1</td></tr><tr><th scope="row">Q♥J♦T♣</th><td class="num">24</td><td class="num">57.4</td><td class="num">16.6</td><td class="num">10.5</td></tr><tr><th scope="row">5♥4♦3♣</th><td class="num">24</td><td class="num">49.8</td><td class="num">3.7</td><td class="num">8.5</td></tr><tr><th scope="row">6♥5♦4♣</th><td class="num">24</td><td class="num">49.8</td><td class="num">3.4</td><td class="num">5.6</td></tr><tr><th scope="row">5♣4♦3♣</th><td class="num">12</td><td class="num">50.1</td><td class="num">3.8</td><td class="num">8.6</td></tr><tr><th scope="row">5♦4♣3♣</th><td class="num">12</td><td class="num">50.1</td><td class="num">3.8</td><td class="num">8.6</td></tr><tr><th scope="row">6♣5♦4♣</th><td class="num">12</td><td class="num">50.1</td><td class="num">3.6</td><td class="num">5.8</td></tr></table></div><figcaption>※上の5行が高い順、下の5行が低い順。スートは入れ替えで同じになる板の代表で、通り数は同じ型が何通りあるか。単位は%。</figcaption></figure>
+<ul>
+<li>高い側は、Q-T-5やQ-J-9のように、Qが最高位の板が目立ちます。</li>
+<li>低い側は、5-4-3や6-5-4のような、低くつながった板です。</li>
+<li>最高（57.6%）と最低（49.8%）の差は、7.8ポイントです。</li>
+</ul>
+
+<h2 id="h-type">板の型ごとの違い</h2>
+<p>板の最高位の札で分けると、次のようになります。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>板の最高位の札ごとの、BTNのエクイティとツーペア以上の割合（%）</caption><tr><th scope="col">最高位</th><th scope="col">型数</th><th scope="col">BTN<br>エクイティ</th><th scope="col">2P+<br>BTN</th><th scope="col">2P+<br>BB</th></tr><tr><th scope="row">Aハイ</th><td class="num">379</td><td class="num">54.6</td><td class="num">10.5</td><td class="num">8.0</td></tr><tr><th scope="row">Kハイ</th><td class="num">320</td><td class="num">54.7</td><td class="num">8.9</td><td class="num">7.1</td></tr><tr><th scope="row">Qハイ</th><td class="num">266</td><td class="num">55.8</td><td class="num">9.3</td><td class="num">7.1</td></tr><tr><th scope="row">Jハイ</th><td class="num">217</td><td class="num">54.8</td><td class="num">9.0</td><td class="num">7.3</td></tr><tr><th scope="row">Tハイ</th><td class="num">173</td><td class="num">54.5</td><td class="num">8.9</td><td class="num">7.4</td></tr><tr><th scope="row">9ハイ</th><td class="num">134</td><td class="num">54.0</td><td class="num">9.1</td><td class="num">7.7</td></tr><tr><th scope="row">8ハイ</th><td class="num">100</td><td class="num">53.0</td><td class="num">9.3</td><td class="num">8.6</td></tr><tr><th scope="row">7ハイ</th><td class="num">71</td><td class="num">52.2</td><td class="num">8.7</td><td class="num">8.6</td></tr><tr><th scope="row">6以下ハイ</th><td class="num">95</td><td class="num">52.6</td><td class="num">12.1</td><td class="num">11.6</td></tr></table></div><figcaption>※ペア板・同スートの板も含む。「6以下」は最高位が6〜2の板。単位は%。</figcaption></figure>
+<ul>
+<li>最高位がQの板が55.8%でいちばん高く、最高位が7の板が52.2%でいちばん低くなりました。Aハイ（54.6%）は、平均54.5%とほぼ同じです。</li>
+<li>「Aハイの板はBTNが大きく有利」とは、この条件では言えません。</li>
+<li>最高位が8以下の板では、ツーペア以上の割合の差が小さくなります（8ハイで0.7 pt、Aハイで2.5 pt）。</li>
+</ul>
+<p>スートやつながりで分けると、次のとおりです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>スート・ペア・つながりごとの、BTNのエクイティとツーペア以上の割合（%）</caption><tr><th scope="col">板の種類</th><th scope="col">型数</th><th scope="col">BTN<br>エクイティ</th><th scope="col">2P+<br>BTN</th><th scope="col">2P+<br>BB</th></tr><tr><th scope="row">レインボー</th><td class="num">455</td><td class="num">54.6</td><td class="num">10.7</td><td class="num">8.7</td></tr><tr><th scope="row">同スート2枚</th><td class="num">1014</td><td class="num">54.5</td><td class="num">8.6</td><td class="num">6.9</td></tr><tr><th scope="row">同スート3枚</th><td class="num">286</td><td class="num">53.6</td><td class="num">10.6</td><td class="num">9.2</td></tr><tr><th scope="row">ペアなし</th><td class="num">1430</td><td class="num">54.5</td><td class="num">4.8</td><td class="num">3.9</td></tr><tr><th scope="row">ペアあり</th><td class="num">312</td><td class="num">54.7</td><td class="num">31.3</td><td class="num">25.1</td></tr><tr><th scope="row">3枚連続</th><td class="num">55</td><td class="num">53.5</td><td class="num">9.5</td><td class="num">8.0</td></tr><tr><th scope="row">幅3</th><td class="num">100</td><td class="num">53.9</td><td class="num">8.1</td><td class="num">6.4</td></tr><tr><th scope="row">幅4</th><td class="num">135</td><td class="num">54.2</td><td class="num">6.6</td><td class="num">5.2</td></tr><tr><th scope="row">幅5以上</th><td class="num">1140</td><td class="num">54.6</td><td class="num">4.1</td><td class="num">3.4</td></tr></table></div><figcaption>※同スートとペアの区分は重なる。3枚連続は5-4-3など、幅3は5-4-2など、幅4は6-4-2など。「幅」は、ペアなしの板の最高位と最低位の差（Aは最高位として数えるので、A-2-3は幅12で、幅5以上に入る）。スリーカード板13型は表に出していない。単位は%。</figcaption></figure>
+<ul>
+<li>同スート3枚の板は53.6%で、3つの区分のうち最も低い。BTNもBBも、ストレート以上（フラッシュを含む）の割合が6%前後に上がります。</li>
+<li>3枚が連続する板（5-4-3など）は53.5%まで下がります。幅5以上の板（54.6%）より1.1ポイント低い。</li>
+<li>ペアがある板は54.7%で、ペアなし（54.5%）とほぼ同じですが、ツーペア以上の割合は31.3%と25.1%に跳ね上がります（板のペアに手札が1枚絡めばスリーカード以上になるため）。</li>
+</ul>
+
+<h2 id="h-low">BBが上回る板</h2>
+<p>BTNのエクイティが50%を下回ったのは、2型だけです。どちらもレインボーの低くつながった板でした。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>BTNのエクイティが50%を下回る板（2型）と、強い手の割合（%）</caption><tr><th scope="col">項目</th><th scope="col">5♥4♦3♣</th><th scope="col">6♥5♦4♣</th></tr><tr><th scope="row">通り数</th><td class="num">24</td><td class="num">24</td></tr><tr><th scope="row">BTNのエクイティ</th><td class="num">49.8</td><td class="num">49.8</td></tr><tr><th scope="row">S+ BTN</th><td class="num">1.4</td><td class="num">0.7</td></tr><tr><th scope="row">S+ BB</th><td class="num">5.8</td><td class="num">3.3</td></tr><tr><th scope="row">2P+ BTN</th><td class="num">3.7</td><td class="num">3.4</td></tr><tr><th scope="row">2P+ BB</th><td class="num">8.5</td><td class="num">5.6</td></tr></table></div><figcaption>※S+はストレート以上、2P+はツーペア以上。BTN・BBは、それぞれのレンジのうち、その手ができている割合。</figcaption></figure>
+<ul>
+<li>5♥4♦3♣と6♥5♦4♣では、BBのストレート以上が5.8%と3.3%で、BTN（1.4%と0.7%）の4倍以上です。</li>
+<li>同スート2枚の6型（5♣4♦3♣など）は50.1〜50.2%で、ぎりぎりBTNが上でした。同スート3枚の5♣4♣3♣と6♣5♣4♣は50.8%です。</li>
+<li>BBが上回る板は、全22,100通りのうち48通りです。ふだん出会う板のほとんどでは、エクイティはBTNが上です。</li>
+</ul>
+<p>理由は、BBのレンジに22〜66、65s、54s、43sなどの低い手が多く、低くつながった板でセットやストレートが完成しやすいことだと考えられます。この記事では、原因の切り分けまでは測っていません。</p>
+
+<h2 id="h-nut">ナッツアドバンテージは、別の動きをする</h2>
+<p>エクイティが上の側と、ツーペア以上を多く持つ側は、いつも同じとは限りません。全22,100通りを、2つの軸で分けました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>BTNのエクイティが50%超かどうかと、ツーペア以上の割合がどちらに多いか（全22,100通り）</caption><tr><th scope="col">ツーペア<br>以上が</th><th scope="col">エクイティ<br>BTN上</th><th scope="col">エクイティ<br>BB上</th></tr><tr><th scope="row">BTNに多い</th><td class="num">14,496通り<br>（65.6%）</td><td class="num">0</td></tr><tr><th scope="row">同程度</th><td class="num">5,204通り<br>（23.5%）</td><td class="num">0</td></tr><tr><th scope="row">BBに多い</th><td class="num">2,352通り<br>（10.6%）</td><td class="num">48通り<br>（0.2%）</td></tr></table></div><figcaption>※エクイティがBTN上は22,052通り、BB上は48通り。2P+の割合の差が0.5ポイント以内を「同程度」とした。通り数は全22,100通りに占める数で、合計は22,100。</figcaption></figure>
+<ul>
+<li>BTNのエクイティが上で、ツーペア以上もBTNが多い板は、65.6%です。</li>
+<li>エクイティはBTNが上でも、ツーペア以上をBBが多く持つ板が10.6%（169型）あります。</li>
+<li>エクイティがBBのほうが上の2型は、どちらもツーペア以上もBBが多い板でした。</li>
+</ul>
+<p>BBのほうが0.5ポイントを超えて多い板の割合を、強さの基準ごとに並べました。基準で、結果が違います。</p>
+<figure><div class="bg"><p class="bn">エクイティ（BBが上）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:1.09%"></i></span><span class="bv">0.2%</span></div></div><div class="bg"><p class="bn">トップペア以上（BBが多い）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:2.17%"></i></span><span class="bv">0.4%</span></div></div><div class="bg"><p class="bn">ストレート以上（BBが多い）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:25.07%"></i></span><span class="bv">5.0%</span></div></div><div class="bg"><p class="bn">ツーペア以上（BBが多い）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:54.30%"></i></span><span class="bv">10.9%</span></div></div><figcaption>※BBのほうが上（多い）の板が、全22,100通りの何%か（バーは0〜20%）。S+・TP+・2P+は、割合の差が0.5ポイントを超える板だけ</figcaption></figure>
+<ul>
+<li>エクイティで上回る板は0.2%で、ほとんどありません。</li>
+<li>トップペア以上で上回る板は0.4%（8型）と少なく、ツーペア以上では10.9%まで増えます。BBが多く持つのは、トップペアより強い手のほうです。</li>
+<li>ストレート以上で上回る板は5.0%（97型）です。</li>
+</ul>
+
+<h2 id="h-seven">Cベットの7枚と並べる</h2>
+<p><a href="/cbet/">Cベットの記事</a>の7つの板で、この記事の数字と、ソルバーの打つ割合・大きいサイズの割合を並べました。「エクイティが高いほど打つ」「ナッツが多いほど大きく打つ」という説明が、この7枚で当てはまるかを見るためです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>Cベット記事の7枚（1）：BTNのエクイティと、ツーペア以上の割合の差</caption><tr><th scope="col">板</th><th scope="col">BTNの<br>エクイティ<br>（%）</th><th scope="col">ツーペア以上<br>の差BTN−BB<br>（pt）</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">53.1</td><td class="num">−0.6</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">53.2</td><td class="num">0.8</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">56.7</td><td class="num">0.9</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">53.5</td><td class="num">3.0</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">54.6</td><td class="num">−0.7</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">54.1</td><td class="num">2.7</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">52.9</td><td class="num">1.2</td></tr></table></div><figcaption>※2P+の差は、ツーペア以上の割合（BTN）−（BB）で、単位はポイント。</figcaption></figure><figure class="tf cp"><div class="tw rw"><table><caption>Cベット記事の7枚（2）：ソルバーの打つ割合と、大きいサイズの割合</caption><tr><th scope="col">板</th><th scope="col">Cベット<br>頻度<br>（%）</th><th scope="col">75%で打つ<br>割合<br>（%）</th></tr><tr><th scope="row">K♠7♦2♣<span class="cm">高い板</span></th><td class="num">79.5</td><td class="num">0.4</td></tr><tr><th scope="row">8♥6♦2♣<span class="cm">低い板</span></th><td class="num">74.3</td><td class="num">51.4</td></tr><tr><th scope="row">Q♠J♥4♠<span class="cm">同スート2</span></th><td class="num">70.9</td><td class="num">25.2</td></tr><tr><th scope="row">5♠5♥3♦<span class="cm">ペア板</span></th><td class="num">60.9</td><td class="num">43.8</td></tr><tr><th scope="row">A♠8♦3♣<span class="cm">Aハイ</span></th><td class="num">60.5</td><td class="num">5.0</td></tr><tr><th scope="row">T♠9♥7♠<span class="cm">つながり</span></th><td class="num">52.5</td><td class="num">81.5</td></tr><tr><th scope="row">J♠7♠3♠<span class="cm">同スート3</span></th><td class="num">51.1</td><td class="num">65.4</td></tr></table></div><figcaption>※Cベット頻度は、Cベット記事の「ベット合計」。75%の割合は、33%と75%のうち75%で打つ分（75%÷（33%＋75%））。</figcaption></figure>
+<ul>
+<li><b>エクイティと打つ頻度は、ほぼ無関係。</b>相関は0.10でした。Q♠J♥4♠はBTNのエクイティが56.7%と7枚で最も高く、打つ割合は70.9%で3番目。K♠7♦2♣は53.1%で、打つ割合は79.5%と最高です。</li>
+<li><b>ツーペア以上の差と、大きいサイズの割合は、同じ向き。</b>相関は0.78（順位の相関は0.68）。BBのほうが多い2枚（K♠7♦2♣、A♠8♦3♣）では、75%の割合が0.4%と5.0%。BTNが2.7 pt多いT♠9♥7♠では81.5%でした。</li>
+<li>7枚だけの結果で、板の選び方も偏っています。他の板で同じ向きになるかは、測っていません。</li>
+</ul>
+<p>Cベットの記事の頻度は、BBが先に打てるかどうかなど、木の違いで大きく動くことが後から分かっています（<a href="/cbet-size/">サイズの記事</a>の「ベット合計も違う」の節）。この2つの表の頻度は、その点を含めた参考値として読んでください。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<p>この記事の数字が、何に使えて何に使えないかを、表にまとめます。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>使えること、使えないこと</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">使える</th><td class="num">「この板は、BTNのレンジが強い／弱い」を、ほぼ同じ前提の数字で比べる。ソルバーの結果を読むときの目安にする</td></tr><tr><th scope="row">限界：勝率</th><td class="num">エクイティは、チェックやベットなしで最後まで配った値。ポジションの有無やベットで、実際に取れる割合は変わる（エクイティ実現）</td></tr><tr><th scope="row">限界：BBの手</th><td class="num">BBのレンジはコールだけ。77以上のペアやAK・AQなどを含めると、BTNの優位は小さくなると考えられる（測っていない）</td></tr><tr><th scope="row">限界：他の場面</th><td class="num">BTN対BBの単独レイズポットだけ。3ベットポット、他のポジション、3人以上、浅いスタックは測っていない</td></tr><tr><th scope="row">限界：ナッツ</th><td class="num">強い手は、ツーペア以上で数えた。ナッツそのもの（板の最強の手）や、ブラフに使える手の数は数えていない</td></tr></table></div><figcaption>※「測っていない」は、この記事の計算に入れていないという意味で、同じになる／ならないを確かめたわけではない</figcaption></figure>
+<p>7枚の相関は、7つの点から出した数字です。1つ点が動くと、値は大きく変わります。傾向の手がかりとして読み、結論には使わないでください。</p>
+<p>この記事は、仕組みを知るための解説で、お金を賭けて勝つための方法ではありません。判断の練習は、仮想チップで遊べるポーカー・トレーナーでできます。</p>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月11日です。記事の数字は、乱数を使わず、全部の組を数え上げた値です（確認用の別実装だけ、乱数を使いました）。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">役の判定</th><td class="num">5枚の全2,598,960通りで、役ごとの件数が公表値と一致（ストレートフラッシュ40・フォーカード624・フルハウス3,744・フラッシュ5,108・ストレート10,200・スリーカード54,912・ツーペア123,552・ワンペア1,098,240・ハイカード1,302,540）。7枚の全133,784,560通りでも、役ごとの件数が公表値と一致（ストレートフラッシュ41,584など）。強さの順位は7,462通り</td></tr><tr><th scope="row">フロップの数</th><td class="num">22,100通りが1,755型に分かれ、型ごとの通り数の合計が22,100。レンジの重みの合計は、BTNが594、BBが528</td></tr><tr><th scope="row">数え方の突き合わせ</th><td class="num">高速版（並べ替えと差し引き）と、全組を1つずつ数える総当たりを、4型（K♠7♦2♣・T♠9♥7♠・J♠7♠3♠・5♥4♦3♣。それぞれ、ばらばら・同スート2枚・同スート3枚・低くつながった板）で比べて、エクイティと役の割合の全項目が一致（差0.000000）</td></tr><tr><th scope="row">別実装との比較</th><td class="num">Pythonで、別の判定方式（5枚21通りの総当たり）を書き、7枚で比べた。役の割合は全項目が一致（差は最大0.0000005）。エクイティは各4万回の乱数で、数え上げ値との差が標準誤差の1.06倍以内</td></tr><tr><th scope="row">この検証の限界</th><td class="num">レンジの展開（77の6通り、AKsの4通りなど）は、2つの実装で同じ表を使っている。展開の誤りは、この比較では見つからない。役の割合の2つの実装は、同じ定義（トップペア以上など）を書いたものなので、定義そのものの正しさは別の話</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>PokerStrategy「Range Advantage vs Nutted Advantage」（2026-12-11に開いた）：ナッツアドバンテージを「ツーペア以上など、とても強い手を作る頻度」と説明。エクイティやコンボ数の数字は載っていない</li>
+<li>VIP Grinders「Range Advantage and Nut Advantage in Poker Explained」（2026-12-11に開いた）：「レンジアドバンテージは頻度、ナッツアドバンテージはサイズ」と整理。板ごとのCベット頻度の例と、55対45のような仮定の例はあるが、板ごとのエクイティの表は載っていない</li>
+<li>PokerSkill「Nut Advantage」（2026-12-11に開いた）：用語の説明。数字は載っていない</li>
+</ul>
+<p>上の3ページは、用語の定義と、この記事の問いが他にどう答えられているかを確認するために開きました。サイトへのリンクは、賭けのサービスを案内する面が含まれうるため、出典名だけにしています。検索した範囲では、全フロップのエクイティを数えた表は見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">54.5%</p><p class="tt">BTNの平均エクイティ。1,755型を出現数で重み付け。板ごとの範囲は49.8〜57.6%</p></div><div class="tl"><p class="tn">0.2%</p><p class="tt">BBのエクイティが上回る板の割合（48／22,100通り・2型）。5♥4♦3♣など低くつながった板だけ</p></div><div class="tl"><p class="tn">10.9%</p><p class="tt">ツーペア以上の割合でBBが0.5 pt超多い板（2,400／22,100通り・171型）。エクイティとは別の動き</p></div><figcaption>※BTN対BB・単独レイズポットの全フロップ。BBは「コールだけ」のレンジ（定義は次の節）。</figcaption></figure>
+<ul>
+<li>BTNのエクイティは、平均54.5%。板ごとの範囲は49.8〜57.6%で、BBが上回るのは低くつながった2型だけ。</li>
+<li>ツーペア以上の割合が0.5ポイントを超えてBBのほうが多い板は10.9%。エクイティと強い手の割合は、別の動きをします。</li>
+<li>Cベット記事の7枚では、エクイティは打つ頻度とほぼ無関係、ツーペア以上の差は大きいサイズの割合と同じ向きでした（7枚だけ）。</li>
+</ul>
+<p>次の1アクションは、Cベットの記事の7枚を1つ選び、上の2つの表で「エクイティ」と「ツーペア以上の差」を見て、そのソルバーの頻度とサイズの向きと合うかを確かめることです。続きは次の7本です。</p>
+<ul>
+<li><a href="/cbet/">Cベットとは？板ごとの頻度とサイズ</a>：7つの板で、打つ割合とサイズをソルバーで数えます。</li>
+<li><a href="/cbet-size/">Cベットのサイズは1つで足りる？</a>：サイズを1つに絞ると、期待値がどれだけ減るかです。</li>
+<li><a href="/board-texture/">フロップのスートと出方</a>：レインボーや同スートが、どれくらいの割合で出るかです。</li>
+<li><a href="/hand-range/">スターティングハンドの累積表</a>：BTNのレンジが、上位何%にあたるかです。</li>
+<li><a href="/flop-hit/">フロップでセットになる確率</a>：手札別に、フロップで当たる確率です。</li>
+<li><a href="/donk-bet/">ドンクベットはいつ得か</a>：BBが先に打つ板と手を、ソルバーで測ります。</li>
+<li><a href="/multi-street-mdf/">複数ストリートのMDF</a>：ベットを3回続けたとき、相手に何%残るかです。</li>
+</ul>
+<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>レンジアドバンテージとは何ですか？</strong><br>あるフロップで、片方のレンジ全体のエクイティ（最後まで配ったときの勝率）がもう片方より高いことです。この記事のBTN対BBでは、BTNの平均が54.5%で、1,755型のうち1,753型でBTNが50%を超えました。</li>
+<li><strong>ナッツアドバンテージとは何ですか？</strong><br>強い手を、どちらが多く持つかのことです。この記事では、ツーペア以上の割合で数えました。BTNは平均9.5%、BBは7.8%で、BBのほうが0.5ポイントを超えて多い板が、全22,100通りの10.9%ありました。</li>
+<li><strong>レンジアドバンテージがあると、必ず頻繁に打つのですか？</strong><br>この記事の7枚では、そうなりませんでした。BTNのエクイティとCベット頻度の相関は0.10です。7つの板だけの値で、一般則ではありません。</li>
+<li><strong>BBが有利になる板はありますか？</strong><br>エクイティでは、5♥4♦3♣と6♥5♦4♣（どちらもレインボー）の2型（48通り）だけでした。BBは「コールだけ」のレンジで、強い手を3ベットに回した前提です。</li>
+<li><strong>この数字は実戦の勝率ですか？</strong><br>いいえ。ベットやチェックをせず最後まで札を配った勝率（エクイティ）です。ポジションやベットで取れる割合は変わり、実戦の数字は、この値より大きくも小さくもなります。</li>
+<li><strong>この数字はどの場面のものですか？</strong><br>BTNが2.5bbでオープンし、BBがコールした2人のポットで、レンジは当サイトの他のソルバー記事と同じです（BTN594通り分・BB528通り分）。3ベットポットや他のポジション、3人以上は測っていません。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月12日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
