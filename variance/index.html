@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーカーの実力は何ハンドで分かる？10万ハンドのブレ幅を数えた</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/variance/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="標準偏差90bb/100だと、10万ハンド後の見かけの勝率は実力から±5.6bb/100ぶれます。実力0の人が10万ハンド後に+5以上に見える確率は3.9%。実力+5の人が資金を20バイイン減らす確率は8.5%、「新記録なし」が続く最長期間は中央値で約9.2万ハンドです。式と乱数で数えました。">
+<meta property="og:title" content="ポーカーの実力は何ハンドで分かる？10万ハンドのブレ幅を数えた">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_var.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_var.jpg">
+<meta property="og:description" content="標準偏差90bb/100だと、10万ハンド後の見かけの勝率は実力から±5.6bb/100ぶれます。実力0の人が10万ハンド後に+5以上に見える確率は3.9%。実力+5の人が資金を20バイイン減らす確率は8.5%、「新記録なし」が続く最長期間は中央値で約9.2万ハンドです。式と乱数で数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/variance/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーの実力は何ハンドで分かる？10万ハンドのブレ幅を数えた","description":"標準偏差90bb/100だと、10万ハンド後の見かけの勝率は実力から±5.6bb/100ぶれます。実力0の人が10万ハンド後に+5以上に見える確率は3.9%。実力+5の人が資金を20バイイン減らす確率は8.5%、「新記録なし」が続く最長期間は中央値で約9.2万ハンドです。式と乱数で数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/variance/","image":"https://rule.shoubu-lab.com/og_var.jpg","inLanguage":"ja","datePublished":"2026-12-12T20:30:00+09:00","dateModified":"2026-12-12T20:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"勝ち負けのブレ幅","item":"https://rule.shoubu-lab.com/variance/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1471 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+/* J1471: 試行の折れ線図 */
+.pc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.pc .gr{stroke:var(--line);stroke-width:1}
+.pc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.pc .ax{fill:var(--sub);font-size:15px}
+.pc .pl{fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-opacity:.55;stroke-linejoin:round}
+.pc .pw{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linejoin:round}
+.pc .pm{fill:none;stroke:var(--txt);stroke-width:1.8;stroke-dasharray:6 4}
+.pc .pe{fill:none;stroke:var(--sub);stroke-width:1.4;stroke-dasharray:2 4}
+.pc .sw{border-radius:3px}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1471 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+/* J1471: 試行の折れ線図 */
+.pc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.pc .gr{stroke:var(--line);stroke-width:1}
+.pc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.pc .ax{fill:var(--sub);font-size:15px}
+.pc .pl{fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-opacity:.55;stroke-linejoin:round}
+.pc .pw{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linejoin:round}
+.pc .pm{fill:none;stroke:var(--txt);stroke-width:1.8;stroke-dasharray:6 4}
+.pc .pe{fill:none;stroke:var(--sub);stroke-width:1.4;stroke-dasharray:2 4}
+.pc .sw{border-radius:3px}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月12日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ポーカーの実力は何ハンドで分かる？10万ハンドのブレ幅を数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">標準偏差が90bb/100のとき、10万ハンド打った後の見かけの勝率は、本当の実力から±5.6bb/100ほどぶれます（95%区間）。実力が0の人が、10万ハンド後に+5bb/100以上に見える確率は3.9%で、1,000人なら約39人です。さらに、実力+5の人が、100万ハンドの間に「新記録なし」が続く最長期間は、中央値で約9.2万ハンドでした。</p></div>
+<p>ポーカーの結果は、分散（運のぶれ）が大きいと言われます。ただ「大きい」とだけでは、何ハンドの結果なら信じてよいのか、どのくらい負け続けてもおかしくないのかが分かりません。この記事では、式と乱数で、そのぶれ幅を数にしました。</p><ul><li>bb/100：100ハンドあたりの損益を、ビッグブラインド（bb）の数で表したもの</li><li>実力：その人の本当の勝率（ウィンレート、bb/100）。この記事では、時間がたっても変わらない値とする</li><li>見かけの勝率：実際に打った結果の累計損益÷ハンド数×100。実力にぶれが乗った値</li><li>SD（標準偏差）：100ハンドの結果が、平均からどれだけ散らばるか（bb/100）。大きいほど荒れる</li><li>95%区間：見かけの勝率が、実力のまわり±1.96×SD÷√（ハンド数÷100）に入る範囲。正規分布を使った近似</li><li>バイイン：この記事では100bb。資金が何バイイン減るか、で下振れの深さを測る</li></ul><p>1ハンドごとの損益の考え方は<a href="/allin-variance/">オールイン100回で勝ち越す確率</a>、ブラインドが1周でいくら減るかは<a href="/blind-cost/">ブラインドコストの記事</a>にあります。この記事は、その先の「長く打った結果が、実力をどれだけ映すか」です。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-base">前提：SDは3つの値で数える</a></li>
+<li><a href="#h-margin">10万ハンドでも、見かけは±5.6ぶれる</a></li>
+<li><a href="#h-seem">実力ゼロでも、勝ち組に見える確率</a></li>
+<li><a href="#h-need">何ハンドで、実力が見分けられるか</a></li>
+<li><a href="#h-dd">下振れ（ダウンスイング）は、どこまで深くなるか</a></li>
+<li><a href="#h-gap">「新記録なし」は、どれだけ続くか</a></li>
+<li><a href="#h-skew">1ハンドが歪んでいても、式は使えるか</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">±5.6</p><p class="tt">10万ハンド後の、見かけの勝率の95%区間（bb/100・SD 90）</p></div><div class="tl"><p class="tn">3.9%</p><p class="tt">実力0の人が、10万ハンド後に+5bb/100以上に見える確率</p></div><div class="tl"><p class="tn">9.2万</p><p class="tt">実力+5の人の、「新記録なし」が続く最長期間の中央値（ハンド・100万ハンド中）</p></div><figcaption>※SD 90bb/100の例。ヘッズアップではなく、1人の結果の累計損益。実力・SDは時間がたっても変わらないとした計算。</figcaption></figure>
+<ul>
+<li><b>10万ハンド打っても、見かけの勝率は±5.6ぶれる。</b>SD 90の人で、実力+5の人の95%区間は−0.6〜+10.6bb/100です（10万ハンド後）。</li>
+<li><b>実力0でも、勝ち組に見える人は出る。</b>10万ハンド後に+5以上に見える確率は3.9%。1万ハンド後なら28.9%です。実力+5の人が10万ハンド後にマイナスになる確率も3.9%（左右対称）で、1万ハンド後なら28.9%です。</li>
+<li><b>実力が数字で見えるまでに、約12.4万ハンド。</b>実力+5・SD 90の人が、見かけの勝率も+5だった場合に、95%区間の下端が0に届く手数です。ライブ（30ハンド/時間と仮定）なら約4,149時間です。</li>
+<li><b>下振れは深くなる。</b>実力+5・SD 90の人が、いつか資金を20バイイン減らす確率は8.5%。SD 140（ライブの目安）なら36.0%です。</li>
+<li><b>「新記録なし」は、長く続く。</b>実力+5・SD 90の人で、100万ハンドの間の最長期間は、中央値9.2万ハンド、10回に1回は16.3万ハンド以上、100回に1回は26.4万ハンド以上でした。</li>
+</ul>
+<p>※数字は、2026年12月12日に当方で式と乱数から計算した値で、実際の対戦記録ではありません。SD・実力の値は、公開されている目安を使った仮定です。</p>
+
+<h2 id="h-base">前提：SDは3つの値で数える</h2>
+<p>ぶれ幅は、SDで決まります。SDは、ゲームの形式で変わります。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>形式別・SDの目安（bb/100）</caption><tr><th scope="col">形式</th><th scope="col">SDの目安</th><th scope="col">使う値</th></tr><tr><th scope="row">NLHE フルリング（9人）</th><td class="num">60〜80</td><td class="num">70</td></tr><tr><th scope="row">NLHE 6人卓（オンライン）</th><td class="num">75〜120</td><td class="num">90</td></tr><tr><th scope="row">NLHE ライブ（1/2〜5/10）</th><td class="num">120〜160</td><td class="num">140</td></tr></table></div><figcaption>※SDの目安は、Primedopeのポーカー分散ガイド（2026-12-12に原文を確認）の表。使う値は、各範囲の中ほどに当方で置いた仮定で、自分のSDを測れる人は、その値に置き換えてください。</figcaption></figure>
+<ul>
+<li>実力（bb/100）は、2・5・10の3つで数えます。</li>
+<li>ライブは、SDが大きく、打てるハンド数が少ない形式です。ライブの目安は、1時間に25〜35ハンドです。</li>
+<li>ハンドごとの結果は、互いに独立としています。レーキ・ボーナス・リベートは入れていません。</li>
+</ul>
+<p>手本にした資料は、式の部分（95%区間とリスク・オブ・ルーイン）です。この記事で足したのは、「実力ゼロが勝ち組に見える確率」「新記録なしの最長期間」「最大の落ち込み」の3つの表です。</p>
+
+<h2 id="h-margin">10万ハンドでも、見かけは±5.6ぶれる</h2>
+<p>見かけの勝率は、実力のまわりに、1.96×SD÷√（ハンド数÷100）の幅でぶれます。ハンド数が4倍になって、やっと幅が半分です。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>ハンド数別・見かけの勝率の95%区間の半幅（±bb/100）。右端のみ累計損益のSD（bb）</caption><tr><th scope="col">ハンド数</th><th scope="col">SD 70</th><th scope="col">SD 90</th><th scope="col">SD 140</th><th scope="col">損益SD<br>（bb）</th></tr><tr><th scope="row">5,000</th><td class="num">19.4</td><td class="num">24.9</td><td class="num">38.8</td><td class="num">636</td></tr><tr><th scope="row">1万</th><td class="num">13.7</td><td class="num">17.6</td><td class="num">27.4</td><td class="num">900</td></tr><tr><th scope="row">25,000</th><td class="num">8.7</td><td class="num">11.2</td><td class="num">17.4</td><td class="num">1,423</td></tr><tr><th scope="row">5万</th><td class="num">6.1</td><td class="num">7.9</td><td class="num">12.3</td><td class="num">2,012</td></tr><tr><th scope="row">10万</th><td class="num">4.3</td><td class="num">5.6</td><td class="num">8.7</td><td class="num">2,846</td></tr><tr><th scope="row">25万</th><td class="num">2.7</td><td class="num">3.5</td><td class="num">5.5</td><td class="num">4,500</td></tr><tr><th scope="row">50万</th><td class="num">1.9</td><td class="num">2.5</td><td class="num">3.9</td><td class="num">6,364</td></tr><tr><th scope="row">100万</th><td class="num">1.4</td><td class="num">1.8</td><td class="num">2.7</td><td class="num">9,000</td></tr></table></div><figcaption>※半幅＝1.96×SD÷√（手数÷100）。SD＝100ハンドの結果の標準偏差（bb/100）。右端の「損益SD」は、SD 90のときの累計損益（bb）の標準偏差で、SD×√（ハンド数÷100）。</figcaption></figure>
+<ul>
+<li>SD 90で10万ハンドなら±5.6。100万ハンドでも±1.8です。</li>
+<li>1万ハンド後は±17.6。実力が5の人でも、見かけの勝率は−12.6〜+22.6になりえます。</li>
+<li>総損益のぶれも大きく、SD 90で10万ハンド後は±2,846bb（SD、約28バイイン）です。</li>
+</ul>
+<p>実際にどう見えるかを、乱数で12回シミュレーションしました。</p>
+<figure class="pc"><svg viewBox="0 0 360 270" role="img" aria-label="実力+5bb/100・SD 90の人を、乱数で12回シミュレーションした累計損益（縦軸＝バイイン。1バイイン＝100bb）" xmlns="http://www.w3.org/2000/svg"><line x1="46" x2="346" y1="220.0" y2="220.0" class="gr"/><text x="40" y="225.0" text-anchor="end" class="ax">−50</text><line x1="46" x2="346" y1="168.5" y2="168.5" class="gr z"/><text x="40" y="173.5" text-anchor="end" class="ax">0</text><line x1="46" x2="346" y1="117.0" y2="117.0" class="gr"/><text x="40" y="122.0" text-anchor="end" class="ax">50</text><line x1="46" x2="346" y1="65.5" y2="65.5" class="gr"/><text x="40" y="70.5" text-anchor="end" class="ax">100</text><line x1="46" x2="346" y1="14.0" y2="14.0" class="gr"/><text x="40" y="19.0" text-anchor="end" class="ax">150</text><text x="46.0" y="242" text-anchor="middle" class="ax">0</text><text x="121.0" y="242" text-anchor="middle" class="ax">2.5万</text><text x="196.0" y="242" text-anchor="middle" class="ax">5万</text><text x="271.0" y="242" text-anchor="middle" class="ax">7.5万</text><text x="346.0" y="242" text-anchor="end" class="ax">10万</text><text x="196.0" y="264" text-anchor="middle" class="ax">手数（ハンド）</text><polyline points="46.0,168.5 49.0,162.2 52.0,159.3 55.0,157.0 58.0,154.9 61.0,153.1 64.0,151.3 67.0,149.7 70.0,148.1 73.0,146.6 76.0,145.2 79.0,143.8 82.0,142.4 85.0,141.1 88.0,139.8 91.0,138.5 94.0,137.3 97.0,136.1 100.0,134.9 103.0,133.7 106.0,132.5 109.0,131.4 112.0,130.2 115.0,129.1 118.0,128.0 121.0,126.9 124.0,125.8 127.0,124.7 130.0,123.7 133.0,122.6 136.0,121.6 139.0,120.5 142.0,119.5 145.0,118.5 148.0,117.5 151.0,116.5 154.0,115.5 157.0,114.5 160.0,113.5 163.0,112.5 166.0,111.6 169.0,110.6 172.0,109.6 175.0,108.7 178.0,107.7 181.0,106.8 184.0,105.8 187.0,104.9 190.0,104.0 193.0,103.0 196.0,102.1 199.0,101.2 202.0,100.3 205.0,99.4 208.0,98.5 211.0,97.6 214.0,96.7 217.0,95.8 220.0,94.9 223.0,94.0 226.0,93.1 229.0,92.2 232.0,91.3 235.0,90.5 238.0,89.6 241.0,88.7 244.0,87.8 247.0,87.0 250.0,86.1 253.0,85.2 256.0,84.4 259.0,83.5 262.0,82.7 265.0,81.8 268.0,81.0 271.0,80.1 274.0,79.3 277.0,78.4 280.0,77.6 283.0,76.7 286.0,75.9 289.0,75.1 292.0,74.2 295.0,73.4 298.0,72.6 301.0,71.8 304.0,70.9 307.0,70.1 310.0,69.3 313.0,68.5 316.0,67.6 319.0,66.8 322.0,66.0 325.0,65.2 328.0,64.4 331.0,63.6 334.0,62.8 337.0,62.0 340.0,61.2 343.0,60.3 346.0,59.5" class="pe"/><polyline points="46.0,168.5 49.0,173.7 52.0,175.6 55.0,176.9 58.0,177.9 61.0,178.8 64.0,179.5 67.0,180.1 70.0,180.6 73.0,181.1 76.0,181.5 79.0,181.9 82.0,182.2 85.0,182.5 88.0,182.8 91.0,183.0 94.0,183.2 97.0,183.4 100.0,183.6 103.0,183.8 106.0,183.9 109.0,184.0 112.0,184.1 115.0,184.2 118.0,184.3 121.0,184.4 124.0,184.4 127.0,184.5 130.0,184.5 133.0,184.5 136.0,184.5 139.0,184.5 142.0,184.5 145.0,184.5 148.0,184.5 151.0,184.5 154.0,184.4 157.0,184.4 160.0,184.3 163.0,184.3 166.0,184.2 169.0,184.2 172.0,184.1 175.0,184.0 178.0,184.0 181.0,183.9 184.0,183.8 187.0,183.7 190.0,183.6 193.0,183.5 196.0,183.4 199.0,183.3 202.0,183.2 205.0,183.0 208.0,182.9 211.0,182.8 214.0,182.7 217.0,182.5 220.0,182.4 223.0,182.2 226.0,182.1 229.0,182.0 232.0,181.8 235.0,181.7 238.0,181.5 241.0,181.3 244.0,181.2 247.0,181.0 250.0,180.9 253.0,180.7 256.0,180.5 259.0,180.3 262.0,180.2 265.0,180.0 268.0,179.8 271.0,179.6 274.0,179.4 277.0,179.3 280.0,179.1 283.0,178.9 286.0,178.7 289.0,178.5 292.0,178.3 295.0,178.1 298.0,177.9 301.0,177.7 304.0,177.5 307.0,177.3 310.0,177.1 313.0,176.9 316.0,176.7 319.0,176.4 322.0,176.2 325.0,176.0 328.0,175.8 331.0,175.6 334.0,175.4 337.0,175.1 340.0,174.9 343.0,174.7 346.0,174.5" class="pe"/><polyline points="46.0,168.5 49.0,168.0 52.0,167.5 55.0,167.0 58.0,166.4 61.0,165.9 64.0,165.4 67.0,164.9 70.0,164.4 73.0,163.9 76.0,163.3 79.0,162.8 82.0,162.3 85.0,161.8 88.0,161.3 91.0,160.8 94.0,160.3 97.0,159.7 100.0,159.2 103.0,158.7 106.0,158.2 109.0,157.7 112.0,157.2 115.0,156.7 118.0,156.1 121.0,155.6 124.0,155.1 127.0,154.6 130.0,154.1 133.0,153.6 136.0,153.1 139.0,152.5 142.0,152.0 145.0,151.5 148.0,151.0 151.0,150.5 154.0,150.0 157.0,149.4 160.0,148.9 163.0,148.4 166.0,147.9 169.0,147.4 172.0,146.9 175.0,146.4 178.0,145.8 181.0,145.3 184.0,144.8 187.0,144.3 190.0,143.8 193.0,143.3 196.0,142.8 199.0,142.2 202.0,141.7 205.0,141.2 208.0,140.7 211.0,140.2 214.0,139.7 217.0,139.1 220.0,138.6 223.0,138.1 226.0,137.6 229.0,137.1 232.0,136.6 235.0,136.1 238.0,135.5 241.0,135.0 244.0,134.5 247.0,134.0 250.0,133.5 253.0,133.0 256.0,132.4 259.0,131.9 262.0,131.4 265.0,130.9 268.0,130.4 271.0,129.9 274.0,129.4 277.0,128.8 280.0,128.3 283.0,127.8 286.0,127.3 289.0,126.8 292.0,126.3 295.0,125.8 298.0,125.2 301.0,124.7 304.0,124.2 307.0,123.7 310.0,123.2 313.0,122.7 316.0,122.2 319.0,121.6 322.0,121.1 325.0,120.6 328.0,120.1 331.0,119.6 334.0,119.1 337.0,118.5 340.0,118.0 343.0,117.5 346.0,117.0" class="pm"/><polyline points="46.0,168.5 47.5,168.5 49.0,166.2 50.5,167.5 52.0,166.3 53.5,164.8 55.0,166.6 56.5,168.5 58.0,169.2 59.5,171.0 61.0,170.1 62.5,170.8 64.0,171.6 65.5,173.4 67.0,172.7 68.5,176.0 70.0,178.3 71.5,175.7 73.0,173.3 74.5,173.8 76.0,172.6 77.5,171.7 79.0,173.6 80.5,173.8 82.0,169.3 83.5,166.9 85.0,166.0 86.5,163.4 88.0,166.5 89.5,164.0 91.0,162.7 92.5,167.0 94.0,167.7 95.5,166.1 97.0,162.3 98.5,158.4 100.0,158.6 101.5,159.1 103.0,161.6 104.5,159.4 106.0,159.6 107.5,162.0 109.0,161.7 110.5,161.0 112.0,163.1 113.5,165.1 115.0,164.7 116.5,166.1 118.0,161.9 119.5,163.6 121.0,163.4 122.5,164.1 124.0,162.9 125.5,160.6 127.0,160.1 128.5,157.6 130.0,157.3 131.5,157.1 133.0,156.3 134.5,158.1 136.0,161.8 137.5,164.2 139.0,165.7 140.5,168.9 142.0,169.5 143.5,165.7 145.0,166.3 146.5,168.0 148.0,166.8 149.5,167.6 151.0,166.4 152.5,163.5 154.0,163.8 155.5,164.5 157.0,160.0 158.5,160.1 160.0,157.4 161.5,157.2 163.0,155.2 164.5,156.5 166.0,156.9 167.5,152.6 169.0,149.3 170.5,146.6 172.0,145.4 173.5,145.2 175.0,141.3 176.5,140.8 178.0,146.3 179.5,145.7 181.0,146.2 182.5,146.9 184.0,146.5 185.5,146.4 187.0,145.1 188.5,143.4 190.0,143.3 191.5,148.8 193.0,146.9 194.5,147.8 196.0,149.9 197.5,150.5 199.0,148.3 200.5,146.7 202.0,146.2 203.5,147.1 205.0,146.5 206.5,146.5 208.0,145.9 209.5,144.5 211.0,142.4 212.5,145.2 214.0,142.7 215.5,141.6 217.0,136.1 218.5,136.4 220.0,135.0 221.5,133.3 223.0,131.3 224.5,130.3 226.0,127.5 227.5,126.0 229.0,123.4 230.5,121.1 232.0,123.2 233.5,124.6 235.0,125.6 236.5,127.0 238.0,125.9 239.5,124.7 241.0,123.7 242.5,121.2 244.0,120.9 245.5,121.2 247.0,120.6 248.5,121.6 250.0,123.0 251.5,121.3 253.0,118.7 254.5,120.5 256.0,119.3 257.5,117.1 259.0,119.0 260.5,116.9 262.0,117.3 263.5,118.1 265.0,118.6 266.5,120.3 268.0,117.8 269.5,119.0 271.0,114.8 272.5,111.2 274.0,112.9 275.5,113.9 277.0,114.3 278.5,112.3 280.0,111.7 281.5,109.5 283.0,110.5 284.5,110.2 286.0,107.0 287.5,107.9 289.0,107.2 290.5,108.3 292.0,105.6 293.5,104.9 295.0,109.0 296.5,107.5 298.0,108.4 299.5,105.2 301.0,104.9 302.5,106.9 304.0,109.2 305.5,105.1 307.0,103.7 308.5,104.2 310.0,107.3 311.5,110.0 313.0,107.1 314.5,105.7 316.0,104.1 317.5,106.9 319.0,104.4 320.5,101.3 322.0,103.4 323.5,104.6 325.0,105.0 326.5,106.1 328.0,106.6 329.5,107.7 331.0,106.5 332.5,102.8 334.0,103.8 335.5,104.6 337.0,104.0 338.5,102.6 340.0,103.2 341.5,105.9 343.0,102.8 344.5,100.3 346.0,96.8" class="pl"/><polyline points="46.0,168.5 47.5,169.1 49.0,167.6 50.5,169.5 52.0,170.0 53.5,169.9 55.0,166.3 56.5,166.9 58.0,169.1 59.5,170.6 61.0,170.8 62.5,169.9 64.0,169.5 65.5,170.1 67.0,166.5 68.5,164.4 70.0,166.5 71.5,164.2 73.0,167.0 74.5,166.0 76.0,168.6 77.5,167.3 79.0,166.3 80.5,165.7 82.0,167.9 83.5,168.6 85.0,168.5 86.5,166.8 88.0,166.1 89.5,165.9 91.0,167.2 92.5,167.7 94.0,164.0 95.5,163.5 97.0,163.5 98.5,161.1 100.0,159.2 101.5,159.8 103.0,157.4 104.5,160.3 106.0,155.2 107.5,155.4 109.0,155.0 110.5,154.1 112.0,153.4 113.5,153.3 115.0,156.0 116.5,156.2 118.0,155.5 119.5,156.1 121.0,154.9 122.5,153.4 124.0,150.0 125.5,149.9 127.0,150.7 128.5,151.6 130.0,150.6 131.5,149.2 133.0,151.3 134.5,153.3 136.0,153.5 137.5,153.9 139.0,151.8 140.5,154.7 142.0,152.8 143.5,147.1 145.0,150.1 146.5,151.6 148.0,150.9 149.5,150.0 151.0,151.8 152.5,152.9 154.0,151.4 155.5,148.6 157.0,150.5 158.5,150.8 160.0,153.4 161.5,152.7 163.0,151.5 164.5,150.3 166.0,152.0 167.5,150.6 169.0,150.8 170.5,152.5 172.0,154.8 173.5,155.0 175.0,155.9 176.5,157.1 178.0,155.1 179.5,152.7 181.0,154.0 182.5,153.5 184.0,151.0 185.5,152.5 187.0,155.9 188.5,155.0 190.0,154.7 191.5,153.4 193.0,150.0 194.5,153.5 196.0,155.6 197.5,152.5 199.0,150.3 200.5,152.4 202.0,151.5 203.5,148.6 205.0,146.3 206.5,147.9 208.0,146.3 209.5,146.0 211.0,146.7 212.5,146.9 214.0,142.5 215.5,138.0 217.0,138.0 218.5,140.0 220.0,142.0 221.5,142.2 223.0,140.5 224.5,142.9 226.0,140.7 227.5,137.0 229.0,141.0 230.5,139.2 232.0,141.0 233.5,141.2 235.0,141.5 236.5,142.1 238.0,139.1 239.5,140.9 241.0,139.3 242.5,140.1 244.0,138.4 245.5,135.5 247.0,137.6 248.5,139.8 250.0,140.3 251.5,139.1 253.0,140.6 254.5,144.8 256.0,145.0 257.5,143.3 259.0,142.0 260.5,140.7 262.0,140.8 263.5,139.6 265.0,141.3 266.5,138.0 268.0,137.4 269.5,137.3 271.0,135.9 272.5,136.0 274.0,136.6 275.5,133.0 277.0,134.0 278.5,135.0 280.0,136.0 281.5,133.6 283.0,132.1 284.5,129.6 286.0,128.7 287.5,128.1 289.0,131.1 290.5,130.4 292.0,134.1 293.5,134.4 295.0,135.6 296.5,133.7 298.0,132.6 299.5,129.3 301.0,127.2 302.5,128.6 304.0,127.0 305.5,121.9 307.0,121.0 308.5,121.2 310.0,120.3 311.5,118.6 313.0,115.5 314.5,114.2 316.0,115.1 317.5,113.8 319.0,112.2 320.5,110.7 322.0,111.3 323.5,114.8 325.0,115.0 326.5,115.6 328.0,113.5 329.5,113.8 331.0,111.8 332.5,112.8 334.0,113.6 335.5,114.9 337.0,114.7 338.5,111.5 340.0,108.9 341.5,109.9 343.0,108.1 344.5,107.7 346.0,105.9" class="pl"/><polyline points="46.0,168.5 47.5,167.6 49.0,165.4 50.5,165.0 52.0,162.1 53.5,164.5 55.0,164.0 56.5,160.2 58.0,159.9 59.5,159.6 61.0,161.3 62.5,160.1 64.0,156.2 65.5,155.2 67.0,156.9 68.5,157.9 70.0,155.4 71.5,157.3 73.0,157.9 74.5,153.9 76.0,152.6 77.5,155.7 79.0,157.9 80.5,158.9 82.0,158.8 83.5,161.0 85.0,158.0 86.5,156.6 88.0,157.9 89.5,159.9 91.0,159.9 92.5,160.7 94.0,159.2 95.5,160.5 97.0,158.5 98.5,157.9 100.0,156.2 101.5,158.9 103.0,160.6 104.5,161.9 106.0,163.6 107.5,163.2 109.0,163.3 110.5,164.6 112.0,162.3 113.5,160.7 115.0,160.9 116.5,161.2 118.0,162.0 119.5,162.4 121.0,159.6 122.5,163.3 124.0,164.4 125.5,165.5 127.0,166.0 128.5,167.0 130.0,168.2 131.5,168.4 133.0,166.0 134.5,168.3 136.0,166.9 137.5,166.6 139.0,168.0 140.5,164.4 142.0,159.8 143.5,156.3 145.0,155.1 146.5,156.2 148.0,160.2 149.5,154.3 151.0,156.5 152.5,159.2 154.0,159.4 155.5,163.5 157.0,163.8 158.5,165.4 160.0,162.6 161.5,159.8 163.0,153.8 164.5,154.0 166.0,154.2 167.5,153.9 169.0,155.0 170.5,155.0 172.0,155.3 173.5,156.3 175.0,153.1 176.5,157.6 178.0,156.6 179.5,157.1 181.0,156.0 182.5,155.1 184.0,153.1 185.5,152.2 187.0,155.5 188.5,158.9 190.0,155.9 191.5,153.5 193.0,155.4 194.5,156.9 196.0,155.6 197.5,158.4 199.0,153.7 200.5,151.7 202.0,153.6 203.5,153.2 205.0,154.1 206.5,149.4 208.0,148.5 209.5,148.6 211.0,149.5 212.5,148.4 214.0,148.8 215.5,149.1 217.0,149.3 218.5,148.8 220.0,151.0 221.5,150.2 223.0,150.5 224.5,149.1 226.0,151.4 227.5,151.2 229.0,153.8 230.5,154.5 232.0,155.8 233.5,156.2 235.0,156.3 236.5,155.6 238.0,153.4 239.5,153.4 241.0,151.7 242.5,150.6 244.0,147.5 245.5,149.6 247.0,148.0 248.5,146.7 250.0,146.2 251.5,145.9 253.0,145.5 254.5,144.9 256.0,143.5 257.5,141.6 259.0,146.2 260.5,145.2 262.0,146.0 263.5,147.3 265.0,146.6 266.5,145.3 268.0,145.0 269.5,144.9 271.0,143.2 272.5,142.8 274.0,145.9 275.5,146.0 277.0,144.5 278.5,143.6 280.0,141.9 281.5,138.6 283.0,139.7 284.5,138.4 286.0,137.5 287.5,135.3 289.0,132.5 290.5,131.2 292.0,132.3 293.5,130.2 295.0,130.3 296.5,128.7 298.0,126.8 299.5,126.9 301.0,124.7 302.5,124.0 304.0,124.5 305.5,123.0 307.0,122.8 308.5,125.4 310.0,127.1 311.5,126.0 313.0,126.5 314.5,125.4 316.0,126.6 317.5,124.5 319.0,123.9 320.5,124.9 322.0,127.7 323.5,127.1 325.0,128.0 326.5,128.1 328.0,129.2 329.5,126.7 331.0,122.9 332.5,123.7 334.0,118.9 335.5,118.1 337.0,115.9 338.5,116.8 340.0,116.0 341.5,115.1 343.0,116.0 344.5,114.3 346.0,118.4" class="pl"/><polyline points="46.0,168.5 47.5,166.7 49.0,165.9 50.5,166.2 52.0,166.7 53.5,166.0 55.0,163.0 56.5,162.5 58.0,161.6 59.5,160.7 61.0,159.4 62.5,159.5 64.0,156.1 65.5,156.4 67.0,157.5 68.5,160.1 70.0,160.0 71.5,159.6 73.0,158.3 74.5,155.0 76.0,153.1 77.5,154.2 79.0,152.8 80.5,149.1 82.0,144.6 83.5,142.5 85.0,139.3 86.5,139.0 88.0,140.0 89.5,137.6 91.0,136.2 92.5,138.8 94.0,138.0 95.5,137.4 97.0,137.4 98.5,134.3 100.0,130.6 101.5,132.1 103.0,129.1 104.5,128.4 106.0,126.4 107.5,125.9 109.0,124.7 110.5,120.6 112.0,119.7 113.5,119.8 115.0,120.4 116.5,117.7 118.0,115.6 119.5,115.4 121.0,110.7 122.5,110.7 124.0,111.2 125.5,111.4 127.0,111.3 128.5,113.0 130.0,114.2 131.5,115.5 133.0,116.7 134.5,116.8 136.0,115.6 137.5,115.8 139.0,114.4 140.5,117.3 142.0,118.8 143.5,118.1 145.0,115.3 146.5,110.4 148.0,109.5 149.5,107.6 151.0,107.9 152.5,106.2 154.0,106.1 155.5,101.9 157.0,102.9 158.5,104.9 160.0,104.6 161.5,103.7 163.0,105.0 164.5,99.3 166.0,100.5 167.5,101.2 169.0,101.7 170.5,101.6 172.0,101.1 173.5,103.4 175.0,102.7 176.5,100.7 178.0,99.5 179.5,100.4 181.0,99.9 182.5,100.8 184.0,96.8 185.5,95.3 187.0,96.5 188.5,97.7 190.0,99.1 191.5,97.8 193.0,98.9 194.5,96.0 196.0,93.4 197.5,92.8 199.0,92.1 200.5,89.3 202.0,89.6 203.5,90.0 205.0,88.0 206.5,83.8 208.0,81.3 209.5,86.7 211.0,86.9 212.5,83.0 214.0,82.8 215.5,84.4 217.0,86.9 218.5,86.5 220.0,86.1 221.5,83.6 223.0,81.9 224.5,84.6 226.0,85.7 227.5,85.1 229.0,82.3 230.5,80.5 232.0,76.6 233.5,74.8 235.0,70.5 236.5,76.7 238.0,78.7 239.5,74.3 241.0,73.2 242.5,71.4 244.0,74.2 245.5,72.9 247.0,69.7 248.5,67.0 250.0,66.6 251.5,65.6 253.0,64.6 254.5,63.3 256.0,61.4 257.5,60.4 259.0,58.5 260.5,59.9 262.0,61.5 263.5,63.5 265.0,63.5 266.5,61.8 268.0,59.5 269.5,56.5 271.0,55.0 272.5,56.1 274.0,56.3 275.5,58.8 277.0,59.5 278.5,57.0 280.0,57.0 281.5,55.4 283.0,54.7 284.5,51.1 286.0,50.8 287.5,51.6 289.0,49.7 290.5,46.6 292.0,46.9 293.5,44.4 295.0,43.1 296.5,44.6 298.0,42.1 299.5,40.1 301.0,42.7 302.5,38.7 304.0,36.3 305.5,39.4 307.0,38.2 308.5,37.0 310.0,35.5 311.5,34.9 313.0,35.7 314.5,36.8 316.0,38.3 317.5,38.7 319.0,40.0 320.5,39.3 322.0,42.3 323.5,44.5 325.0,42.2 326.5,42.1 328.0,41.9 329.5,38.3 331.0,37.6 332.5,35.8 334.0,36.4 335.5,34.2 337.0,39.4 338.5,40.7 340.0,46.2 341.5,46.5 343.0,45.2 344.5,44.5 346.0,42.7" class="pl"/><polyline points="46.0,168.5 47.5,166.1 49.0,165.4 50.5,160.4 52.0,162.6 53.5,159.9 55.0,161.2 56.5,158.4 58.0,159.2 59.5,161.3 61.0,162.1 62.5,160.7 64.0,161.4 65.5,161.6 67.0,160.4 68.5,163.2 70.0,164.8 71.5,161.3 73.0,159.3 74.5,162.1 76.0,162.9 77.5,162.4 79.0,160.8 80.5,163.4 82.0,161.3 83.5,161.1 85.0,162.0 86.5,160.1 88.0,155.8 89.5,156.6 91.0,155.5 92.5,155.6 94.0,153.9 95.5,158.7 97.0,156.0 98.5,155.5 100.0,156.3 101.5,154.1 103.0,151.8 104.5,152.7 106.0,152.1 107.5,153.0 109.0,154.4 110.5,153.8 112.0,153.3 113.5,153.0 115.0,151.6 116.5,151.1 118.0,153.0 119.5,152.3 121.0,148.3 122.5,148.3 124.0,151.8 125.5,152.0 127.0,153.1 128.5,153.3 130.0,152.0 131.5,152.4 133.0,151.9 134.5,148.9 136.0,148.4 137.5,150.7 139.0,149.6 140.5,148.3 142.0,146.7 143.5,147.9 145.0,152.3 146.5,151.9 148.0,153.1 149.5,150.0 151.0,148.0 152.5,148.2 154.0,146.6 155.5,148.3 157.0,148.9 158.5,146.6 160.0,145.5 161.5,144.7 163.0,140.7 164.5,142.1 166.0,139.8 167.5,141.5 169.0,139.9 170.5,138.4 172.0,139.1 173.5,137.3 175.0,140.0 176.5,140.8 178.0,142.0 179.5,142.4 181.0,140.3 182.5,141.9 184.0,142.9 185.5,145.4 187.0,143.3 188.5,141.6 190.0,134.8 191.5,135.7 193.0,135.4 194.5,133.5 196.0,129.1 197.5,124.9 199.0,123.9 200.5,119.2 202.0,119.1 203.5,118.1 205.0,116.2 206.5,115.5 208.0,117.8 209.5,115.3 211.0,113.3 212.5,115.0 214.0,112.5 215.5,109.9 217.0,110.5 218.5,109.6 220.0,108.2 221.5,106.1 223.0,105.3 224.5,107.9 226.0,108.6 227.5,110.1 229.0,113.7 230.5,114.9 232.0,117.1 233.5,118.8 235.0,119.3 236.5,117.8 238.0,120.1 239.5,119.9 241.0,123.1 242.5,117.3 244.0,115.1 245.5,116.5 247.0,118.6 248.5,121.0 250.0,117.0 251.5,112.5 253.0,113.2 254.5,110.9 256.0,111.1 257.5,112.6 259.0,118.2 260.5,115.7 262.0,117.4 263.5,114.7 265.0,115.3 266.5,112.3 268.0,109.5 269.5,109.2 271.0,109.9 272.5,108.9 274.0,105.9 275.5,107.3 277.0,105.5 278.5,106.6 280.0,107.3 281.5,108.7 283.0,110.9 284.5,110.2 286.0,106.6 287.5,110.6 289.0,111.4 290.5,111.8 292.0,112.7 293.5,112.8 295.0,111.8 296.5,111.3 298.0,112.6 299.5,109.2 301.0,111.7 302.5,113.7 304.0,111.7 305.5,113.3 307.0,114.2 308.5,113.7 310.0,115.6 311.5,114.9 313.0,114.1 314.5,112.1 316.0,111.1 317.5,113.4 319.0,113.3 320.5,110.7 322.0,112.0 323.5,111.4 325.0,110.1 326.5,111.2 328.0,111.1 329.5,110.5 331.0,105.7 332.5,109.2 334.0,109.3 335.5,110.7 337.0,110.8 338.5,108.1 340.0,108.2 341.5,108.4 343.0,109.4 344.5,106.0 346.0,107.3" class="pl"/><polyline points="46.0,168.5 47.5,169.1 49.0,166.7 50.5,163.8 52.0,163.7 53.5,163.5 55.0,163.6 56.5,158.0 58.0,157.3 59.5,159.6 61.0,156.0 62.5,153.8 64.0,152.3 65.5,150.5 67.0,150.6 68.5,152.0 70.0,154.2 71.5,159.1 73.0,161.7 74.5,160.3 76.0,160.3 77.5,156.0 79.0,154.2 80.5,155.0 82.0,154.4 83.5,152.8 85.0,153.9 86.5,154.2 88.0,150.8 89.5,150.0 91.0,150.8 92.5,151.7 94.0,152.1 95.5,155.2 97.0,155.1 98.5,153.3 100.0,155.5 101.5,159.3 103.0,155.4 104.5,156.6 106.0,157.6 107.5,156.0 109.0,155.5 110.5,154.9 112.0,149.7 113.5,147.0 115.0,147.0 116.5,149.4 118.0,146.3 119.5,146.7 121.0,147.0 122.5,147.4 124.0,145.8 125.5,147.8 127.0,146.6 128.5,149.6 130.0,146.3 131.5,145.6 133.0,143.5 134.5,144.6 136.0,140.9 137.5,141.7 139.0,143.1 140.5,144.8 142.0,142.2 143.5,143.2 145.0,142.8 146.5,139.2 148.0,137.8 149.5,136.0 151.0,136.2 152.5,130.9 154.0,130.9 155.5,134.5 157.0,130.0 158.5,131.4 160.0,132.3 161.5,130.7 163.0,131.0 164.5,129.0 166.0,129.0 167.5,131.5 169.0,132.3 170.5,132.3 172.0,135.5 173.5,135.2 175.0,135.1 176.5,133.1 178.0,133.4 179.5,133.5 181.0,133.6 182.5,133.4 184.0,132.3 185.5,130.5 187.0,132.1 188.5,129.3 190.0,130.7 191.5,130.8 193.0,136.8 194.5,134.6 196.0,135.5 197.5,139.7 199.0,138.6 200.5,137.7 202.0,136.7 203.5,135.6 205.0,137.5 206.5,138.2 208.0,135.4 209.5,130.2 211.0,130.7 212.5,130.7 214.0,127.0 215.5,130.6 217.0,130.3 218.5,128.3 220.0,131.7 221.5,131.5 223.0,130.4 224.5,129.9 226.0,126.4 227.5,130.0 229.0,126.9 230.5,128.1 232.0,128.5 233.5,128.0 235.0,127.0 236.5,128.8 238.0,129.2 239.5,130.9 241.0,127.8 242.5,130.2 244.0,131.8 245.5,131.0 247.0,129.6 248.5,134.3 250.0,134.3 251.5,130.5 253.0,129.0 254.5,124.2 256.0,123.4 257.5,122.3 259.0,116.2 260.5,114.5 262.0,115.1 263.5,115.2 265.0,112.7 266.5,113.7 268.0,114.2 269.5,113.0 271.0,117.9 272.5,117.5 274.0,115.9 275.5,116.7 277.0,116.1 278.5,115.5 280.0,117.1 281.5,114.4 283.0,109.7 284.5,107.9 286.0,111.5 287.5,108.0 289.0,105.0 290.5,101.5 292.0,100.0 293.5,98.3 295.0,100.3 296.5,102.8 298.0,103.8 299.5,105.3 301.0,104.4 302.5,101.6 304.0,97.9 305.5,100.4 307.0,100.6 308.5,101.0 310.0,98.5 311.5,99.8 313.0,98.2 314.5,94.9 316.0,96.1 317.5,97.5 319.0,97.4 320.5,93.7 322.0,93.9 323.5,90.1 325.0,91.1 326.5,89.6 328.0,87.7 329.5,85.8 331.0,86.0 332.5,86.3 334.0,86.7 335.5,84.9 337.0,83.0 338.5,84.1 340.0,84.7 341.5,80.8 343.0,80.0 344.5,78.1 346.0,78.2" class="pl"/><polyline points="46.0,168.5 47.5,169.3 49.0,168.3 50.5,168.2 52.0,164.2 53.5,162.4 55.0,161.7 56.5,159.2 58.0,156.3 59.5,158.1 61.0,158.6 62.5,160.6 64.0,160.1 65.5,158.1 67.0,158.3 68.5,158.0 70.0,158.0 71.5,158.4 73.0,158.2 74.5,158.4 76.0,160.6 77.5,160.7 79.0,161.3 80.5,161.0 82.0,161.9 83.5,162.1 85.0,164.2 86.5,163.8 88.0,165.3 89.5,163.0 91.0,165.1 92.5,167.3 94.0,168.7 95.5,171.5 97.0,169.7 98.5,165.8 100.0,161.6 101.5,161.4 103.0,163.1 104.5,161.2 106.0,160.0 107.5,153.8 109.0,156.8 110.5,158.6 112.0,157.8 113.5,157.2 115.0,154.2 116.5,154.3 118.0,151.0 119.5,151.6 121.0,150.7 122.5,148.2 124.0,145.3 125.5,146.2 127.0,146.1 128.5,144.5 130.0,141.5 131.5,143.6 133.0,146.1 134.5,145.0 136.0,144.2 137.5,143.9 139.0,144.5 140.5,143.6 142.0,141.5 143.5,144.7 145.0,148.1 146.5,145.9 148.0,147.4 149.5,142.9 151.0,141.6 152.5,141.1 154.0,138.0 155.5,139.3 157.0,135.0 158.5,134.3 160.0,134.0 161.5,138.7 163.0,138.8 164.5,138.5 166.0,138.5 167.5,140.4 169.0,142.2 170.5,141.2 172.0,139.4 173.5,140.6 175.0,139.7 176.5,141.3 178.0,144.5 179.5,145.4 181.0,144.1 182.5,143.2 184.0,140.9 185.5,140.4 187.0,141.6 188.5,144.2 190.0,144.5 191.5,143.6 193.0,142.8 194.5,140.5 196.0,141.5 197.5,137.4 199.0,136.8 200.5,134.9 202.0,138.0 203.5,139.4 205.0,140.6 206.5,142.7 208.0,144.2 209.5,144.4 211.0,144.3 212.5,148.0 214.0,145.8 215.5,146.1 217.0,146.8 218.5,145.6 220.0,146.3 221.5,150.1 223.0,147.9 224.5,147.7 226.0,146.6 227.5,146.6 229.0,145.7 230.5,148.5 232.0,150.7 233.5,153.6 235.0,155.5 236.5,156.6 238.0,157.5 239.5,156.1 241.0,154.5 242.5,155.3 244.0,156.2 245.5,155.6 247.0,152.4 248.5,152.3 250.0,149.5 251.5,148.0 253.0,149.2 254.5,147.1 256.0,143.9 257.5,143.6 259.0,143.0 260.5,141.8 262.0,141.2 263.5,140.8 265.0,142.4 266.5,143.8 268.0,142.5 269.5,140.2 271.0,140.7 272.5,142.1 274.0,140.0 275.5,137.1 277.0,137.2 278.5,134.1 280.0,134.4 281.5,133.7 283.0,135.5 284.5,138.6 286.0,135.7 287.5,136.5 289.0,135.4 290.5,135.2 292.0,135.1 293.5,133.7 295.0,134.5 296.5,131.9 298.0,128.9 299.5,128.6 301.0,131.4 302.5,131.7 304.0,127.4 305.5,126.0 307.0,124.5 308.5,122.4 310.0,119.8 311.5,119.2 313.0,117.9 314.5,116.4 316.0,117.3 317.5,117.6 319.0,114.9 320.5,110.6 322.0,113.6 323.5,112.7 325.0,114.5 326.5,112.1 328.0,111.0 329.5,109.9 331.0,112.0 332.5,111.7 334.0,110.9 335.5,111.9 337.0,110.5 338.5,112.8 340.0,111.2 341.5,112.0 343.0,112.3 344.5,109.7 346.0,109.7" class="pl"/><polyline points="46.0,168.5 47.5,171.2 49.0,171.0 50.5,167.6 52.0,170.9 53.5,169.0 55.0,172.9 56.5,172.5 58.0,174.8 59.5,174.8 61.0,176.7 62.5,177.8 64.0,178.6 65.5,181.4 67.0,182.3 68.5,181.1 70.0,177.7 71.5,176.9 73.0,175.7 74.5,176.0 76.0,173.4 77.5,169.6 79.0,166.8 80.5,164.6 82.0,165.0 83.5,166.5 85.0,167.2 86.5,166.5 88.0,162.2 89.5,163.0 91.0,162.1 92.5,159.7 94.0,156.2 95.5,157.0 97.0,154.2 98.5,153.1 100.0,153.2 101.5,154.2 103.0,154.1 104.5,154.5 106.0,151.0 107.5,151.2 109.0,148.5 110.5,147.3 112.0,150.4 113.5,151.2 115.0,151.5 116.5,149.1 118.0,149.2 119.5,147.6 121.0,142.7 122.5,144.6 124.0,144.0 125.5,142.8 127.0,144.6 128.5,142.7 130.0,138.4 131.5,139.5 133.0,139.4 134.5,138.5 136.0,143.3 137.5,142.3 139.0,143.2 140.5,143.3 142.0,142.8 143.5,144.2 145.0,145.1 146.5,146.2 148.0,149.2 149.5,150.3 151.0,149.5 152.5,150.7 154.0,147.3 155.5,147.2 157.0,145.9 158.5,141.6 160.0,144.0 161.5,145.9 163.0,141.1 164.5,141.2 166.0,140.0 167.5,139.2 169.0,136.8 170.5,133.7 172.0,136.4 173.5,134.1 175.0,133.8 176.5,133.2 178.0,129.1 179.5,130.6 181.0,129.0 182.5,128.9 184.0,127.4 185.5,127.5 187.0,124.4 188.5,122.1 190.0,118.8 191.5,120.8 193.0,120.3 194.5,120.2 196.0,120.2 197.5,121.5 199.0,119.9 200.5,120.3 202.0,120.7 203.5,122.8 205.0,123.7 206.5,124.4 208.0,125.5 209.5,124.8 211.0,123.5 212.5,122.7 214.0,121.9 215.5,118.8 217.0,117.6 218.5,114.7 220.0,112.4 221.5,115.2 223.0,115.6 224.5,117.3 226.0,119.6 227.5,121.3 229.0,121.3 230.5,119.6 232.0,122.4 233.5,123.5 235.0,122.8 236.5,124.1 238.0,123.7 239.5,122.0 241.0,122.5 242.5,118.9 244.0,117.8 245.5,111.6 247.0,110.3 248.5,108.2 250.0,105.3 251.5,107.7 253.0,110.2 254.5,108.5 256.0,109.1 257.5,111.5 259.0,113.8 260.5,110.8 262.0,112.9 263.5,111.8 265.0,111.0 266.5,111.0 268.0,112.8 269.5,110.5 271.0,107.7 272.5,105.4 274.0,105.7 275.5,105.9 277.0,103.3 278.5,106.0 280.0,104.5 281.5,99.3 283.0,95.2 284.5,91.9 286.0,90.2 287.5,89.1 289.0,88.5 290.5,88.2 292.0,89.4 293.5,88.8 295.0,87.2 296.5,87.5 298.0,87.9 299.5,89.2 301.0,90.6 302.5,90.0 304.0,90.3 305.5,87.8 307.0,90.3 308.5,89.2 310.0,88.2 311.5,88.9 313.0,86.7 314.5,87.3 316.0,85.8 317.5,84.1 319.0,82.1 320.5,81.7 322.0,81.2 323.5,79.1 325.0,79.0 326.5,74.9 328.0,72.5 329.5,73.8 331.0,73.7 332.5,73.3 334.0,70.1 335.5,71.9 337.0,73.6 338.5,71.5 340.0,71.9 341.5,71.3 343.0,73.6 344.5,75.0 346.0,73.2" class="pl"/><polyline points="46.0,168.5 47.5,164.5 49.0,166.9 50.5,162.1 52.0,162.7 53.5,160.7 55.0,157.8 56.5,154.7 58.0,159.1 59.5,156.3 61.0,158.9 62.5,159.9 64.0,161.3 65.5,161.5 67.0,161.2 68.5,163.1 70.0,161.5 71.5,163.7 73.0,165.6 74.5,164.2 76.0,161.5 77.5,159.6 79.0,160.6 80.5,161.6 82.0,164.4 83.5,168.4 85.0,169.2 86.5,169.2 88.0,169.6 89.5,169.3 91.0,169.5 92.5,167.5 94.0,167.0 95.5,166.9 97.0,163.2 98.5,162.3 100.0,161.5 101.5,162.0 103.0,161.1 104.5,162.0 106.0,158.4 107.5,159.6 109.0,159.8 110.5,159.8 112.0,160.6 113.5,160.2 115.0,161.7 116.5,162.4 118.0,159.3 119.5,158.8 121.0,154.4 122.5,155.7 124.0,157.5 125.5,153.8 127.0,154.4 128.5,152.6 130.0,151.6 131.5,150.6 133.0,150.8 134.5,152.4 136.0,155.0 137.5,155.1 139.0,153.3 140.5,151.5 142.0,151.6 143.5,152.6 145.0,155.0 146.5,148.8 148.0,149.1 149.5,146.6 151.0,148.4 152.5,151.7 154.0,152.0 155.5,153.1 157.0,154.7 158.5,155.1 160.0,154.6 161.5,153.9 163.0,153.5 164.5,154.6 166.0,153.3 167.5,152.5 169.0,155.5 170.5,153.7 172.0,153.0 173.5,150.1 175.0,150.1 176.5,150.1 178.0,151.4 179.5,153.3 181.0,152.6 182.5,149.6 184.0,149.3 185.5,145.7 187.0,139.9 188.5,140.6 190.0,141.5 191.5,141.4 193.0,141.3 194.5,140.4 196.0,141.9 197.5,143.7 199.0,141.9 200.5,143.6 202.0,140.1 203.5,142.5 205.0,138.5 206.5,140.6 208.0,142.3 209.5,143.5 211.0,144.3 212.5,141.8 214.0,141.2 215.5,136.0 217.0,135.0 218.5,136.0 220.0,133.8 221.5,133.0 223.0,134.9 224.5,131.9 226.0,129.1 227.5,129.8 229.0,129.9 230.5,130.8 232.0,127.9 233.5,131.1 235.0,128.1 236.5,129.1 238.0,131.7 239.5,128.8 241.0,129.5 242.5,130.4 244.0,131.9 245.5,132.2 247.0,131.9 248.5,129.2 250.0,129.6 251.5,127.6 253.0,127.3 254.5,124.8 256.0,124.5 257.5,123.1 259.0,123.8 260.5,124.4 262.0,129.0 263.5,130.8 265.0,129.8 266.5,128.4 268.0,127.6 269.5,130.4 271.0,130.9 272.5,130.4 274.0,131.9 275.5,132.6 277.0,127.1 278.5,123.1 280.0,123.3 281.5,120.2 283.0,116.9 284.5,115.8 286.0,115.2 287.5,117.6 289.0,114.2 290.5,108.8 292.0,111.6 293.5,112.7 295.0,114.6 296.5,114.3 298.0,112.9 299.5,113.6 301.0,114.6 302.5,113.8 304.0,110.0 305.5,113.3 307.0,112.3 308.5,108.8 310.0,111.4 311.5,109.6 313.0,110.7 314.5,110.4 316.0,112.5 317.5,117.0 319.0,117.0 320.5,116.8 322.0,118.5 323.5,120.7 325.0,117.8 326.5,119.2 328.0,116.0 329.5,114.4 331.0,116.7 332.5,112.8 334.0,113.3 335.5,116.7 337.0,119.4 338.5,118.2 340.0,116.1 341.5,111.6 343.0,116.7 344.5,116.6 346.0,116.6" class="pl"/><polyline points="46.0,168.5 47.5,166.1 49.0,168.1 50.5,166.6 52.0,163.8 53.5,160.8 55.0,159.4 56.5,156.8 58.0,157.3 59.5,156.1 61.0,157.4 62.5,161.2 64.0,162.9 65.5,163.6 67.0,163.6 68.5,162.3 70.0,161.8 71.5,161.8 73.0,164.1 74.5,165.2 76.0,167.3 77.5,168.2 79.0,163.3 80.5,162.1 82.0,160.3 83.5,160.0 85.0,161.3 86.5,159.3 88.0,161.6 89.5,164.2 91.0,161.3 92.5,157.5 94.0,160.0 95.5,158.0 97.0,156.8 98.5,160.1 100.0,160.9 101.5,161.2 103.0,158.0 104.5,156.7 106.0,156.3 107.5,159.0 109.0,156.7 110.5,153.4 112.0,152.7 113.5,151.7 115.0,149.6 116.5,150.1 118.0,149.6 119.5,149.9 121.0,149.7 122.5,150.5 124.0,151.7 125.5,152.5 127.0,152.7 128.5,152.5 130.0,150.6 131.5,149.8 133.0,148.7 134.5,143.1 136.0,141.9 137.5,138.3 139.0,134.9 140.5,134.5 142.0,133.6 143.5,131.2 145.0,131.9 146.5,129.9 148.0,130.5 149.5,129.8 151.0,129.9 152.5,128.5 154.0,129.6 155.5,130.3 157.0,128.8 158.5,129.4 160.0,135.0 161.5,135.6 163.0,136.3 164.5,135.4 166.0,135.6 167.5,137.9 169.0,137.7 170.5,135.6 172.0,137.5 173.5,137.0 175.0,138.8 176.5,134.8 178.0,134.9 179.5,137.2 181.0,137.0 182.5,136.2 184.0,134.6 185.5,132.9 187.0,129.7 188.5,131.8 190.0,133.9 191.5,133.3 193.0,133.7 194.5,134.5 196.0,134.5 197.5,133.3 199.0,136.0 200.5,132.6 202.0,134.8 203.5,135.5 205.0,135.8 206.5,137.0 208.0,137.8 209.5,137.5 211.0,136.3 212.5,139.4 214.0,135.0 215.5,135.5 217.0,136.2 218.5,135.4 220.0,134.9 221.5,132.9 223.0,133.8 224.5,134.0 226.0,131.5 227.5,131.2 229.0,132.5 230.5,130.1 232.0,132.3 233.5,133.9 235.0,132.4 236.5,127.6 238.0,127.3 239.5,129.1 241.0,133.3 242.5,130.3 244.0,129.8 245.5,130.1 247.0,128.0 248.5,130.6 250.0,136.2 251.5,136.0 253.0,135.3 254.5,137.9 256.0,135.5 257.5,134.1 259.0,130.1 260.5,130.7 262.0,132.6 263.5,131.8 265.0,131.6 266.5,129.9 268.0,131.1 269.5,133.1 271.0,133.5 272.5,132.4 274.0,129.4 275.5,126.5 277.0,131.5 278.5,130.9 280.0,129.6 281.5,128.3 283.0,132.9 284.5,133.7 286.0,133.6 287.5,133.7 289.0,134.3 290.5,135.5 292.0,133.9 293.5,133.1 295.0,132.2 296.5,132.5 298.0,133.9 299.5,131.8 301.0,131.1 302.5,129.0 304.0,129.0 305.5,126.7 307.0,124.4 308.5,121.5 310.0,122.3 311.5,121.3 313.0,120.9 314.5,123.5 316.0,121.0 317.5,117.8 319.0,114.6 320.5,111.5 322.0,111.3 323.5,110.6 325.0,107.4 326.5,106.0 328.0,107.0 329.5,103.8 331.0,101.8 332.5,102.7 334.0,103.0 335.5,104.2 337.0,103.2 338.5,100.5 340.0,101.1 341.5,102.3 343.0,101.4 344.5,99.3 346.0,96.4" class="pl"/><polyline points="46.0,168.5 47.5,168.6 49.0,169.7 50.5,165.3 52.0,163.8 53.5,166.0 55.0,167.7 56.5,165.8 58.0,164.1 59.5,163.7 61.0,161.9 62.5,163.8 64.0,162.2 65.5,161.1 67.0,160.6 68.5,158.3 70.0,158.2 71.5,157.6 73.0,156.6 74.5,157.1 76.0,159.6 77.5,159.5 79.0,160.6 80.5,163.4 82.0,168.1 83.5,166.5 85.0,166.9 86.5,167.5 88.0,169.5 89.5,166.6 91.0,167.3 92.5,164.8 94.0,164.9 95.5,164.4 97.0,160.9 98.5,158.1 100.0,157.6 101.5,158.7 103.0,161.2 104.5,161.0 106.0,162.5 107.5,161.1 109.0,158.8 110.5,158.2 112.0,158.3 113.5,159.2 115.0,160.3 116.5,157.5 118.0,156.2 119.5,156.3 121.0,154.7 122.5,155.3 124.0,153.7 125.5,152.4 127.0,152.5 128.5,154.6 130.0,159.8 131.5,164.4 133.0,162.2 134.5,162.0 136.0,165.6 137.5,164.6 139.0,164.7 140.5,164.4 142.0,162.6 143.5,163.0 145.0,163.0 146.5,161.7 148.0,161.2 149.5,163.8 151.0,162.8 152.5,164.4 154.0,163.2 155.5,161.1 157.0,161.7 158.5,161.5 160.0,157.3 161.5,159.4 163.0,157.7 164.5,155.8 166.0,155.6 167.5,152.2 169.0,147.5 170.5,147.4 172.0,144.5 173.5,147.3 175.0,147.2 176.5,147.2 178.0,147.1 179.5,145.5 181.0,145.0 182.5,144.3 184.0,143.6 185.5,140.5 187.0,144.3 188.5,143.6 190.0,144.6 191.5,143.4 193.0,145.8 194.5,149.5 196.0,148.3 197.5,148.8 199.0,149.3 200.5,149.5 202.0,147.8 203.5,150.8 205.0,148.0 206.5,152.4 208.0,155.6 209.5,158.7 211.0,155.0 212.5,154.0 214.0,154.7 215.5,153.8 217.0,151.7 218.5,152.4 220.0,148.9 221.5,151.0 223.0,151.6 224.5,150.9 226.0,148.9 227.5,146.7 229.0,146.5 230.5,148.6 232.0,146.7 233.5,145.8 235.0,145.1 236.5,147.4 238.0,150.2 239.5,148.6 241.0,153.5 242.5,148.5 244.0,148.4 245.5,149.5 247.0,148.2 248.5,145.8 250.0,145.0 251.5,148.5 253.0,145.7 254.5,148.7 256.0,151.7 257.5,156.7 259.0,155.4 260.5,158.7 262.0,156.8 263.5,154.2 265.0,153.0 266.5,152.3 268.0,154.0 269.5,155.0 271.0,155.6 272.5,157.2 274.0,158.8 275.5,153.5 277.0,153.6 278.5,153.8 280.0,155.9 281.5,156.1 283.0,153.3 284.5,153.2 286.0,151.2 287.5,149.8 289.0,151.3 290.5,150.0 292.0,150.6 293.5,145.6 295.0,140.4 296.5,135.7 298.0,135.4 299.5,134.8 301.0,133.1 302.5,133.3 304.0,135.6 305.5,137.4 307.0,134.6 308.5,133.3 310.0,134.0 311.5,129.6 313.0,127.8 314.5,132.8 316.0,131.5 317.5,125.2 319.0,122.9 320.5,123.6 322.0,122.7 323.5,123.7 325.0,121.0 326.5,119.4 328.0,121.3 329.5,121.8 331.0,121.4 332.5,122.3 334.0,125.2 335.5,122.6 337.0,120.3 338.5,121.1 340.0,121.0 341.5,119.0 343.0,119.6 344.5,121.6 346.0,125.1" class="pl"/><polyline points="46.0,168.5 47.5,165.6 49.0,168.0 50.5,168.1 52.0,166.6 53.5,165.6 55.0,169.3 56.5,167.6 58.0,166.2 59.5,167.5 61.0,168.9 62.5,170.7 64.0,171.1 65.5,170.5 67.0,168.8 68.5,167.5 70.0,168.0 71.5,167.8 73.0,173.8 74.5,173.2 76.0,172.7 77.5,170.7 79.0,170.7 80.5,171.7 82.0,173.3 83.5,169.8 85.0,171.0 86.5,169.0 88.0,172.2 89.5,170.9 91.0,171.4 92.5,170.7 94.0,168.6 95.5,171.0 97.0,171.9 98.5,175.1 100.0,174.8 101.5,175.9 103.0,178.0 104.5,180.6 106.0,182.8 107.5,184.5 109.0,185.6 110.5,186.6 112.0,186.0 113.5,183.5 115.0,182.6 116.5,183.7 118.0,176.6 119.5,176.9 121.0,178.6 122.5,176.2 124.0,179.8 125.5,182.2 127.0,184.0 128.5,186.0 130.0,184.7 131.5,187.5 133.0,188.9 134.5,190.4 136.0,190.7 137.5,189.8 139.0,187.9 140.5,186.5 142.0,186.0 143.5,188.3 145.0,185.5 146.5,184.2 148.0,186.4 149.5,184.1 151.0,187.0 152.5,189.9 154.0,190.9 155.5,189.2 157.0,191.6 158.5,189.8 160.0,190.6 161.5,191.1 163.0,193.8 164.5,193.8 166.0,192.7 167.5,194.0 169.0,195.9 170.5,195.4 172.0,191.6 173.5,188.7 175.0,187.0 176.5,190.4 178.0,190.0 179.5,190.6 181.0,192.2 182.5,195.5 184.0,193.5 185.5,195.0 187.0,192.6 188.5,188.5 190.0,188.2 191.5,189.2 193.0,188.4 194.5,190.4 196.0,190.3 197.5,192.5 199.0,195.3 200.5,192.3 202.0,194.0 203.5,191.4 205.0,192.1 206.5,193.4 208.0,192.8 209.5,193.4 211.0,187.9 212.5,188.2 214.0,188.9 215.5,188.9 217.0,189.6 218.5,187.0 220.0,188.0 221.5,187.9 223.0,189.8 224.5,187.7 226.0,186.3 227.5,184.4 229.0,186.9 230.5,186.7 232.0,186.2 233.5,184.1 235.0,186.7 236.5,184.5 238.0,184.3 239.5,184.1 241.0,180.3 242.5,175.2 244.0,177.6 245.5,177.2 247.0,174.9 248.5,174.2 250.0,174.7 251.5,176.1 253.0,177.8 254.5,174.6 256.0,174.0 257.5,174.1 259.0,171.5 260.5,171.2 262.0,176.2 263.5,175.2 265.0,174.2 266.5,173.6 268.0,175.4 269.5,175.5 271.0,172.9 272.5,175.3 274.0,175.8 275.5,178.9 277.0,175.5 278.5,175.8 280.0,175.2 281.5,179.1 283.0,179.8 284.5,180.4 286.0,180.7 287.5,178.1 289.0,175.5 290.5,177.8 292.0,177.8 293.5,177.2 295.0,178.6 296.5,177.0 298.0,178.7 299.5,179.0 301.0,176.5 302.5,174.8 304.0,170.5 305.5,168.3 307.0,171.0 308.5,171.0 310.0,171.4 311.5,174.7 313.0,175.1 314.5,178.1 316.0,178.5 317.5,175.1 319.0,171.2 320.5,171.0 322.0,169.5 323.5,170.4 325.0,170.2 326.5,170.7 328.0,168.8 329.5,168.2 331.0,166.5 332.5,166.2 334.0,164.5 335.5,162.8 337.0,161.3 338.5,159.5 340.0,165.8 341.5,161.2 343.0,156.6 344.5,157.5 346.0,157.8" class="pw"/></svg><p class="lgd"><span class="lg"><i class="sw" style="background:var(--cyan)"></i>12本の試行</span><span class="lg"><i class="sw" style="background:var(--gold)"></i>100,000ハンド後が最も低かった1本</span><span class="lg"><i class="sw" style="background:var(--txt)"></i>平均</span><span class="lg"><i class="sw" style="background:var(--sub)"></i>95%の範囲</span></p><figcaption>※乱数の種を固定して最初に出た12本をそのまま描いた（選別なし）。100ハンドごとに加算し、500ハンドごとの点を結んでいる。点線の帯は式から出した95%の範囲（平均±1.96×SD）。</figcaption></figure>
+<ul>
+<li>12本のうち、10,000ハンド後にマイナスだったのは4本、100,000ハンド後は0本です（式の確率は、それぞれ29%・3.9%）。</li>
+<li>100,000ハンド後が最も低かった1本は、10バイインです。最も高い1本は122バイインでした。</li>
+<li>実力は全員同じ（+5・SD 90）なのに、12本の終わりの差は約112バイインあります。</li>
+</ul>
+
+<h2 id="h-seem">実力ゼロでも、勝ち組に見える確率</h2>
+<p>実力が0のとき、見かけの勝率は、0のまわりにぶれます。そのぶれが、たまたま+5に届く確率を数えました。</p>
+<figure><div class="bg"><p class="bn">1万ハンド後</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:72.31%"></i></span><span class="bv">28.9%</span></div></div><div class="bg"><p class="bn">25,000ハンド後</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:47.47%"></i></span><span class="bv">19.0%</span></div></div><div class="bg"><p class="bn">5万ハンド後</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:26.77%"></i></span><span class="bv">10.7%</span></div></div><div class="bg"><p class="bn">10万ハンド後</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:9.87%"></i></span><span class="bv">3.9%</span></div></div><div class="bg"><p class="bn">25万ハンド後</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.68%"></i></span><span class="bv">0.3%</span></div></div><figcaption>※実力が0（トントン）の人が、見かけの勝率で+5bb/100以上に見える確率（SD 90。バーは0〜40%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>SD 90・ハンド数別：実力と見かけがずれる確率（%）</caption><tr><th scope="col">実力と<br>見え方</th><th scope="col">1万</th><th scope="col">5万</th><th scope="col">10万</th><th scope="col">25万</th></tr><tr><th scope="row">実力0<span class="cm">+5以上に見える</span></th><td class="num">28.9</td><td class="num">10.7</td><td class="num">3.9</td><td class="num">0.27</td></tr><tr><th scope="row">実力0<span class="cm">+10以上に見える</span></th><td class="num">13.3</td><td class="num">0.6</td><td class="num">0.02</td><td class="num"><0.01</td></tr><tr><th scope="row">実力+2<span class="cm">マイナスに見える</span></th><td class="num">41.2</td><td class="num">31.0</td><td class="num">24.1</td><td class="num">13.3</td></tr><tr><th scope="row">実力+5<span class="cm">マイナスに見える</span></th><td class="num">28.9</td><td class="num">10.7</td><td class="num">3.9</td><td class="num">0.27</td></tr></table></div><figcaption>※列＝ハンド数。「見える」＝そのハンド数後の累計損益÷ハンド数×100（見かけの勝率）が、+5以上（または+10以上）／0未満になる確率。ちょうど基準値の場合は「以上」側に数える。正規分布による式の値。</figcaption></figure>
+<ul>
+<li>実力0の人が、10万ハンド後に+5以上に見える確率は3.9%。1,000人が打てば、約39人です。</li>
+<li>1万ハンドなら、+5以上に見えるのは28.9%、+10以上でも13.3%あります。</li>
+<li>逆に、実力+5の人がマイナスに見える確率は、10万ハンド後3.9%、25万ハンド後0.27%です。</li>
+<li>実力+2の人は、10万ハンド後でも24.1%がマイナスです。実力が小さいほど、勝っていても負けて見えやすくなります。</li>
+</ul>
+<p>この確率は、一人ひとりの結果についての確率です。多くの人の中で、結果のよかった人だけを選んで見れば、実力ゼロの人も混じります。</p>
+
+<h2 id="h-need">何ハンドで、実力が見分けられるか</h2>
+<p>「見かけの勝率が、実力どおりだった」場合に、95%区間の下端が0に届く（＝0より上と言える）手数を数えました。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>見かけの勝率が実力どおりだったとき、95%区間の下端が0に届くハンド数（万ハンド）</caption><tr><th scope="col">実力<br>（bb/100）</th><th scope="col">SD 70</th><th scope="col">SD 90</th><th scope="col">SD 140</th></tr><tr><th scope="row">実力 +2</th><td class="num">47.1</td><td class="num">77.8</td><td class="num">188.2</td></tr><tr><th scope="row">実力 +5</th><td class="num">7.5</td><td class="num">12.4</td><td class="num">30.1</td></tr><tr><th scope="row">実力 +10</th><td class="num">1.9</td><td class="num">3.1</td><td class="num">7.5</td></tr></table></div><figcaption>※ハンド数＝100×（1.96×SD÷実力）²。「見かけの勝率＝実力」となった場合の目安で、運がよい・悪いときはこの手数ではない。</figcaption></figure>
+<ul>
+<li>実力+5・SD 90なら、約12.4万ハンドです。実力+2なら約77.8万ハンド、+10なら約3.1万ハンドです。</li>
+<li>SDが大きいと、手数は急に増えます。SD 70から140（2倍）になると、必要な手数は4倍です。</li>
+<li>実力+5・SD 140なら、約30.1万ハンドです。</li>
+</ul>
+<p>この手数を時間にすると、次のとおりです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>ハンド数を時間にすると（時間）</caption><tr><th scope="col">ハンド数</th><th scope="col">ライブ<br>（30ハンド/時）</th><th scope="col">オンライン4卓<br>（70ハンド/時×4）</th></tr><tr><th scope="row">1万</th><td class="num">333</td><td class="num">36</td></tr><tr><th scope="row">10万</th><td class="num">3,333</td><td class="num">357</td></tr><tr><th scope="row">30万</th><td class="num">10,000</td><td class="num">1,071</td></tr><tr><th scope="row">100万</th><td class="num">33,333</td><td class="num">3,571</td></tr></table></div><figcaption>※ハンド数/時間は仮定の値。Primedopeのガイドは、ライブを25〜35ハンド/時、オンライン1卓を60〜80ハンド/時としている。</figcaption></figure>
+<ul>
+<li>10万ハンドは、ライブなら約3,333時間です。週20時間打っても、約3.2年かかります。</li>
+<li>オンライン4卓なら、同じ10万ハンドが約357時間です。同じ10万ハンドでも、かかる時間は約9倍違います。</li>
+<li>実力+5・SD 140のライブで約30.1万ハンドは、約10,039時間です。</li>
+</ul>
+<p>数千ハンドや数万ハンドの結果で、自分の実力を決めるのは早すぎます。手数が少ないうちは、結果より、1つひとつの判断を振り返るほうが確かです。</p>
+
+<h2 id="h-dd">下振れ（ダウンスイング）は、どこまで深くなるか</h2>
+<p>実力があっても、累計損益は、いったん大きく下がることがあります。実力がプラスの人が、開始時点から見て、一度でも指定の額まで減る確率は、式で出ます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>いつか資金が、10・20・30・50バイイン（1バイイン＝100bb）減る確率（%・無限に打ち続けた場合）</caption><tr><th scope="col">実力・SD</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th><th scope="col">50</th></tr><tr><th scope="row">実力+2<span class="cm">SD 90</span></th><td class="num">61.0</td><td class="num">37.2</td><td class="num">22.7</td><td class="num">8.5</td></tr><tr><th scope="row">実力+5<span class="cm">SD 90</span></th><td class="num">29.1</td><td class="num">8.5</td><td class="num">2.5</td><td class="num">0.21</td></tr><tr><th scope="row">実力+10<span class="cm">SD 90</span></th><td class="num">8.5</td><td class="num">0.7</td><td class="num">0.06</td><td class="num"><0.01</td></tr><tr><th scope="row">実力+5<span class="cm">SD 70</span></th><td class="num">13.0</td><td class="num">1.7</td><td class="num">0.22</td><td class="num"><0.01</td></tr><tr><th scope="row">実力+5<span class="cm">SD 140</span></th><td class="num">60.0</td><td class="num">36.0</td><td class="num">21.6</td><td class="num">7.8</td></tr></table></div><figcaption>※確率＝exp（−2×実力×X÷SD²）。Xは減る額（bb）で、1バイイン＝100bb。開始時点を基準に「一度でも届く」確率。実力が0以下の人は、どの額でも100%。</figcaption></figure>
+<ul>
+<li>実力+5・SD 90の人が、いつか20バイイン（2,000bb）減る確率は8.5%。30バイインでは2.5%、50バイインでは0.21%です。</li>
+<li>実力+2・SD 90では、10バイイン減る確率が61.0%と高くなります。実力が小さいほど、浅い下振れにも当たりやすくなります。</li>
+<li>SDが大きいと、確率は急に上がります。実力+5で20バイイン減る確率は、SD 70で1.7%、SD 90で8.5%、SD 140で36.0%です。</li>
+</ul>
+<p>上の確率は、無限に打ち続けた場合です。100万ハンドで区切って、最大の落ち込みを乱数で数えると、次のとおりです。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>100万ハンドの間の、最大の落ち込み（バイイン）</caption><tr><th scope="col">実力・SD</th><th scope="col">中央値</th><th scope="col">10回に1回<br>これ以上</th><th scope="col">100回に1回<br>これ以上</th></tr><tr><th scope="row">実力0<span class="cm">SD 90</span></th><td class="num">104</td><td class="num">177</td><td class="num">250</td></tr><tr><th scope="row">実力+2<span class="cm">SD 90</span></th><td class="num">58</td><td class="num">90</td><td class="num">132</td></tr><tr><th scope="row">実力+5<span class="cm">SD 90</span></th><td class="num">36</td><td class="num">51</td><td class="num">69</td></tr><tr><th scope="row">実力+10<span class="cm">SD 90</span></th><td class="num">23</td><td class="num">31</td><td class="num">40</td></tr><tr><th scope="row">実力+5<span class="cm">SD 70</span></th><td class="num">24</td><td class="num">33</td><td class="num">44</td></tr><tr><th scope="row">実力+5<span class="cm">SD 140</span></th><td class="num">72</td><td class="num">105</td><td class="num">148</td></tr></table></div><figcaption>※最大の落ち込み＝累計損益が過去最高だった点からの最大の下落（bb）を、100bbを1バイインとして換算。乱数20,000本・10ハンドごとに記録した値で、式はない。</figcaption></figure>
+<ul>
+<li>実力+5・SD 90の人の、100万ハンドの間の最大の落ち込みは、中央値36バイイン、10回に1回は51バイイン以上、100回に1回は69バイイン以上です。</li>
+<li>SD 140なら、中央値が72バイインです。</li>
+<li>実力0の人は、100万ハンドで、中央値104バイイン落ち込みます。</li>
+</ul>
+<p>1バイインを100bbとしたので、実際のスタックの大きさで読み替えてください。</p>
+
+<h2 id="h-gap">「新記録なし」は、どれだけ続くか</h2>
+<p>下振れの深さのほかに、「どれだけ長く、最高値を更新できないか」があります。累計損益が、過去最高に戻らない期間の、最長を数えました。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>100万ハンドの間の、「新記録なし」が続いた最長の期間（万ハンド）</caption><tr><th scope="col">実力・SD</th><th scope="col">中央値</th><th scope="col">10回に1回<br>これ以上</th><th scope="col">100回に1回<br>これ以上</th></tr><tr><th scope="row">実力0<span class="cm">SD 90</span></th><td class="num">62.3</td><td class="num">97.6</td><td class="num">100.0</td></tr><tr><th scope="row">実力+2<span class="cm">SD 90</span></th><td class="num">23.7</td><td class="num">49.3</td><td class="num">83.4</td></tr><tr><th scope="row">実力+5<span class="cm">SD 90</span></th><td class="num">9.2</td><td class="num">16.3</td><td class="num">26.4</td></tr><tr><th scope="row">実力+10<span class="cm">SD 90</span></th><td class="num">3.7</td><td class="num">5.8</td><td class="num">8.7</td></tr><tr><th scope="row">実力+5<span class="cm">SD 70</span></th><td class="num">6.7</td><td class="num">11.2</td><td class="num">17.8</td></tr><tr><th scope="row">実力+5<span class="cm">SD 140</span></th><td class="num">15.2</td><td class="num">29.2</td><td class="num">49.8</td></tr></table></div><figcaption>※「新記録なし」＝累計損益が、それまでの最高値を更新しない状態。開始時の0も最高値とみなし、最後に終わっていない区間も数える。100万ハンドで打ち切るため、上限は100万。</figcaption></figure>
+<ul>
+<li>実力+5・SD 90の人で、中央値は約9.2万ハンドです。ライブ（30ハンド/時間）なら約3,074時間、週20時間で約3.0年です。</li>
+<li>10回に1回は16.3万ハンド以上、100回に1回は26.4万ハンド以上です。</li>
+<li>実力+10なら、中央値は3.7万ハンドに短くなります。実力+2では23.7万ハンドです。</li>
+<li>SD 140の+5の人は、中央値が15.2万ハンドです。</li>
+<li>実力0の人は、100万ハンドのうち、中央値で62.3万ハンドが「新記録なし」です。</li>
+</ul>
+<p>実力+5・SD 90の人でも、最高値を更新しない期間が、10万ハンドに近く続くことは、ふつうに起きます。結果だけを見ると実力を疑いたくなりますが、数字の上では起こりうる範囲です。</p>
+
+<h2 id="h-skew">1ハンドが歪んでいても、式は使えるか</h2>
+<p>ここまでの式は、100ハンドの合計が正規分布に近いことを使っています。実際の1ハンドの結果は、小さな負けが多く、たまに大きな勝ち負けがある、歪んだ形です。</p>
+<p>そこで、歪んだ1ハンドの分布（歪度2.1・超過尖度7.6）を作り、1手ずつ乱数で配って、式と比べました。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>式と3つの乱数計算の突き合わせ</caption><tr><th scope="col">数えたもの</th><th scope="col">式</th><th scope="col">乱数A</th><th scope="col">乱数B</th><th scope="col">乱数C</th></tr><tr><th scope="row">1万ハンド後にマイナス<span class="cm">実力+5（%）</span></th><td class="num">28.93</td><td class="num">28.90</td><td class="num">29.73</td><td class="num">28.59</td></tr><tr><th scope="row">10万ハンド後にマイナス<span class="cm">実力+5（%）</span></th><td class="num">3.95</td><td class="num">3.83</td><td class="num">3.67</td><td class="num">3.96</td></tr><tr><th scope="row">+5以上に見える<span class="cm">実力0・10万ハンド後（%）</span></th><td class="num">3.95</td><td class="num">4.16</td><td class="num">3.97</td><td class="num">3.94</td></tr><tr><th scope="row">2,000bb減る<span class="cm">実力+5・100万ハンドの間（%）</span></th><td class="num">8.47</td><td class="num">8.14</td><td class="num">8.13</td><td class="num">7.98</td></tr><tr><th scope="row">最大の落ち込み<span class="cm">実力+5・中央値（bb）</span></th><td class="num">―</td><td class="num">3,644</td><td class="num">3,613</td><td class="num">3,567</td></tr><tr><th scope="row">新記録なしの最長<span class="cm">実力+5・中央値（ハンド）</span></th><td class="num">―</td><td class="num">92,220</td><td class="num">91,775</td><td class="num">92,100</td></tr></table></div><figcaption>※SD 90。乱数Aは正規分布・20,000本（C言語・10ハンドごとに記録）、乱数Bは歪み分布・3,000本（C言語・1ハンドごと）、乱数Cは正規分布・20,000本（numpy・100ハンドごと）。歪み分布の1ハンドは、−1bb 30%・0bb 43%・+2bb 8%・−8bb 5%・+12bb 6%・−30bb 2.5%・+45bb 5.5%を、平均と標準偏差が合うよう線形に直した。</figcaption></figure>
+<ul>
+<li>式との差の最大は、10ハンドごとの正規で0.33ポイント、1ハンドごとの歪み分布で0.81ポイント、100ハンドごとの正規で0.49ポイント（上の4つの確率の範囲）。誤差は、歪み分布の乱数が3,000本で約±0.9ポイント以内、ほかは約±0.35ポイント以内です。</li>
+<li>落ち込みの深さと新記録なしの期間は、正規分布の10ハンドごとの乱数と、歪み分布の1ハンドごとの乱数で、中央値の差が0.9%以内でした。</li>
+</ul>
+<p>この歪み分布は、確かめるために作った形で、実際の1ハンドの分布ではありません。実際の分布が、これより歪んでいる場合は、結果が変わりえます。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>使えること、使えないこと</caption><tr><th scope="col">項目</th><th scope="col">内容</th></tr><tr><th scope="row">使える</th><td class="num">自分のSDと見かけの勝率を式に入れて、何ハンドの結果なら、どのくらいぶれるかを見積もる。数万ハンドの結果で、実力を決めつけない目安にする</td></tr><tr><th scope="row">限界：SD</th><td class="num">SDは、各形式の公開されている目安（70・90・140）を置いた仮定。自分の記録からSDを出せるなら、その値のほうが正確。同じ形式でも、プレイスタイルで変わる</td></tr><tr><th scope="row">限界：実力</th><td class="num">実力は時間がたっても変わらないとした。実際は、上達や調子、卓の相手で変わる。実力が変わる場合、この表の確率は当てはまらない</td></tr><tr><th scope="row">限界：独立</th><td class="num">ハンドごとの結果は互いに独立とした。結果同士に関係があれば、ぶれは変わる</td></tr><tr><th scope="row">限界：形式</th><td class="num">キャッシュゲームの累計損益。トーナメントは、結果の分布がまったく違うので、別の計算が要る（この記事では計算していない）</td></tr><tr><th scope="row">限界：この記事の確認</th><td class="num">式、10ハンドごとの乱数、100ハンドごとの乱数は、同じ前提（正規分布）で、独立した検証ではない。歪み分布の乱数だけが、前提を変えた確認</td></tr></table></div><figcaption>※「計算していない」は、この記事の計算に入れていないという意味で、同じになる／ならないを確かめたわけではない</figcaption></figure>
+<p>この記事は、結果と実力の関係を知るための解説で、お金を賭けて勝つための方法ではありません。判断の練習は、仮想チップで遊べるポーカー・トレーナーでできます。</p>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月12日です。式の値は、解析式をそのまま計算し、乱数の値は、乱数20,000本（歪み分布のみ3,000本）で数えました。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式の公表値との突き合わせ</th><td class="num">Primedopeの幅の表の6値（25,000〜100万ハンド・SD 90）を、小数1位まで再現。同ガイドの例（実力+4・SD 90・5万ハンドで赤字16%、実力−2で黒字31%、資金5,000bb・実力3・SD 85で破綻1.6%）も再現。公表値と同じ式を使っているため、式そのものの独立した検証ではない</td></tr><tr><th scope="row">正規分布関数</th><td class="num">この記事の関数（誤差関数）と、科学計算ライブラリ（scipy）の値が、5点で1e-12以内で一致</td></tr><tr><th scope="row">乱数との突き合わせ</th><td class="num">上の表のとおり。式との差の最大は、10ハンドごと0.33ポイント・1ハンドごと（歪み分布・3,000本）0.81ポイント・100ハンドごと0.49ポイント</td></tr><tr><th scope="row">2,000bb減る確率の差</th><td class="num">式は連続した動きの近似で8.47%。10ハンドごとにしか記録しないと、途中の最安値を見落とし、8.14%と少なめに出る。この差は、記録の間隔による補正（X＋0.5826×1回の動きのSD）で、10ハンドごとなら8.29%、100ハンドごとなら7.94%と説明でき、乱数の値（8.14%・7.98%）と合う</td></tr><tr><th scope="row">乱数の誤差</th><td class="num">20,000本の確率の標準誤差は最大0.35ポイント（確率50%のとき）、3,000本は最大0.91ポイント。100回に1回の値（99%点）は、本数が少なく、ばらつきが大きい</td></tr><tr><th scope="row">この検証の限界</th><td class="num">式・10ハンドごとの乱数・100ハンドごとの乱数は、同じ前提（正規分布・実力とSDが一定）で、独立した検証ではない。前提を変えた確認は、歪み分布の乱数だけ。実際の1ハンドの分布・実力の変化は検証していない</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Primedope「The Ultimate Guide to Poker Variance」（2026-12-12に原文を取得して確認）：形式別SDの表、95%区間の式、25,000〜100万ハンドの幅の表（SD 90で10万ハンド±5.6）、リスク・オブ・ルーインの式 e^(−2×実力×資金÷SD²)、ライブは25〜35ハンド/時。新記録なしの最長期間の分布を数えた表は載っていなかった</li>
+<li>GTO Wizard Japan「分散とバンクロール管理」（2026-12-12に原文を取得して確認）：SD 100・10万ハンドで±3.16bb/100の例（SD÷√（ハンド数÷100））。同じ式。新記録なしの期間は載っていない</li>
+<li>note「ポーカーのwinrateのばらつきと分布」（ワニ氏・2026-12-12に原文を取得して確認）：2,392ハンドの実データで、SD約98.6bb/100、1ブラインドごとの分布は正規分布より中央が尖って裾が広い。この記事の「歪んだ分布での確認」の理由にした</li>
+</ul>
+<p>上の3ページは、SDの目安と式を確認し、この記事の問いが他にどう答えられているかを見るために開きました。サイトへのリンクは、賭けのサービスを案内する面が含まれうるため、出典名だけにしています。検索した範囲では、実力ゼロが勝ち組に見える確率の表と、新記録なしの最長期間の分布を数えたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">±5.6</p><p class="tt">10万ハンド後の、見かけの勝率の95%区間（bb/100・SD 90）</p></div><div class="tl"><p class="tn">3.9%</p><p class="tt">実力0の人が、10万ハンド後に+5bb/100以上に見える確率</p></div><div class="tl"><p class="tn">9.2万</p><p class="tt">実力+5の人の、「新記録なし」が続く最長期間の中央値（ハンド・100万ハンド中）</p></div><figcaption>※SD 90bb/100の例。ヘッズアップではなく、1人の結果の累計損益。実力・SDは時間がたっても変わらないとした計算。</figcaption></figure>
+<ul>
+<li>SD 90のとき、10万ハンド後の見かけの勝率は、実力から±5.6bb/100ぶれる。25万ハンドでも±3.5です。</li>
+<li>実力0の人が、10万ハンド後に+5以上に見える確率は3.9%、実力+5の人がマイナスに見える確率も3.9%です。</li>
+<li>実力+5・SD 90の人でも、20バイイン減る確率は8.5%、新記録なしの最長期間は中央値9.2万ハンドです。</li>
+</ul>
+<p>次の1アクションは、自分のSDを記録から出し、「いまの結果が、どのぶれ幅の中にあるか」を表で確かめることです。続きは次の5本です。</p>
+<ul>
+<li><a href="/allin-variance/">オールイン100回で勝ち越す確率</a>：1ハンドごとの運のぶれを、勝率別に数えます。</li>
+<li><a href="/blind-cost/">ブラインドコスト</a>：1周でブラインドがいくら減るかを、bb単位で数えます。</li>
+<li><a href="/potodds/">ポットオッズの計算</a>：1回の判断の損得を、必要勝率で数えます。</li>
+<li><a href="/preflop-equity/">プリフロップの勝率</a>：オールインの勝率を、手の組合せ別に数えます。</li>
+<li><a href="/icm-bubble/">ICMとバブル</a>：トーナメントで、チップの価値が変わる理由です。</li>
+</ul>
+<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>bb/100とは何ですか？</strong><br>100ハンドあたりの損益を、ビッグブラインドの数で表した単位です。10万ハンドで+5000bb稼いだなら、5bb/100です。</li>
+<li><strong>標準偏差（SD）は、どう調べますか？</strong><br>ハンド履歴を取り込めるソフトの統計画面で、bb/100のSDとして出る場合があります。自分の記録がなければ、この記事のように、形式別の目安（フルリング60〜80、6人卓75〜120、ライブ120〜160）を使います。</li>
+<li><strong>何ハンドで、実力が分かりますか？</strong><br>実力+5・SD 90の人が、見かけの勝率も+5だった場合、95%区間の下端が0に届くのが約12.4万ハンドです。実力が小さいほど、SDが大きいほど、さらに多くかかります。</li>
+<li><strong>実力があるのに、長く勝てないことはありますか？</strong><br>あります。実力+5・SD 90の人で、100万ハンドの間に「新記録なし」が続く最長期間は、中央値で約9.2万ハンド、10回に1回は16.3万ハンド以上でした。</li>
+<li><strong>ライブでも、同じ式を使えますか？</strong><br>SDをライブの値（120〜160bb/100）に置き換えれば、同じ式です。ライブは1時間に打てるハンドが少ないので、同じ手数に必要な時間が長くなります。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月12日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
