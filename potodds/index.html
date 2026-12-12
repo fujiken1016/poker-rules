@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ポーカーのポットオッズの計算｜必要勝率の出し方と、ベット額別の早見表・計算機</title>
+<title>ポーカーの確率計算（ポットオッズ）｜必要勝率の出し方と、ベット額別の早見表・計算機</title>
 <link rel="canonical" href="https://rule.shoubu-lab.com/potodds/">
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのポットオッズの計算｜必要勝率の出し方と、ベット額別の早見表・計算機","description":"ポーカーのポットオッズの式と、ベット額別の必要勝率・必要アウツの早見表、すぐ使える計算機。期待値が0になる勝率から式を導いて確かめた。数字は仮想チップを使った練習用の例。","mainEntityOfPage":"https://rule.shoubu-lab.com/potodds/","inLanguage":"ja","datePublished":"2026-11-04T06:17:52+09:00","dateModified":"2026-12-02T12:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
-<meta name="description" content="ポーカーのポットオッズの式と、ベット額別の必要勝率・必要アウツの早見表、すぐ使える計算機。期待値が0になる勝率から式を導いて確かめた。数字は仮想チップを使った練習用の例。">
-<meta property="og:title" content="ポーカーのポットオッズの計算｜必要勝率の出し方と、ベット額別の早見表・計算機">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーの確率計算（ポットオッズ）｜必要勝率の出し方と、ベット額別の早見表・計算機","description":"ポーカーの確率計算の基本、ポットオッズの式と、ベット額別の必要勝率・必要アウツの早見表、すぐ使える計算機。アウツから勝率を見積もる方法と、期待値が0になる勝率から式を導いて確かめた。数字は仮想チップを使った練習用の例。","mainEntityOfPage":"https://rule.shoubu-lab.com/potodds/","inLanguage":"ja","datePublished":"2026-11-04T06:17:52+09:00","dateModified":"2026-12-13T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ポーカーの確率計算は、どうやって行いますか？","acceptedAnswer":{"@type":"Answer","text":"コールに必要な勝率（必要勝率）を、コール額÷（今のポット＋相手のベット＋自分のコール額）で出し、自分の勝率と比べます。自分の勝率は、アウツ（完成する札の枚数）から、フロップはアウツ×4、ターンはアウツ×2で見積もります。自分の勝率が必要勝率を上回れば、数字の上ではコールの期待値がプラスです。"}},{"@type":"Question","name":"アウツから、完成する確率はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"ターンでは、アウツ÷46枚です。フラッシュドロー（9枚）は9/46＝約19.6%、オープンエンドのストレートドロー（8枚）は8/46＝約17.4%です。フロップであと2枚とも見られるなら、同じ9枚でも約35.0%あります。"}},{"@type":"Question","name":"ポットの半分や同額のベットには、何%の勝率が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ポットの半分のベットなら必要勝率は25%、ポットと同額なら約33.3%、ポットの2倍でも40%です。ベットが大きいほど必要勝率は上がりますが、上がり方は頭打ちです。"}},{"@type":"Question","name":"ポットオッズだけで、コールしてよいか決められますか？","acceptedAnswer":{"@type":"Answer","text":"目安にはなりますが、それだけでは決まりません。ポットに相手のベットを含めるかで答えが変わること、フロップでターンのベットがあればあと2枚を見られないこと、ドローが完成したときに取れる額（インプライドオッズ）は別の話であることに気をつけます。"}}]}</script>
+<meta name="description" content="ポーカーの確率計算の基本、ポットオッズの式と、ベット額別の必要勝率・必要アウツの早見表、すぐ使える計算機。アウツから勝率を見積もる方法と、期待値が0になる勝率から式を導いて確かめた。数字は仮想チップを使った練習用の例。">
+<meta property="og:title" content="ポーカーの確率計算（ポットオッズ）｜必要勝率の出し方と、ベット額別の早見表・計算機">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_rule.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://rule.shoubu-lab.com/og_rule.jpg">
-<meta property="og:description" content="ポーカーのポットオッズの式と、ベット額別の必要勝率・必要アウツの早見表、すぐ使える計算機。期待値が0になる勝率から式を導いて確かめた。数字は仮想チップを使った練習用の例。">
+<meta property="og:description" content="ポーカーの確率計算の基本、ポットオッズの式と、ベット額別の必要勝率・必要アウツの早見表、すぐ使える計算機。アウツから勝率を見積もる方法と、期待値が0になる勝率から式を導いて確かめた。数字は仮想チップを使った練習用の例。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/potodds/">
 <link rel="stylesheet" href="/_legal.css">
@@ -113,11 +114,11 @@ footer a{margin:0}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta"><span>公開 2026年11月4日・更新 2026年12月2日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
-<h1>ポーカーのポットオッズの計算｜必要勝率の出し方と早見表</h1>
+<p class="meta"><span>公開 2026年11月4日・更新 2026年12月13日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1><span style="white-space:nowrap">ポーカーの確率計算｜</span><span style="white-space:nowrap">ポットオッズで</span><span style="white-space:nowrap">必要勝率を出す方法と</span><span style="white-space:nowrap">早見表</span></h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">必要勝率（%）は、コール額 ÷（今のポット ＋ 相手のベット ＋ 自分のコール額）で出ます。自分の勝率がこの値を上回れば、コールの期待値はプラスです。ポットの半分をベットされたら25%、ポットと同額なら33%です。</p></div>
-<p>この記事では、ポットオッズの式と意味を整理して、ベット額別の必要勝率とアウツの早見表を、僕が計算して作りました。すぐ使える計算機も置いています。数字はすべて、仮想チップを使った練習用の例です。</p>
+<p>ポーカーの確率計算は、ポットオッズから必要勝率を出し、アウツから出した自分の勝率と比べる、の2ステップです。この記事では、ポットオッズの式と意味を整理して、ベット額別の必要勝率とアウツの早見表を、僕が計算して作りました。すぐ使える計算機も置いています。数字はすべて、仮想チップを使った練習用の例です。</p>
 <p>自分の勝率の出し方は、<a href="/outs/">アウツ計算</a>の記事にまとめています。</p>
 <nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
 <li><a href="#h-what">ポットオッズとは</a></li>
@@ -128,6 +129,7 @@ footer a{margin:0}
 <li><a href="#h-trap">ずれやすい3つの点</a></li>
 <li><a href="#h-how">この数字の数え方</a></li>
 <li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
 <li><a href="#h-end">まとめと次の一歩</a></li>
 </ol></nav>
 <h2 id="h-what">ポットオッズとは</h2>
@@ -218,6 +220,11 @@ document.getElementById('c-bet').addEventListener('input',calc);
 <li>Wikipedia「Texas hold 'em」<a href="https://en.wikipedia.org/wiki/Texas_hold_%27em">https://en.wikipedia.org/wiki/Texas_hold_%27em</a> （アウツの数え方、2倍・4倍の法則。二次資料。2026年11月4日に確認）</li>
 </ul>
 
+<h2 id="h-faq">よくある質問</h2>
+<p>下の表は、ターンでアウツ9枚・8枚のときの判断の例です（「必要」は必要勝率、「自分」は自分の勝率で、およその値です）。</p>
+<div class="tw cmp"><table><caption>判断の例（ポット1,000・ターン・仮想チップ）</caption><tr><th scope="col">状況</th><th scope="col">必要 / 自分</th><th scope="col">判断</th></tr><tr><th scope="row">ベット500・9枚</th><td class="num">25.0 / 19.6%</td><td>降りる</td></tr><tr><th scope="row">ベット1,000・8枚</th><td class="num">33.3 / 17.4%</td><td>降りる</td></tr><tr><th scope="row">ベット200・8枚</th><td class="num">14.3 / 17.4%</td><td>コール</td></tr></table></div>
+<dl class="faq"><dt style="font-weight:700;margin:14px 0 4px">ポーカーの確率計算は、どうやって行いますか？</dt><dd style="margin:0 0 6px">コールに必要な勝率（必要勝率）を、コール額÷（今のポット＋相手のベット＋自分のコール額）で出し、自分の勝率と比べます。自分の勝率は、アウツ（完成する札の枚数）から、フロップはアウツ×4、ターンはアウツ×2で見積もります。自分の勝率が必要勝率を上回れば、数字の上ではコールの期待値がプラスです。</dd><dt style="font-weight:700;margin:14px 0 4px">アウツから、完成する確率はどう計算しますか？</dt><dd style="margin:0 0 6px">ターンでは、アウツ÷46枚です。フラッシュドロー（9枚）は9/46＝約19.6%、オープンエンドのストレートドロー（8枚）は8/46＝約17.4%です。フロップであと2枚とも見られるなら、同じ9枚でも約35.0%あります。</dd><dt style="font-weight:700;margin:14px 0 4px">ポットの半分や同額のベットには、何%の勝率が必要ですか？</dt><dd style="margin:0 0 6px">ポットの半分のベットなら必要勝率は25%、ポットと同額なら約33.3%、ポットの2倍でも40%です。ベットが大きいほど必要勝率は上がりますが、上がり方は頭打ちです。</dd><dt style="font-weight:700;margin:14px 0 4px">ポットオッズだけで、コールしてよいか決められますか？</dt><dd style="margin:0 0 6px">目安にはなりますが、それだけでは決まりません。ポットに相手のベットを含めるかで答えが変わること、フロップでターンのベットがあればあと2枚を見られないこと、ドローが完成したときに取れる額（インプライドオッズ）は別の話であることに気をつけます。</dd></dl>
+
 <h2 id="h-end">まとめと次の一歩</h2>
 <ul>
 <li>必要勝率は、コール額 ÷（今のポット ＋ 相手のベット ＋ 自分のコール額）です。</li>
@@ -244,7 +251,7 @@ document.getElementById('c-bet').addEventListener('input',calc);
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月4日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月13日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
 <a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
