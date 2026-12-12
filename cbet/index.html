@@ -107,6 +107,14 @@ footer a{margin:0}
 .tw.fit table{min-width:0}
 .tw.fit::before{display:none}
 </style>
+<style id="j1501">
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:560px){.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:559px){.stats>.stat:last-child:nth-child(odd){grid-column:1/-1}}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-width:0}
+.stat b{display:block;font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.3;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums;text-wrap:balance}
+.stat span{display:block;font-size:.9375rem;line-height:1.6;color:var(--sub);margin-top:2px;text-wrap:balance;word-break:auto-phrase}
+</style>
 </head>
 <body>
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
@@ -136,6 +144,7 @@ footer a{margin:0}
 </ol></nav>
 
 <h2 id="h-concl">先に結論です。</h2>
+<div class="stats"><div class="stat"><b>51.1〜79.5%</b><span>7枚の板でのCベット頻度（J73〜K72）</span></div><div class="stat"><b>64.2%</b><span>7枚の単純平均</span></div><div class="stat"><b>60.9%</b><span>中央値</span></div></div>
 <ul>
 <li>BTNがフロップでベットする割合（Cベット頻度）は、7枚の板で<b>51.1〜79.5%</b>。最多はK72（K♠7♦2♣）の79.5%、最少はJ73（J♠7♠3♠）の51.1%です。7枚の単純平均は64.2%、中央値は60.9%でした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li>どの板でも、少なくとも20.5%はチェックします。「プリフロップでレイズしたら毎回打つ」という結果にはなりませんでした。<span style="white-space:nowrap">（ソルバー実測）</span></li>
@@ -146,6 +155,7 @@ footer a{margin:0}
 <p>※BTNが2.5bbでオープンし、BBがコールした2人のポット（100bb・レーキなし）の数字です。3人以上のポットや、3ベットしたポットは含みません。</p>
 
 <h2 id="h-what">Cベットとは</h2>
+<div class="stats"><div class="stat"><b>594通り</b><span>BTNのレンジ（ベットにまわる割合の分母）</span></div><div class="stat"><b>100bb</b><span>スタック</span></div><div class="stat"><b>5.5bb</b><span>フロップのポット</span></div></div>
 <p>Cベット（コンティニュエーションベット）は、プリフロップでレイズして主導権を持った側が、フロップでもベットすることです。手札がボードに当たったかどうかは問いません。この記事の「Cベット頻度」は、<b>BTNのレンジ全体の何%が、フロップでベットになるか</b>で数えています（594通りのうち、ベットにまわる手の割合）。</p>
 <p>よく見る説明は、「ドライな板では小さく、ウェットな板では大きく打つ」というものです。たとえばDeuces Crackedの解説は、乾いた板で25〜40%、ドローの多い板で66〜100%のポットを目安に挙げています（数字の出どころや前提の記載は無し）。ここからは、実際にソルバーで解いた頻度でそれを確かめます。</p>
 
@@ -160,6 +170,7 @@ footer a{margin:0}
 <figure><div class="bg"><p class="bn">T97（T♠9♥7♠）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:42.80%"></i></span><span class="bv">42.8%</span></div></div><div class="bg"><p class="bn">862（8♥6♦2♣）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:38.20%"></i></span><span class="bv">38.2%</span></div></div><div class="bg"><p class="bn">J73（J♠7♠3♠）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:33.40%"></i></span><span class="bv">33.4%</span></div></div><div class="bg"><p class="bn">553（5♠5♥3♦）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:26.70%"></i></span><span class="bv">26.7%</span></div></div><div class="bg"><p class="bn">QJ4（Q♠J♥4♠）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:17.90%"></i></span><span class="bv">17.9%</span></div></div><div class="bg"><p class="bn">A83（A♠8♦3♣）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:3.00%"></i></span><span class="bv">3.0%</span></div></div><div class="bg"><p class="bn">K72（K♠7♦2♣）</p><div class="br"><span class="bl">75%</span><span class="bt"><i style="width:0.30%"></i></span><span class="bv">0.3%</span></div></div><figcaption>※BTNが75%のサイズでベットする割合（％）。バーは0〜100%。</figcaption></figure>
 
 <h2 id="h-read">表から読める4つのこと</h2>
+<div class="tw w2"><table><caption>多いサイズ別の板（フロップのベット33%と75%から選ぶ設定）</caption><tr><th scope="col">多いサイズ</th><th scope="col">板</th></tr><tr><th scope="row">33%</th><td>K72・A83・QJ4・553</td></tr><tr><th scope="row">75%</th><td>T97・862・J73（862は36.1%と38.2%でほぼ半々）</td></tr></table></div>
 <ul>
 <li><b>板によって、打つ割合が28ポイント近く動きます。</b>K72の79.5%に対して、同じようにバラバラの板でもA83は60.5%、862は74.3%です。「ドライな板ほど打つ」と一言では言えません。<span style="white-space:nowrap">（ソルバー実測）</span></li>
 <li><b>同スートが2〜3枚ある板や、つながった板では、打つ割合が低めでした。</b>T97は52.5%、J73は51.1%で、7枚の中の下位2枚です。ただし7枚だけの結果なので、一般則にはしません。<span style="white-space:nowrap">（ソルバー実測）</span></li>
@@ -168,6 +179,7 @@ footer a{margin:0}
 </ul>
 
 <h2 id="h-cond">前提が変わると、数字はどれだけ動くか</h2>
+<div class="stats"><div class="stat"><b>63.1%</b><span>BBがターン・リバーで先に打てる木での平均</span></div><div class="stat"><b>64.2%</b><span>この記事の表の平均</span></div><div class="stat"><b>86.3%</b><span>BBが先に打てない木での平均</span></div><div class="stat"><b>6.7pt</b><span>板ごとの最大の違い</span></div></div>
 <ul>
 <li><b>レーキがあると、少し減ります。</b>K72でレーキ5%（上限3bb）を入れると、BTNのCベットは79.5%から76.0%に下がりました（−3.5ポイント）。ただし、レーキありの計算は収束が遅く、誤差が0.59%ポットまでしか詰められていません。差の一部は、計算の残りかもしれません。</li>
 <li><b>ターン以降にレイズを入れても、フロップはほぼ同じでした。</b>この記事の木はターン・リバーのレイズ無しの簡略版です。K72の1枚だけ、レイズ入りで測り直すと、BBのチェックレイズは19.4%から19.6%に動いただけでした（Cベットの合計は79.5%→76.5%）。他の板は測っていません。<span style="white-space:nowrap">（ソルバー実測）</span></li>

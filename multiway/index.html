@@ -101,6 +101,14 @@ footer a{margin:0}
 .tw.fit table{min-width:0}
 .tw.fit::before{display:none}
 </style>
+<style id="j1501">
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:560px){.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:559px){.stats>.stat:last-child:nth-child(odd){grid-column:1/-1}}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-width:0}
+.stat b{display:block;font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.3;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums;text-wrap:balance}
+.stat span{display:block;font-size:.9375rem;line-height:1.6;color:var(--sub);margin-top:2px;text-wrap:balance;word-break:auto-phrase}
+</style>
 </head>
 <body>
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
@@ -126,6 +134,7 @@ footer a{margin:0}
 </ol></nav>
 
 <h2 id="h-concl">先に結論です。</h2>
+<div class="stats"><div class="stat"><b>85.2%</b><span>AA・相手1人</span></div><div class="stat"><b>63.8%</b><span>相手3人</span></div><div class="stat"><b>49.1%</b><span>相手5人（50%を割る）</span></div><div class="stat"><b>31.1%</b><span>相手9人</span></div></div>
 <ul>
 <li>AAのエクイティは、相手1人で85.2%、2人で73.4%、3人で63.8%、5人で49.1%、9人で31.1%まで下がります。</li>
 <li>相手がランダムな手札のとき、50%を割るのはAAで相手5人から、KKで4人から、AKスーテッドで3人から、QQで4人からです。</li>
@@ -141,6 +150,7 @@ footer a{margin:0}
 <p>見方は、行が自分の手札、列が相手の人数です。たとえばAKオフスートは、相手1人なら65.3%、3人なら38.5%、9人なら17.2%です。最後の行の「公平ライン」は、169ハンドの平均です。この行より大きければ、平均より有利なハンドです。</p>
 
 <h2 id="h-fair">「公平ライン」と、AAが50%を割る人数</h2>
+<div class="stats"><div class="stat"><b>50%</b><span>相手1人の公平ライン</span></div><div class="stat"><b>33.3%</b><span>相手2人</span></div><div class="stat"><b>10%</b><span>相手9人</span></div></div>
 <p>相手が増えると、全員の勝率は下がります。全員のエクイティを足すと、ポット1つ分（100%）になるからです。169ハンドを配られる回数で重みづけして平均すると、相手がn人のとき 1÷(n＋1) になります。2,000,000回の実測で確かめた平均は、相手1人で50.00%、3人で25.00%、9人で10.00%でした（基準は50%・25%・10%）。</p>
 <figure><div class="bg"><p class="bn">相手1人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:85.16%"></i></span><span class="bv">85.2%</span></div></div><div class="bg"><p class="bn">相手2人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:73.44%"></i></span><span class="bv">73.4%</span></div></div><div class="bg"><p class="bn">相手3人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:63.82%"></i></span><span class="bv">63.8%</span></div></div><div class="bg"><p class="bn">相手4人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:55.85%"></i></span><span class="bv">55.8%</span></div></div><div class="bg"><p class="bn">相手5人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:49.14%"></i></span><span class="bv">49.1%</span></div></div><div class="bg"><p class="bn">相手6人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:43.61%"></i></span><span class="bv">43.6%</span></div></div><div class="bg"><p class="bn">相手7人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:38.79%"></i></span><span class="bv">38.8%</span></div></div><div class="bg"><p class="bn">相手8人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:34.63%"></i></span><span class="bv">34.6%</span></div></div><div class="bg"><p class="bn">相手9人</p><div class="br"><span class="bl">勝率</span><span class="bt"><i style="width:31.05%"></i></span><span class="bv">31.1%</span></div></div><figcaption>※AAのエクイティ（勝率・％）。相手の手札はランダム。バーは0〜100%。</figcaption></figure>
 <p>AAのエクイティは、相手が1人のとき85.2%、2人のとき73.4%と下がり、5人で49.1%と50%を割ります（相手4人なら55.8%）。KKは相手4人で49.8%、QQは相手4人で44.7%です。「AAは最強のハンド」ですが、相手が9人いて全員が最後まで残る場面では、69%は取り分を失う（負けるか、分け合う）計算になります。</p>
