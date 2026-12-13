@@ -56,7 +56,7 @@
 .tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
 
 .tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
-.tw caption{text-align:left}
+.tw caption{text-align:left}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cd{white-space:nowrap}
 .r{color:#ff8f9a}
@@ -64,7 +64,7 @@
 .meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
 .key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .key p{margin:0}
-.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
 .bg{margin:0 0 14px}
 .bn{margin:0 0 2px;font-weight:700;font-size:1rem}
 .br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
@@ -77,7 +77,7 @@ figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
 .toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
 .tocT{font-weight:700;margin:0 0 4px}
 .toc ol{margin:0;padding-left:22px}
-.toc a{display:inline-block;padding:10px 0}
+.toc a{display:block;padding:10px 0}
 /* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
 h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 @media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
@@ -419,7 +419,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li><a href="/preflop-equity/">プリフロップの勝率</a>：オールインの勝率を、手の組合せ別に数えます。</li>
 <li><a href="/icm-bubble/">ICM（賞金の配分から見たチップの価値）とバブル</a>：トーナメントで、チップの価値が変わる理由です。</li>
 </ul>
-<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
 <p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
 <p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
 

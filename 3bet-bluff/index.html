@@ -56,7 +56,7 @@
 .tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
 
 .tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
-.tw caption{text-align:left}
+.tw caption{text-align:left}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cd{white-space:nowrap}
 .r{color:#ff8f9a}
@@ -64,7 +64,7 @@
 .meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
 .key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .key p{margin:0}
-.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
 .bg{margin:0 0 14px}
 .bn{margin:0 0 2px;font-weight:700;font-size:1rem}
 .br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
@@ -77,7 +77,7 @@ figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
 .toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
 .tocT{font-weight:700;margin:0 0 4px}
 .toc ol{margin:0;padding-left:22px}
-.toc a{display:inline-block;padding:10px 0}
+.toc a{display:block;padding:10px 0}
 /* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
 h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
 @media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
@@ -301,11 +301,12 @@ function calc(){
  var o=parseFloat(g('t-open').value),T=parseFloat(g('t-3b').value),h=parseFloat(g('t-pos').value),a=parseFloat(g('t-ante').value)||0,
      s=(parseFloat(g('t-share').value)||0)/100,f=parseFloat(g('t-fold').value)/100;
  var fe=g('t-fe'),po=g('t-pot'),ev=g('t-ev');
- if(!(o>=1.5)||!(T>o)||!(a>=0)||s<0||s>1){fe.textContent='数字を入れてください（3ベット額はオープン額より大きく）';po.textContent='';ev.textContent='';return}
+ var em=!(o>=1.5)?'相手のオープン額は1.5BB以上の数字にしてください':!(T>o)?'自分の3ベット額は、オープン額より大きい数字にしてください':!(a>=0)?'アンティは0以上の数字にしてください':(s<0||s>1)?'呼ばれたあとの取り分は0〜100%の数字にしてください':'';
+ if(em){fe.textContent=em;po.textContent='';ev.textContent='';return}
  var P=o+1.5+a,risk=T-h,Fp=2*T+1.5+a-h,x=risk-s*Fp,den=P+risk-s*Fp,r=x<=0?0:x/den;
  fe.textContent='必要FE '+(r*100).toFixed(1)+'%';
  po.textContent='3ベット前のポット '+P.toFixed(2).replace(/\.?0+$/,'')+'BB・追加で出す額 '+risk.toFixed(2).replace(/\.?0+$/,'')+'BB・呼ばれたときの最終ポット '+Fp.toFixed(2).replace(/\.?0+$/,'')+'BB';
- if(f>=0&&f<=1){var e=f*P+(1-f)*(s*Fp-risk);ev.textContent='降りると想定する割合が'+Math.round(f*100)+'%なら、3ベットせずに降りた場合との差は '+(e>=0?'+':'')+e.toFixed(2)+'BB'}else{ev.textContent=''}
+ if(f>=0&&f<=1){var e=f*P+(1-f)*(s*Fp-risk);ev.textContent='降りると想定する割合が'+Math.round(f*100)+'%なら、3ベットせずに降りた場合との差は '+(e>=0?'+':'')+e.toFixed(2)+'BB'}else{ev.textContent='「相手が降りると想定する割合」を0〜100%で入れると、3ベットせずに降りた場合との差も出ます'}
 }
 ['t-open','t-3b','t-pos','t-ante','t-share','t-fold'].forEach(function(i){g(i).addEventListener('input',calc)});
 })();
@@ -363,7 +364,7 @@ function calc(){
 <li><strong>相手が降りる割合は、どのくらいですか？</strong><br>この記事では測っていません。相手のレンジを仮定して通り数で数えた値だけを載せています。相手のデータがあれば、計算機の「降りると想定する割合」に入れてください。</li>
 <li><strong>SBやBBから3ベットすると、必要FEは変わりますか？</strong><br>変わります。すでに払ったブラインドの分、追加額が減ります。2.5BBのオープンへの10BBの3ベットなら、SBで70.4%、BBで69.2%です。</li>
 </ul>
-<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
 <p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノや公営競技の数字を検証する学習用のツールも並びますが、賭けることを勧めるものではありません。</p>
 </article>
 </main>
