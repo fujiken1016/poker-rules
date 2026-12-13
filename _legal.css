@@ -68,3 +68,11 @@ div.tw.sq table caption{min-width:0}
 }
 .tw.tn-fit::before{display:none}
 .rl-d{font-size:.875rem;line-height:1.7;color:var(--sub)}
+
+/* ===== J1617（2026-12-13）利用者視点監査 面31-40。末尾追記のみ＝戻し方はこのブロックを削除 =====
+   .fit＝文章が入った表（セルを折り返す）を375pxで少し詰めて、肝心の列まで1画面に収める（.sq は数値表用でセルを折り返さないため別に用意）。 */
+@media (max-width:560px){
+div.tw.fit table{min-width:0;font-size:.875rem}
+div.tw.fit th,div.tw.fit td{padding-left:6px;padding-right:6px}
+div.tw.fit th,div.tw.fit th[scope=row],div.tw.fit th[scope=col]{min-width:0;max-width:none}
+}

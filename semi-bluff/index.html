@@ -277,7 +277,8 @@ var g=function(i){return document.getElementById(i)};
 function calc(){
  var P=parseFloat(g('c-pot').value),b=parseFloat(g('c-bet').value),e=parseFloat(g('c-eq').value)/100;
  var r=g('c-req'),u=g('c-pure'),f=g('c-free');
- if(!(P>0)||!(b>0)||!(e>=0)||e>1){r.textContent='数字を入れてください';u.textContent='';f.textContent='';return}
+ var msg=!(P>0)?'今のポットは、0より大きい数字で入れてください':(!(b>0)?'自分のベット額は、0より大きい数字で入れてください':((!(e>=0)||e>1)?'コールされたときの勝率は、0〜100（％）の数字で入れてください':''));
+ if(msg){r.textContent=msg;u.textContent='';f.textContent='';return}
  var c=e*(P+b)-(1-e)*b,need=c>=0?0:-c/(P-c);
  r.textContent='必要フォールド率 '+(need*100).toFixed(1)+'%';
  u.textContent='勝率0のブラフなら '+(b/(P+b)*100).toFixed(1)+'%';
