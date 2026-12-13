@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オマハ（PLO）で勝つ役は何？ホールデムより2〜3段強い役が要る理由を数えた</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/omaha/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="オマハ（PLO）は手札のちょうど2枚とボード3枚で役を作ります。2人でもワンペア以下で勝つのは10.7%（ホールデム43.0%）、9人ならストレート以上が88.2%。AAKKダブルスーテッドでも対ランダム勝率は70.7%。乱数と全ボードで数えました。">
+<meta property="og:title" content="オマハ（PLO）で勝つ役は何？ホールデムより2〜3段強い役が要る理由を数えた">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_omaha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_omaha.jpg">
+<meta property="og:description" content="オマハ（PLO）は手札のちょうど2枚とボード3枚で役を作ります。2人でもワンペア以下で勝つのは10.7%（ホールデム43.0%）、9人ならストレート以上が88.2%。AAKKダブルスーテッドでも対ランダム勝率は70.7%。乱数と全ボードで数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/omaha/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"オマハ（PLO）で勝つ役は何？ホールデムより2〜3段強い役が要る理由を数えた","description":"オマハ（PLO）は手札のちょうど2枚とボード3枚で役を作ります。2人でもワンペア以下で勝つのは10.7%（ホールデム43.0%）、9人ならストレート以上が88.2%。AAKKダブルスーテッドでも対ランダム勝率は70.7%。乱数と全ボードで数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/omaha/","image":"https://rule.shoubu-lab.com/og_omaha.jpg","inLanguage":"ja","datePublished":"2026-12-14T12:30:00+09:00","dateModified":"2026-12-14T12:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"オマハ（PLO）で勝つ役","item":"https://rule.shoubu-lab.com/omaha/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}.tw.st tr:first-child th{white-space:normal;line-height:1.35;vertical-align:bottom}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1711 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1711 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月14日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>オマハ（PLO）で勝つ役は何？ホールデムより2〜3段強い役が要る理由を数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">オマハは手札が4枚で、役は手札のちょうど2枚とボードのちょうど3枚で作ります。ランダムな手札で最後まで残ると、2人でもワンペア以下で勝つのは10.7%しかありません（ホールデムは43.0%）。9人の勝者は、39%がフルハウス以上です。最強とされるAAKKダブルスーテッドでも、ランダムな相手への勝率は70.7%で、ホールデムのAA（85.2%）より低くなります。</p></div>
+<p>オマハは、ホールデムと見た目が似ているのに、強い手の感覚がまるで違います。手札が2枚から4枚に増え、「手札のちょうど2枚とボードのちょうど3枚」で役を作るルールだからです。違いを数字で確かめるため、役の出方・勝者の役・手札の勝率を数えました。</p><ul><li>手札の4枚：4枚の組合せは全部で270,725通り。この全部を数えた割合を使う</li><li>勝者の役：全員がランダムな手札で、ボード5枚まで残った場合に、いちばん強い役の持ち主（同点なら分け合う人たち）の役。人数ごとに1億回ずつ配った</li><li>勝率：ボードを出し切ったときの勝ちと、引き分けの半分の合計。ランダムな1人の相手への勝率は400万回ずつ、手札どうしの対決は全ボード（1,086,008通り）を数えた</li></ul><p>ホールデム側の数字は、<a href="/winning-hand/">ホールデムで勝つ役は何？</a>（勝者の役）の表と、<a href="/final-hand/">ホールデムの最終役の確率</a>（1人の役）の値を使い、当サイトのほかの記事と同じ定義でそろえています。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-rule">前提：オマハの「2枚＋3枚」ルール</a></li>
+<li><a href="#h-start">配られる4枚の中身</a></li>
+<li><a href="#h-own">1人の最終の役の出方</a></li>
+<li><a href="#h-win">勝者の役：ホールデムとの差</a></li>
+<li><a href="#h-need">勝つのに必要な役の目安</a></li>
+<li><a href="#h-eq">強い手でも、勝率は7割どまり</a></li>
+<li><a href="#h-match">手札どうしの対決</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">10.7%</p><p class="tt">2人で、ワンペア以下の役で勝つ割合（ホールデムは43.0%）</p></div><div class="tl"><p class="tn">88.2%</p><p class="tt">9人で、ストレート以上の役で勝つ割合（ホールデムは49.3%）</p></div><div class="tl"><p class="tn">70.7%</p><p class="tt">AAKKダブルスーテッドの、ランダムな1人への勝率（ホールデムのAAは85.2%）</p></div><figcaption>※全員がランダムな手札で、最後まで残る場合の実測値。勝率は、引き分けを半分と数えた値。</figcaption></figure>
+<ul>
+<li><b>勝つのに必要な役が上がる。</b>2人でも、ワンペア以下で勝つのは10.7%です（ホールデムは43.0%）。4人で1.6%、6人で0.22%、9人では0.003%まで下がります。</li>
+<li><b>9人なら、最多はフルハウス。</b>勝者の役は、フルハウス34.3%・ストレート26.6%・フラッシュ22.2%の順で、ホールデムで最多のツーペア（24.6%）は3.8%です。</li>
+<li><b>役そのものも出やすい。</b>1人の最終の役が、ストレート以上になるのは24.9%（ホールデムは10.4%）、フルハウス以上は6.9%（同2.8%）です。みんなの役が強いので、勝つ役も強くなります。</li>
+<li><b>最強の手札でも、勝率は約7割。</b>AAKKダブルスーテッドは70.7%、AAJTダブルスーテッドは70.6%。ホールデムのAAは85.2%でした。</li>
+<li><b>AAでも、残りの2枚しだいで勝率が割れる。</b>AA72（レインボー）は61.2%。つながった9876（ダブルスーテッド）との対決は、50.8%とほぼ互角です。</li>
+</ul>
+<p>※数字は、2026年12月14日に当方が乱数と全数え上げで計算した値で、実際の対戦記録ではありません。</p>
+
+<h2 id="h-rule">前提：オマハの「2枚＋3枚」ルール</h2>
+<p>オマハは、手札4枚のうち、必ず2枚だけを使います。ボードも、必ず3枚だけを使います。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>ホールデムとオマハの、ルールの違い</caption><tr><th scope="col">項目</th><th scope="col">ホールデム</th><th scope="col">オマハ</th></tr><tr><th scope="row">配られる手札（枚）</th><td class="num">2</td><td class="num">4</td></tr><tr><th scope="row">手札の組合せ（通り）</th><td class="num">1,326</td><td class="num">270,725</td></tr><tr><th scope="row">手札から使う数（枚）</th><td class="num">0〜2</td><td class="num"><b>ちょうど2</b></td></tr><tr><th scope="row">ボードから使う数（枚）</th><td class="num">0〜5</td><td class="num"><b>ちょうど3</b></td></tr><tr><th scope="row">5枚の作り方（通り）</th><td class="num">21</td><td class="num">60</td></tr><tr><th scope="row">ボードだけで役を作る</th><td class="num">できる</td><td class="num"><b>できない</b></td></tr></table></div><figcaption>※5枚の作り方は、ホールデムが7枚から5枚を選ぶ21通り、オマハが手札4枚から2枚を選ぶ6通り×ボード5枚から3枚を選ぶ10通り。この記事で扱うのは、勝者を1人だけ決める「ハイ」のゲーム（ポットリミット・オマハの標準）。</figcaption></figure>
+<ul>
+<li>手札に♠が1枚しかなければ、ボードに♠が4枚並んでも、フラッシュにはなりません。手札から♠を2枚使う必要があるからです。</li>
+<li>ボードの5枚がストレートでも、手札の2枚がそれを助けなければ、ストレートは成立しません。</li>
+<li>このルールのせいで、「見えているのに使えない役」が増えます。逆に、手札が4枚あるので、役を作る材料は、ホールデムよりずっと多くなります。</li></ul>
+
+<h2 id="h-start">配られる4枚の中身</h2>
+<p>※この節の数字は、手札4枚の全組合せ（270,725通り）を数えた値（2026年12月14日・当方）です。</p>
+<p>4枚の組合せは、ホールデムの2枚（1,326通り）の約204倍あります。ランクとスートで分けると、次のとおりです。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>配られる4枚の中身（全270,725通りを数えた割合・%）</caption><tr><th scope="col">分類</th><th scope="col">割合</th><th scope="col">通り</th></tr><tr><th scope="row">ペアなし（4枚とも違うランク）</th><td class="num">67.61</td><td class="num">183,040</td></tr><tr><th scope="row">ワンペア</th><td class="num">30.42</td><td class="num">82,368</td></tr><tr><th scope="row">ツーペア（AAKKなど）</th><td class="num">1.04</td><td class="num">2,808</td></tr><tr><th scope="row">スリーカード入り</th><td class="num">0.92</td><td class="num">2,496</td></tr><tr><th scope="row">フォーカード（4枚とも同じランク）</th><td class="num">0.005</td><td class="num">13</td></tr><tr><th scope="row">ダブルスーテッド（同スート2枚の組が2つ）</th><td class="num">13.48</td><td class="num">36,504</td></tr><tr><th scope="row">同スートが1組だけ</th><td class="num">58.43</td><td class="num">158,184</td></tr><tr><th scope="row">レインボー（4枚とも別スート）</th><td class="num">10.55</td><td class="num">28,561</td></tr><tr><th scope="row">3枚が同スート</th><td class="num">16.48</td><td class="num">44,616</td></tr><tr><th scope="row">4枚とも同スート</th><td class="num">1.06</td><td class="num">2,860</td></tr></table></div><figcaption>※上の5行（ランクの分類）と下の5行（スートの分類）は、それぞれ合計100%。AAを含む（Aが2枚以上）のは2.57%（6,961通り）。ホールデムのポケットペアは5.88%（78/1,326）、スーテッドは23.5%（312/1,326）。</figcaption></figure>
+<ul>
+<li>ペアなしが67.6%、ワンペアが30.4%。ペアが入っているのは、約3回に1回です。</li>
+<li>AAを含む手は、2.57%（約39回に1回）です。ホールデムのAAの0.45%とは、数え方が違い、Aが2枚入る場合を全部含みます。</li>
+<li>ダブルスーテッドは、13.5%。ほぼ7回に1回です。同スートが1組だけの手が、いちばん多く58.4%です。</li>
+<li>レインボー（4枚とも別スート）は10.5%で、フラッシュの材料がない手です。</li></ul>
+
+<h2 id="h-own">1人の最終の役の出方</h2>
+<p>※この節の数字は、乱数5億回で数えた値（2026年12月14日・当方）です。</p>
+<p>ランダムな手札とボードで、ボード5枚まで見たときの、自分の最強の役の出方です。ホールデムと並べました。</p>
+<figure><div class="bg"><p class="bn">ストレート以上　オマハ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:83.09%"></i></span><span class="bv">24.9%</span></div></div><div class="bg"><p class="bn">ストレート以上　ホールデム</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:34.80%"></i></span><span class="bv">10.4%</span></div></div><div class="bg"><p class="bn">フルハウス以上　オマハ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:23.05%"></i></span><span class="bv">6.9%</span></div></div><div class="bg"><p class="bn">フルハウス以上　ホールデム</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:9.32%"></i></span><span class="bv">2.8%</span></div></div><figcaption>※1人の最終の役が、その役以上になる割合（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>1人の最終の役の出方（%）：ランダムな手札とボード</caption><tr><th scope="col">役</th><th scope="col">オマハ</th><th scope="col">ホールデム</th></tr><tr><th scope="row">ストレートフラッシュ</th><td class="num">0.09</td><td class="num">0.03</td></tr><tr><th scope="row">フォーカード</th><td class="num">0.48</td><td class="num">0.17</td></tr><tr><th scope="row">フルハウス</th><td class="num">6.35</td><td class="num">2.60</td></tr><tr><th scope="row">フラッシュ</th><td class="num">6.73</td><td class="num">3.03</td></tr><tr><th scope="row">ストレート</th><td class="num">11.28</td><td class="num">4.62</td></tr><tr><th scope="row">スリーカード</th><td class="num">8.78</td><td class="num">4.83</td></tr><tr><th scope="row">ツーペア</th><td class="num">36.84</td><td class="num">23.50</td></tr><tr><th scope="row">ワンペア</th><td class="num">26.46</td><td class="num">43.82</td></tr><tr><th scope="row">ハイカード</th><td class="num">2.99</td><td class="num">17.41</td></tr></table></div><figcaption>※オマハは、手札4枚＋ボード5枚から、手札2枚＋ボード3枚で作れる最強の役（乱数5億回）。ホールデムは、手札2枚＋ボード5枚の7枚の全組合せ（133,784,560通り）を数えた値。オマハの誤差は±0.01ポイント以内。</figcaption></figure>
+<ul>
+<li>ハイカードで終わるのは、ホールデムの17.4%に対して、オマハは3.0%です。ほぼ、何かしらの役が付きます。</li>
+<li>いちばん多いのは、ツーペア（36.8%）です。ホールデムでは、ワンペア（43.8%）が最多でした。</li>
+<li>フラッシュは6.73%で、ホールデムの3.03%の約2.2倍。フルハウスは6.35%で、約2.4倍です。</li>
+<li>ストレートフラッシュ（ロイヤル含む）は0.089%で、約2.8倍です。</li></ul>
+
+<h2 id="h-win">勝者の役：ホールデムとの差</h2>
+<p>※この節の数字は、乱数で各人数1億回ずつ数えた値（2026年12月14日・当方）です。</p>
+<p>全員にランダムな4枚を配り、ボード5枚まで残った場合に、勝者の役が何だったかを数えました。同点で分け合いになった回も、勝った役を1回と数えています。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>勝者の役の分布（%）：オマハ、全員がランダムな手札で最後まで残る場合</caption><tr><th scope="col">勝った役</th><th scope="col">2人</th><th scope="col">4人</th><th scope="col">6人</th><th scope="col">9人</th></tr><tr><th scope="row">ストレートフラッシュ</th><td class="num">0.18</td><td class="num">0.35</td><td class="num">0.53</td><td class="num">0.79</td></tr><tr><th scope="row">フォーカード</th><td class="num">0.96</td><td class="num">1.92</td><td class="num">2.87</td><td class="num">4.28</td></tr><tr><th scope="row">フルハウス</th><td class="num">11.79</td><td class="num">20.62</td><td class="num">27.31</td><td class="num">34.31</td></tr><tr><th scope="row">フラッシュ</th><td class="num">11.74</td><td class="num">18.00</td><td class="num">20.99</td><td class="num">22.21</td></tr><tr><th scope="row">ストレート</th><td class="num">18.19</td><td class="num">24.67</td><td class="num">26.52</td><td class="num">26.62</td></tr><tr><th scope="row">スリーカード</th><td class="num">11.86</td><td class="num">12.88</td><td class="num">11.25</td><td class="num">7.96</td></tr><tr><th scope="row">ツーペア</th><td class="num">34.64</td><td class="num">19.94</td><td class="num">10.31</td><td class="num">3.82</td></tr><tr><th scope="row">ワンペア</th><td class="num">10.50</td><td class="num">1.63</td><td class="num">0.22</td><td class="num">0.003</td></tr><tr><th scope="row">ハイカード</th><td class="num">0.15</td><td class="num">0.000</td><td class="num">0</td><td class="num">0</td></tr></table></div><figcaption>※各人数について1億回ずつ配った実測値（誤差は±0.005ポイント以内）。同点で分け合いになった回も、勝った役を1回と数えた。</figcaption></figure>
+<ul>
+<li>2人でいちばん多い勝ち役は、ツーペア（34.6%）です。ホールデムの2人では、ワンペア（37.1%）でした。</li>
+<li>ワンペア以下で勝つのは、2人で10.7%、3人で4.2%、4人で1.6%です。オマハは2人の時点で、ホールデムの6人（16.2%）より低い水準です。</li>
+<li>6人から、勝者の役の最多がストレート（26.5%）に変わります。9人では、フルハウスが34.3%で最多です。</li>
+<li>フォーカードは、9人で4.3%、ストレートフラッシュは0.8%（ロイヤル含む）です。ホールデムの9人では、1.3%と0.3%でした。</li></ul>
+
+<h2 id="h-need">勝つのに必要な役の目安</h2>
+<p>※この節の数字は、前の節と同じ乱数（各人数1億回）から、その役以上の割合に直した値です。</p>
+<p>「その役以上」に直すと、勝つために何が要るかが読みやすくなります。</p>
+<figure><div class="bg"><p class="bn">2人　オマハ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:42.85%"></i></span><span class="bv">42.8%</span></div></div><div class="bg"><p class="bn">4人　オマハ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:65.55%"></i></span><span class="bv">65.6%</span></div></div><div class="bg"><p class="bn">9人　オマハ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:88.22%"></i></span><span class="bv">88.2%</span></div></div><div class="bg"><p class="bn">2人　ホールデム</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:18.34%"></i></span><span class="bv">18.3%</span></div></div><div class="bg"><p class="bn">4人　ホールデム</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:30.46%"></i></span><span class="bv">30.5%</span></div></div><div class="bg"><p class="bn">9人　ホールデム</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:49.34%"></i></span><span class="bv">49.3%</span></div></div><figcaption>※勝者の役がストレート以上だった割合（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>その役以上で勝つ割合（%）：オマハ</caption><tr><th scope="col">勝つ役</th><th scope="col">2人</th><th scope="col">4人</th><th scope="col">6人</th><th scope="col">9人</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">89.3</td><td class="num">98.4</td><td class="num">99.8</td><td class="num">100.0</td></tr><tr><th scope="row">スリーカード以上</th><td class="num">54.7</td><td class="num">78.4</td><td class="num">89.5</td><td class="num">96.2</td></tr><tr><th scope="row">ストレート以上</th><td class="num">42.8</td><td class="num">65.6</td><td class="num">78.2</td><td class="num">88.2</td></tr><tr><th scope="row">フラッシュ以上</th><td class="num">24.7</td><td class="num">40.9</td><td class="num">51.7</td><td class="num">61.6</td></tr><tr><th scope="row">フルハウス以上</th><td class="num">12.9</td><td class="num">22.9</td><td class="num">30.7</td><td class="num">39.4</td></tr></table></div></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>その役以上で勝つ割合（%）：ホールデム</caption><tr><th scope="col">勝つ役</th><th scope="col">2人</th><th scope="col">4人</th><th scope="col">6人</th><th scope="col">9人</th></tr><tr><th scope="row">ツーペア以上</th><td class="num">57.0</td><td class="num">75.3</td><td class="num">83.8</td><td class="num">90.6</td></tr><tr><th scope="row">スリーカード以上</th><td class="num">25.5</td><td class="num">41.5</td><td class="num">53.3</td><td class="num">66.1</td></tr><tr><th scope="row">ストレート以上</th><td class="num">18.3</td><td class="num">30.5</td><td class="num">39.4</td><td class="num">49.3</td></tr><tr><th scope="row">フラッシュ以上</th><td class="num">10.3</td><td class="num">17.4</td><td class="num">22.8</td><td class="num">29.3</td></tr><tr><th scope="row">フルハウス以上</th><td class="num">5.1</td><td class="num">8.9</td><td class="num">12.0</td><td class="num">15.8</td></tr></table></div><figcaption>※ホールデムは、当サイト「ホールデムで勝つ役は何？」の1億回の値。</figcaption></figure>
+<ul>
+<li>ストレート以上が勝者の過半数になるのは、3人から（55.9%）。ホールデムは、9人でも49.3%で、半分に届きません。</li>
+<li>フルハウス以上で勝つ割合は、9人で39.4%。ホールデム（15.8%）の約2.5倍です。</li>
+<li>同点で分け合う回は、2人で1.4%、9人で9.2%です。</li>
+<li>英語版Wikipediaも、オマハは「ナッツ」（その時点で最強の手）が要りやすいゲームだと説明しています。この数字と、向きが合います。</li></ul>
+<p>注意：この表は、「その役を持っていれば勝てる確率」ではありません。たとえば、9人で勝つ役がフルハウスなのは、勝者の役の分布の話です。フルハウスを持っていれば、勝てるとは限りません。</p>
+
+<h2 id="h-eq">強い手でも、勝率は7割どまり</h2>
+<p>※この節の数字は、乱数（1つの手につき400万回・2026年12月14日・当方）で数えた値です。</p>
+<p>手札4枚が強いほど、役は強くなります。ただ、相手の4枚も役を作りやすいので、勝率は上がりきりません。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>ランダムな1人の相手に対する勝率（%・引き分けは半分）</caption><tr><th scope="col">手札</th><th scope="col">勝率</th></tr><tr><th scope="row">AAKK（ダブルスーテッド）</th><td class="num">70.7</td></tr><tr><th scope="row">AAJT（ダブルスーテッド）</th><td class="num">70.6</td></tr><tr><th scope="row">AAKQ（ダブルスーテッド）</th><td class="num">69.1</td></tr><tr><th scope="row">AAQQ（レインボー）</th><td class="num">65.4</td></tr><tr><th scope="row">KK99（レインボー）</th><td class="num">62.4</td></tr><tr><th scope="row">AA72（レインボー）</th><td class="num">61.2</td></tr><tr><th scope="row">KQJT（ダブルスーテッド）</th><td class="num">59.0</td></tr><tr><th scope="row">AKQJ（3枚が同スート）</th><td class="num">57.2</td></tr><tr><th scope="row">AKQJ（4枚とも同スート）</th><td class="num">56.3</td></tr><tr><th scope="row">JT98（ダブルスーテッド）</th><td class="num">55.7</td></tr><tr><th scope="row">AKQJ（レインボー）</th><td class="num">54.8</td></tr><tr><th scope="row">9876（ダブルスーテッド）</th><td class="num">50.8</td></tr><tr><th scope="row">7532（レインボー）</th><td class="num">35.2</td></tr><tr><th scope="row">（参考）ホールデムのAA</th><td class="num">85.2</td></tr></table></div><figcaption>※1つの手につき400万回ずつ配った乱数の値（誤差は±0.03ポイント以内）。「ダブルスーテッド」は、同じスートの2枚の組が2つある形。「レインボー」は、4枚とも別スートの形。</figcaption></figure>
+<ul>
+<li>最強とされるAAKKダブルスーテッドは70.7%です。AAJTダブルスーテッドは70.6%で、ほぼ同じです。</li>
+<li>ホールデムのAAは85.2%でした。ペアが強いだけでは、勝率は上がりません。</li>
+<li>同じAAでも、AAQQ（レインボー）は65.4%、AA72（レインボー）は61.2%と、残りの2枚で約9ポイント変わります。</li>
+<li>4枚ともつながったKQJTダブルスーテッドは59.0%、9876ダブルスーテッドは50.8%で、ほぼ五分です。</li>
+<li>AKQJは、スートの形で54.8%（レインボー）から57.2%（3枚が同スート）に変わります。</li>
+<li>この表のいちばん低い7532（レインボー）は35.2%で、勝つ確率が3回に1回強しかありません。</li></ul>
+
+<h2 id="h-match">手札どうしの対決</h2>
+<p>※この節の数字は、全ボード（1,086,008通り）を数えた値（2026年12月14日・当方）です。</p>
+<p>ランダムな相手ではなく、具体的な手どうしを比べると、ホールデムとの違いがはっきり出ます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>左の手が全ボードを出し切ったときの勝率（%・引き分けは半分）</caption><tr><th scope="col">対決</th><th scope="col">勝率</th></tr><tr><th scope="row">AAKK（ds）対9876（ds）</th><td class="num">60.1</td></tr><tr><th scope="row">AAKK（ds）対QQJJ（ds）</th><td class="num">63.4</td></tr><tr><th scope="row">AAKK（ds）対AAQQ（ds）</th><td class="num">51.3</td></tr><tr><th scope="row">AAJT（ds）対KKQQ（レインボー）</th><td class="num">60.6</td></tr><tr><th scope="row">AA72（レインボー）対KQJT（ds）</th><td class="num">52.1</td></tr><tr><th scope="row">AA72（レインボー）対9876（ds）</th><td class="num">50.8</td></tr><tr><th scope="row">KQJT（ds）対AAKK（ds）</th><td class="num">33.8</td></tr></table></div><figcaption>※ボードの出方を全部（1,086,008通り）数えた値。ds＝ダブルスーテッド。スートは、手札が重ならない1通りで固定した。</figcaption></figure>
+<ul>
+<li>AAKK（ダブルスーテッド）は、9876（ダブルスーテッド）に60.1%です。ホールデムのAAは、98sに77.4%でした。</li>
+<li>AA72（レインボー）は、KQJT（ダブルスーテッド）に52.1%で、ほぼ互角です。ホールデムで、AAが72オフスートに取る勝率は87.4%でした。</li>
+<li>AAKKに対しても、KQJTダブルスーテッドは33.8%取ります。3回に1回は、つながった手が勝つ計算です。</li>
+<li>AAKK対AAQQは、同じ2枚のAを持ち合うので、51.3%です。引き分けになる回が39%あります。</li></ul>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>勝者の役の分布は、全員が最後まで残る前提です。実戦では、弱い手は途中で降りるので、勝者の役の分布は、ここから変わります。</li>
+<li>勝率は、ボードを全部出し切るオールインの値です。ベットが入るゲームの損得、ポジション、ストリートごとの降り方は入っていません。</li>
+<li>ランダムな相手は、実際の相手の手の選び方とは違います。実戦の相手は、強い手ほど残っています。</li>
+<li>この記事は、勝者を1人だけ決める「ハイ」のオマハです。ハイ・ロー（ハイロー）は扱っていません。</li></ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月14日です。手札の構成は全数え上げ、役の出方と勝者の役は乱数（C言語・1億回ずつ）、手札どうしの対決は全ボードの数え上げです。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">外部の公表値との突き合わせ</th><td class="num">Card Player（2006年）の数字と一致。1人の相手：AAKKダブルスーテッド70.7%・AAJT（ds）70.6%。当方は70.7%・70.6%。3人・5人の相手でも一致（45.30%・34.94%に対し当方45.2%・34.9%）</td></tr><tr><th scope="row">別実装</th><td class="num">役の判定を別の方式で書いたPythonで、2人の勝負を90,000回配り直して突き合わせた（役の出方9個・勝者の役9個）。最大のずれはz＝2.13で、|z|が3を超えたものは0</td></tr><tr><th scope="row">ホールデムでの同一プログラム検証</th><td class="num">同じ判定部品でホールデムを2人・9人で2,000万回配り、当サイトの「勝つ役」の表と比べた。最大の差は0.016ポイント</td></tr><tr><th scope="row">手札の分類</th><td class="num">手札4枚の全270,725通りを数え、ランク5分類・スート5分類がそれぞれ合計270,725通りになることを確認</td></tr><tr><th scope="row">対決</th><td class="num">全ボード1,086,008通りの数え上げ（乱数ではない）。AAKK（ds）対AAQQ（ds）など、引き分けの多い対決も同じ式で数えた</td></tr><tr><th scope="row">独立でないもの</th><td class="num">勝者の役・1人の役の出方・対ランダム勝率は、同じC言語の役判定を使う。Pythonとの突き合わせと、Card Playerの数字との一致が、独立した確認</td></tr><tr><th scope="row">限界</th><td class="num">ベットが入る場合の損得、ポジション、降りる判断は入っていない。ハイ・ローは扱っていない</td></tr></table></div><figcaption>※「独立した検証」と言えるのは、Card Playerの公表値とPythonの別実装との突き合わせです。</figcaption></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Card Player「El Supremo」（Michael Cappelletti・2006年6月14日・2026-12-14に原文を取得して確認）：A-K-A-Kダブルスーテッドが、ランダムな1人の相手に70.7%、A-J-A-10が70.6%。3人・5人の相手の数字もある。この記事の数字と一致した</li>
+<li>Wikipedia「Omaha hold 'em」（2026-12-14に原文を取得して確認）：手札4枚から「ちょうど2枚」、ボード5枚から「ちょうど3枚」で役を作るルール。「ナッツの勝負」と呼ばれること</li>
+<li>PokerStrategyの記事（2026-12-14に検索結果で確認）：AAKKがランダムな手に対して約65%、という記述。前提（人数・対戦相手の定義）が当方の数字と異なるため、突き合わせには使わなかった</li></ul>
+<p>上の資料は、ルールと数字の突き合わせのために開きました。サイトへのリンクは、賭けのサービスを案内する面が含まれうるため、出典名だけにしています。日本語で、役の出方・勝者の役・手札の勝率を全部そろえて数えたページは、検索した範囲では見つかりませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">10.7%</p><p class="tt">2人で、ワンペア以下の役で勝つ割合（ホールデムは43.0%）</p></div><div class="tl"><p class="tn">88.2%</p><p class="tt">9人で、ストレート以上の役で勝つ割合（ホールデムは49.3%）</p></div><div class="tl"><p class="tn">70.7%</p><p class="tt">AAKKダブルスーテッドの、ランダムな1人への勝率（ホールデムのAAは85.2%）</p></div><figcaption>※全員がランダムな手札で、最後まで残る場合の実測値。勝率は、引き分けを半分と数えた値。</figcaption></figure>
+<ul>
+<li>オマハは「ちょうど2枚＋ちょうど3枚」のルールで、役が出やすく、勝つ役も強くなります。</li>
+<li>2人でも、ワンペア以下で勝つのは10.7%。9人なら、勝者の39%がフルハウス以上です。</li>
+<li>最強のAAKKダブルスーテッドでも、ランダムな相手への勝率は70.7%です。</li></ul>
+<p>次の1アクションは、ホールデムの感覚で「ワンペアは強い」と考えるのをやめることです。上の表の「勝つ役」の列で、自分の人数のところを確かめてください。続きは次の5本です。</p>
+<ul>
+<li><a href="/winning-hand/">ホールデムで勝つ役は何？</a><br><span class="rl-d">同じ数え方で、ホールデムの勝者の役を人数別に数えています。</span></li>
+<li><a href="/final-hand/">ホールデムの最終役の確率</a><br><span class="rl-d">1人の7枚の役の出方を、手札別に数えます。</span></li>
+<li><a href="/hands/">スターティングハンド169通り</a><br><span class="rl-d">ホールデムの、ランダムな相手に対する勝率の表です。</span></li>
+<li><a href="/multiway/">人数別の勝率</a><br><span class="rl-d">AAでも相手9人なら31%、と人数で勝率が変わります。</span></li>
+<li><a href="/chop/">引き分け（チョップ）の確率</a><br><span class="rl-d">同点で分け合う回が、どのくらいあるかを数えます。</span></li></ul>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。電話では、こころの健康相談統一ダイヤル（<a href="tel:0570064556" style="white-space:nowrap">0570-064-556</a>・ナビダイヤル。受付の曜日と時間は都道府県で異なります）につながります（<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html">厚生労働省「電話相談窓口」</a>）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>オマハは、手札を何枚使って役を作りますか？</strong><br>手札の4枚のうち、ちょうど2枚です。ボードの5枚からも、ちょうど3枚を使います。手札を1枚や3枚だけ使うことは、できません。</li>
+<li><strong>オマハで、ワンペアは勝てますか？</strong><br>ランダムな手札で最後まで残る場合、ワンペア以下で勝つのは、2人で10.7%、4人で1.6%、9人では0.003%です。ホールデムの2人（43.0%）より、ずっと低くなります。</li>
+<li><strong>オマハの最強の手札は何ですか？その勝率は？</strong><br>AAKKのダブルスーテッドで、ランダムな1人の相手への勝率は70.7%です（AAJTダブルスーテッドは70.6%）。ホールデムのAA（85.2%）より低い値です。</li>
+<li><strong>なぜ、オマハのほうが強い役が出やすいのですか？</strong><br>手札が4枚あり、役を作る組合せが60通りあるからです。1人の最終の役がストレート以上になる割合は、オマハ24.9%、ホールデム10.4%でした。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月14日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>

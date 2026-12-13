@@ -17,7 +17,7 @@
 <meta property="og:description" content="ホールデムで相手が増えると勝率はどう下がるか。AAは1人なら85%、5人で49%、9人で31%。全169ハンド×相手1〜9人をそれぞれ2,000,000回配って数えた一覧。数字は仮想チップを使った練習用の例。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/multiway/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ホールデムの人数別の勝率｜AAでも相手9人なら31%、1〜9人の一覧表","description":"ホールデムで相手が増えると勝率はどう下がるか。AAは1人なら85%、5人で49%、9人で31%。全169ハンド×相手1〜9人をそれぞれ2,000,000回配って数えた一覧。数字は仮想チップを使った練習用の例。","mainEntityOfPage":"https://rule.shoubu-lab.com/multiway/","inLanguage":"ja","datePublished":"2026-11-13T16:30:00+09:00","dateModified":"2026-11-29T16:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ホールデムの人数別の勝率｜AAでも相手9人なら31%、1〜9人の一覧表","description":"ホールデムで相手が増えると勝率はどう下がるか。AAは1人なら85%、5人で49%、9人で31%。全169ハンド×相手1〜9人をそれぞれ2,000,000回配って数えた一覧。数字は仮想チップを使った練習用の例。","mainEntityOfPage":"https://rule.shoubu-lab.com/multiway/","inLanguage":"ja","datePublished":"2026-11-13T16:30:00+09:00","dateModified":"2026-12-14T13:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AAの勝率は、相手が何人までなら50%を超えますか？","acceptedAnswer":{"@type":"Answer","text":"相手の手札がランダムで全員が最後まで残る場合、AAのエクイティは相手4人で55.8%、相手5人で49.1%です。つまり相手が4人までなら50%を超えます。KKは3人まで、QQは3人までです。"}},{"@type":"Question","name":"相手が増えると、全員の勝率はどう変わりますか？","acceptedAnswer":{"@type":"Answer","text":"全員のエクイティを足すと100%になるので、169ハンドの平均は1÷(相手の人数＋1)になります。相手1人なら50%、2人なら33.3%、5人なら16.7%、9人なら10%です。"}},{"@type":"Question","name":"相手が9人のとき、いちばん強いハンドの勝率は？","acceptedAnswer":{"@type":"Answer","text":"AAのエクイティが31.1%、KKが26.0%、AKスーテッドが20.7%です。基準の10%に対しては、AAが3.11倍です。"}},{"@type":"Question","name":"この表は実戦でそのまま使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えません。相手の手札がランダムで、全員が最後まで降りない前提の数字です。実際は弱い手が途中で降りるので、最後まで残る相手の人数で読み替える必要があります。"}}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -114,7 +114,7 @@ footer a{margin:0}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta"><span>公開 2026年11月13日・更新 2026年11月29日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<p class="meta"><span>公開 2026年11月13日・更新 2026年12月14日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ホールデムの人数別の勝率｜相手が1〜9人のときのエクイティ一覧</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">AAのエクイティは、相手が1人なら85.2%、3人で63.8%、5人で49.1%、9人で31.1%です。相手の手札がランダムなとき、AAでも相手が5人になると、勝率は50%を割ります。全169ハンド×相手1〜9人を、それぞれ2,000,000回配って数えました。</p></div>
@@ -200,13 +200,14 @@ footer a{margin:0}
 <li>AAは、相手が5人になると50%を割ります。9人では31.1%です。</li>
 <li>公平ラインとの倍率では、AAは相手が多いほど大きく有利になります。22やつながったスーテッドも、基準に近づきます。</li>
 </ul>
-<p>次の1アクションは、よく配られるハンドの行を表で探して、「何人まで残る相手を想定して入るか」を決めることです。続きは次の5本です。</p>
+<p>次の1アクションは、よく配られるハンドの行を表で探して、「何人まで残る相手を想定して入るか」を決めることです。続きは次の6本です。</p>
 <ul class="rl">
 <li><a href="/winning-hand/">勝つ役は何か（人数別の勝者の役の分布）</a></li>
 <li><a href="/hands/">スターティングハンド169通りの勝率表</a></li>
 <li><a href="/flop-hit/">フロップのヒット確率とセットマイニング</a></li>
 <li><a href="/premium-at-table/">テーブルの誰かがAAを持っている確率（9人で4.1%）</a></li>
 <li><a href="/allin-variance/">オールインを何回やれば期待値どおりに？（57%有利でも100回で8%は負け越し）</a></li>
+<li><a href="/omaha/">オマハ（PLO）で勝つ役は何？ホールデムより2〜3段強い役が要る理由を数えた</a><br><span class="rl-d">オマハでは、人数が増えると勝つ役がどう変わるかを数えます。</span></li>
 </ul>
 <p><a class="cta" href="/">実戦モードで試してみる</a></p>
 
@@ -235,7 +236,7 @@ footer a{margin:0}
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月4日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月14日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
 <a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
