@@ -21,6 +21,8 @@ th{background:var(--panel2);white-space:nowrap;color:var(--txt)}
 footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:.9375rem;text-align:center}
 footer a{color:var(--sub);margin:0 6px}
 @media (max-width:560px){th{white-space:normal;min-width:6em}}
+/* J1603: 13×13の勝率表（.gr）だけ見出しセルの最小幅6emを外す（13×13の勝率表が84px×13列＝1177pxに膨らみ、375pxで3列しか見えなかった。設計値は .gr table の min-width:700px） */
+@media (max-width:560px){.gr th{min-width:0}}
 nav.sl-tools a,nav.sl-tools .sl-tools__cur{background:var(--panel);border:0;border-radius:16px;min-height:56px}
 nav.sl-tools a:hover{background:var(--panel2)}
 nav.sl-tools .sl-tools__cur{border:2px dashed var(--line2)}
