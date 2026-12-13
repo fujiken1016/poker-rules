@@ -269,7 +269,7 @@ footer a{margin:0}
 
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <p><b>この計算は、外したら降りる、単純な形の損益です。</b>実際の判断では、次のことが数字を動かします。</p>
-<figure class="tf2"><div class="tw rw"><table><caption>この計算に入れていないものと、動きそうな向き（測っていない・見立て）</caption><tr><th scope="col">入れていないこと</th><th scope="col">必要な倍率の動き</th></tr><tr><th scope="row">外したときに、ドローなどで拾える分</th><td class="num">下がる（得をする側）</td></tr><tr><th scope="row">レイク（場代）や、あとから再レイズされる場面</th><td class="num">上がる（損をする側）</td></tr><tr><th scope="row">自分が最後にアクションできない（ポジションが悪い）こと</th><td class="num">上がる（損をする側）</td></tr><tr><th scope="row">フロップで当てても、相手が先に降りる場面</th><td class="num">上がる（損をする側）</td></tr></table></div><figcaption>※向きは見立てで、この記事では数えていません。</figcaption></figure>
+<figure class="tf2"><div class="tw rw sq"><table><caption>この計算に入れていないものと、動きそうな向き（測っていない・見立て）</caption><tr><th scope="col">入れていないこと</th><th scope="col">必要な倍率の動き</th></tr><tr><th scope="row">外したときに、ドローなどで拾える分</th><td class="num">下がる（得をする側）</td></tr><tr><th scope="row">レイク（場代）や、あとから再レイズされる場面</th><td class="num">上がる（損をする側）</td></tr><tr><th scope="row">自分が最後にアクションできない（ポジションが悪い）こと</th><td class="num">上がる（損をする側）</td></tr><tr><th scope="row">フロップで当てても、相手が先に降りる場面</th><td class="num">上がる（損をする側）</td></tr></table></div><figcaption>※向きは見立てで、この記事では数えていません。</figcaption></figure>
 <ul>
 <li>相手のレンジは「上位20%」と置きました。実際の相手のレンジが違えば、セットで勝つ確率も変わります（上位10%の22は88.6%、上位50%は92.4%）。</li>
 <li>セットになる確率は、相手の手が見えていない状態の11.76%で計算しました。相手のレンジが自分のペアの数字を持ちにくい場合は、約12.2%まで上がります（22・上位20%で12.2%）。必要な倍率は、その分少し小さくなります（相手が半分入れてくる場合で、14.9倍が14.1倍に下がります）。</li>
@@ -285,7 +285,7 @@ footer a{margin:0}
 <li>必要なスタックは、期待値を0とおいた式で出し、相手が入れてくる確率 f を変えて並べました。</li>
 </ol>
 <figure class="tiles "><div class="tl"><p class="tn">13×1,225</p><p class="tt">自分のペア13種類×相手の2枚1,225通り</p></div><div class="tl"><p class="tn">約321億</p><p class="tt">数えた、フロップとターン・リバーの組み合わせの数</p></div><div class="tl"><p class="tn">3本</p><p class="tt">突き合わせに使った、別に書いた評価器の数（過去の記事用の2本と、Pythonの1本）</p></div><figcaption>※数え上げの規模と、突き合わせに使った評価器の数です。</figcaption></figure>
-<figure class="tf2"><div class="tw rw"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げの突き合わせ</th><td>全フロップを数えるモードを、過去の記事の計算に使った、別のプログラム2本と、ランダムな60対決で比べました</td><td>全て一致</td></tr><tr><th scope="row">セットになるフロップの数</th><td>相手の2枚ごと（15,925通り）に、セットになるフロップの数を組み合わせの式と比べました</td><td>全て一致</td></tr><tr><th scope="row">平均の確認</th><td>相手の2枚を全部の組み合わせで平均して、セットになる確率が 2,304÷19,600 になるかを見ました</td><td>差は3e-14以下</td></tr><tr><th scope="row">乱数での照合</th><td>別に書いた単純な評価器（Python・1本）で、セットのフロップを12,000回ずつ引き、10組で勝つ確率を厳密な値と比べました</td><td>差は標準誤差の1.7倍以内</td></tr><tr><th scope="row">式の照合</th><td>期待値の式を、配る→当たる→払う→勝つの順に乱数で演じて、必要な倍率でちょうど0になるかを5通りで見ました</td><td>差は標準誤差の2.0倍以内</td></tr></table></div><figcaption>※2026年12月1日に実行した結果です。</figcaption></figure>
+<figure class="tf2"><div class="tw rw sq wr"><table><caption>確かめたこと5つ</caption><tr><th scope="col">確認</th><th scope="col">やり方</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げの突き合わせ</th><td>全フロップを数えるモードを、過去の記事の計算に使った、別のプログラム2本と、ランダムな60対決で比べました</td><td>全て一致</td></tr><tr><th scope="row">セットになるフロップの数</th><td>相手の2枚ごと（15,925通り）に、セットになるフロップの数を組み合わせの式と比べました</td><td>全て一致</td></tr><tr><th scope="row">平均の確認</th><td>相手の2枚を全部の組み合わせで平均して、セットになる確率が 2,304÷19,600 になるかを見ました</td><td>差は3e-14以下</td></tr><tr><th scope="row">乱数での照合</th><td>別に書いた単純な評価器（Python・1本）で、セットのフロップを12,000回ずつ引き、10組で勝つ確率を厳密な値と比べました</td><td>差は標準誤差の1.7倍以内</td></tr><tr><th scope="row">式の照合</th><td>期待値の式を、配る→当たる→払う→勝つの順に乱数で演じて、必要な倍率でちょうど0になるかを5通りで見ました</td><td>差は標準誤差の2.0倍以内</td></tr></table></div><figcaption>※2026年12月1日に実行した結果です。</figcaption></figure>
 <p>※セットになるフロップの数は、相手が自分と同じ数字を0枚、1枚、2枚持つ場合に、1－C(46,3)/C(48,3)（0枚）、1－C(47,3)/C(48,3)（1枚）の形で数えられます。数え上げの値は全部これと一致しました。</p>
 
 <h2 id="h-src">参考にした資料</h2>
@@ -293,7 +293,7 @@ footer a{margin:0}
 <li>PokerNews「Set Mining: Not Every Jackpot Is a Good Jackpot」<a href="https://www.pokernews.com/strategy/set-mining-not-every-jackpot-is-a-good-jackpot-31293.htm">https://www.pokernews.com/strategy/set-mining-not-every-jackpot-is-a-good-jackpot-31293.htm</a> （7.5対1と、10〜15倍・20倍・早い席で30倍という目安。数式での損益計算はない。2026年12月1日に確認）</li>
 <li>Blackrain79「Is Set Mining Profitable?」<a href="https://www.blackrain79.com/2019/12/is-set-mining-profitable.html">https://www.blackrain79.com/2019/12/is-set-mining-profitable.html</a> （15倍、ポジションがないと25倍。「より高いセットやフラッシュで負ける」ことを理由に挙げる。割合の数字はない。2026年12月1日に確認）</li>
 <li>BetterPoker「Set-Mining and the Hands That Print: 15-to-1 Math」<a href="https://betterpoker.vercel.app/learn/core-fundamentals/implied-odds/best-implied-odds-hands">https://betterpoker.vercel.app/learn/core-fundamentals/implied-odds/best-implied-odds-hands</a> （7.5倍の下限と、「当てても少ししか勝てない」「当てて負ける」「外す」という3つの目減り。2026年12月1日に確認）</li>
-<li>Deuces Cracked「Set Mining Strategy」https://www.deucescracked.com/blog/set-mining-strategy-2026-small-pocket-pairs-guide （10〜15倍。セットが負ける割合は載っていない。2026年12月1日に確認）</li>
+<li>Deuces Cracked「Set Mining Strategy」<a href="https://www.deucescracked.com/blog/set-mining-strategy-2026-small-pocket-pairs-guide" style="overflow-wrap:anywhere">https://www.deucescracked.com/blog/set-mining-strategy-2026-small-pocket-pairs-guide</a> （10〜15倍。セットが負ける割合は載っていない。2026年12月1日に確認）</li>
 </ul>
 <p>2026年12月1日に開いた上の4ページには、「セットになったのに負ける割合」を数字で出したものは見つかりませんでした（網羅的な調査ではありません）。</p>
 
@@ -323,6 +323,7 @@ footer a{margin:0}
 <li><strong>100BBのスタックなら、小さいペアでコールしていいですか？</strong><br>この前提（外したら降りる・相手が上位20%・3BBのレイズをコール）では、自分がセットになったとき、相手が全部入れてくる確率が約23%以上なら、期待値はプラスです。相手が払ってこない相手なら、プラスにならない場合があります。仮想チップでの練習用の数字で、実際の勝ちを約束するものではありません。</li>
 <li><strong>22と77で、必要な倍率は違いますか？</strong><br>ほとんど変わりません。相手が全部入れてくるなら、どちらも約7.5〜7.9倍の範囲です。ペアの大きさより、相手が払う確率の方が、倍率への影響が大きいです。</li>
 </ul>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。電話では、こころの健康相談統一ダイヤル（<a href="tel:0570064556" style="white-space:nowrap">0570-064-556</a>・ナビダイヤル。受付の曜日と時間は都道府県で異なります）につながります（<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html">厚生労働省「電話相談窓口」</a>）。</p>
 </article>
 </main>
 <!-- SL-TOOLS-NAV v1 -->

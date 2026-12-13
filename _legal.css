@@ -65,6 +65,7 @@ div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{white-space:
 div.tw.sq table th[scope=row]{min-width:6em;width:auto;max-width:none}
 div.tw.sq table th[scope=col]{min-width:0}
 div.tw.sq table caption{min-width:0}
+div.tw.sq.wr table td,div.tw.sq.wr table td.num,div.tw.sq.wr table td.tn-num{white-space:normal}
 }
 .tw.tn-fit::before{display:none}
 .rl-d{font-size:.875rem;line-height:1.7;color:var(--sub)}
@@ -75,4 +76,14 @@ div.tw.sq table caption{min-width:0}
 div.tw.fit table{min-width:0;font-size:.875rem}
 div.tw.fit th,div.tw.fit td{padding-left:6px;padding-right:6px}
 div.tw.fit th,div.tw.fit th[scope=row],div.tw.fit th[scope=col]{min-width:0;max-width:none}
+}
+
+/* ===== J1620（2026-12-14）利用者視点監査 面41-45。末尾追記のみ＝戻し方はこのブロックを削除 =====
+   .sq.wr の表で行見出しの最小幅を外し、320px級では数値表の字と余白をさらに詰めて肝心の列まで見えるようにする。 */
+@media (max-width:560px){
+div.tw.sq.wr table th[scope=row]{min-width:0}
+div.tw.sq.wr table th,div.tw.sq.wr table td{padding:8px 4px}
+}
+@media (max-width:340px){
+div.tw.sq table th,div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{padding:7px 3px;font-size:.8125rem}
 }
