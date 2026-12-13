@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ショートデッキ（6+）はなぜフラッシュがフルハウスに勝つ？36枚の役と勝率を全部数えた</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/short-deck/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ショートデッキ（6+ホールデム）は2〜5を抜いた36枚。7枚で作る役は、フルハウスが7.58%、フラッシュが2.10%で、出る回数が約3.6倍違うため、フラッシュが上です。AKsは66に対して通常の47.9%から60.8%へ、99はAKoに対して55.7%から46.1%へ。全組合せを数えました。">
+<meta property="og:title" content="ショートデッキ（6+）はなぜフラッシュがフルハウスに勝つ？36枚の役と勝率を全部数えた">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_sd.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_sd.jpg">
+<meta property="og:description" content="ショートデッキ（6+ホールデム）は2〜5を抜いた36枚。7枚で作る役は、フルハウスが7.58%、フラッシュが2.10%で、出る回数が約3.6倍違うため、フラッシュが上です。AKsは66に対して通常の47.9%から60.8%へ、99はAKoに対して55.7%から46.1%へ。全組合せを数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/short-deck/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ショートデッキ（6+）はなぜフラッシュがフルハウスに勝つ？36枚の役と勝率を全部数えた","description":"ショートデッキ（6+ホールデム）は2〜5を抜いた36枚。7枚で作る役は、フルハウスが7.58%、フラッシュが2.10%で、出る回数が約3.6倍違うため、フラッシュが上です。AKsは66に対して通常の47.9%から60.8%へ、99はAKoに対して55.7%から46.1%へ。全組合せを数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/short-deck/","image":"https://rule.shoubu-lab.com/og_sd.jpg","inLanguage":"ja","datePublished":"2026-12-13T12:30:00+09:00","dateModified":"2026-12-13T12:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ショートデッキ（6+）の役と勝率","item":"https://rule.shoubu-lab.com/short-deck/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;min-height:56px;line-height:56px;padding:0 28px;border-radius:9999px;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:inline-block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1526 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J867: 13x13の境目グリッド・折れ線 */
+.gw table{min-width:0;width:100%;max-width:560px}
+.gt{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.gt th.gh{font-size:.875rem;color:var(--sub);text-align:center;padding:0;width:22px;font-weight:700}
+.gt td.gc{height:38px;text-align:center;padding:0;border-radius:5px;border:0;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.gw::before{content:none}
+.gh{width:22px}
+.gc.b0{background:var(--panel2);color:var(--sub)}
+.gc.b1{background:#1d4a3a;color:#f2f2f7}
+.gc.b2{background:#1f6b50;color:#f2f2f7}
+.gc.b3{background:#2a9d68;color:#04100a}
+.gc.b4{background:#2fba7d;color:#0c1a13}
+.gc.b5{background:#3ddc97;color:#0c1a13}
+.gc.b6{background:#a8f0cf;color:#0c1a13}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--sub);margin:4px 0 12px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2)}
+.sw.b0{background:var(--panel2)}.sw.b1{background:#1d4a3a}.sw.b2{background:#1f6b50}.sw.b3{background:#2a9d68}.sw.b4{background:#2fba7d}.sw.b5{background:#3ddc97}.sw.b6{background:#a8f0cf}
+.lc svg{width:100%;max-width:560px;height:auto;display:block;background:var(--panel);border-radius:16px}
+.lc .gr{stroke:var(--line);stroke-width:1}
+.lc .gr.z{stroke:var(--sub);stroke-width:1.5}
+.gf{margin:8px 0 16px}
+.lc .ax{fill:var(--sub);font-size:15px}
+.tf2 td{word-break:auto-phrase;text-wrap:pretty}
+.bl:empty{display:none}
+.tf .tw table{min-width:0;width:100%}
+.tf .tw.rw th[scope=row]{min-width:3.5em}
+.tf2 .tw.rw th[scope=row]{min-width:9.5em;max-width:none;white-space:nowrap}
+
+/* J1526 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf:not(.l2) .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月13日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ショートデッキ（6+）はなぜフラッシュがフルハウスに勝つ？36枚の役と勝率を全部数えた</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ショートデッキ（6+ホールデム）は、2〜5の16枚を抜いた36枚で遊びます。7枚で最強の役を作ると、フルハウスは7.58%、フラッシュは2.10%で、フルハウスは約3.6倍出ます。通常の52枚では逆に、フラッシュ3.03%・フルハウス2.60%です。これが、36枚でフラッシュがフルハウスより強くなる理由です。手の強さも変わり、AKsは66に対して通常47.9%、36枚で60.8%です。</p></div>
+<p>6+ホールデムのルールには、「フラッシュがフルハウスより強い」とあります。なぜそうなるのか、手の強さはどう変わるのかは、数字がないと分かりません。36枚と52枚の全部の組合せを数えました。</p><ul><li>36枚：2・3・4・5を抜いた、6〜Aの9種×4スートの36枚。Aは、A-6-7-8-9の最小のストレートにも使う</li><li>7枚の最強の役：手札2枚とボード5枚の7枚から、最強の5枚で作る役。出現率の分母は、7枚の全組合せ（52枚は133,784,560通り、36枚は8,347,680通り）</li><li>ルールAとB：スリーカードとストレートの順だけが違う2つの順位表。フラッシュ＞フルハウスは、AもBも同じ</li><li>勝率：全ボードを出し切ったときの勝ちと、引き分けの半分の合計。ボードは全部数えた（52枚は1,712,304通り、36枚は201,376通り）</li></ul><p>通常の10役の出現率は<a href="/yaku/">ポーカーの役一覧と強さ</a>に、通常の対決の勝率は<a href="/preflop-equity/">プリフロップの勝率</a>に、手札169通りの表は<a href="/hands/">スターティングハンド169通り</a>にあります。この記事は、それが36枚でどう変わるかです。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-base">前提：36枚と、2つの順位表</a></li>
+<li><a href="#h-ff">フラッシュとフルハウスが入れ替わる理由</a></li>
+<li><a href="#h-ts">スリーカードとストレートは、どちらが強いのか</a></li>
+<li><a href="#h-start">配られる手が、どう変わるか</a></li>
+<li><a href="#h-match">強い手の向きが入れ替わる対決</a></li>
+<li><a href="#h-rand">手の強さの順位</a></li>
+<li><a href="#h-flop">フロップ以降：ドローとセット</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">3.6倍</p><p class="tt">36枚で、フルハウスがフラッシュより出る回数（7枚の最強の役）</p></div><div class="tl"><p class="tn">60.8%</p><p class="tt">AKsが66に対して取る勝率（通常52枚は47.9%）</p></div><div class="tl"><p class="tn">17.1%</p><p class="tt">ポケットペアがフロップでセット以上になる確率（52枚は11.8%）</p></div><figcaption>※勝率は、引き分けを半分と数えて、全ボードを出し切った値。ルールA（ストレート＞スリーカード）。</figcaption></figure>
+<ul>
+<li><b>36枚では、フルハウスが約3.6倍出る。</b>フルハウス7.58%に対して、フラッシュは2.10%です。通常の52枚は、フラッシュ3.03%、フルハウス2.60%。出る回数が逆になったので、強さの順も入れ替わります。</li>
+<li><b>スリーカードとストレートは、数え方で順が変わる。</b>5枚で数えると、36枚でもストレートが少なく（1.62%対4.28%）、7枚で数えるとスリーカードが少ない（7.27%対14.02%）。順位表が2種類ある理由です。</li>
+<li><b>配られる手が強くなる。</b>ポケットペアは8.6%（52枚は5.9%）、AAは0.95%（0.45%）、2枚ともT以上は30.2%（14.3%）です。</li>
+<li><b>ペアの価値が下がる。</b>AAがJTsに取る勝率は、通常78.3%から62.5%へ。99はAKoに通常55.7%で勝ち越していたのが、46.1%で負け越します。</li>
+<li><b>最小のペアは弱い。</b>66は、ランダムな手に対する勝率が38.8%で、81種の中の78位です。通常の52枚では17位でした。</li>
+</ul>
+<p>※数字は、2026年12月13日に当方が全組合せの数え上げと乱数で計算した値で、実際の対戦記録ではありません。</p>
+
+<h2 id="h-base">前提：36枚と、2つの順位表</h2>
+<p>ルールが同じなのは、36枚にすること、Aを最小のストレートに使うこと、フラッシュがフルハウスより上になることの3つです。違うのは、スリーカードとストレートの順だけです。</p>
+<figure class="tf cp"><div class="tw rw"><table><caption>順位が入れ替わる役（強い順の3〜6位）</caption><tr><th scope="col" style="white-space:nowrap">順位</th><th scope="col" style="white-space:nowrap">通常52枚</th><th scope="col" style="white-space:nowrap">6+ A</th><th scope="col" style="white-space:nowrap">6+ B</th></tr><tr><th scope="row">3位</th><td class="num">フルハウス</td><td class="num"><b>フラッシュ</b></td><td class="num"><b>フラッシュ</b></td></tr><tr><th scope="row">4位</th><td class="num">フラッシュ</td><td class="num"><b>フルハウス</b></td><td class="num"><b>フルハウス</b></td></tr><tr><th scope="row">5位</th><td class="num">ストレート</td><td class="num">ストレート</td><td class="num"><b>スリーカード</b></td></tr><tr><th scope="row">6位</th><td class="num">スリーカード</td><td class="num">スリーカード</td><td class="num"><b>ストレート</b></td></tr></table></div><figcaption>※1位ストレートフラッシュ・2位フォーカード、7位以下（ツーペア・ワンペア・ハイカード）は、3つとも同じ。太字が、通常と順位が入れ替わるところ。ルールAは、ストレートがスリーカードより上（Wikipediaが「ほとんどのゲーム」と書く順）。ルールBは、スリーカードがストレートより上（Asian Poker Tourのハンドブックの順）。</figcaption></figure>
+<ul>
+<li>ルールA：ストレートがスリーカードの上。Wikipediaは、6+の「ほとんどのゲーム」でこの順だと書いています。</li>
+<li>ルールB：スリーカードがストレートの上。Asian Poker Tourのハンドブックは、この順を載せています。</li>
+<li>この記事は、2つとも数えます。数字を1つだけ出すところは、ルールAの値です。</li>
+</ul>
+
+<h2 id="h-ff">フラッシュとフルハウスが入れ替わる理由</h2>
+<p>※この節の数字は、7枚の全組合せを数えた値（2026年12月13日・当方）です。</p>
+<p>役の強さは、出にくさに合わせて決まっています。36枚では、スートごとの札が13枚から9枚に減ります。フラッシュに必要な5枚が同じスートにそろいにくくなる一方で、ランクが13種から9種に減るので、同じ数字のペアやスリーカードはそろいやすくなります。</p>
+<figure><div class="bg"><p class="bn">通常52枚　フラッシュ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:37.82%"></i></span><span class="bv">3.03%</span></div></div><div class="bg"><p class="bn">通常52枚　フルハウス</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:32.45%"></i></span><span class="bv">2.60%</span></div></div><div class="bg"><p class="bn">6+ 36枚　フラッシュ</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:26.29%"></i></span><span class="bv">2.10%</span></div></div><div class="bg"><p class="bn">6+ 36枚　フルハウス</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:94.79%"></i></span><span class="bv">7.58%</span></div></div><figcaption>※7枚のうち最強の5枚で数えた、役の出現率（%）。52枚は133,784,560通り、36枚は8,347,680通りの全部を数えた。</figcaption></figure>
+<ul>
+<li>フラッシュは、52枚の3.03%から36枚の2.10%へ減ります（0.70倍）。</li>
+<li>フルハウスは、2.60%から7.58%へ増えます（2.9倍）。</li>
+<li>52枚は、フルハウスのほうが少ない（2.60%対3.03%）ので、フルハウスが上。36枚は、フラッシュのほうが少ないので、フラッシュが上です。</li>
+</ul>
+<p>7枚の最強の役を、全部並べると次のとおりです。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>7枚で作る最強の役の出現率（%・全組合せ）</caption><tr><th scope="col">役</th><th scope="col">通常<br>52枚</th><th scope="col">6+ A<br>36枚</th><th scope="col">6+ B<br>36枚</th></tr><tr><th scope="row">ストレートフラッシュ</th><td class="num">0.03</td><td class="num">0.13</td><td class="num">0.13</td></tr><tr><th scope="row">フォーカード</th><td class="num">0.17</td><td class="num">0.53</td><td class="num">0.53</td></tr><tr><th scope="row">フラッシュ</th><td class="num">3.03</td><td class="num">2.10</td><td class="num">2.10</td></tr><tr><th scope="row">フルハウス</th><td class="num">2.60</td><td class="num">7.58</td><td class="num">7.58</td></tr><tr><th scope="row">ストレート</th><td class="num">4.62</td><td class="num">14.02</td><td class="num">13.65</td></tr><tr><th scope="row">スリーカード</th><td class="num">4.83</td><td class="num">7.27</td><td class="num">7.64</td></tr><tr><th scope="row">ツーペア</th><td class="num">23.50</td><td class="num">37.82</td><td class="num">37.82</td></tr><tr><th scope="row">ワンペア</th><td class="num">43.82</td><td class="num">27.75</td><td class="num">27.75</td></tr><tr><th scope="row">ハイカード</th><td class="num">17.41</td><td class="num">2.79</td><td class="num">2.79</td></tr></table></div><figcaption>※役は6+の強い順に並べた。Aはストレート＞スリーカード、Bはスリーカード＞ストレート。フラッシュとフルハウスは、7枚では同時に成立しないので、2つの順位表で同じ数になる。</figcaption></figure>
+<ul>
+<li>ワンペアは、43.8%から27.8%へ減り、ツーペアが23.5%から37.8%へ増えます。ハイカードで終わるのは、17.4%から2.8%です。</li>
+<li>フォーカードは0.17%から0.53%へ、約3.2倍です。</li>
+<li>5枚だけで数えても、36枚のフラッシュは480通り、フルハウスは1,728通りで、フラッシュが少ないのは同じです。</li>
+</ul>
+
+<h2 id="h-ts">スリーカードとストレートは、どちらが強いのか</h2>
+<p>※この節の数字は、全数え上げした値（2026年12月13日・当方）です。</p>
+<p>こちらは、答えが1つに決まりません。出にくさで並べようとすると、5枚で数えるか7枚で数えるかで、結論が変わるからです。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>ストレートとスリーカードの出現率（%）。太字が少ない方</caption><tr><th scope="col">数え方</th><th scope="col">ストレート</th><th scope="col">スリーカード</th></tr><tr><th scope="row">52枚・5枚</th><td class="num"><b>0.39</b></td><td class="num">2.11</td></tr><tr><th scope="row">52枚・7枚</th><td class="num"><b>4.62</b></td><td class="num">4.83</td></tr><tr><th scope="row">36枚・5枚</th><td class="num"><b>1.62</b></td><td class="num">4.28</td></tr><tr><th scope="row">36枚・7枚（A）</th><td class="num">14.02</td><td class="num"><b>7.27</b></td></tr><tr><th scope="row">36枚・7枚（B）</th><td class="num">13.65</td><td class="num"><b>7.64</b></td></tr></table></div><figcaption>※5枚は「5枚だけ配られる」場合の数、7枚はホールデムの7枚から最強の5枚を選んだ場合の数。少ない方を強いとみなす考え方で並べると、36枚の7枚ではスリーカードが上になる。</figcaption></figure>
+<ul>
+<li>5枚で数えると、36枚でもストレートが少ない（1.62%対4.28%）ので、ストレートが上。ルールAの考え方です。</li>
+<li>ホールデムの7枚で数えると、36枚はスリーカードのほうが少ない（ルールAの数え方で7.27%対14.02%、Bで7.64%対13.65%）ので、スリーカードが上。ルールBの考え方です。</li>
+<li>Wikipediaも、7枚のホールデムでは理屈の上でスリーカードが上になる（出にくいから）と書いたうえで、実際には多くのゲームがストレートを上にしている、と説明しています。</li>
+<li>通常の52枚は、5枚でも7枚でもストレートが少ないので、順が1つに決まります。</li>
+</ul>
+<p>つまり、どちらの順位表にも、出現率の裏付けがあります。遊ぶ前に、そのゲームがどちらの順かを確かめてください。</p>
+
+<h2 id="h-start">配られる手が、どう変わるか</h2>
+<p>※この節の数字は、全組合せを数えた値（2026年12月13日・当方）です。</p>
+<p>札が減ると、ペアが配られやすく、高い札どうしの手が増えます。手札の組合せは、1,326通りから630通りに減ります。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>2枚の手札で、どのくらい配られるか</caption><tr><th scope="col">項目</th><th scope="col">通常52枚</th><th scope="col">6+ 36枚</th></tr><tr><th scope="row">手札の組合せ（通り）</th><td class="num">1,326</td><td class="num">630</td></tr><tr><th scope="row">種類（ペア・スーテッド・オフスート）</th><td class="num">169</td><td class="num">81</td></tr><tr><th scope="row">ポケットペア（%）</th><td class="num">5.9</td><td class="num">8.6</td></tr><tr><th scope="row">AA（%）</th><td class="num">0.45</td><td class="num">0.95</td></tr><tr><th scope="row">AK・スートを問わない（%）</th><td class="num">1.21</td><td class="num">2.54</td></tr><tr><th scope="row">2枚ともT以上（%）</th><td class="num">14.3</td><td class="num">30.2</td></tr><tr><th scope="row">スーテッド（%）</th><td class="num">23.5</td><td class="num">22.9</td></tr><tr><th scope="row">9人卓で誰かにAA（%）</th><td class="num">4.1</td><td class="num">8.5</td></tr></table></div><figcaption>※「2枚ともT以上」は、T・J・Q・K・Aの5種の中から2枚（190通り）。36枚の種類は、ペア9＋スーテッド36＋オフスート36。9人卓は、配られる9人の手札のどこかにAAが入る確率で、2人同時の場合を引いて数えた。</figcaption></figure>
+<ul>
+<li>ポケットペアは5.9%から8.6%、AAは2.1倍の0.95%です（630通りのうち6通り）。</li>
+<li>2枚ともT以上の手は、14.3%から30.2%へ。配られる手の約3割が、高い札どうしです。</li>
+<li>スーテッドは、23.5%（312通り）から22.9%（144通り）で、割合はほぼ同じです。</li>
+<li>9人卓で、誰かにAAが入る確率は、4.1%から8.5%へ、約2倍です。</li>
+</ul>
+
+<h2 id="h-match">強い手の向きが入れ替わる対決</h2>
+<p>※この節の数字は、全ボードを数えた値（2026年12月13日・当方）です。</p>
+<p>配られる手が変わるだけでなく、同じ2つの手の勝率も変わります。ペアは、高いカード2枚との差が縮み、場合によっては負け越します。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>左の手が全ボードを出し切ったときの勝率（%・引き分けは半分）</caption><tr><th scope="col">対決</th><th scope="col">通常<br>52枚</th><th scope="col">6+ A<br>36枚</th><th scope="col">6+ B<br>36枚</th></tr><tr><th scope="row">AA対KK</th><td class="num">81.3</td><td class="num">74.3</td><td class="num">74.2</td></tr><tr><th scope="row">AA対JTs</th><td class="num">78.3</td><td class="num">62.5</td><td class="num">66.8</td></tr><tr><th scope="row">AA対98s</th><td class="num">77.4</td><td class="num">64.8</td><td class="num">68.9</td></tr><tr><th scope="row">KK対AQs</th><td class="num">67.9</td><td class="num">57.2</td><td class="num">60.0</td></tr><tr><th scope="row">99対AKo</th><td class="num">55.7</td><td class="num"><b>46.1</b></td><td class="num"><b>48.0</b></td></tr><tr><th scope="row">AKs対66</th><td class="num">47.9</td><td class="num"><b>60.8</b></td><td class="num"><b>59.1</b></td></tr><tr><th scope="row">AKo対66</th><td class="num">45.0</td><td class="num"><b>58.7</b></td><td class="num"><b>56.8</b></td></tr><tr><th scope="row">AKs対QQ</th><td class="num">46.2</td><td class="num"><b>54.3</b></td><td class="num"><b>51.4</b></td></tr><tr><th scope="row">AKs対98s</th><td class="num">62.1</td><td class="num">56.2</td><td class="num">56.9</td></tr><tr><th scope="row">AKo対QJs</th><td class="num">60.4</td><td class="num">53.6</td><td class="num">54.1</td></tr></table></div><figcaption>※ボードの出方を全部数えた（52枚は1,712,304通り、36枚は201,376通り）。スートは、手札が重ならない1通りで固定。太字は、有利・不利が通常と入れ替わる対決。</figcaption></figure>
+<ul>
+<li>入れ替わったのは、99対AKo・AKs対66・AKo対66・AKs対QQの4つです。</li>
+<li>AKsと66は、通常47.9%（66が有利）。36枚は60.8%で、AKsが約6割です。</li>
+<li>99はAKoに対して、通常55.7%で勝ち越し、36枚は46.1%で負け越しです。ペアでも、9ではAKに勝てなくなります。</li>
+<li>AAは、どの相手にも有利なままです。ただ、AA対JTsは78.3%から62.5%へ、約16ポイント下がります。</li>
+<li>ルールAとBの差は、ペアが絡む対決で大きくなります（AA対JTsで4.3ポイント）。ペアの手は、スリーカードを作りやすいので、Bで有利になります。</li>
+</ul>
+
+<h2 id="h-rand">手の強さの順位</h2>
+<p>※この節の数字は、乱数で数えた値（2026年12月13日・当方）です。</p>
+<p>ランダムな1人の相手に対する勝率で、36枚の81種を並べました。通常の52枚の169種の順位と、いくつか並べて見ます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>ランダムな1人の相手に対する勝率（%）と、順位の変化</caption><tr><th scope="col">手</th><th scope="col">52枚<br>勝率</th><th scope="col">36枚<br>勝率</th><th scope="col">順位<br>52→36</th></tr><tr><th scope="row">AA</th><td class="num">85.2</td><td class="num">73.1</td><td class="num">1→1</td></tr><tr><th scope="row">TT</th><td class="num">75.0</td><td class="num">61.2</td><td class="num">5→5</td></tr><tr><th scope="row">99</th><td class="num">72.1</td><td class="num">56.3</td><td class="num">6→20</td></tr><tr><th scope="row">AKs</th><td class="num">67.1</td><td class="num">61.1</td><td class="num">8→6</td></tr><tr><th scope="row">AKo</th><td class="num">65.3</td><td class="num">59.5</td><td class="num">12→8</td></tr><tr><th scope="row">JTs</th><td class="num">57.5</td><td class="num">57.0</td><td class="num">45→18</td></tr><tr><th scope="row">A6o</th><td class="num">57.7</td><td class="num">48.2</td><td class="num">42→49</td></tr><tr><th scope="row">66</th><td class="num">63.3</td><td class="num">38.8</td><td class="num">17→78</td></tr><tr><th scope="row">76s</th><td class="num">45.4</td><td class="num">37.8</td><td class="num">115→79</td></tr><tr><th scope="row">76o</th><td class="num">42.3</td><td class="num">35.3</td><td class="num">133→81</td></tr></table></div><figcaption>※順位は、52枚の169種の中の順位→36枚の81種の中の順位（ルールA）。乱数で、1つの手につき400万回ずつ配った。誤差は±0.05ポイント以内。勝率50%が、ランダムな手同士の平均。ルールBでは、ほとんどの手が0.1ポイント以内で、差が最大でも3.3ポイント（ペアが上がり、スーテッドのつながった手が下がる）。</figcaption></figure>
+<ul>
+<li>1〜5位は、AA・KK・QQ・JJ・TTで、52枚と同じ顔ぶれです。ただし勝率は、AAが85.2%から73.1%に下がります。</li>
+<li>99は、52枚で6位でしたが、36枚で20位です。ペアより、AKsやAQsが上に来ます（AKsは6位）。</li>
+<li>66は、52枚で17位の63.3%でしたが、36枚で78位の38.8%です。最小のペアで、ほかのペアにも負けやすい手です。</li>
+<li>最弱は76オフスートで、35.3%（81位）です。52枚の最弱は32オフスートの32.3%で、36枚は低い札が抜けているぶん、最弱でも勝率が高く、手の強弱の幅が狭くなります。</li>
+</ul>
+
+<h2 id="h-flop">フロップ以降：ドローとセット</h2>
+<p>見えていない札が31枚なので、1枚引けば当たる確率が上がります。一方で、フラッシュドローは5枚しかなく、価値が下がります。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>ドロー：アウツ（枚）と、ターン＋リバーで完成する確率（%）</caption><tr><th scope="col">ドロー</th><th scope="col">52枚<br>アウツ</th><th scope="col">52枚<br>完成</th><th scope="col">36枚<br>アウツ</th><th scope="col">36枚<br>完成</th></tr><tr><th scope="row">両面ストレートドロー</th><td class="num">8</td><td class="num">31.5</td><td class="num">8</td><td class="num">45.6</td></tr><tr><th scope="row">フラッシュドロー</th><td class="num">9</td><td class="num">35.0</td><td class="num"><b>5</b></td><td class="num"><b>30.1</b></td></tr><tr><th scope="row">ガットショット</th><td class="num">4</td><td class="num">16.5</td><td class="num">4</td><td class="num">24.5</td></tr></table></div><figcaption>※アウツ＝完成させる残りの札の数。完成は、ターンとリバーの2枚のうち1枚以上が出る確率。見えていない札は、52枚で47枚、36枚で31枚。</figcaption></figure>
+<figure><div class="bg"><p class="bn">通常52枚</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.78%"></i></span><span class="bv">11.8%</span></div></div><div class="bg"><p class="bn">6+ 36枚</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:85.56%"></i></span><span class="bv">17.1%</span></div></div><figcaption>※ポケットペアで、残りの2枚のうち1枚以上が、フロップの3枚に出る確率。</figcaption></figure>
+<ul>
+<li>両面ストレートドローは、8枚のまま、ターン＋リバーで31.5%から45.6%に上がります。</li>
+<li>フラッシュドローは、9枚から5枚に減って、35.0%から30.1%へ下がります。両面ストレートドローのほうが、完成しやすくなります（通常は逆）。</li>
+<li>ポケットペアは、フロップでセット以上になる確率が11.8%から17.1%へ上がります（残りの2枚が、3枚のフロップに入る確率）。</li>
+<li>目安の「2と4の法則」（アウツ×2・×4）は、36枚では「3と6」に近くなります。アウツ8で、ターン＋リバーは約46%（8×6＝48）です。</li>
+</ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月13日です。出現率はCの全数え上げ、対決は全ボードの全数え上げ、ランダムな相手との勝率はCの乱数（1手につき400万回）です。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">出現率：公開表との突き合わせ</th><td class="num">7枚（27個）と5枚（18個）の度数が、公開されている同じ表と全部一致した（45個）</td></tr><tr><th scope="row">出現率：別実装</th><td class="num">5枚は36枚の全376,992通りをPythonで別の役判定で数え直して一致。7枚はPythonの乱数40万本で、最大のずれはz＝1.18</td></tr><tr><th scope="row">対決：別実装</th><td class="num">10対決×3つのルール（通常・A・B）の30通りを、Pythonの乱数（4万回）と突き合わせた。最大のずれはz＝2.01で、|z|が3を超えたのは0件</td></tr><tr><th scope="row">対ランダム：別実装</th><td class="num">25通りを、Pythonの乱数（2.5万回）と突き合わせた。最大のずれはz＝1.66で、|z|が3を超えたのは0件</td></tr><tr><th scope="row">対ランダム：当サイトの表</th><td class="num">52枚の169種を、<a href="/hands/">スターティングハンド169通り</a>の13×13の表と比べた。最大の差は0.13ポイント。0.1ポイントを超えたのは5種（その表は小数第1位）</td></tr><tr><th scope="row">配られる手・セット・アウツ</th><td class="num">式と全列挙・乱数（40万回、|z|＜1）で一致。PokerNewsの公開値（ポケットペア8.6%、AA0.95%、セット約17%、アウツ8枚で25.8%・45.6%）とも一致した</td></tr><tr><th scope="row">限界：勝率</th><td class="num">全ボードを出し切るオールインの勝率。ベットが入るゲームの損得や、ポジション、アンティの形は入っていない</td></tr><tr><th scope="row">限界：ルール</th><td class="num">順位表は2種類だけ。ゲームによっては、細部（ホイール以外の扱いなど）が違う場合がある。出現率はルールによらない部分が大きい</td></tr></table></div><figcaption>※「独立した検証」と言えるのは、公開表と、Pythonの別実装の突き合わせです。同じ数え方の式どうしの一致は、独立した検証ではありません。</figcaption></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wikipedia「Six-plus hold 'em」（2026-12-13に原文を取得して確認）：36枚、フラッシュがフルハウスの上、多くのゲームでストレートがスリーカードの上、最小のストレートはA-6-7-8-9。出現率の表はなし</li>
+<li>PokerNews「Exploring Short Deck Hold'em, Part 2: Odds and Probabilities」（2026-12-13に原文を取得して確認）：ポケットペア8.6%・AA0.95%・セット約17%・アウツの表（8枚で25.8%・45.6%）、スリーカードとストレートの2つの順。この記事の数字と一致した</li>
+<li>PokerNewsの6+ホールデムのルールのページ（2026-12-13に原文を取得して確認）：フラッシュがフルハウスの上、A-6-7-8-9。順位表は画像で、スリーカードとストレートの順はテキストで確認できず</li>
+<li>Asian Poker Tour「Short Deck (Six-Plus)」（2026-12-13に原文を取得して確認）：フラッシュがフルハウスの上、スリーカードがストレートの上、最小のストレートは9-A</li>
+<li>note「ショートデッキポーカー（6+holdem）初心者用攻略・考察情報まとめ」（SIN POKER・2026-12-13に無料で読める範囲を確認）：AAは約1%、ポケットペアは約8%、フロップのセットは約17%など、概算の頻度。この記事の数字と大きくは同じ。7枚の出現率の全体表と、対決の全数は、無料の範囲では確認できず（有料部分は未確認）</li>
+<li>Deuces Crackedの「Short Deck Hold'em Hand Frequencies」の表（2026-12-13に原文を取得して確認）：7枚と5枚の度数の表。当方の全数え上げと、45個の度数が全部一致した</li>
+</ul>
+<p>上の6ページは、ルールの違いと数字の突き合わせのために開きました。サイトへのリンクは、賭けのサービスを案内する面が含まれうるため、出典名だけにしています。検索した範囲では、7枚の出現率・対決・ランダムな相手との勝率を、36枚と52枚で全部数えて並べた日本語のページは、無料で読める範囲では確認できませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">3.6倍</p><p class="tt">36枚で、フルハウスがフラッシュより出る回数（7枚の最強の役）</p></div><div class="tl"><p class="tn">60.8%</p><p class="tt">AKsが66に対して取る勝率（通常52枚は47.9%）</p></div><div class="tl"><p class="tn">17.1%</p><p class="tt">ポケットペアがフロップでセット以上になる確率（52枚は11.8%）</p></div><figcaption>※勝率は、引き分けを半分と数えて、全ボードを出し切った値。ルールA（ストレート＞スリーカード）。</figcaption></figure>
+<ul>
+<li>36枚は、フルハウスがフラッシュの約3.6倍出るので、フラッシュが上です。</li>
+<li>スリーカードとストレートは、5枚で数えるとストレートが上、7枚で数えるとスリーカードが上です。順位表は2種類あるので、遊ぶ前に確かめます。</li>
+<li>ペアの価値が下がります。99はAKoに負け越し、66は81種の中で78位です。</li>
+</ul>
+<p>次の1アクションは、52枚の勝率の感覚を、36枚用に作り直すことです。「ペアは、高い札2枚に勝つ」を、「9以下のペアは、AKに負ける」に置き換えて、表で確かめてください。続きは次の5本です。</p>
+<ul>
+<li><a href="/yaku/">ポーカーの役一覧と強さ</a>：通常の10役の出現率と、強い順の理由です。</li>
+<li><a href="/preflop-equity/">プリフロップの勝率</a>：52枚で、34の対決を全部数えます。</li>
+<li><a href="/hands/">スターティングハンド169通り</a>：52枚の、ランダムな相手に対する勝率の表です。</li>
+<li><a href="/outs/">アウツの数え方</a>：ドローの確率と、2と4の法則です。</li>
+<li><a href="/set-mining/">セットマイニング</a>：ペアでセットを狙うときの損得を数えます。</li>
+</ul>
+<p>この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ショートデッキ（6+ホールデム）とは何ですか？</strong><br>2〜5の16枚を抜いた36枚で遊ぶホールデムです。Aは、A-6-7-8-9の最小のストレートにも使います。フラッシュがフルハウスより強くなるなど、役の順が変わります。</li>
+<li><strong>なぜフラッシュがフルハウスより強いのですか？</strong><br>36枚では、フルハウスが7.58%、フラッシュが2.10%で、フルハウスのほうが約3.6倍出るからです。出にくい役ほど強い、という並びに合わせています。</li>
+<li><strong>スリーカードとストレートは、どちらが強いですか？</strong><br>ゲームによって違います。ストレートが上の順（Wikipediaが「ほとんどのゲーム」と書く順）と、スリーカードが上の順があります。7枚で数えるとスリーカード（7.27%）のほうがストレート（14.02%）より少なく、5枚で数えると逆です。</li>
+<li><strong>AKは、通常より強くなりますか？</strong><br>ランダムな手に対する勝率は、AKsが67.1%から61.1%に下がります。ただ、順位は8位から6位に上がり、66のようなペアに対しては、47.9%から60.8%に上がります。</li>
+<li><strong>9以下のペアは、36枚でも持っていてよいですか？</strong><br>この記事の数字では、99はAKoに46.1%で負け越し、66はランダムな手に対して38.8%です。ただし、これはオールインの勝率で、ベットが入るゲームの損得の答えではありません。お金を賭けることは勧めません。</li>
+</ul>
+<p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月13日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
