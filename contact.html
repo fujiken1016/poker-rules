@@ -66,7 +66,10 @@ footer a{margin:0}
 
 <h2>メール</h2>
 <p style="font-size:16px"><span class="addr-plain" translate="no" style="display:inline-block;-webkit-user-select:all;user-select:all;font-weight:700;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"><span>contact</span><span>&#64;</span><span>shoubu-lab.com</span></span></p>
-<p style="font-size:14px"><a href="mailto:contact@shoubu-lab.com">メールソフトで開く</a>（開かない場合は、上のアドレスをコピーしてお使いください）</p>
+<p style="margin:12px 0 4px"><button type="button" id="copy-mail" style="min-height:48px;min-width:48px;padding:0 20px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--line,#3a4150);background:transparent;color:inherit;cursor:pointer">アドレスをコピー</button> <span id="copy-msg" role="status" aria-live="polite" style="font-size:14px;margin-left:8px"></span></p>
+<p style="margin:4px 0"><a href="mailto:contact@shoubu-lab.com" style="display:inline-block;padding:12px 0;font-size:16px">メールソフトで開く</a></p>
+<p style="font-size:14px;margin-top:0">開かない場合は、上のボタンでコピーするか、アドレスを長押しして選んでください。</p>
+<script>(function(){var b=document.getElementById('copy-mail'),m=document.getElementById('copy-msg'),a=document.querySelector('.addr-plain');if(!b||!a)return;b.addEventListener('click',function(){var t=a.textContent.replace(/\s+/g,'');function ok(){m.textContent='コピーしました';setTimeout(function(){m.textContent=''},3000)}function sel(){var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')?ok():m.textContent='選択しました。長押しでコピーしてください'}catch(e){m.textContent='選択しました。長押しでコピーしてください'}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else{sel()}})})();</script>
 
 <h2>ご返信について</h2>
 <ul>

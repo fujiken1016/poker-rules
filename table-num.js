@@ -31,6 +31,13 @@
 /* J1613：横スクロールが要らない表（.tw）に .tn-fit を付け、「表は横にスクロールできます」を隠す（幅が変わったら付け直す） */
 (function () {
   try {
+    function nw() {
+      var hs = document.querySelectorAll('.tw.sq th[scope=col]');
+      for (var k = 0; k < hs.length; k++) { hs[k].classList.toggle('nw', hs[k].textContent.replace(/\s+/g, '').length <= 4); }
+    }
+    nw();
+    var rs = document.querySelectorAll('.tw th[scope=row]');
+    for (var q = 0; q < rs.length; q++) { if (/^[0-9.]+(\/[0-9.]+)+$/.test(rs[q].textContent.replace(/\s+/g, ''))) rs[q].classList.add('nwr'); }
     function fit() {
       var ws = document.querySelectorAll('.tw');
       for (var i = 0; i < ws.length; i++) { ws[i].classList.toggle('tn-fit', ws[i].scrollWidth <= ws[i].clientWidth + 1); }

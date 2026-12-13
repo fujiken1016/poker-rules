@@ -59,10 +59,15 @@ nav.sl-tools{width:calc(100% - 32px);max-width:728px;margin:0 auto 20px;padding:
 main:has(+ nav.sl-tools){padding-bottom:40px}
 @media (max-width:560px){
 div.tw.sq table{min-width:0;width:100%}
-div.tw.sq table th,div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{padding:8px 5px;font-size:.875rem}
+div.tw.sq table th,div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{padding:8px 4px;font-size:.875rem}
 div.tw.sq table th{white-space:normal !important;word-break:auto-phrase}
+div.tw.sq table th.nw{white-space:nowrap !important}
+}
+.tw th.nwr,html .tw.tw.tw th.nwr.nwr[scope=row]{white-space:nowrap !important}
+.tw th[scope=row]{word-break:auto-phrase}
+@media (max-width:560px){
 div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{white-space:nowrap}
-div.tw.sq table th[scope=row]{min-width:6em;width:auto;max-width:none}
+div.tw.sq table th[scope=row]{min-width:5.7em;width:auto;max-width:none}
 div.tw.sq table th[scope=col]{min-width:0}
 div.tw.sq table caption{min-width:0}
 div.tw.sq.wr table td,div.tw.sq.wr table td.num,div.tw.sq.wr table td.tn-num{white-space:normal}
@@ -87,3 +92,9 @@ div.tw.sq.wr table th,div.tw.sq.wr table td{padding:8px 4px}
 @media (max-width:340px){
 div.tw.sq table th,div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{padding:7px 3px;font-size:.8125rem}
 }
+
+/* J1613b：文字200%拡大（画面の幅が約190〜260px相当）で、棒グラフの数値列と大きい数字のカードが画面からはみ出す→狭いときだけ詰める */
+@media (max-width:260px){.tn{font-size:1.5rem !important;overflow-wrap:anywhere}html .tiles{grid-template-columns:minmax(0,1fr)}.br .bl{flex:0 1 4.5em;min-width:0}.br .bv{flex:0 0 auto;min-width:3.6em}}
+
+/* J1613b：文字200%拡大（約260px以下）では、2列の説明表（.l2/.rl2/.rl3）を縦に積む（右の列が1文字幅になって読めなかった） */
+@media (max-width:260px){html .tf.l2 .tw.rw table,html .tf.l2 .tw.rw tbody,html .tf.l2 .tw.rw tr,html .tf.l2 .tw.rw th,html .tf.l2 .tw.rw td,html .tf.rl2 .tw.rw table,html .tf.rl2 .tw.rw tbody,html .tf.rl2 .tw.rw tr,html .tf.rl2 .tw.rw th,html .tf.rl2 .tw.rw td,html .tf.rl3 .tw.rw table,html .tf.rl3 .tw.rw tbody,html .tf.rl3 .tw.rw tr,html .tf.rl3 .tw.rw th,html .tf.rl3 .tw.rw td{display:block;width:auto !important;min-width:0 !important;max-width:none !important}}
