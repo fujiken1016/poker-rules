@@ -27,3 +27,17 @@
     }
   } catch (e) { /* 表示の補助だけ。失敗しても何もしない */ }
 })();
+
+/* J1613：横スクロールが要らない表（.tw）に .tn-fit を付け、「表は横にスクロールできます」を隠す（幅が変わったら付け直す） */
+(function () {
+  try {
+    function fit() {
+      var ws = document.querySelectorAll('.tw');
+      for (var i = 0; i < ws.length; i++) { ws[i].classList.toggle('tn-fit', ws[i].scrollWidth <= ws[i].clientWidth + 1); }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  } catch (e) { /* 表示の補助だけ */ }
+})();

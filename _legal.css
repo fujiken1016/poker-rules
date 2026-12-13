@@ -48,3 +48,23 @@ th,td{border-left-color:transparent;border-right-color:transparent}
 th{border-bottom:2px solid var(--line2)}
 p,li{line-height:1.75}
 h2{margin-bottom:20px}
+
+/* ===== J1613（2026-12-13）利用者視点監査 面21-30。末尾追記のみ＝戻し方はこのブロックを削除 =====
+   ①共通ツールナビ（nav.sl-tools）が <main> の外にあり、375pxで画面の端まで広がって（左右0px）見出しとカードが端に張り付いていた→本文の幅（max 728px・左右16px）にそろえる。
+     main の下余白60px＋ナビの上余白32pxで約90pxの空白が出ていたので、ナビの直前だけ40pxに詰める。
+   ②列の多い数値表（.tw.sq）：見出しを折り返して列を詰め、375pxで「肝心の列が右に隠れる」を減らす（先頭列固定などの構造は変えない）。
+   ③横スクロール不要の表では「表は横にスクロールできます」を出さない（table-num.js が .tn-fit を付ける）。
+   ④「リンク：説明」の行で、折り返した行頭に「：」が来るのを避ける（説明を次の行へ）。 */
+nav.sl-tools{width:calc(100% - 32px);max-width:728px;margin:0 auto 20px;padding:18px 0 2px}
+main:has(+ nav.sl-tools){padding-bottom:40px}
+@media (max-width:560px){
+div.tw.sq table{min-width:0;width:100%}
+div.tw.sq table th,div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{padding:8px 5px;font-size:.875rem}
+div.tw.sq table th{white-space:normal !important;word-break:auto-phrase}
+div.tw.sq table td,div.tw.sq table td.num,div.tw.sq table td.tn-num{white-space:nowrap}
+div.tw.sq table th[scope=row]{min-width:6em;width:auto;max-width:none}
+div.tw.sq table th[scope=col]{min-width:0}
+div.tw.sq table caption{min-width:0}
+}
+.tw.tn-fit::before{display:none}
+.rl-d{font-size:.875rem;line-height:1.7;color:var(--sub)}

@@ -201,7 +201,7 @@ footer a{margin:0}
 <li>相手がコールして勝つ手がない：自分が出した r を失う（－r）</li>
 </ul>
 <p class="eq"><b>降りる割合を f とすると、期待値＝ f×（1＋b）－（1－f）×r ＝ 0 のとき　f ＝ r÷（1＋b＋r）</b></p>
-<figure class="tf cp"><div class="tw rw"><table><caption>※式の値。勝率0のブラフに必要な、相手が降りる割合（行は相手のベット額、列は上げた後の合計が相手のベットの何倍か）</caption><tr><th scope="col" style="white-space:nowrap">相手のベット</th><th scope="col" style="white-space:nowrap">2.5倍に</th><th scope="col" style="white-space:nowrap">3倍に</th><th scope="col" style="white-space:nowrap">4倍に</th><th scope="col" style="white-space:nowrap">5倍に</th></tr><tr><th scope="row">1/4ポット</th><td class="num">33.3%</td><td class="num">37.5%</td><td class="num">44.4%</td><td class="num">50.0%</td></tr><tr><th scope="row">1/3ポット</th><td class="num">38.5%</td><td class="num">42.9%</td><td class="num">50.0%</td><td class="num">55.6%</td></tr><tr><th scope="row">1/2ポット</th><td class="num">45.5%</td><td class="num">50.0%</td><td class="num">57.1%</td><td class="num">62.5%</td></tr><tr><th scope="row">2/3ポット</th><td class="num">50.0%</td><td class="num">54.5%</td><td class="num">61.5%</td><td class="num">66.7%</td></tr><tr><th scope="row">3/4ポット</th><td class="num">51.7%</td><td class="num">56.2%</td><td class="num">63.2%</td><td class="num">68.2%</td></tr><tr><th scope="row">1ポット</th><td class="num">55.6%</td><td class="num">60.0%</td><td class="num">66.7%</td><td class="num">71.4%</td></tr></table></div></figure>
+<figure class="tf cp"><div class="tw rw sq"><table><caption>※式の値。勝率0のブラフに必要な、相手が降りる割合（行は相手のベット額、列は上げた後の合計が相手のベットの何倍か）</caption><tr><th scope="col" style="white-space:nowrap">相手のベット</th><th scope="col" style="white-space:nowrap">2.5倍に</th><th scope="col" style="white-space:nowrap">3倍に</th><th scope="col" style="white-space:nowrap">4倍に</th><th scope="col" style="white-space:nowrap">5倍に</th></tr><tr><th scope="row">1/4ポット</th><td class="num">33.3%</td><td class="num">37.5%</td><td class="num">44.4%</td><td class="num">50.0%</td></tr><tr><th scope="row">1/3ポット</th><td class="num">38.5%</td><td class="num">42.9%</td><td class="num">50.0%</td><td class="num">55.6%</td></tr><tr><th scope="row">1/2ポット</th><td class="num">45.5%</td><td class="num">50.0%</td><td class="num">57.1%</td><td class="num">62.5%</td></tr><tr><th scope="row">2/3ポット</th><td class="num">50.0%</td><td class="num">54.5%</td><td class="num">61.5%</td><td class="num">66.7%</td></tr><tr><th scope="row">3/4ポット</th><td class="num">51.7%</td><td class="num">56.2%</td><td class="num">63.2%</td><td class="num">68.2%</td></tr><tr><th scope="row">1ポット</th><td class="num">55.6%</td><td class="num">60.0%</td><td class="num">66.7%</td><td class="num">71.4%</td></tr></table></div></figure>
 <figure><div class="bg"><p class="bn">1/2ポットのベットに2倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:40.00%"></i></span><span class="bv">40.0%</span></div></div><div class="bg"><p class="bn">1/2ポットのベットに2.5倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:45.45%"></i></span><span class="bv">45.5%</span></div></div><div class="bg"><p class="bn">1/2ポットのベットに3倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:50.00%"></i></span><span class="bv">50.0%</span></div></div><div class="bg"><p class="bn">1/2ポットのベットに4倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:57.14%"></i></span><span class="bv">57.1%</span></div></div><div class="bg"><p class="bn">1/2ポットのベットに5倍</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:62.50%"></i></span><span class="bv">62.5%</span></div></div><figcaption>※式の値。相手のベットが1/2ポットのとき、レイズの大きさ別に見た、勝率0のブラフに必要な降りる割合。バーは0〜100%。</figcaption></figure>
 <ul>
 <li>ポット100で相手が100ベットし、400まで上げる例（b＝1、r＝4）は 4÷（1＋1＋4）＝66.7%です。参考ページの値と一致します（式の値）。</li>
@@ -296,7 +296,11 @@ var g=function(i){return document.getElementById(i)};
 function calc(){
  var P=parseFloat(g('c-pot').value),B=parseFloat(g('c-bet').value),R=parseFloat(g('c-r').value),E=parseFloat(g('c-e').value)/100,k=parseFloat(g('c-k').value)/100;
  var f=g('c-f'),n=g('c-n'),o=g('c-o'),x=g('c-x');
- if(!(P>0)||!(B>0)||!(R>0)||!(E>=0&&E<=1)||!(k>=0&&k<=1)){f.textContent='数字を入れてください';n.textContent='';o.textContent='';x.textContent='';return}
+ var m=null;
+ if(!(P>0&&P<=100000&&B>0&&B<=100000&&R>0&&R<=100000))m='ポット・相手のベット・上げた後の合計は、0より大きく100000以下の数字にしてください';
+ else if(!(E>=0&&E<=1))m='コールされたときの勝率は、0〜100%の数字にしてください（勝率0のブラフなら0）';
+ else if(!(k>=0&&k<=1))m='再レイズされる割合は、0〜100%の数字にしてください';
+ if(m){f.textContent=m;n.textContent='';o.textContent='';x.textContent='';return}
  if(R<=B){f.textContent='上げた後の合計は、相手のベットより大きくしてください';n.textContent='';o.textContent='';x.textContent='';return}
  var gg=R-(1-k)*E*(P+2*R),fe=gg<=0?0:gg/(P+B+gg);
  f.textContent='必要な降りる割合 '+(fe*100).toFixed(1)+'%'+(gg<=0?'（降りなくても期待値はプラス）':'');
@@ -326,7 +330,7 @@ function calc(){
 <figure class="tf l2"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">式をチップ台帳で確かめる</th><td class="num">相手のベット6種×上げ幅4種×勝率3通り×再レイズ割合3通りの216通りで、損益を1通りずつ足して分数で比べ、全て一致（不一致0）</td></tr><tr><th scope="row">勝率を別の判定で数え直す</th><td class="num">5つのドロー×相手4種の手の20組で、勝ち・引き分け・負けの回数が、ドローの勝率の記事の数え上げと全て一致（不一致0）。引き分けは0回</td></tr><tr><th scope="row">実際にカードを引いて平均を取る</th><td class="num">6つの場面で、カードを100,000回ずつ引き、降りる・コール・再レイズを乱数で決めた平均損益と式の値を比べました。差は標準誤差の最大1.6倍</td></tr><tr><th scope="row">参考ページの値と比べる</th><td class="num">ポット100・ベット100・400まで上げて66.7%（Poker Academy）。先に打つ場合の25%・33%・40%・43%・50%・67%（BetterPoker）。どちらも一致</td></tr></table></div></figure>
 
 <h2 id="h-src">参考にした資料</h2>
-<figure class="tf cp"><div class="tw rw"><table><caption>※参考ページの値と、この記事の式の値の照合（Poker Academy・BetterPoker は式と一致、Card Player は範囲の目安）</caption><tr><th scope="col">参考ページ</th><th scope="col">参考ページ</th><th scope="col">この記事</th></tr><tr><th scope="row">Poker Academy</th><td class="num">400まで上げて66.7%</td><td class="num">66.7%</td></tr><tr><th scope="row">BetterPoker</th><td class="num">1/2ポットで33%</td><td class="num">33.3%</td></tr><tr><th scope="row">Card Player</th><td class="num">全体で10〜15%</td><td class="num">13.3%</td></tr></table></div></figure>
+<figure class="tf cp"><div class="tw rw sq"><table><caption>※参考ページの値と、この記事の式の値の照合（Poker Academy・BetterPoker は式と一致、Card Player は範囲の目安）</caption><tr><th scope="col">参考ページ</th><th scope="col">参考ページ</th><th scope="col">この記事</th></tr><tr><th scope="row">Poker Academy</th><td class="num">400まで上げて66.7%</td><td class="num">66.7%</td></tr><tr><th scope="row">BetterPoker</th><td class="num">1/2ポットで33%</td><td class="num">33.3%</td></tr><tr><th scope="row">Card Player</th><td class="num">全体で10〜15%</td><td class="num">13.3%</td></tr></table></div></figure>
 <ul class="src">
 <li>Poker Academy「Risk / (risk + reward)」（2026-12-02に開いた。リスク÷（リスク＋リワード）で、ベット・コール・レイズを一つの式で並べる。ポット100・ベット100に400まで上げるブラフは、66.7%降りて損益なし）：<a href="https://poker.academy/blog/post/one-formula-that-changes-every-decision-you-make-at-the-table" rel="noopener">https://poker.academy/blog/post/one-formula-that-changes-every-decision-you-make-at-the-table</a></li>
 <li>BetterPoker「EV of a Bluff: Risk, Reward, and Breakeven Folds」（2026-12-02に開いた。先に打つブラフの損益ゼロの降りる割合をベット額別に並べた表。ブラフレイズは扱っていない）：<a href="https://betterpoker.vercel.app/learn/core-fundamentals/expected-value/ev-of-a-bluff" rel="noopener">https://betterpoker.vercel.app/learn/core-fundamentals/expected-value/ev-of-a-bluff</a></li>
@@ -343,14 +347,14 @@ function calc(){
 </ul>
 <p>次の1アクションは、計算機に、いまのポットと相手のベット、上げたい額を入れて、必要な降りる割合を出すことです。続きは次の8本です。</p>
 <ul>
-<li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a>：先に打つ場合の式です。</li>
-<li><a href="/value-bluff/">リバーのバリューとブラフの比率</a>：ブラフの割合を、ベット額別に並べました。</li>
-<li><a href="/mdf/">MDF（最低防衛頻度）</a>：ベットされたときに守る側の割合です。</li>
-<li><a href="/multi-street-mdf/">ベットを3回受けたら、何%のハンドで続けるか</a>：ベットを3回受けるときの、続ける割合の積み上げです。</li>
-<li><a href="/donk-bet/">ドンクベットはいつ得か？BBが先に打つ板と手</a>：先に打つ代わりにチェックして上げる場合の比較として、BBが先に打つ頻度と損を測りました。</li>
-<li><a href="/blocker/">ブロッカーとは？札の重なりで動く数字</a>：ブラフに使う札が、相手の降りる割合をどれだけ動かすかを、ソルバーのリバーで数えました。</li>
-<li><a href="/cbet-size/">Cベットのサイズは1つで足りる？</a>：フロップでBBがチェックレイズする木で、BTNのサイズ選びの差を数えました。</li>
-<li><a href="/river-overbet/">リバーのオーバーベットは何割打つ？</a>：BBがフロップでチェックレイズできる木で、リバーのBTNの150%を足した差を数えました。</li>
+<li><a href="/semi-bluff/">セミブラフは相手が何%降りれば得か</a><br><span class="rl-d">先に打つ場合の式です。</span></li>
+<li><a href="/value-bluff/">リバーのバリューとブラフの比率</a><br><span class="rl-d">ブラフの割合を、ベット額別に並べました。</span></li>
+<li><a href="/mdf/">MDF（最低防衛頻度）</a><br><span class="rl-d">ベットされたときに守る側の割合です。</span></li>
+<li><a href="/multi-street-mdf/">ベットを3回受けたら、何%のハンドで続けるか</a><br><span class="rl-d">ベットを3回受けるときの、続ける割合の積み上げです。</span></li>
+<li><a href="/donk-bet/">ドンクベットはいつ得か？BBが先に打つ板と手</a><br><span class="rl-d">先に打つ代わりにチェックして上げる場合の比較として、BBが先に打つ頻度と損を測りました。</span></li>
+<li><a href="/blocker/">ブロッカーとは？札の重なりで動く数字</a><br><span class="rl-d">ブラフに使う札が、相手の降りる割合をどれだけ動かすかを、ソルバーのリバーで数えました。</span></li>
+<li><a href="/cbet-size/">Cベットのサイズは1つで足りる？</a><br><span class="rl-d">フロップでBBがチェックレイズする木で、BTNのサイズ選びの差を数えました。</span></li>
+<li><a href="/river-overbet/">リバーのオーバーベットは何割打つ？</a><br><span class="rl-d">BBがフロップでチェックレイズできる木で、リバーのBTNの150%を足した差を数えました。</span></li>
 </ul>
 <p><a class="cta" href="/">CPUと練習（仮想チップ）で試す</a></p>
 
@@ -361,7 +365,7 @@ function calc(){
 <li><strong>ドローでチェックレイズすると、降りなくても得ですか？</strong><br>勝率がr÷（1＋2r）以上なら得です。1/2ポットに3倍なら37.5%で、相手のトップペアに対するフラッシュドロー（38.9%）は上回ります。相手の手が強いと割り込みます。</li>
 <li><strong>この数字は実戦でそのまま使えますか？</strong><br>そのままは使えません。相手の手が見え、コールされたら決着する、と置いた目安です。相手の癖やターン以降のベットは含みません。</li>
 </ul>
-<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。電話では、こころの健康相談統一ダイヤル（<a href="tel:0570064556" style="white-space:nowrap">0570-064-556</a>・ナビダイヤル。受付の曜日と時間は都道府県で異なります）につながります（<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html">厚生労働省「電話相談窓口」</a>）。</p>
 <p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
 </article>
 </main>
