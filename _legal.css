@@ -35,7 +35,7 @@ td{text-wrap:balance}
 /* 記事の冒頭画像（2026-11-19 週次デザイン） */
 .eye{margin:0 0 20px}
 .eye img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:var(--panel)}
-.eye figcaption{font-size:.875rem;color:var(--sub);margin-top:8px}
+.eye figcaption{font-size:.9375rem;color:var(--sub);margin-top:8px}
 /* J936：リンクだけの一覧は1行ずつ標的48px（2行に折れても押しやすく）／孤立文字：文節で折り行の長さをそろえる（K86） */
 ul.rl{list-style:none;padding-left:0}
 ul.rl li{margin-bottom:0}
