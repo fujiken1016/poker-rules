@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/omaha-hi-lo/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。">
+<meta property="og:title" content="オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_omaha_hilo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_omaha_hilo.jpg">
+<meta property="og:description" content="オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/omaha-hi-lo/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%","description":"オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。","mainEntityOfPage":"https://rule.shoubu-lab.com/omaha-hi-lo/","image":"https://rule.shoubu-lab.com/og_omaha_hilo.jpg","inLanguage":"ja","datePublished":"2026-12-14T12:30:00+09:00","dateModified":"2026-12-14T12:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"オマハハイローでローが成立する確率","item":"https://rule.shoubu-lab.com/omaha-hi-lo/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}.tw.st tr:first-child th{white-space:normal;line-height:1.35;vertical-align:bottom}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1826 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1826 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月14日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ボードの5枚に、8以下で数字の違う札が3種以上ないと、誰もローを作れません。そうなるのは5枚のボードの60.1%で、残りの39.9%はハイの勝者がポットを総取りします。フロップの3枚だけでローの形になるのは16.2%です。</p></div>
+<p>オマハハイロー（8 or better）は、ポットをハイ（強い役）とロー（低い役）で半分ずつ分けるゲームです。ただし、ローが成立しない回は、ハイが全部取ります。数えたのは、次の3つです。</p><ul><li>ボードの出方：52枚から5枚を選ぶ2,598,960通りで、ローが成り立つ形になる割合</li><li>フロップからリバーまで：低い札が何種出ているかで、最後に成り立つ確率がどう変わるか</li><li>自分の手札：手札4枚のロー札の数ごとに、ローを作れる確率とローの強さ</li></ul><p>手札どうしの勝ち負けや、ポットの取り分は数えていません。手札4枚の役の出方は、<a href="/omaha/">オマハで勝つ役</a>でも数えています。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-rule">前提：ローの決まり方</a></li>
+<li><a href="#h-board">ボードにローが出る確率</a></li>
+<li><a href="#h-flop">フロップから間に合う確率</a></li>
+<li><a href="#h-hand">自分がローを作れる確率</a></li>
+<li><a href="#h-str">できるローの強さ</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">60.1%</p><p class="tt">5枚のボードにローが成立しうる</p></div><div class="tl"><p class="tn">16.2%</p><p class="tt">フロップだけでローの形</p></div><div class="tl"><p class="tn">36.5%</p><p class="tt">低い札2種の手でローを作れる</p></div><figcaption>※52枚から無作為に配る前提。ほかの人の手札は考えていない（手札の確率は、自分の4枚を除く48枚から）。</figcaption></figure>
+<ul>
+<li><b>ローが成立しうるのは、5枚のボードの60.1%。</b>約2.5回に1回は、ローがなくて、ハイの勝者が総取りです（39.9%）。</li>
+<li><b>フロップの3枚でローの形になるのは16.2%。</b>ターンまでで39.1%、リバーまでで60.1%と、カードが増えるほど上がります。</li>
+<li><b>フロップの低い札が2種なら、リバーまでに間に合うのは74.5%。</b>1種なら28.6%、0種なら0%です。</li>
+<li><b>自分がローを作れるのは、手札の低い札の種類で決まります。</b>2種で36.5%、3種で49.5%、4種で53.1%。1種以下は0%です。</li>
+<li><b>最強のA2345を作れるのは、A234の手でも8.7%。</b>A2の手なら3.0%です。</li></ul>
+<p>※数字は、2026年12月14日に当方が全数え上げで計算した値で、実際の対戦記録ではありません。</p>
+
+<h2 id="h-rule">前提：ローの決まり方</h2>
+<p><b>ローは、手札2枚とボード3枚で作る、8以下で数字の違う5枚です。</b>手札から2枚、ボードから3枚を必ず使います。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>ローが成り立つかどうかの例</caption><tr><th scope="col">手札</th><th scope="col">ボード</th><th scope="col">ロー</th></tr><tr><th scope="row">A♠ 2♥ K♦ Q♣</th><td class="num">3♦ 5♣ 7♠ K♥ 9♦</td><td class="num">7ハイ。手札のA・2とボードの3・5・7を使う</td></tr><tr><th scope="row">A♠ K♥ Q♦ J♣</th><td class="num">2♦ 3♣ 4♠ 5♥ 6♦</td><td class="num">なし。手札に8以下の札が1種しかなく、2枚使えない</td></tr><tr><th scope="row">A♠ 2♥ K♦ Q♣</th><td class="num">3♦ 5♣ K♠ K♥ 9♦</td><td class="num">なし。ボードの8以下が3と5の2種だけで、3枚使えない</td></tr><tr><th scope="row">A♠ A♥ K♦ Q♣</th><td class="num">2♦ 3♣ 4♠ 5♥ 6♦</td><td class="num">なし。Aが2枚あっても、使えるのは1枚だけ</td></tr></table></div><figcaption>※手札から必ず2枚、ボードから必ず3枚を使う。8以下で数字の違う5枚が必要。ストレートやフラッシュはローでは無視される。Aは最も低い札。</figcaption></figure>
+<ul>
+<li>最強のローはA2345（ホイール）、最弱の8ハイは45678です。</li>
+<li>ボードに、8以下で数字の違う札が3種ないと、誰もローを作れません。</li>
+<li>ローを作れる人がいない回は、ポットを全部ハイが取ります。</li></ul>
+
+<h2 id="h-board">ボードにローが出る確率</h2>
+<p>※この節の数字は、52枚から5枚を選ぶ全2,598,960通りを数えた値（2026年12月14日・当方）です。</p>
+<p><b>5枚のボードに、8以下の違う数字が3種以上そろうのは60.09%です。</b>2種以下で、ローが出ないボードが39.91%あります。</p>
+<figure><div class="bg"><p class="bn">フロップ（3枚）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:23.17%"></i></span><span class="bv">16.2%</span></div></div><div class="bg"><p class="bn">ターン（4枚）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:55.79%"></i></span><span class="bv">39.1%</span></div></div><div class="bg"><p class="bn">リバー（5枚）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:85.84%"></i></span><span class="bv">60.1%</span></div></div><figcaption>※その時点の見えているボードだけで、8以下の違う数字が3種以上そろっている割合（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>5枚のボードに、8以下で数字の違う札が何種あるか（全2,598,960通り）</caption><tr><th scope="col">低い札の種類</th><th scope="col">通り</th><th scope="col">％</th></tr><tr><th scope="row">0種</th><td class="num">15,504</td><td class="num">0.60</td></tr><tr><th scope="row">1種</th><td class="num">216,000</td><td class="num">8.31</td></tr><tr><th scope="row">2種</th><td class="num">805,728</td><td class="num">31.00</td></tr><tr><th scope="row">3種</th><td class="num">1,038,464</td><td class="num">39.96</td></tr><tr><th scope="row">4種</th><td class="num">465,920</td><td class="num">17.93</td></tr><tr><th scope="row">5種</th><td class="num">57,344</td><td class="num">2.21</td></tr><tr><th scope="row">3種以上（ロー成立の可能性）</th><td class="num">1,561,728</td><td class="num">60.09</td></tr></table></div><figcaption>※8以下はA〜8の8ランク。ペア（同じ数字の2枚）は1種と数える。</figcaption></figure>
+<ul>
+<li>いちばん多いのは、低い札がちょうど3種のボードで、40.0%です。</li>
+<li>4種以上そろい、ローの選び方に幅が出るのは20.1%です。</li>
+<li>ボードが5枚すべて低い札で、種類もそろう（5種）のは2.21%しかありません。</li></ul>
+
+<h2 id="h-flop">フロップから間に合う確率</h2>
+<p>※この節の数字は、フロップ22,100通りそれぞれの、ターンとリバーの全組合せを数えた値（2026年12月14日・当方）です。</p>
+<p><b>フロップで低い札が2種見えていれば、リバーまでにローが可能になるのは74.5%です。</b>低い札が1種だと28.6%、0種だとどうやっても間に合いません。</p>
+<figure><div class="bg"><p class="bn">フロップに低い札0種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.00%"></i></span><span class="bv">0.0%</span></div></div><div class="bg"><p class="bn">フロップに低い札1種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:28.57%"></i></span><span class="bv">28.6%</span></div></div><div class="bg"><p class="bn">フロップに低い札2種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:74.49%"></i></span><span class="bv">74.5%</span></div></div><div class="bg"><p class="bn">フロップに低い札3種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:100.00%"></i></span><span class="bv">100.0%</span></div></div><figcaption>※そのフロップから、リバーまでにボードの低い札が3種以上になる確率（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>フロップの低い札の種類ごとの、リバーまでにローが可能になる確率</caption><tr><th scope="col">フロップの低い札</th><th scope="col">フロップの割合（％）</th><th scope="col">リバーまでに3種以上（％）</th></tr><tr><th scope="row">0種</th><td class="num">5.2</td><td class="num">0.0</td></tr><tr><th scope="row">1種</th><td class="num">32.0</td><td class="num">28.6</td></tr><tr><th scope="row">2種</th><td class="num">46.6</td><td class="num">74.5</td></tr><tr><th scope="row">3種</th><td class="num">16.2</td><td class="num">100</td></tr></table></div><figcaption>※フロップ22,100通りを1つずつ取り、ターンとリバーの残り組合せ（49枚から2枚＝1,176通り）をすべて数えた。</figcaption></figure>
+<ul>
+<li>フロップの46.6%は、低い札がちょうど2種です。いちばん多い形で、ここから3種目が来るかが勝負になります。</li>
+<li>低い札が0種のフロップ（5.2%）では、ターンとリバーの2枚を足しても、低い札は多くて2種です。3種に届かないので0%です。</li>
+<li>5枚のボード全体の60.1%は、この表の割合と確率を掛けて足した値と一致します。</li></ul>
+
+<h2 id="h-hand">自分がローを作れる確率</h2>
+<p>※この節の数字は、自分の4枚を除く48枚から5枚のボードを選ぶ全1,712,304通りを数えた値（2026年12月14日・当方）です。</p>
+<p><b>自分がローを作れる確率は、手札の低い札が何種あるかだけで決まります。</b>低い札2種なら36.52%、4種なら53.08%です。</p>
+<figure><div class="bg"><p class="bn">低い札0〜1種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.00%"></i></span><span class="bv">0.0%</span></div></div><div class="bg"><p class="bn">低い札2種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:60.87%"></i></span><span class="bv">36.5%</span></div></div><div class="bg"><p class="bn">低い札3種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:82.53%"></i></span><span class="bv">49.5%</span></div></div><div class="bg"><p class="bn">低い札4種</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:88.47%"></i></span><span class="bv">53.1%</span></div></div><figcaption>※最終的に、手札2枚＋ボード3枚でローを作れる確率（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>手札の低い札の種類ごとの、ローを作れる確率（山札48枚から5枚のボード1,712,304通り）</caption><tr><th scope="col">手札の例</th><th scope="col">低い札の種類</th><th scope="col">ローを作れる（％）</th></tr><tr><th scope="row">KKQJ</th><td class="num">0種</td><td class="num">0</td></tr><tr><th scope="row">AKQJ</th><td class="num">1種</td><td class="num">0</td></tr><tr><th scope="row">AAKQ</th><td class="num">1種（Aが2枚）</td><td class="num">0</td></tr><tr><th scope="row">A2KQ</th><td class="num">2種</td><td class="num">36.52</td></tr><tr><th scope="row">78KQ</th><td class="num">2種</td><td class="num">36.52</td></tr><tr><th scope="row">A23K</th><td class="num">3種</td><td class="num">49.52</td></tr><tr><th scope="row">A234</th><td class="num">4種</td><td class="num">53.08</td></tr></table></div><figcaption>※手札はランクだけで書いている（スートは関係しない）。ローを作れる確率は、低い札が何種あるかだけで決まる。A・2でも7・8でも同じ数字になる（全数え上げで一致を確認）。</figcaption></figure>
+<ul>
+<li>A・2の手と、7・8の手で、ローを作れる確率は同じ36.52%です。違うのは、できるローの強さです。</li>
+<li>低い札が1種の手は、ほかの2枚が何でも0%です。A♠A♥のように同じ数字が2枚あっても、1種と数えます。</li>
+<li>低い札が3種の手は、2種の手より13.0ポイント、4種の手は3種の手より3.6ポイント高くなります。種類が増えるほど、上がり幅は小さくなります。</li></ul>
+
+<h2 id="h-str">できるローの強さ</h2>
+<p>※この節の数字は、前の節と同じ全1,712,304通りを数えた値（2026年12月14日・当方）です。</p>
+<p><b>最強のA2345を作れるのは、A234の手でも8.7%です。</b>低い札2種のA2なら3.0%。強いローを作るには、低い札の数が効きます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>できるローの強さ（最終的に、そのハイ以下のローを作れる確率・％）</caption><tr><th scope="col">手札</th><th scope="col">8ハイ以下</th><th scope="col">7ハイ以下</th><th scope="col">6ハイ以下</th><th scope="col">5ハイ（A2345）</th></tr><tr><th scope="row">A234</th><td class="num">53.1</td><td class="num">36.5</td><td class="num">21.2</td><td class="num">8.7</td></tr><tr><th scope="row">A23K</th><td class="num">49.5</td><td class="num">32.5</td><td class="num">17.3</td><td class="num">6.0</td></tr><tr><th scope="row">A2KQ</th><td class="num">36.5</td><td class="num">21.8</td><td class="num">10.3</td><td class="num">3.0</td></tr><tr><th scope="row">78KQ</th><td class="num">36.5</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td></tr></table></div><figcaption>※「7ハイ以下」は、いちばん高い札が7以下のロー。ローの強さを、いちばん高い札だけで比べている。同じハイ同士の細かい優劣（次に高い札）は見ていない。</figcaption></figure>
+<ul>
+<li>A234の手は、7ハイ以下のローを36.5%で作れます。A2KQの手は21.8%です。</li>
+<li>7・8の手は、できるローがすべて8ハイです。いちばん高い札が、手札の8で決まるからです。</li>
+<li>強いローほど、同じローで引き分けやすくなります。引き分けた分は、ローの半分をさらに分け合います。この数字は、その取り分までは見ていません。</li></ul>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>手札の数字は、自分の4枚以外の48枚が、すべて山にある前提です。ほかの人の手札は考えていません。</li>
+<li>ローを作れても、勝てるとは限りません。ほかの人が、もっと強いローを作ることがあります。ここは勝率ではなく、ローを作れる確率です。</li>
+<li>ベット、ポジション、ハイの強さは入っていません。損得の判断には使えません。</li></ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月14日です。ボードは、52枚から3枚・4枚・5枚を選ぶ全通りを、8以下の数字の種類で分類しました。手札は、山48枚から5枚を選ぶ全通りで、手札2枚とボード3枚の選び方を試しました。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げ（ボード）</th><td class="num">3枚22,100・4枚270,725・5枚2,598,960通りの合計が、それぞれ組合せ数と一致。8以下の種類の分布を分類</td></tr><tr><th scope="row">全数え上げ（手札）</th><td class="num">山48枚から5枚の全1,712,304通りで、手札2枚×ボード3枚の選び方を試した</td></tr><tr><th scope="row">別実装との突き合わせ</th><td class="num">カードを1枚ずつ持つ別のプログラムで、乱数20万回。ローを作れる確率は、A234の手53.1%・A2の手36.4%・7・8の手36.5%・A23Kの手49.6%。全数との差は、すべて0.5ポイント以内</td></tr><tr><th scope="row">外部の公表値</th><td class="num">Wikibooksの1,174,656通り（リバー）と、3,584通り（フロップ）が、そのまま一致</td></tr><tr><th scope="row">整合</th><td class="num">フロップの種類別の割合と確率を掛けて足すと、リバーの60.09%と一致</td></tr><tr><th scope="row">限界</th><td class="num">ほかの人の手札・ベット・ポジション・勝率は入っていない</td></tr></table></div><figcaption>※独立した確認と言えるのは、別実装の乱数と、Wikibooksの公表値との突き合わせです。</figcaption></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wikibooks「Probability derivations for making low hands in Omaha hold 'em」（2026-12-14に取得して確認）：低い札を持たない手の、フロップでローの形になる3,584通り（17,296通り中）と、リバーまでにローが可能な1,174,656通り（1,712,304通り中）。当方の全数と一致した</li>
+<li>poker-hunter.jp「オマハハイローとは」（2026-12-14に取得して確認）：ローの決まり方（8以下の5枚・手札2枚とボード3枚）。確率の数字はなし</li>
+<li>PokerSkill「Omaha Hi-Lo」（2026-12-14に取得して確認）：ボードに8以下の違う数字が3種ないとローは成立しないこと。確率の数字はなし</li></ul>
+<p>上の資料は、ルールと数字の突き合わせのために開きました。日本語で、ボードに出る確率から、自分がローを作れる確率までをそろえて数えたページは、検索した範囲では見つかりませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">60.1%</p><p class="tt">5枚のボードにローが成立しうる</p></div><div class="tl"><p class="tn">16.2%</p><p class="tt">フロップだけでローの形</p></div><div class="tl"><p class="tn">36.5%</p><p class="tt">低い札2種の手でローを作れる</p></div><figcaption>※52枚から無作為に配る前提。ほかの人の手札は考えていない（手札の確率は、自分の4枚を除く48枚から）。</figcaption></figure>
+<ul>
+<li>ローが成立しうるボードは60.1%。フロップだけでは16.2%です。</li>
+<li>フロップの低い札が2種なら、リバーまでに74.5%で間に合います。</li>
+<li>自分がローを作れる確率は、手札の低い札が2種で36.5%、4種で53.1%です。</li></ul>
+<p>次の1アクションは、配られた4枚の、8以下で数字の違う札を数えることです。1種以下なら、ローは狙えません。続きは次の5本です。</p>
+<ul>
+<li><a href="/omaha/">オマハで勝つ役</a><br><span class="rl-d">手札4枚から2枚を使う、オマハの役の出方を数えます。</span></li>
+<li><a href="/badugi/">バドゥーギの役の確率</a><br><span class="rl-d">低い札を集める別のゲーム、バドゥーギの手の出方を数えます。</span></li>
+<li><a href="/combos/">コンボ数の数え方</a><br><span class="rl-d">手札の組合せを数える考え方を、基本から確かめます。</span></li>
+<li><a href="/outs/">アウツと確率</a><br><span class="rl-d">引いて役ができる確率を、アウツの数から数えます。</span></li>
+<li><a href="/short-deck/">ショートデッキの役と勝率</a><br><span class="rl-d">カードを抜いたデッキで、役の強さがどう変わるかを数えます。</span></li></ul>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>オマハハイローで、ローが成立する確率は？</strong><br>ボード5枚に、8以下で数字の違う札が3種以上そろう確率は60.1%です。残りの39.9%は、ローがなく、ハイの勝者がポットを総取りします。</li>
+<li><strong>フロップの時点で、ローの形になっている確率は？</strong><br>16.2%（3,584通り÷22,100通り）です。ターンまでで39.1%、リバーまでで60.1%です。</li>
+<li><strong>A2の手でローを作れる確率は？</strong><br>36.5%です。7・8の手でも同じ数字で、違いはローの強さにあります。A・2のほうが、7ハイ以下のローを作る確率は21.8%と、高くなります。</li>
+<li><strong>手札にAが2枚あると、ローに有利ですか？</strong><br>有利になりません。同じ数字の札は、ローでは1枚しか使えません。低い札が1種だけの手は、ローを作れません。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月14日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
