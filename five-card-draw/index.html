@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5カードドローの交換確率：ペア残しの3枚交換で役が上がるのは28.7%</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/five-card-draw/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="5カードドロー（引き替えポーカー）の交換で、役が上がる確率を全部数えました。ワンペアを残して3枚替えると28.7%、4枚フラッシュなら9/47で19.1%、中抜きストレートは4/47で8.5%です。山札の47枚から引く全通りを数えた値です。">
+<meta property="og:title" content="5カードドローの交換確率：ペア残しの3枚交換で役が上がるのは28.7%">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_five_card_draw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_five_card_draw.jpg">
+<meta property="og:description" content="5カードドロー（引き替えポーカー）の交換で、役が上がる確率を全部数えました。ワンペアを残して3枚替えると28.7%、4枚フラッシュなら9/47で19.1%、中抜きストレートは4/47で8.5%です。山札の47枚から引く全通りを数えた値です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/five-card-draw/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"5カードドローの交換確率：ペア残しの3枚交換で役が上がるのは28.7%","description":"5カードドロー（引き替えポーカー）の交換で、役が上がる確率を全部数えました。ワンペアを残して3枚替えると28.7%、4枚フラッシュなら9/47で19.1%、中抜きストレートは4/47で8.5%です。山札の47枚から引く全通りを数えた値です。","mainEntityOfPage":"https://rule.shoubu-lab.com/five-card-draw/","image":"https://rule.shoubu-lab.com/og_five_card_draw.jpg","inLanguage":"ja","datePublished":"2026-12-15T10:00:00+09:00","dateModified":"2026-12-15T10:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"5カードドローの交換確率","item":"https://rule.shoubu-lab.com/five-card-draw/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}.tw.st tr:first-child th{white-space:normal;line-height:1.35;vertical-align:bottom}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1867 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1867 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月15日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>5カードドローの交換確率：ペア残しの3枚交換で役が上がるのは28.7%</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">配られた5枚のうち、何枚を替えれば役が上がるのか。ワンペアを残して3枚を替えて、役が上がるのは28.7%（16,215通り中4,656通り）です。4枚そろったフラッシュは19.1%、両面ストレートは17.0%、中抜きは8.5%。いちばん多いのは、替えても役が変わらない回です。</p></div>
+<p>5カードドロー（引き替えポーカー）は、5枚を配られたあと、いらない札を捨てて山札から引き直すゲームです。引けるのは、見えていない47枚だけです。数えたのは、次の3つです。</p><ul><li>4枚そろいの形（フラッシュ・ストレート）から、1枚替えで完成する確率</li><li>ペアやスリーカードを残して、2〜3枚替えたときの、役の上がり方</li><li>キッカーを残すか、全部替えるかで、確率がどう変わるか</li></ul><p>ほかの人の手札や、ベットの損得は数えていません。ホールデムでの同じ考え方は、<a href="/outs/">アウツと確率</a>で確かめられます。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-rule">前提：引ける札と、通りの数</a></li>
+<li><a href="#h-one">4枚そろいから1枚替える</a></li>
+<li><a href="#h-pair">ペアやスリーカードを残して替える</a></li>
+<li><a href="#h-kick">1枚残すと、確率はどう変わるか</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">28.7%</p><p class="tt">ワンペアを残して3枚替えで、役が上がる</p></div><div class="tl"><p class="tn">19.1%</p><p class="tt">4枚フラッシュを1枚替えで完成</p></div><div class="tl"><p class="tn">8.5%</p><p class="tt">中抜きストレートを1枚替えで完成</p></div><figcaption>※見えていない47枚から無作為に引く前提。ほかの人の手札は考えていない。</figcaption></figure>
+<ul>
+<li><b>ワンペアを残して3枚替えて、役が上がるのは28.7%。</b>約3.5回に1回です。71.3%は、ワンペアのままです。</li>
+<li><b>4枚フラッシュは9枚、両面ストレートは8枚が当たりで、19.1%と17.0%。</b>中抜きと端のストレートは4枚で、8.5%です。</li>
+<li><b>4枚そろいの形でも、外れる回のほうが多い。</b>フラッシュ狙いで何もできないのは55.3%、ワンペアになるのが25.5%です。</li>
+<li><b>スリーカードを残して2枚替えると、フルハウス以上は10.4%。</b>キッカーを残して1枚替えだと8.5%です。</li>
+<li><b>ツーペアを残して1枚替えでフルハウスになるのは8.5%（4/47）。</b></li></ul>
+<p>※数字は、2026年12月15日に当方が全数え上げで計算した値で、実際の対戦記録ではありません。</p>
+
+<h2 id="h-rule">前提：引ける札と、通りの数</h2>
+<p><b>引けるのは、見えていない47枚のうちの何枚かです。</b>自分の5枚は見えているので、52枚から5枚を引いた47枚が対象です。替えた札は、47枚に入りません。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>替える枚数と、引き方の通り数</caption><tr><th scope="col">替える枚数</th><th scope="col">引き方の通り</th></tr><tr><th scope="row">1枚</th><td class="num">47</td></tr><tr><th scope="row">2枚</th><td class="num">1,081</td></tr><tr><th scope="row">3枚</th><td class="num">16,215</td></tr></table></div><figcaption>※見えていない47枚（山札と他の人の手札）から、無作為に引く前提。自分が捨てた札は引けないので、47枚に含めない。</figcaption></figure>
+<ul>
+<li>替えられるのは、一般に3枚までです。4枚以上を替えることは、ほとんど意味がないと、ルール解説では説明されています。</li>
+<li>1枚替え（4枚そろいのドロー、ツーペアからフルハウス狙い）、2枚替え（スリーカードを残す）、3枚替え（ワンペアを残す）の全通りを数えました。</li>
+<li>確率は、残した札の「形」で決まります。ペアの数字が9でもKでも、同じ数字になります。</li></ul>
+
+<h2 id="h-one">4枚そろいから1枚替える</h2>
+<p>※この節の数字は、1枚替えの全47通りを数えた値（2026年12月15日・当方）です。</p>
+<p><b>完成する確率は、当たりの札の枚数÷47です。</b>フラッシュは19.1%、両面ストレートは17.0%、中抜きは8.5%です。</p>
+<figure><div class="bg"><p class="bn">フラッシュ4枚</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:76.60%"></i></span><span class="bv">19.1%</span></div></div><div class="bg"><p class="bn">両面ストレート</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:68.09%"></i></span><span class="bv">17.0%</span></div></div><div class="bg"><p class="bn">中抜き・端のストレート</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:34.04%"></i></span><span class="bv">8.5%</span></div></div><figcaption>※1枚替えで、狙った役が完成する確率（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>4枚そろいから1枚替えたときの結果（引き方47通り）</caption><tr><th scope="col">残す4枚の形（当たりの枚数）</th><th scope="col">完成（％）</th><th scope="col">ワンペア止まり（％）</th><th scope="col">何もできない（％）</th></tr><tr><th scope="row">フラッシュ4枚（9枚）</th><td class="num">19.1</td><td class="num">25.5</td><td class="num">55.3</td></tr><tr><th scope="row">両面ストレート（8枚）</th><td class="num">17.0</td><td class="num">25.5</td><td class="num">57.4</td></tr><tr><th scope="row">中抜きストレート（4枚）</th><td class="num">8.5</td><td class="num">25.5</td><td class="num">66.0</td></tr><tr><th scope="row">端のストレート AKQJ（4枚）</th><td class="num">8.5</td><td class="num">25.5</td><td class="num">66.0</td></tr><tr><th scope="row">同スートで4つ続き 5♠6♠7♠8♠（15枚）</th><td class="num">31.9</td><td class="num">25.5</td><td class="num">42.6</td></tr></table></div><figcaption>※残す4枚は、すべて別の数字で、捨てる1枚もその4つと別の数字の場合。「ワンペア止まり」は、引いた札が残した4枚のどれかと同じ数字（4つの数字×3枚＝12枚）。同スートの4つ続きの15枚は、ストレート6＋フラッシュ7＋ストレートフラッシュ2。</figcaption></figure>
+<ul>
+<li>フラッシュ4枚の当たりは、同じスートの残り9枚（13枚−持っている4枚）です。</li>
+<li>両面ストレートは、両端の数字が各4枚で、8枚。中抜きと端（AKQJの10）は、真ん中や片側の1つの数字だけなので、4枚です。</li>
+<li>同じスートで4つ続きの形は、ストレート・フラッシュ・ストレートフラッシュのどれかになり、15/47（31.9%）と、いちばん高い形です。</li>
+<li>どの形でも、ワンペアで止まるのは12/47（25.5%）で同じです。残した4枚のどれかと、同じ数字を引く場合です。</li></ul>
+
+<h2 id="h-pair">ペアやスリーカードを残して替える</h2>
+<p>※この節の数字は、2枚替えの全1,081通り、3枚替えの全16,215通りを数えた値（2026年12月15日・当方）です。</p>
+<p><b>ワンペアを残して3枚替えて、役が上がるのは28.7%です。</b>スリーカードになるのは11.4%、ツーペアは16.0%です。</p>
+<figure><div class="bg"><p class="bn">ワンペアのまま</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:89.11%"></i></span><span class="bv">71.3%</span></div></div><div class="bg"><p class="bn">ツーペア</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:19.98%"></i></span><span class="bv">16.0%</span></div></div><div class="bg"><p class="bn">スリーカード</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:14.29%"></i></span><span class="bv">11.4%</span></div></div><div class="bg"><p class="bn">フルハウス</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:1.27%"></i></span><span class="bv">1.0%</span></div></div><div class="bg"><p class="bn">フォーカード</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:0.35%"></i></span><span class="bv">0.3%</span></div></div><figcaption>※ワンペアを残して3枚替えたあとの役（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>残した形ごとの、役が上がる確率</caption><tr><th scope="col">残す形・替える枚数</th><th scope="col">引き方の通り</th><th scope="col">役が上がる（％）</th></tr><tr><th scope="row">ワンペア・3枚替え</th><td class="num">16,215</td><td class="num">28.7</td></tr><tr><th scope="row">ワンペア＋キッカー・2枚替え</th><td class="num">1,081</td><td class="num">25.9</td></tr><tr><th scope="row">スリーカード・2枚替え</th><td class="num">1,081</td><td class="num">10.4</td></tr><tr><th scope="row">スリーカード＋キッカー・1枚替え</th><td class="num">47</td><td class="num">8.5</td></tr><tr><th scope="row">ツーペア・1枚替え</th><td class="num">47</td><td class="num">8.5</td></tr></table></div><figcaption>※役が上がる＝いまの形より強い役になること。ワンペアを残す形の「ワンペアのまま」は、上がるに入れていない。内訳は、下の箇条書きと次の節の表。</figcaption></figure>
+<ul>
+<li>ワンペア3枚替えの内訳は、スリーカード11.4%・ツーペア16.0%・フルハウス1.02%・フォーカード0.28%です。</li>
+<li>フォーカードになるのは、ペアと同じ数字の残り2枚を、両方引く場合です。16,215通り中45通りで、0.28%です。</li>
+<li>スリーカードのちょうど1枚の当たりは、残り2枚の同じ数字のうち1枚を引き、あとの2枚が別の数字になる場合です。1,854通りです。</li>
+<li>スリーカードを残して2枚替えると、フルハウス6.1%・フォーカード4.3%で、合計10.4%。1枚替えのツーペアは、同じ数字の残り4枚のどれかで8.5%です。</li></ul>
+
+<h2 id="h-kick">1枚残すと、確率はどう変わるか</h2>
+<p>※この節の数字は、前の節と同じ全通りを数えた値（2026年12月15日・当方）です。</p>
+<p><b>ペアにキッカーを残して2枚替えると、役が上がるのは25.9%で、3枚替えより2.8ポイント低くなります。</b>ただし、中身は違います。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>ペアを残して、キッカーを残すか替えるかの比較（％）。キッカー残しは2枚替え</caption><tr><th scope="col">引いた後</th><th scope="col">3枚替え</th><th scope="col">キッカー残し</th></tr><tr><th scope="row">ワンペアのまま</th><td class="num">71.3</td><td class="num">74.1</td></tr><tr><th scope="row">ツーペア</th><td class="num">16.0</td><td class="num">17.2</td></tr><tr><th scope="row">スリーカード</th><td class="num">11.4</td><td class="num">7.8</td></tr><tr><th scope="row">フルハウス</th><td class="num">1.02</td><td class="num">0.83</td></tr><tr><th scope="row">フォーカード</th><td class="num">0.28</td><td class="num">0.09</td></tr><tr><th scope="row">上がる合計</th><td class="num">28.7</td><td class="num">25.9</td></tr></table></div><figcaption>※引く枚数が違うので、通りの数も違う（16,215通りと1,081通り）。割合で比べている。</figcaption></figure>
+<ul>
+<li>スリーカードになる確率は、3枚替えが11.4%、キッカーを残すと7.8%です。引く枚数が減るので、下がります。</li>
+<li>ツーペアは、キッカーを残すと17.2%で、3枚替えの16.0%より、わずかに高くなります。キッカーと同じ数字を引けば、ペアが2組になるためです。</li>
+<li>スリーカードの場合も、2枚替え（10.4%）のほうが、キッカーを残す1枚替え（8.5%）より高く、差は1.9ポイントです。</li></ul>
+<p>ここで比べているのは、役が上がる確率だけです。ペアの数字が低いときの、キッカーの強さや、ほかの人の手札との勝負は入っていません。どちらが得かは、この数字だけでは決められません。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>ほかの人の手札は、すべて「見えていない」前提です。相手が替えた枚数を見て、残りの札を推測することは考えていません。</li>
+<li>役が上がっても、勝てるとは限りません。ここは、役が上がる確率であって、勝率ではありません。</li>
+<li>ベット、ポジション、相手の役は入っていません。損得の判断には使えません。</li>
+<li>表の数字は、残す札が「別の数字で、捨てる札も別の数字」の標準的な形の値です。捨てる札が残す札と同じ数字のときは、当たりの枚数が1枚減ることがあります。</li></ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月15日です。残す札と捨てる札を決めて、見えていない47枚から引く全通りに、役の判定をかけました。判定は、数字の並びと同じスートの有無で決めています。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げ</th><td class="num">1枚替え47通り・2枚替え1,081通り・3枚替え16,215通りの合計が、組合せ数と一致。ペア3枚替えは、フォーカード45・フルハウス165・スリーカード1,854通り</td></tr><tr><th scope="row">式との照合</th><td class="num">フォーカード45＝残りの同じ数字2枚を引き、あと1枚は別の45枚。スリーカード1,854＝2×（45枚から2枚の990通り−同じ数字になる63通り）</td></tr><tr><th scope="row">別実装との突き合わせ</th><td class="num">役の判定を書き直した別のプログラムで、乱数200万回ずつ、10の形すべてを引いた。全数との差は、すべて0.1ポイント未満（最大0.06ポイント）</td></tr><tr><th scope="row">外部の公表値</th><td class="num">大阪府の資料の10C2÷47C2＝約4.2%が、当方の式で4.16%（45/1,081）</td></tr><tr><th scope="row">限界</th><td class="num">ほかの人の手札・ベット・ポジション・勝率は入っていない</td></tr></table></div><figcaption>※独立した確認と言えるのは、別実装の乱数と、大阪府の資料の数字との突き合わせです。</figcaption></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Pagat.com「Draw Poker」（2026-12-15に取得して確認）：替えられる枚数の説明（3枚まで、4枚以上はほとんど意味がない）。確率の数字はなし</li>
+<li>Wikipedia「Five-card draw」（2026-12-15に取得して確認）：配られた時点の役の出方。引き替えで役が上がる確率の数字はなし</li>
+<li>大阪府立高校の進路指導資料のPDF（https://www.osaka-c.ed.jp/kozu/e.shinro_shido/lc3-2015/28.pdf・2026-12-15に取得して確認）：3枚そろいのフラッシュ狙いで2枚引く10C2÷47C2＝約4.2%。当方の式で同じ値（4.16%）になることを確かめた</li></ul>
+<p>上の資料は、ルールと数字の突き合わせのために開きました。日本語で、残す形ごとに、全通りを数えて並べたページは、検索した範囲では見つかりませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">28.7%</p><p class="tt">ワンペアを残して3枚替えで、役が上がる</p></div><div class="tl"><p class="tn">19.1%</p><p class="tt">4枚フラッシュを1枚替えで完成</p></div><div class="tl"><p class="tn">8.5%</p><p class="tt">中抜きストレートを1枚替えで完成</p></div><figcaption>※見えていない47枚から無作為に引く前提。ほかの人の手札は考えていない。</figcaption></figure>
+<ul>
+<li>ワンペアを残して3枚替えで、役が上がるのは28.7%。</li>
+<li>4枚そろいの1枚替えは、フラッシュ19.1%・両面17.0%・中抜き8.5%。</li>
+<li>スリーカードを残して2枚替えで、フルハウス以上は10.4%です。</li></ul>
+<p>次の1アクションは、配られた5枚で、4枚そろいの形があるかを数えることです。そろっていなければ、狙える役は、ペアを残す形です。続きは次の5本です。</p>
+<ul>
+<li><a href="/outs/">アウツと確率</a><br><span class="rl-d">引いて役ができる確率を、アウツの数から数えます。</span></li>
+<li><a href="/draw-equity/">フラッシュドローの勝率</a><br><span class="rl-d">ホールデムで、フラッシュを引く確率と勝率を数えます。</span></li>
+<li><a href="/final-hand/">ホールデムの最終役の確率</a><br><span class="rl-d">最後に、どんな役で終わるかの割合を数えます。</span></li>
+<li><a href="/combos/">コンボ数の数え方</a><br><span class="rl-d">手札の組合せを数える考え方を、基本から確かめます。</span></li>
+<li><a href="/kicker/">キッカーの強さ</a><br><span class="rl-d">同じ役のとき、勝敗を分けるキッカーの見方を確かめます。</span></li></ul>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>5カードドローで、ワンペアを残して3枚替えると、役はどれくらい上がりますか？</strong><br>28.7%で、ツーペア以上になります。内訳は、スリーカード11.4%、ツーペア16.0%、フルハウス1.02%、フォーカード0.28%です。残りの71.3%は、ワンペアのままです。</li>
+<li><strong>フラッシュ狙いの1枚替えで、フラッシュになる確率は？</strong><br>9/47で19.1%です。何もできないのが55.3%、ワンペアになるのが25.5%です。</li>
+<li><strong>ストレートの両面と中抜きでは、どれくらい違いますか？</strong><br>両面は当たりが8枚で17.0%、中抜きは4枚で8.5%です。両面のほうが、ちょうど2倍になります。</li>
+<li><strong>ツーペアからフルハウスになる確率は？</strong><br>1枚替えで4/47、8.5%です。ツーペアの2つの数字の、残りの4枚のどれかを引く場合です。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月15日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
