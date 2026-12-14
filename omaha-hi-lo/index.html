@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%</title>
+<title>オマハハイローのロー成立確率：低い札3種そろうボードは60.1%</title>
 <link rel="canonical" href="https://rule.shoubu-lab.com/omaha-hi-lo/">
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。">
-<meta property="og:title" content="オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%">
+<meta property="og:title" content="オマハハイローのロー成立確率：低い札3種そろうボードは60.1%">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_omaha_hilo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/omaha-hi-lo/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%","description":"オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。","mainEntityOfPage":"https://rule.shoubu-lab.com/omaha-hi-lo/","image":"https://rule.shoubu-lab.com/og_omaha_hilo.jpg","inLanguage":"ja","datePublished":"2026-12-14T12:30:00+09:00","dateModified":"2026-12-14T12:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"オマハハイローのロー成立確率：低い札3種そろうボードは60.1%","description":"オマハハイロー（8 or better）で、ローが成立する確率を全部数えました。5枚のボードに8以下の異なる札が3種そろうのは60.1%、フロップだけなら16.2%。手札にロー札が2種あれば、自分がローを作れるのは36.5%です。","mainEntityOfPage":"https://rule.shoubu-lab.com/omaha-hi-lo/","image":"https://rule.shoubu-lab.com/og_omaha_hilo.jpg","inLanguage":"ja","datePublished":"2026-12-14T12:30:00+09:00","dateModified":"2026-12-15T10:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"オマハハイローでローが成立する確率","item":"https://rule.shoubu-lab.com/omaha-hi-lo/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -203,7 +203,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <main>
 <article>
 <p class="meta"><span>公開 2026年12月14日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
-<h1>オマハハイローでローが成立する確率：ボードに低い札が3種そろうのは60.1%</h1>
+<h1>オマハハイローのロー成立確率：低い札3種そろうボードは60.1%</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">ボードの5枚に、8以下で数字の違う札が3種以上ないと、誰もローを作れません。そうなるのは5枚のボードの60.1%で、残りの39.9%はハイの勝者がポットを総取りします。フロップの3枚だけでローの形になるのは16.2%です。</p></div>
 <p>オマハハイロー（8 or better）は、ポットをハイ（強い役）とロー（低い役）で半分ずつ分けるゲームです。ただし、ローが成立しない回は、ハイが全部取ります。数えたのは、次の3つです。</p><ul><li>ボードの出方：52枚から5枚を選ぶ2,598,960通りで、ローが成り立つ形になる割合</li><li>フロップからリバーまで：低い札が何種出ているかで、最後に成り立つ確率がどう変わるか</li><li>自分の手札：手札4枚のロー札の数ごとに、ローを作れる確率とローの強さ</li></ul><p>手札どうしの勝ち負けや、ポットの取り分は数えていません。手札4枚の役の出方は、<a href="/omaha/">オマハで勝つ役</a>でも数えています。</p>
@@ -245,7 +245,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <figure class="tf cp rl2"><div class="tw rw"><table><caption>5枚のボードに、8以下で数字の違う札が何種あるか（全2,598,960通り）</caption><tr><th scope="col">低い札の種類</th><th scope="col">通り</th><th scope="col">％</th></tr><tr><th scope="row">0種</th><td class="num">15,504</td><td class="num">0.60</td></tr><tr><th scope="row">1種</th><td class="num">216,000</td><td class="num">8.31</td></tr><tr><th scope="row">2種</th><td class="num">805,728</td><td class="num">31.00</td></tr><tr><th scope="row">3種</th><td class="num">1,038,464</td><td class="num">39.96</td></tr><tr><th scope="row">4種</th><td class="num">465,920</td><td class="num">17.93</td></tr><tr><th scope="row">5種</th><td class="num">57,344</td><td class="num">2.21</td></tr><tr><th scope="row">3種以上（ロー成立の可能性）</th><td class="num">1,561,728</td><td class="num">60.09</td></tr></table></div><figcaption>※8以下はA〜8の8ランク。ペア（同じ数字の2枚）は1種と数える。</figcaption></figure>
 <ul>
 <li>いちばん多いのは、低い札がちょうど3種のボードで、40.0%です。</li>
-<li>4種以上そろい、ローの選び方に幅が出るのは20.1%です。</li>
+<li>4種以上そろい、ローの組み合わせを選べるのは20.1%です。</li>
 <li>ボードが5枚すべて低い札で、種類もそろう（5種）のは2.21%しかありません。</li></ul>
 
 <h2 id="h-flop">フロップから間に合う確率</h2>
@@ -285,7 +285,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 
 <h2 id="h-how">数え方と、確かめたこと</h2>
 <p>数えたのは、2026年12月14日です。ボードは、52枚から3枚・4枚・5枚を選ぶ全通りを、8以下の数字の種類で分類しました。手札は、山48枚から5枚を選ぶ全通りで、手札2枚とボード3枚の選び方を試しました。</p>
-<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げ（ボード）</th><td class="num">3枚22,100・4枚270,725・5枚2,598,960通りの合計が、それぞれ組合せ数と一致。8以下の種類の分布を分類</td></tr><tr><th scope="row">全数え上げ（手札）</th><td class="num">山48枚から5枚の全1,712,304通りで、手札2枚×ボード3枚の選び方を試した</td></tr><tr><th scope="row">別実装との突き合わせ</th><td class="num">カードを1枚ずつ持つ別のプログラムで、乱数20万回。ローを作れる確率は、A234の手53.1%・A2の手36.4%・7・8の手36.5%・A23Kの手49.6%。全数との差は、すべて0.5ポイント以内</td></tr><tr><th scope="row">外部の公表値</th><td class="num">Wikibooksの1,174,656通り（リバー）と、3,584通り（フロップ）が、そのまま一致</td></tr><tr><th scope="row">整合</th><td class="num">フロップの種類別の割合と確率を掛けて足すと、リバーの60.09%と一致</td></tr><tr><th scope="row">限界</th><td class="num">ほかの人の手札・ベット・ポジション・勝率は入っていない</td></tr></table></div><figcaption>※独立した確認と言えるのは、別実装の乱数と、Wikibooksの公表値との突き合わせです。</figcaption></figure>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げ（ボード）</th><td class="num">3枚22,100・4枚270,725・5枚2,598,960通りの合計が、それぞれ組合せ数と一致。8以下の種類の分布を分類</td></tr><tr><th scope="row">全数え上げ（手札）</th><td class="num">山48枚から5枚の全1,712,304通りで、手札2枚×ボード3枚の選び方を試した</td></tr><tr><th scope="row">別実装との突き合わせ</th><td class="num">カードを1枚ずつ持つ別のプログラムで、乱数20万回。ローを作れる確率は、A234の手53.1%・A2の手36.4%・7・8の手36.5%・A23Kの手49.6%。全数との差は、すべて0.5ポイント以内（乱数のため、A2の36.4%と7・8の36.5%は、全数の36.52%との誤差の範囲）</td></tr><tr><th scope="row">外部の公表値</th><td class="num">Wikibooksの1,174,656通り（リバー）と、3,584通り（フロップ）が、そのまま一致（どちらも、手札4枚が9以上の札だけで、山が48枚の場合）</td></tr><tr><th scope="row">整合</th><td class="num">フロップの種類別の割合と確率を掛けて足すと、リバーの60.09%と一致</td></tr><tr><th scope="row">限界</th><td class="num">ほかの人の手札・ベット・ポジション・勝率は入っていない</td></tr></table></div><figcaption>※独立した確認と言えるのは、別実装の乱数と、Wikibooksの公表値との突き合わせです。</figcaption></figure>
 
 <h2 id="h-src">参考にした資料</h2>
 <ul class="src">
@@ -315,7 +315,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <ul class="faq">
 <li><strong>オマハハイローで、ローが成立する確率は？</strong><br>ボード5枚に、8以下で数字の違う札が3種以上そろう確率は60.1%です。残りの39.9%は、ローがなく、ハイの勝者がポットを総取りします。</li>
 <li><strong>フロップの時点で、ローの形になっている確率は？</strong><br>16.2%（3,584通り÷22,100通り）です。ターンまでで39.1%、リバーまでで60.1%です。</li>
-<li><strong>A2の手でローを作れる確率は？</strong><br>36.5%です。7・8の手でも同じ数字で、違いはローの強さにあります。A・2のほうが、7ハイ以下のローを作る確率は21.8%と、高くなります。</li>
+<li><strong>A2の手でローを作れる確率は？</strong><br>36.5%です。7・8の手でも同じ数字で、違いはローの強さにあります。たとえばA2KQの手は、7ハイ以下のローを21.8%で作れます。78KQの手は、8ハイ以下しか作れないので0%です。</li>
 <li><strong>手札にAが2枚あると、ローに有利ですか？</strong><br>有利になりません。同じ数字の札は、ローでは1枚しか使えません。低い札が1種だけの手は、ローを作れません。</li>
 </ul>
 </article>
@@ -333,7 +333,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月14日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月15日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
 <a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
 </footer>
