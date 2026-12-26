@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="ポーカー・トレーナー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのアウツ計算｜4と2の法則のやり方と、アウツ1〜20枚の誤差を実測した早見表","description":"ポーカーのアウツの数え方と、フロップはアウツ×4・ターンはアウツ×2の法則を、アウツ1〜20枚の厳密な確率と並べて確認した。9枚以上で4倍が高く出る誤差と補正、よくあるドローのアウツ早見表つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/outs/","inLanguage":"ja","datePublished":"2026-11-04T06:17:52+09:00","dateModified":"2026-11-23T11:01:04+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーのアウツ計算｜4と2の法則のやり方と、アウツ1〜20枚の誤差を実測した早見表","description":"ポーカーのアウツの数え方と、フロップはアウツ×4・ターンはアウツ×2の法則を、アウツ1〜20枚の厳密な確率と並べて確認した。9枚以上で4倍が高く出る誤差と補正、よくあるドローのアウツ早見表つき。","mainEntityOfPage":"https://rule.shoubu-lab.com/outs/","inLanguage":"ja","datePublished":"2026-11-04T06:17:52+09:00","dateModified":"2026-12-26T11:01:04+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <meta name="description" content="ポーカーのアウツの数え方と、フロップはアウツ×4・ターンはアウツ×2の法則を、アウツ1〜20枚の厳密な確率と並べて確認した。9枚以上で4倍が高く出る誤差と補正、よくあるドローのアウツ早見表つき。">
 <meta property="og:title" content="ポーカーのアウツ計算｜4と2の法則のやり方と、アウツ1〜20枚の誤差を実測した早見表">
 <meta property="og:image" content="https://rule.shoubu-lab.com/og_rule.jpg">
@@ -113,7 +113,7 @@ footer a{margin:0}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta"><span>公開 2026年11月4日・更新 2026年11月23日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<p class="meta"><span>公開 2026年11月4日・更新 2026年12月26日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ポーカーのアウツ計算｜4と2の法則のやり方と、誤差を実測した早見表</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">アウツは、あと何枚かで役が完成する、まだ見えていない札の枚数です。完成する確率は、フロップならアウツ×4、ターンならアウツ×2（どちらも%）で見積もれます。ただし、アウツが9枚以上のときは4倍が高く出すぎます。</p></div>
@@ -171,7 +171,8 @@ footer a{margin:0}
 <li><strong>重複して数える。</strong>フラッシュの9枚とストレートの8枚は、同じ札を含むことがあります。両方を単純に足すと数えすぎるので、1枚ずつ重なりを確認します。</li>
 <li><strong>完成しても負ける札を数える。</strong>自分がフラッシュになっても、同じ札で相手のフルハウスが完成するなど、勝てないことがあります。完成するだけでなく、勝てる札かどうかまで見て、怪しい札を減らして数えます。</li>
 <li><strong>フロップで4倍を使い続ける。</strong>4倍は、ターンとリバーの2枚を、追加のベットなしで見られるときの確率です。ターンでまたベットされるなら、1枚ずつの確率（2倍）で考えるほうが安全です。</li>
-</ul>
+</ul><p><strong>バックドアは、ふつう数えません。</strong>フロップで同じスートが3枚あるとき、ターンとリバーの両方がそのスートになると、フラッシュが完成します。残りの同スートは10枚なので、確率は C(10,2) ÷ C(47,2) ＝ 45 ÷ 1,081 ＝ 約4.2%です（厳密計算）。アウツ1〜2枚ぶんの小さな上乗せで、ポットオッズの判断が変わることは少ないですが、ぎりぎりのときの、おまけの要素にはなります。</p>
+
 
 <h2 id="h-how">この数字の数え方</h2>
 <p>シミュレーションではなく、組み合わせの式で出した厳密な値です。フロップは、残り47枚から2枚を引く1,081通りのうち、アウツを1枚でも含む場合の数を数えています。ターンは、残り46枚のうち、アウツの枚数を数えています。</p>
