@@ -17,7 +17,7 @@
 <meta property="og:description" content="リバーのブラフの割合は、ベット額÷（ポット＋ベット額×2）。ポットサイズなら2対1。ずれたときの相手の期待値と、ハート4枚の盤でブラフ候補が足りなくなる例を数えた。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/value-bluff/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"リバーのバリューとブラフの比率｜ベット額別に何対何か","description":"リバーのブラフの割合は、ベット額÷（ポット＋ベット額×2）。ポットサイズなら2対1。ずれたときの相手の期待値と、ハート4枚の盤でブラフ候補が足りなくなる例を数えた。","mainEntityOfPage":"https://rule.shoubu-lab.com/value-bluff/","inLanguage":"ja","datePublished":"2026-12-01T18:45:00+09:00","dateModified":"2026-12-11T23:59:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"リバーのバリューとブラフの比率｜ベット額別に何対何か","description":"リバーのブラフの割合は、ベット額÷（ポット＋ベット額×2）。ポットサイズなら2対1。ずれたときの相手の期待値と、ハート4枚の盤でブラフ候補が足りなくなる例を数えた。","mainEntityOfPage":"https://rule.shoubu-lab.com/value-bluff/","inLanguage":"ja","datePublished":"2026-12-01T18:45:00+09:00","dateModified":"2026-12-27T23:59:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"リバーのバリューとブラフの比率","item":"https://rule.shoubu-lab.com/value-bluff/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -164,7 +164,7 @@ footer a{margin:0}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta"><span>公開 2026年12月1日・更新 2026年12月11日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<p class="meta"><span>公開 2026年12月1日・更新 2026年12月27日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>リバーのバリューとブラフは何対何？ベット額別の比率と、ずれたときの損</h1>
 <figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">リバーでポットサイズのベットを打つとき、ブラフを混ぜてよい割合は<b>ベットする範囲の33.3%、バリュー2に対してブラフ1（2対1）</b>です。1/2ポットなら25%（3対1）、ポットの2倍なら40%（3対2）になります。※リバーで1回だけベットする単純な場面の計算で、実戦の相手の癖は含みません。</p></div>
@@ -346,6 +346,7 @@ function calc(){
 <li><strong>リバーのバリューとブラフは、何対何がよいですか？</strong><br>ベット額で変わります。ポットサイズなら2対1、1/2ポットなら3対1、ポットの2倍なら3対2です。ブラフの割合は、ベット額÷（ポット＋ベット額×2）です。</li>
 <li><strong>ブラフが少なすぎると、どうなりますか？</strong><br>※式の値。ポットサイズのベットでブラフが20%しかないと、相手のコールの期待値は1回あたりマイナスです。100・100の例で-40チップなので、降りるほうが得です。</li>
 <li><strong>ベットが大きいほど、ブラフを増やしてよいのですか？</strong><br>割合は増えますが、50%には届きません（ポットの2倍で40%）。必要なブラフの通り数も増えるので、ブラフ候補が足りるかの確認が要ります。</li>
+<li><strong>ターンでドローを混ぜるとき、ブラフの割合は増えますか？</strong><br>※式の値。ターンでオールインし、呼ばれたらリバーを引いて見せ合う場面で、ブラフ側の手が勝率e（ドローなら約2割）あるとき、混ぜてよい割合は ベット額÷（ポット＋ベット額×2）÷（1−e）に増えます。e＝20%なら、1/2ポットで25.0%→31.2%、ポットサイズで33.3%→41.7%、ポットの2倍で40.0%→50.0%です。勝率のある手は「負けるブラフ」ではないので、その分だけ多く混ぜられます。ターンで打ってもリバーでさらに打ち合う場面は、この式の外です。</li>
 <li><strong>この比率は、実戦でそのまま使えますか？</strong><br>そのままは使えません。リバーで1回ベットするだけの単純な場面の目安です。相手の癖や、前のストリートで偏ったレンジは含みません。</li>
 </ul>
 <p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。電話では、こころの健康相談統一ダイヤル（<a href="tel:0570064556" style="white-space:nowrap">0570-064-556</a>・ナビダイヤル。受付の曜日と時間は都道府県で異なります）につながります（<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html">厚生労働省「電話相談窓口」</a>）。</p>
