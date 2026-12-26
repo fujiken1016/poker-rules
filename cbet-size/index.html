@@ -17,7 +17,7 @@
 <meta property="og:description" content="BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るか（ポットに対する%）を、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/cbet-size/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットのサイズは1つで足りる？7つの板で期待値の差を測る","description":"BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るか（ポットに対する%）を、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet-size/","image":"https://rule.shoubu-lab.com/og_cbet_size.jpg","inLanguage":"ja","datePublished":"2026-12-04T14:00:00+09:00","dateModified":"2026-12-05T00:08:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cベットのサイズは1つで足りる？7つの板で期待値の差を測る","description":"BTN対BB・100bbのフロップで、Cベットのサイズを1つに絞ると期待値がどれだけ減るか（ポットに対する%）を、ソルバーで7つのフロップ×7通りの選び方で測りました。50%だけなら平均0.7%、チェックだけなら7.4%。板ごとに、損の少ないサイズは逆になります。","mainEntityOfPage":"https://rule.shoubu-lab.com/cbet-size/","image":"https://rule.shoubu-lab.com/og_cbet_size.jpg","inLanguage":"ja","datePublished":"2026-12-04T14:00:00+09:00","dateModified":"2026-12-26T23:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"Cベットのサイズ","item":"https://rule.shoubu-lab.com/cbet-size/"}]}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -416,6 +416,7 @@ article p,article li,article figcaption{word-break:auto-phrase}
 <li><strong>33%と75%の2つを使い分ければ、十分ですか？</strong><br>4つ全部（33・50・75・100%）が使える木との差は、平均0.2%でした。4枚は0.1%未満ですが、8♥6♦2♣・Q♠J♥4♠・T♠9♥7♠では0.3〜0.5%の差が残りました。測ったのは4サイズまでで、オーバーベットなどは含みません。</li>
 <li><strong>ソルバーが2つのサイズを混ぜるとき、頻度の多いほうが得ですか？</strong><br>そうとは限りません。頻度が偏っていても、2つの期待値はほぼ同じことがあります。この記事でも、BBが先に打てない木で、K♠7♦2♣の2サイズの木は75%を26.6%打っていますが、33%だけにしても差は0.20%でした。なお、この木の頻度はCベットの記事の値と一致しませんでしたが、BBがターン・リバーで先に打てる木にすると近づきます（「ベット合計も違う」の節）。</li>
 <li><strong>この数字はどの場面のものですか？</strong><br>BTN対BB・100bb・レーキなしの単独レイズポットで、フロップのBTNのベット額だけを変えた木の結果です。ターンは66%、リバーは75%に固定し、BBはターン・リバーでベットもレイズもしません（先に打てる木の測り直しは3枚だけ）。実戦の相手の癖は含みません。</li>
+<li><strong>ポットの33%や75%は、bbでいくつですか？</strong><br>この記事のポットは5.5bb（BTNが2.5bbでオープンし、BBがコール）です。33%は約1.8bb（1.815）、50%は2.75bb、75%は約4.1bb（4.125）、100%は5.5bbです。手札が負けているブラフで、相手が降りれば得になる割合は、それぞれ24.8%・33.3%・42.9%・50.0%です（式：ベット額÷（ポット＋ベット額）。式の計算）。</li>
 </ul>
 <p>この記事は仮想チップを使った練習用の解説で、お金を賭けることは勧めません（<a href="/disclaimer">免責事項</a>）。この下の「勝負ラボのツール」には、カジノなどの数字を検証する学習用ツールも並びますが、賭けは勧めません。</p>
 </article>
