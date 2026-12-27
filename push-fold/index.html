@@ -17,7 +17,7 @@
 <meta property="og:description" content="ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドのスート平均の勝率を全ボードで数え、そのモデルの均衡を線形計画で解いて、公開されている表と比べました。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rule.shoubu-lab.com/push-fold/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ヘッズアップのプッシュ/フォールド表｜10BBならSBは58%でオールイン","description":"ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドのスート平均の勝率を全ボードで数え、そのモデルの均衡を線形計画で解いて、公開されている表と比べました。","mainEntityOfPage":"https://rule.shoubu-lab.com/push-fold/","inLanguage":"ja","datePublished":"2026-11-30T20:30:00+09:00","dateModified":"2026-12-12T20:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ヘッズアップのプッシュ/フォールド表｜10BBならSBは58%でオールイン","description":"ヘッズアップのプッシュ/フォールドを1〜20BBで全部計算。10BBならSBは全ハンドの58.3%でオールイン、BBは37.4%でコール。169ハンドのスート平均の勝率を全ボードで数え、そのモデルの均衡を線形計画で解いて、公開されている表と比べました。","mainEntityOfPage":"https://rule.shoubu-lab.com/push-fold/","inLanguage":"ja","datePublished":"2026-11-30T20:30:00+09:00","dateModified":"2026-12-28T12:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
 <link rel="stylesheet" href="/_legal.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
@@ -145,7 +145,7 @@ footer a{margin:0}
 <header><a href="/">ポーカー・トレーナー ♥♠</a></header>
 <main>
 <article>
-<p class="meta"><span>公開 2026年11月30日・更新 2026年12月12日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<p class="meta"><span>公開 2026年11月30日・更新 2026年12月28日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
 <h1>ヘッズアップのプッシュ/フォールド表：何BBなら、どのハンドでオールインか</h1>
 <figure class="eye"><img src="/img/eye_table.webp" srcset="/img/eye_table-640.webp 640w, /img/eye_table.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトのポーカーテーブルを真上から見た図"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
 <div class="key"><p class="lead">ブラインド0.5BBと1BBのヘッズアップで、オールインかフォールドだけに絞ると、スモールブラインド（SB）は10BBで全ハンドの58.3%でオールインし、ビッグブラインド（BB）は37.4%でコールします。<b>5BBなら71.5%と62.1%、15BBなら45.7%と28.5%です。</b>169種類のハンドのスート平均の勝率を全ボードで数え、そのモデルの中での均衡を線形計画で解きました（2026年11月30日に計算した値）。</p></div>
@@ -154,6 +154,7 @@ footer a{margin:0}
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-rule">前提：ルールと、BBが必要な勝率</a></li>
 <li><a href="#h-table">スタック別の一覧：1〜20BB</a></li>
+<li><a href="#h-ante">BBアンテがあるとき</a></li>
 <li><a href="#h-ev">SBの期待値：8BBからマイナス</a></li>
 <li><a href="#h-grid">SBの境目：13×13の表</a></li>
 <li><a href="#h-gridbb">BBの境目：13×13の表</a></li>
@@ -196,6 +197,21 @@ footer a{margin:0}
 <figure class="tf"><div class="tw rw"><table><caption>スタック別の、SBのオールインとBBのコール（ヘッズアップ・ブラインド0.5BBと1BB）</caption><tr><th scope="col">スタック</th><th scope="col">SBのオールイン（％）</th><th scope="col">BBのコール（％）</th><th scope="col">SBの期待値（BB）</th></tr><tr><th scope="row">2BB</th><td class="num">89.4</td><td class="num">100.0</td><td class="num">+0.010</td></tr><tr><th scope="row">3BB</th><td class="num">78.0</td><td class="num">92.3</td><td class="num">+0.052</td></tr><tr><th scope="row">4BB</th><td class="num">73.8</td><td class="num">74.1</td><td class="num">+0.066</td></tr><tr><th scope="row">5BB</th><td class="num">71.5</td><td class="num">62.1</td><td class="num">+0.056</td></tr><tr><th scope="row">6BB</th><td class="num">68.3</td><td class="num">54.4</td><td class="num">+0.038</td></tr><tr><th scope="row">7BB</th><td class="num">66.3</td><td class="num">48.6</td><td class="num">+0.017</td></tr><tr><th scope="row">8BB</th><td class="num">61.9</td><td class="num">45.0</td><td class="num">−0.004</td></tr><tr><th scope="row">9BB</th><td class="num">59.9</td><td class="num">40.6</td><td class="num">−0.025</td></tr><tr><th scope="row">10BB</th><td class="num">58.3</td><td class="num">37.4</td><td class="num">−0.045</td></tr><tr><th scope="row">11BB</th><td class="num">54.5</td><td class="num">35.0</td><td class="num">−0.065</td></tr><tr><th scope="row">12BB</th><td class="num">53.2</td><td class="num">33.0</td><td class="num">−0.083</td></tr><tr><th scope="row">13BB</th><td class="num">51.6</td><td class="num">31.0</td><td class="num">−0.099</td></tr><tr><th scope="row">14BB</th><td class="num">48.4</td><td class="num">29.3</td><td class="num">−0.114</td></tr><tr><th scope="row">15BB</th><td class="num">45.7</td><td class="num">28.5</td><td class="num">−0.127</td></tr><tr><th scope="row">16BB</th><td class="num">44.8</td><td class="num">26.5</td><td class="num">−0.139</td></tr><tr><th scope="row">17BB</th><td class="num">42.9</td><td class="num">24.8</td><td class="num">−0.151</td></tr><tr><th scope="row">18BB</th><td class="num">42.3</td><td class="num">23.8</td><td class="num">−0.162</td></tr><tr><th scope="row">19BB</th><td class="num">40.9</td><td class="num">22.6</td><td class="num">−0.173</td></tr><tr><th scope="row">20BB</th><td class="num">40.2</td><td class="num">21.7</td><td class="num">−0.183</td></tr></table></div><figcaption>※2026年11月30日に計算した値です。割合は、全1,326通りに対する値です。期待値は1ハンドあたりです。</figcaption></figure>
 <ul>
 <li>10BBでは、境目のハンドが1つずつだけ、確率で混ぜる形になります（SBは43s、BBはQ6s）。</li>
+</ul>
+
+<h2 id="h-ante">BBアンテがあるとき：10BBならSBは73.9%</h2>
+<p><b>BBアンテ（BBが全員分のアンテを払う形）があると、SBもBBも広く打ちます。</b>この節は、アンテが1BBのヘッズアップだけを、2026年12月27日に同じ方法で計算し直した値です。</p>
+<ul>
+<li>定義：SBがオールイン、BBがコールのヘッズアップです。BBは、ブラインドの1BBに加えて、アンテ1BBを追加で払います。表のスタックは、アンテとブラインドを払う前の値です。</li>
+<li>2026年12月27日時点の計算値では、BBが払ったアンテの分だけ、実際にぶつかる額は「スタック−1BB」になります。アンテは勝った方が取ります。</li>
+<li>2026年12月27日時点の計算値では、10BBでSBのオールインが58.3%（773通り）から73.9%（980通り）に、BBのコールが37.4%（496通り）から56.6%（750通り）に増えます。SBの期待値は、−0.045BBから+0.474BBになります（BBが余分に払う1BBの分です）。</li>
+<li>2026年12月27日時点の計算値では、アンテで範囲が狭くなる点は、2〜20BBの0.1BB刻み181点のどこにもありません。</li>
+</ul>
+<figure class="tf"><div class="tw rw"><table><caption>BBアンテ1BBがあると、SBのオールインとBBのコールはどう変わるか（ヘッズアップ・％。左がアンテなし、右がアンテあり）</caption><tr><th scope="col">スタック</th><th scope="col">SBのオールイン</th><th scope="col">BBのコール</th></tr><tr><th scope="row">2BB</th><td class="num">89.4→100</td><td class="num">100→100</td></tr><tr><th scope="row">3BB</th><td class="num">78.0→100</td><td class="num">92.3→100</td></tr><tr><th scope="row">4BB</th><td class="num">73.8→94.6</td><td class="num">74.1→100</td></tr><tr><th scope="row">5BB</th><td class="num">71.5→85.8</td><td class="num">62.1→95.5</td></tr><tr><th scope="row">6BB</th><td class="num">68.3→82.2</td><td class="num">54.4→82.2</td></tr><tr><th scope="row">7BB</th><td class="num">66.3→81.0</td><td class="num">48.6→75.0</td></tr><tr><th scope="row">8BB</th><td class="num">61.9→77.3</td><td class="num">45.0→66.9</td></tr><tr><th scope="row">9BB</th><td class="num">59.9→76.2</td><td class="num">40.6→61.3</td></tr><tr><th scope="row">10BB</th><td class="num">58.3→73.9</td><td class="num">37.4→56.6</td></tr><tr><th scope="row">11BB</th><td class="num">54.5→71.0</td><td class="num">35.0→53.2</td></tr><tr><th scope="row">12BB</th><td class="num">53.2→70.0</td><td class="num">33.0→49.7</td></tr><tr><th scope="row">13BB</th><td class="num">51.6→66.8</td><td class="num">31.0→47.6</td></tr><tr><th scope="row">14BB</th><td class="num">48.4→64.7</td><td class="num">29.3→45.3</td></tr><tr><th scope="row">15BB</th><td class="num">45.7→64.2</td><td class="num">28.5→42.3</td></tr><tr><th scope="row">16BB</th><td class="num">44.8→61.6</td><td class="num">26.5→40.5</td></tr><tr><th scope="row">17BB</th><td class="num">42.9→60.5</td><td class="num">24.8→38.2</td></tr><tr><th scope="row">18BB</th><td class="num">42.3→59.8</td><td class="num">23.8→36.4</td></tr><tr><th scope="row">19BB</th><td class="num">40.9→56.9</td><td class="num">22.6→35.4</td></tr><tr><th scope="row">20BB</th><td class="num">40.2→55.6</td><td class="num">21.7→33.9</td></tr></table></div><figcaption>※2026年12月27日に計算した値です。割合は、全1,326通りに対する値です。「→」の左は、上の表と同じアンテなしの値です。100は、全ハンドです。スタックは、アンテとブラインドを払う前の値です。</figcaption></figure>
+<ul>
+<li>2026年12月27日時点の計算値では、2〜3BBでアンテありのSBが全ハンドをオールインします（アンテなしは2BBで89.4%、3BBで78.0%）。</li>
+<li>確かめ方（実測・2026年12月27日）：SB側とBB側を別々に線形計画で解き、値が一致すること（差は最大1.4e-15BB）を、543点で確かめました。別に作った対戦の乱数プログラム（各1億ハンド×3回）でも、SBの期待値が、10BBで+0.4746・+0.4740・+0.4731（計算値+0.4739）でした。</li>
+<li>限界：ヘッズアップだけの計算です。3人以上で、全員がアンテを払う形は、別の計算になります。ICMも入れていません。</li>
 </ul>
 
 <h2 id="h-ev">SBの期待値：8BBからマイナス</h2>
@@ -289,7 +305,7 @@ footer a{margin:0}
 <h2 id="h-limit">この数字の使いどころと限界</h2>
 <ul>
 <li>オールインかフォールドだけに絞った勝負です。実際は、10〜15BBあたりから、リンプやレイズも選べます。ホールデムリソースのページは、オールインかフォールドだけでよいのは約10BBまでと説明しています。</li>
-<li>チップの期待値だけで数えました。アンテや、ICM（賞金の配分）を入れると、数字は変わります。</li>
+<li>チップの期待値だけで数えました。上の2つの表は、アンテなしです。BBアンテ1BBは、専用の節で別に計算しました（ヘッズアップのみ）。ICM（賞金の配分）を入れると、数字は変わります。</li>
 <li>相手も、均衡で打つ前提です。相手が偏っていれば、最善の打ち方も変わります。</li>
 <li>勝率は、マークの組み合わせの平均です。ボードに出るカードを考えると、実際の1回の勝率は、少し違います。</li>
 <li>3人以上のときは別物です。人数が増えたときの勝率は、<a href="/multiway/">人数別の勝率の一覧</a>にあります。</li>
@@ -340,6 +356,7 @@ footer a{margin:0}
 <li><strong>何BBまで、オールインかフォールドだけで考えればいいですか？</strong><br>この記事の計算は、オールインかフォールドだけの形に限っています。ホールデムリソースのページは、「通常は約10BBまで、状況による」としています（2026年11月30日に確認）。それ以上は、リンプやレイズも含めて考える必要があります。</li>
 <li><strong>72oは、何BBまでオールインしますか？</strong><br>SBでも1.6BBまでです。BBがコールするのは2.6BBまでです。浅いスタックでは、どんな手でもオールインに近い形になります。</li>
 <li><strong>他のサイトの表と数字が違うのはなぜですか？</strong><br>原因は確認していません。本記事のモデルは、ハンドの種類ごとにスートを平均した勝率を使い、線形計画で解いてSB側とBB側の値の一致を確かめたものです。jarvispokerは1通りのスートの組み合わせを使うと書いており、そこが差の一因かもしれません。pailikuとの差は、2BBと4BBで一致し、6BB以上で広がっていて、理由は分かりません。</li>
+<li><strong>BBアンテがあると、オールインの範囲はどう変わりますか？</strong><br>2026年12月27日時点の計算値では、10BBでSBのオールインが58.3%から73.9%に、BBのコールが37.4%から56.6%に増えます。アンテの1BBがポットに入る分、SBは広く押せて、BBも広く受けられます。この数字は、BBがアンテ1BBを追加で払うヘッズアップの計算です。3人以上は別です。</li>
 </ul>
 <p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。電話では、こころの健康相談統一ダイヤル（<a href="tel:0570064556" style="white-space:nowrap">0570-064-556</a>・ナビダイヤル。受付の曜日と時間は都道府県で異なります）につながります（<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html">厚生労働省「電話相談窓口」</a>）。</p>
 </article>
