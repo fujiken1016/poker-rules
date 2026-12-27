@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラズの完成確率：低い3枚で始めて8ロー以下になるのは48.3%</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/razz/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ラズ（Razz）で、最初の3枚から最終的に8ロー以下が完成する確率を全部数えました。8以下の別々の3枚なら48.3%、ペアや高い札が1枚混ざると19.6%。7枚のうち5枚で作る最強の手ホイールは0.58%です。">
+<meta property="og:title" content="ラズの完成確率：低い3枚で始めて8ロー以下になるのは48.3%">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_razz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_razz.jpg">
+<meta property="og:description" content="ラズ（Razz）で、最初の3枚から最終的に8ロー以下が完成する確率を全部数えました。8以下の別々の3枚なら48.3%、ペアや高い札が1枚混ざると19.6%。7枚のうち5枚で作る最強の手ホイールは0.58%です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/razz/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ラズの完成確率：低い3枚で始めて8ロー以下になるのは48.3%","description":"ラズ（Razz）で、最初の3枚から最終的に8ロー以下が完成する確率を全部数えました。8以下の別々の3枚なら48.3%、ペアや高い札が1枚混ざると19.6%。7枚のうち5枚で作る最強の手ホイールは0.58%です。","mainEntityOfPage":"https://rule.shoubu-lab.com/razz/","image":"https://rule.shoubu-lab.com/og_razz.jpg","inLanguage":"ja","datePublished":"2026-12-28T10:00:00+09:00","dateModified":"2026-12-28T10:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ラズの完成確率","item":"https://rule.shoubu-lab.com/razz/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}.tw.st tr:first-child th{white-space:normal;line-height:1.35;vertical-align:bottom}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1917 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+.tf.nw .tw th{white-space:nowrap}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1917 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+.tf.nw .tw th{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月28日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ラズの完成確率：低い3枚で始めて8ロー以下になるのは48.3%</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ラズは、7枚から5枚を選んで、いちばん低い手を作るゲームです。最初の3枚が、8以下の別々の数字なら、最後に8ロー以下が完成するのは48.3%。高い札かペアが1枚混ざると19.6%まで下がります。</p></div>
+<p>ラズ（Razz）は、セブンカードスタッドを「低い手が勝ち」にしたゲームです。配られる7枚から、ペアのない低い5枚を探します。この記事で数えたのは、次の3つです。</p><ul><li>7枚が配られたとき、最後にどのくらい低い手ができるか</li><li>最初の3枚（サードストリート）の中身で、8ロー・7ロー・6ロー・ホイールの確率がどう変わるか</li><li>4枚目・5枚目まで見たあとの、続きの確率と、他の人の札が見えているときの変化</li></ul><p>他の人の手の強さやベットの損得は数えていません。カードを数えて確率を出す考え方は、<a href="/combos/">コンボ数の数え方</a>で確かめられます。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-rule">ラズの前提と、ローの呼び方</a></li>
+<li><a href="#h-final">7枚が配られたら、最後にどんな手ができるか</a></li>
+<li><a href="#h-start">最初の3枚で、確率はどう変わるか</a></li>
+<li><a href="#h-street">4枚目・5枚目まで見たあと</a></li>
+<li><a href="#h-dead">他の人の札が見えているとき</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">48.3%</p><p class="tt">最初の3枚が8以下の別々の数字：8ロー以下が完成</p></div><div class="tl"><p class="tn">19.6%</p><p class="tt">ペアか高い札が1枚混ざる：8ロー以下が完成</p></div><div class="tl"><p class="tn">0.58%</p><p class="tt">7枚のうちA〜5がそろう（ホイール）</p></div><figcaption>※他の人の札は見えていないものとして、52枚から無作為に引く前提。</figcaption></figure>
+<ul>
+<li><b>最初の3枚が、8以下の別々の数字なら、最後に8ロー以下が完成するのは48.3%。</b>ほぼ2回に1回です。</li>
+<li><b>ペアか9以上の札が1枚混ざると、19.6%。</b>「ペア1つ」と「高い札1枚」は、同じ割合です。</li>
+<li><b>8以下が1枚だけの始めは4.2%で、全部9以上なら0%です。</b>残り4枚では、8以下の別々の数字が5つそろわないためです。</li>
+<li><b>何も配られていない状態から数えると、7枚で8ロー以下ができるのは18.3%。</b>ホイールは0.58%です。</li>
+<li><b>他の人の見えている札で、29.6%から61.2%まで動きます。</b>A-2-3で始めて、見えている8枚が全部低い札か、全部高い札かで、これだけ違います。</li></ul>
+<p>※数字は、2026年12月28日に当方が全数え上げで計算した値で、実際の対戦記録ではありません。</p>
+
+<h2 id="h-rule">ラズの前提と、ローの呼び方</h2>
+<p><b>ラズは、7枚から選んだ5枚で、いちばん低い手が勝つゲームです。</b>エースは常に低い札で、ストレートとフラッシュは手の強さに関係しません。いちばん強い手は、A-2-3-4-5（ホイール）です。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>配られる順番と、持っている枚数</caption><tr><th scope="col">ストリート</th><th scope="col">配られる札</th><th scope="col">枚数</th></tr><tr><th scope="row">3枚目（サード）</th><td class="num">裏2枚＋表1枚</td><td class="num">3</td></tr><tr><th scope="row">4枚目（フォース）</th><td class="num">表1枚</td><td class="num">4</td></tr><tr><th scope="row">5枚目（フィフス）</th><td class="num">表1枚</td><td class="num">5</td></tr><tr><th scope="row">6枚目（シックス）</th><td class="num">表1枚</td><td class="num">6</td></tr><tr><th scope="row">7枚目（セブンス）</th><td class="num">裏1枚</td><td class="num">7</td></tr></table></div><figcaption>※最初のベットは、見えている札のうち最も高い札の人が強制で払う（ブリングイン）。4枚目以降は、見えている手が最も低い人から始める（Pagat・Wikipediaの説明）。8人が最後まで残ると札が足りないので、7枚目は全員共通の表の1枚になる。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>「8ロー」などの呼び方（この記事での定義）</caption><tr><th scope="col">呼び方</th><th scope="col">意味</th></tr><tr><th scope="row">8ロー（例：8-6-4-2-A）</th><td class="num">ペアのない5枚で、最大の数字が8</td></tr><tr><th scope="row">7ロー（例：7-5-4-3-A）</th><td class="num">ペアのない5枚で、最大の数字が7</td></tr><tr><th scope="row">ホイール（A-2-3-4-5）</th><td class="num">ラズで最強の手</td></tr></table></div><figcaption>※「8以下」は、8ロー・7ロー・6ロー・ホイールのどれかができたこと。ペアを使わないと5枚そろわない手は、数えていません（作れない扱い）。</figcaption></figure>
+<ul>
+<li>ペアがある手は、ペアのない手より必ず弱くなります。だから、5つの別々の数字がそろうかどうかが、すべての出発点です。</li>
+<li>この記事の「8ロー以下」は、5つの別々の数字のうち、いちばん高いものが8以下という意味です。</li>
+<li>数字の順は、A（1）が最も低く、Kが最も高い。2〜8はそのまま、9・10・J・Q・Kが高い札側です。</li></ul>
+
+<h2 id="h-final">7枚が配られたら、最後にどんな手ができるか</h2>
+<p>※この節の数字は、7枚の全133,784,560通りを数えた値（2026年12月28日・当方）です。他の人の札は考えていません。</p>
+<p><b>8ロー以下ができるのは、18.3%です。</b>最もよく出るのは、Jロー（18.6%）と10ロー（17.7%）。ペアのない5枚が作れないのは4.6%です。</p>
+<figure><div class="bg"><p class="bn">ホイール（A-2-3-4-5）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:1.06%"></i></span><span class="bv">0.6%</span></div></div><div class="bg"><p class="bn">6ロー以下</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:5.35%"></i></span><span class="bv">2.9%</span></div></div><div class="bg"><p class="bn">7ロー以下</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:15.44%"></i></span><span class="bv">8.5%</span></div></div><div class="bg"><p class="bn">8ロー以下</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:33.34%"></i></span><span class="bv">18.3%</span></div></div><div class="bg"><p class="bn">9ロー以下</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:59.40%"></i></span><span class="bv">32.7%</span></div></div><div class="bg"><p class="bn">10ロー以下</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:91.57%"></i></span><span class="bv">50.4%</span></div></div><figcaption>※7枚が配られたとき、その手以上のローができる確率（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>7枚から作れる、いちばん低い5枚（全133,784,560通り）</caption><tr><th scope="col">できる手</th><th scope="col">ちょうど（％）</th><th scope="col">以下（％）</th></tr><tr><th scope="row">ホイール</th><td class="num">0.58</td><td class="num">0.58</td></tr><tr><th scope="row">6ロー</th><td class="num">2.4</td><td class="num">2.94</td></tr><tr><th scope="row">7ロー</th><td class="num">5.6</td><td class="num">8.5</td></tr><tr><th scope="row">8ロー</th><td class="num">9.8</td><td class="num">18.3</td></tr><tr><th scope="row">9ロー</th><td class="num">14.3</td><td class="num">32.7</td></tr><tr><th scope="row">10ロー</th><td class="num">17.7</td><td class="num">50.4</td></tr><tr><th scope="row">Jロー</th><td class="num">18.6</td><td class="num">68.9</td></tr><tr><th scope="row">Qロー</th><td class="num">16.0</td><td class="num">85.0</td></tr><tr><th scope="row">Kロー</th><td class="num">10.4</td><td class="num">95.4</td></tr><tr><th scope="row">ペアなしの5枚が作れない</th><td class="num">4.6</td><td class="num">—</td></tr></table></div><figcaption>※「ちょうど」はその手になる確率、「以下」はその手かそれより低い手になる確率。ペアなしの5枚が作れない＝7枚の数字が4種類以下。この場合は、ペアを含む手で比べる。</figcaption></figure>
+<ul>
+<li>ホイールは781,824通りで、0.584%。A・2・3・4・5をそれぞれ1枚以上含む7枚の数を、重なりを引く式で数えて、同じ値になります。</li>
+<li>6ロー以下は2.94%、7ロー以下は8.5%です。</li>
+<li>7枚の数字が4種類以下になる、ペアが避けられない手は4.6%あります。</li></ul>
+
+<h2 id="h-start">最初の3枚で、確率はどう変わるか</h2>
+<p>※この節の数字は、残り4枚の全211,876通り（49枚から4枚）を数えた値（2026年12月28日・当方）です。</p>
+<p><b>最初の3枚が8以下の別々の数字なら、最後に8ロー以下が完成するのは48.3%。</b>A-2-3でも、4-6-8でも、同じ割合です。</p>
+<figure><div class="bg"><p class="bn">8以下の別々の3枚</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:87.77%"></i></span><span class="bv">48.3%</span></div></div><div class="bg"><p class="bn">8以下が2枚（ペアか高い札が1枚）</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:35.70%"></i></span><span class="bv">19.6%</span></div></div><div class="bg"><p class="bn">8以下が1枚</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:7.69%"></i></span><span class="bv">4.2%</span></div></div><figcaption>※最初の3枚の中身別、最後に8ロー以下が完成する確率（%）。</figcaption></figure>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>最初の3枚の中身別：最後に完成する確率（％）。低い札＝その数字以下の別々の数字を何枚持っているか</caption><tr><th scope="col">低い札</th><th scope="col">8以下</th><th scope="col">7以下</th><th scope="col">6以下</th><th scope="col">A〜5</th></tr><tr><th scope="row">3枚（例：A-2-3、4-6-8）</th><td class="num">48.3</td><td class="num">33.3</td><td class="num">19.0</td><td class="num">7.2</td></tr><tr><th scope="row">2枚（例：A-2-K、A-2-2）</th><td class="num">19.6</td><td class="num">10.7</td><td class="num">4.7</td><td class="num">1.3</td></tr><tr><th scope="row">1枚（例：A-J-K）</th><td class="num">4.2</td><td class="num">1.8</td><td class="num">0.60</td><td class="num">0.12</td></tr><tr><th scope="row">0枚（例：9-J-K）</th><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td></tr></table></div><figcaption>※列の「8以下」は8ロー以下、「A〜5」はホイール。「7以下」の列は、数字が7以下の札だけを数える。同じ3枚でも、列によって当てはまる枚数が変わる。7ロー以下の列では、3枚とも7以下の別々の数字を持つ場合が33.3。最初に8以下の別々の3枚が来る回は、全体の16.2%（32/52×28/51×24/50）。</figcaption></figure>
+<ul>
+<li>8ロー以下になるかどうかは、持っている札のうち、8以下の別々の数字が何枚あるかだけで決まります。A-2-3と4-6-8は、どちらも3枚なので同じです。</li>
+<li>ペアは、高い札と同じ価値です。A-2-2と、A-2-Kは、どちらも19.6%です。ペアは、別々の数字を1枚減らします。</li>
+<li>ホイールや6ロー以下のように、狙うローが低いほど、持っている札の数字が効きます。A-2-3は6ロー以下が19.0%、4-6-8は6ロー以下が4.7%です（8が6以下でないため、2枚扱い）。</li></ul>
+
+<h2 id="h-street">4枚目・5枚目まで見たあと</h2>
+<p>※この節の数字は、残りのカードを全部数えた値（2026年12月28日・当方）です。4枚目までは残り3枚、5枚目までは残り2枚を引きます。</p>
+<p><b>4枚目の時点で、8以下の別々の数字が4枚そろっていれば、8ロー以下の完成は71.3%。</b>3枚なら32.4%、2枚なら7.4%です。</p>
+<figure class="tf cp rl2 nw"><div class="tw rw"><table><caption>見えている札が増えたあとの、8ロー以下の確率（％）。行＝8以下の別々の数字を何枚持っているか</caption><tr><th scope="col">8以下</th><th scope="col">4枚目</th><th scope="col">5枚目</th></tr><tr><th scope="row">5枚</th><td class="num">—</td><td class="num">100</td></tr><tr><th scope="row">4枚</th><td class="num">71.3</td><td class="num">57.0</td></tr><tr><th scope="row">3枚</th><td class="num">32.4</td><td class="num">14.8</td></tr><tr><th scope="row">2枚</th><td class="num">7.4</td><td class="num">—</td></tr></table></div><figcaption>※列は、その枚数目まで見た状態（4枚目＝4枚持ち）。「—」は、その枚数では5枚そろわない、または数えていない欄。4枚目までは4枚目までは残り3枚、5枚目までは残り2枚を引く。他の人の札が見えているかどうかは入れていない。5枚持っていて8以下が5枚なら、すでに8ロー以下が完成している。</figcaption></figure>
+<figure class="tf cp rl2 nw"><div class="tw rw"><table><caption>6ロー以下の確率（％）。行＝6以下の別々の数字を何枚持っているか</caption><tr><th scope="col">6以下</th><th scope="col">3枚目</th><th scope="col">4枚目</th><th scope="col">5枚目</th></tr><tr><th scope="row">4枚</th><td class="num">—</td><td class="num">42.9</td><td class="num">31.5</td></tr><tr><th scope="row">3枚</th><td class="num">19.0</td><td class="num">11.2</td><td class="num">4.4</td></tr><tr><th scope="row">2枚</th><td class="num">4.7</td><td class="num">1.5</td><td class="num">—</td></tr></table></div><figcaption>※3枚目までは3枚持ち。6ロー以下の完成には、6以下の別々の5つの数字が要る。</figcaption></figure>
+<ul>
+<li>4枚目で3枚（8以下）なら、そのあと3枚を引いて8以下の別々の数字を2枚以上増やす必要があります。32.4%で、3回に1回です。</li>
+<li>5枚目まで来て、8以下が3枚のとき、残り2枚が両方8以下で、別々の数字である必要があります。14.8%です。</li>
+<li>6ロー以下は、さらに厳しく、4枚目で6以下が4枚そろっていても42.9%です。</li></ul>
+
+<h2 id="h-dead">他の人の札が見えているとき</h2>
+<p><b>他の人の表の札は、山札に残っていない札です。</b>それが低い札ばかりなら、自分が引ける低い札は減ります。逆に高い札ばかりなら、増えます。</p>
+<figure class="tf cp rl2"><div class="tw rw"><table><caption>A-2-3で始めたとき、他の人の見えている札が8枚あるとき（8ロー以下の確率）</caption><tr><th scope="col">他の人の見えている8枚</th><th scope="col">8ロー以下が完成（％）</th></tr><tr><th scope="row">見えている札が全部、4〜8の低い札</th><td class="num">29.6</td></tr><tr><th scope="row">何も考えない（見えている札なし）</th><td class="num">48.3</td></tr><tr><th scope="row">見えている札が全部、9〜Kの高い札</th><td class="num">61.2</td></tr></table></div><figcaption>※A-2-3を持ち、ほかに見えている8枚（他の人の表の札）がすべて4〜8、またはすべて9〜Kだった場合を、全数で数えた値。見えている札の数字の並びは、結果に影響しなかった。</figcaption></figure>
+<ul>
+<li>A-2-3で、他の人の見えている8枚がすべて4〜8の低い札なら、29.6%まで下がります。</li>
+<li>反対に、見えている8枚がすべて9〜Kの高い札なら、61.2%まで上がります。</li>
+<li>どちらも極端な例です。実際は、見えている札は低い札と高い札が混ざります。この2つは、動きうる幅の目安です。</li></ul>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>ここで数えたのは、自分のローができる確率だけです。他の人の手より低いかどうかは、入っていません。</li>
+<li>最後まで残る前提です。途中で降りる判断や、ベットの損得は、この数字だけでは決められません。</li>
+<li>他の人の裏の札（持っている手）は、見えていないものとして扱っています。見えている札だけを引いた分は、「他の人の札が見えているとき」の表で別に数えました。</li>
+<li>8人で最後まで残ると、7枚目は共通の札になります。この場合の確率は、数えていません。</li></ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月28日です。ペアのない5枚を作れるときは、別々の数字のうち低い方から5つを選んで、その中の最大の数字でローの強さを決めています。ストレートとフラッシュは考えません。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr><tr><th scope="row">全数え上げ</th><td class="num">7枚の全133,784,560通りと、3枚の始めごとの残り4枚（211,876通り）。合計が組合せ数と一致</td></tr><tr><th scope="row">式との照合</th><td class="num">ホイール781,824通りを、A・2・3・4・5を各1枚以上含む7枚の数（重なりを引く式）で数えて、全数と一致</td></tr><tr><th scope="row">別実装との突き合わせ</th><td class="num">実際のカード52枚をシャッフルし、7枚から5枚の21通りを総当たりで比べる別のプログラムで100万回。全数との差は、すべて0.1ポイント未満（最大0.05ポイント）</td></tr><tr><th scope="row">外部の公表値</th><td class="num">48.3%・19.6%・29.6%・61.2%の4つが、Mixed Game Proの値と同じ。最初の3枚の頻度は、Run It Onceの式と同じ16.2%</td></tr><tr><th scope="row">限界</th><td class="num">他の人の手の強さ・ベット・8人のときの共通の7枚目は入っていない</td></tr></table></div><figcaption>※独立した確認と言えるのは、別実装の乱数と、外部のページの数字との突き合わせです。</figcaption></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wikipedia「Razz (poker)」（https://en.wikipedia.org/wiki/Razz_(poker)・2026-12-28に取得して確認）：ホイール、ストレート・フラッシュが関係しないこと、8人のとき7枚目が共通になること。確率の数字はなし</li>
+<li>Pagat.com「Seven Card Stud」のRazz（https://www.pagat.com/poker/variants/7stud.html・2026-12-28に取得して確認）：配り方、最も高い札がブリングイン、4枚目以降は低い手から始める。確率の数字はなし</li>
+<li>Mixed Game Pro「Razz」（https://mixedgamepro.com/games/razz・2026-12-28に取得して確認）：8以下の別々の3枚で始めると、8ロー以下が48.3%。A-2-2とA-2-Kは19.6%。A-2-3で見えている8枚が低いと29.6%、高いと61.2%。当方の全数え上げと同じ値になった</li>
+<li>Run It Once「Razz」（https://www.runitonce.com/online-poker/razz/・2026-12-28に取得して確認）：8以下の別々の3枚が最初に来る割合は、32/52×28/51×24/50で約16%。当方の式で16.2%と同じ</li></ul>
+<p>上の資料は、ルールと数字の突き合わせのために開きました。日本語で、ラズの完成確率を、最初の3枚の中身別に全通り数えて並べたページは、検索した範囲では見つかりませんでした。他の資料の中の「7ロー以下は約33%」は、当方の全数え上げ（3枚とも7以下の別々の数字の33.3%）とも合います。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">48.3%</p><p class="tt">最初の3枚が8以下の別々の数字：8ロー以下が完成</p></div><div class="tl"><p class="tn">19.6%</p><p class="tt">ペアか高い札が1枚混ざる：8ロー以下が完成</p></div><div class="tl"><p class="tn">0.58%</p><p class="tt">7枚のうちA〜5がそろう（ホイール）</p></div><figcaption>※他の人の札は見えていないものとして、52枚から無作為に引く前提。</figcaption></figure>
+<ul>
+<li>8以下の別々の3枚で始めると、8ロー以下の完成は48.3%。</li>
+<li>ペアか9以上の札が1枚混ざると、19.6%。</li>
+<li>7枚のうちホイールができるのは、0.58%です。</li></ul>
+<p>次の1アクションは、配られた3枚のうち、8以下の別々の数字が何枚あるかを数えることです。ペアは1枚と数えます。続きは次の5本です。</p>
+<ul>
+<li><a href="/omaha-hi-lo/">オマハ・ハイロー</a><br><span class="rl-d">8以下でローを作る、別の形のゲームを数えます。</span></li>
+<li><a href="/badugi/">バドゥーギ</a><br><span class="rl-d">低い手を目指す、もう1つのゲームを数えます。</span></li>
+<li><a href="/five-card-draw/">5カードドローの交換確率</a><br><span class="rl-d">引き替えポーカーで、役が上がる確率を数えます。</span></li>
+<li><a href="/combos/">コンボ数の数え方</a><br><span class="rl-d">手札の組合せを数える考え方を、基本から確かめます。</span></li>
+<li><a href="/outs/">アウツと確率</a><br><span class="rl-d">引いて役ができる確率を、アウツの数から数えます。</span></li></ul>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ラズで、最初の3枚が低いと、8ロー以下はどのくらい完成しますか？</strong><br>8以下の別々の3枚（A-2-3、4-6-8など）なら、最後に8ロー以下が完成するのは48.3%です。7ロー以下なら、3枚とも7以下の別々の数字のとき33.3%、6ロー以下は19.0%です。</li>
+<li><strong>A-2-2は、A-2-3よりどれくらい弱いですか？</strong><br>8ロー以下の完成が、A-2-3の48.3%に対して、A-2-2は19.6%です。ペアは、高い札を1枚持っているのと同じ割合です。</li>
+<li><strong>ラズで、ホイールができる確率は？</strong><br>7枚のうち、A・2・3・4・5を1枚ずつ以上含む確率は、781,824/133,784,560で0.58%です。A-2-3で始めても、ホイールは7.2%にとどまります。</li>
+<li><strong>他の人の札が見えていると、確率はどう変わりますか？</strong><br>A-2-3で始めて、見えている8枚がすべて4〜8なら8ロー以下は29.6%、すべて9〜Kなら61.2%です。何も見えていないと48.3%です。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月28日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
