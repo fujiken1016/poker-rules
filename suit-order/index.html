@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーカーにマークの強さはある？勝敗には使わず、同じ数字が並ぶのは2人で5.9%</title>
+<link rel="canonical" href="https://rule.shoubu-lab.com/suit-order/">
+<meta property="og:site_name" content="ポーカー・トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="ポーカーのスート（マーク）に強さはありません。順位が出てくるのは、スタッドのブリングインや端数チップなど限られた場面だけ。1枚ずつ引いていちばん高い数字が並ぶ確率は、2人で5.9%、8人で23.5%と、全通り数えました。">
+<meta property="og:title" content="ポーカーにマークの強さはある？勝敗には使わず、同じ数字が並ぶのは2人で5.9%">
+<meta property="og:image" content="https://rule.shoubu-lab.com/og_rule.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rule.shoubu-lab.com/og_rule.jpg">
+<meta property="og:description" content="ポーカーのスート（マーク）に強さはありません。順位が出てくるのは、スタッドのブリングインや端数チップなど限られた場面だけ。1枚ずつ引いていちばん高い数字が並ぶ確率は、2人で5.9%、8人で23.5%と、全通り数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rule.shoubu-lab.com/suit-order/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ポーカーにマークの強さはある？勝敗には使わず、同じ数字が並ぶのは2人で5.9%","description":"ポーカーのスート（マーク）に強さはありません。順位が出てくるのは、スタッドのブリングインや端数チップなど限られた場面だけ。1枚ずつ引いていちばん高い数字が並ぶ確率は、2人で5.9%、8人で23.5%と、全通り数えました。","mainEntityOfPage":"https://rule.shoubu-lab.com/suit-order/","image":"https://rule.shoubu-lab.com/og_rule.jpg","inLanguage":"ja","datePublished":"2026-12-29T10:00:00+09:00","dateModified":"2026-12-29T10:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://rule.shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ポーカー・トレーナー","item":"https://rule.shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ポーカーのマークの強さ","item":"https://rule.shoubu-lab.com/suit-order/"}]}</script>
+<link rel="stylesheet" href="/_legal.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.tw table{min-width:560px;margin:0}
+.tw.w2 table{min-width:420px}
+.tw::before{content:"表は横にスクロールできます →";display:block;font-size:.875rem;line-height:1.8;color:var(--sub)}
+
+.tw.st td,.tw.st th,.tw.w2 th{white-space:nowrap}
+.tw caption{text-align:left}.tw.st tr:first-child th{white-space:normal;line-height:1.35;vertical-align:bottom}@media(max-width:640px){.tw caption{max-width:calc(100vw - 32px);position:sticky;left:0;box-sizing:border-box}}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{white-space:nowrap}
+.r{color:#ff8f9a}
+.lead{font-size:1.0625rem}
+.meta{color:var(--sub);font-size:.9375rem;margin:0 0 20px}
+.key{background:var(--panel2);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.key p{margin:0}
+.cta{display:inline-block;box-sizing:border-box;min-height:56px;line-height:1.5;padding:15px 28px;border-radius:28px;text-align:center;text-wrap:balance;word-break:auto-phrase;background:var(--cyan);color:#101018;font-weight:700;text-decoration:none}
+.bg{margin:0 0 14px}
+.bn{margin:0 0 2px;font-weight:700;font-size:1rem}
+.br{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.7}
+.bl{flex:0 0 5.8em;color:var(--sub)}
+.bt{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}
+.bv{flex:0 0 5.6em;text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:8px 0 16px}
+figcaption{color:var(--sub);font-size:.9375rem;margin-top:6px}
+.toc{background:var(--panel);border-radius:16px;padding:14px 16px;margin:0 0 8px}
+.tocT{font-weight:700;margin:0 0 4px}
+.toc ol{margin:0;padding-left:22px}
+.toc a{display:block;padding:10px 0}
+/* J363: 見出し・目次の改行（文節で折る・孤立文字を防ぐ）／PCの本文行長を45字以内に */
+h2,h3,.toc a{word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:900px){article>p,article>ul,article>ol{max-width:44em}}
+@media(min-width:640px){.tw.st th,.tw.st td{padding:10px 8px}}
+.src li{overflow-wrap:anywhere}
+.tw.nr th[scope=row]{white-space:nowrap}
+.ex{margin:0 0 6px;font-weight:700}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1917 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+.tf.nw .tw th{white-space:nowrap}
+</style>
+<style id="j1170">
+/* J1170 並べ比較(K96): メタ行・フッターの区切り文字をgapに／横スクロール表は収まる表は幅を縮め横スクロール表示を出さない */
+.meta{display:flex;flex-wrap:wrap;gap:0 14px}
+.meta>span{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+footer a{margin:0}
+.tw.fit table{min-width:0}
+.tw.fit::before{display:none}
+/* wave3: 行見出しを折り返して、数字の列を最初の画面に出す */
+.tw.rw th,.tw.rw td{white-space:normal}
+.tw.rw td.num{white-space:nowrap}
+.tw.rw th[scope=row]{min-width:8.5em;max-width:13em}
+.tw.rw th[scope=col]{min-width:4.5em;vertical-align:bottom}
+.tw.rw caption{white-space:normal;min-width:16em}
+
+/* J762: 数字を大きく出すタイル（D7） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tl{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.tl p{margin:0}
+.tn{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.tt{font-size:.9375rem;line-height:1.7;color:var(--sub)}
+.tiles figcaption{grid-column:1/-1}
+.cm{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tn{font-size:2rem}}
+
+/* J1917 */
+html{scroll-padding-top:160px;scroll-padding-bottom:160px}
+.tf .tw.rw th[scope=row]{min-width:0;white-space:nowrap}
+.tf.l2 .tw.rw td.num{text-align:left;white-space:normal}
+.cp .tw th,.cp .tw td{padding-left:6px;padding-right:6px}
+.cp .tw.rw th[scope=col]{min-width:0}
+.tf.l2 .tw.rw th[scope=row]{min-width:8.5em;width:36%;max-width:none;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf td,.tf th{text-wrap:pretty}
+.tf .tw{container-type:inline-size}
+@media(max-width:560px){
+.tf.l2 .tw::before{display:none}
+.tf.l2 .tw{overflow-x:visible}
+.tf.l2 .tw table,.tf.l2 .tw tbody{display:block;min-width:0;width:auto}
+.tf.l2 .tw caption{display:block;position:static;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 8px}
+.tf.l2 .tw tr{display:block;padding:12px 0;border-top:1px solid var(--line2)}
+.tf.l2 .tw tr:first-of-type{display:none}
+.tf.l2 .tw tr:nth-of-type(2){border-top:0}
+.tf.l2 .tw th,.tf.l2 .tw td{display:block;width:auto;min-width:0;max-width:none;border:0;padding:0 2px;background:none}
+.tf.l2 .tw.rw th[scope=row],.tf.l2.rl3 .tw.rw th[scope=row]{width:auto;min-width:0;max-width:none;margin-bottom:4px;color:var(--txt)}
+.tf.l2 .tw.rw td.num{width:auto}
+.tf.l2 .tw td{color:var(--txt)}
+}
+.tf .tw caption{position:sticky;left:0;width:100cqw;box-sizing:border-box}
+article p,article li,article figcaption{word-break:auto-phrase}
+.tf.rl2 .tw.rw th[scope=row]{min-width:7em;white-space:normal;word-break:auto-phrase;text-align:left}
+.tf.rl3 .tw.rw th[scope=row]{min-width:10em;width:auto;white-space:normal;text-align:left}
+
+.tf.cp .tw{overflow-x:auto}
+.tf.cp .tw table{width:100%;min-width:0;table-layout:auto}
+.tf.cp .tw caption{position:static;width:auto;min-width:0;max-width:100%;white-space:normal}
+.tf.cp .tw th[scope=col],.tf.cp .tw.rw th[scope=col]{white-space:normal;min-width:0;vertical-align:bottom}
+.tf.cp .tw th[scope=row],.tf.cp .tw.rw th[scope=row]{min-width:0;width:auto;white-space:normal}
+.tf.cp .tw td.num{white-space:nowrap;text-align:right}
+.tf.nw .tw th{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><a href="/">ポーカー・トレーナー ♥♠</a></header>
+<main>
+<article>
+<p class="meta"><span>公開 2026年12月29日</span><span><a href="/about">勝負ラボ（Shoubu Lab）個人運営</a></span><span>学習用の解説です。お金を賭けることは<a href="/disclaimer">勧めません</a></span></p>
+<h1>ポーカーにマークの強さはある？勝敗には使わず、同じ数字が並ぶのは2人で5.9%</h1>
+<figure class="eye"><img src="/img/eye_chips.webp" srcset="/img/eye_chips-640.webp 640w, /img/eye_chips.webp 1024w" sizes="(max-width:760px) 100vw, 728px" width="1024" height="576" fetchpriority="high" alt="緑のフェルトに積まれたポーカーチップ"><figcaption>画像はイメージ（AI生成のイラスト）</figcaption></figure>
+<div class="key"><p class="lead">ポーカーのスート（マーク）に強さはありません。A♠K♠とA♥K♥は同じ強さで、同点ならチョップです。スートの順番が出てくるのは、スタッド系の端数チップやブリングイン、席札を配る順番を決めるカード引きのように、同じ数字が並んだときの順番づけだけ。その「並ぶ」確率を全通り数えました。</p></div>
+<p>「ポーカー マーク 強さ」と調べる人が知りたいのは、たぶん2つです。スペードがいちばん強いのか。そして、トーナメントの「スートで決める」という場面は、いつ出てくるのか。この記事では次の3つを調べました。</p><ul><li>公式のトーナメント規則（Poker TDA）で、スートが使われている場面はどこか</li><li>ホールデムの勝敗では、スートが関わるのはどこまでか</li><li>1人1枚ずつ引いたとき、いちばん高い（低い）数字が同じになって、スートの順番が要る確率はどのくらいか</li></ul>
+<p>誰が勝つか・いくら賭けるかの損得は扱っていません。数字は、カードの組合せを数えて出した値です。</p>
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">先に結論です。</a></li>
+<li><a href="#h-win">勝敗にスートは使わない</a></li>
+<li><a href="#h-where">スートの順番が出てくる場面</a></li>
+<li><a href="#h-prob">同じ数字が並ぶ確率</a></li>
+<li><a href="#h-limit">この数字の使いどころと限界</a></li>
+<li><a href="#h-how">数え方と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+<h2 id="h-concl">先に結論です。</h2>
+<figure class="tiles "><div class="tl"><p class="tn">0</p><p class="tt">ホールデムの勝敗でスートを使う場面（フラッシュになるかどうか以外）</p></div><div class="tl"><p class="tn">5.9%</p><p class="tt">2人が1枚ずつ引いて、同じ数字になる確率</p></div><div class="tl"><p class="tn">23.5%</p><p class="tt">8人が1枚ずつ引いて、いちばん高い（低い）数字が2人以上で並ぶ確率</p></div><figcaption>※52枚から無作為に1人1枚ずつ引く前提。数え方は「数え方と、確かめたこと」に書きました。</figcaption></figure>
+<ul>
+<li><b>スートに強さはありません。</b>同じ数字の同じ役なら、スートが違っても引き分けです。ホールデムで、スートが手の強さに関わるのは「フラッシュができるか」だけです。</li>
+<li><b>スートの順番が使われるのは、同じ数字が並んだときの順番づけです。</b>Poker TDAの2026年版では、スタッド系の端数チップ（規則21-B）に「high card by suit（スートで見て高い札）」が出てきます。2019年版にはさらに、スタッドの最初のベットを誰から始めるかの場面もありました。2026年版の本文では、こちらは確認できていません。</li>
+<li><b>規則の本文には、スートの順番は書かれていません。</b>一般にはスペード、ハート、ダイヤ、クラブの順に高いとされます。部屋ごとに確かめてください。</li>
+<li><b>1人1枚ずつ引いていちばん高い数字が並ぶのは、2人で5.9%、5人で14.6%、8人で23.5%、10人で29.5%。</b>人数が増えるほど、スートの出番も増えます。</li></ul>
+<p>※数字は、2026年12月29日に当方が全数え上げで計算した値で、実際の対戦記録ではありません。</p>
+
+<h2 id="h-win">勝敗にスートは使わない</h2>
+<p><b>ポーカーの手の強さに、スートの優劣はありません。</b>勝敗を分けるのは役と、その中の数字（キッカーを含む）です。A♠K♠とA♥K♥がぶつかれば、同点です。</p>
+<ul>
+<li>スートが手の強さに関わるのは、同じスートが5枚そろうフラッシュだけです。どのスートで作っても、同じ数字ならフラッシュ同士は同点になります。</li>
+<li>7枚のうち、同じスートが5枚以上になるのは4,089,228通り（全133,784,560通り中）で、3.06%です。</li>
+<li>5枚の手札では、フラッシュ（ストレートフラッシュを含む）は5,148通りで、2,598,960通り中の0.198%です。</li>
+<li>同点の手は、ポットを分けます。引き分けになる頻度は、<a href="/chop/">引き分け（チョップ）の確率</a>で、人数別に数えています。</li></ul>
+<p>分けるときに割り切れないチップ（端数チップ）は、ホールデムやオマハのような、共通のボードを使うゲームでは席順で決まります。Poker TDAの規則21-Aは、2人以上が同じ最強の手のとき、端数チップを「ボタンの左の最初の席」に渡す、と定めています。原文は「the first seat left of the button」です。ここにスートは出てきません。</p>
+
+<h2 id="h-where">スートの順番が出てくる場面</h2>
+<p>※この節は、Poker TDAの規則（2026年版・2019年版）を、2026年12月29日に開いて確かめた内容です。</p>
+<div class="tw rw tf cp rl2"><table><caption>Poker TDAの規則で、スートの順番が出てくる場面</caption><tr><th scope="col">場面</th><th scope="col">スートの使い方</th><th scope="col">出典</th></tr>
+<tr><th scope="row">スタッド・ラズ・スタッド8の端数チップ</th><td class="num">勝った5枚のうち、スートで見て高い札を持つ人に端数チップ</td><td class="num">2026年版 規則21-B</td></tr>
+<tr><th scope="row">スタッドで、表の札が同じ強さの手が並んだとき</th><td class="num">スートで見て高い札を持つ人から、ベットを始める</td><td class="num">2019年版 推奨手順RP-10-D</td></tr>
+<tr><th scope="row">テーブルが解散して、席札を配る順番を決めるとき</th><td class="num">1人1枚ずつ表向きに配り、スートで見て高い札の人から席札を渡す</td><td class="num">2019年版 図解付録（規則10）</td></tr>
+<tr><th scope="row">ホールデム・オマハで、同点のときの端数チップ</th><td class="num">スートは使わない。ボタンの左の最初の席</td><td class="num">2026年版 規則21-A</td></tr></table></div>
+<p>2019年版の図解付録には、端数チップの例が載っています。例1はオマハ・ハイローで、Aが♠、Bが♣の2-3-4-5-6のとき、66枚のポットは33枚ずつが正しい分け方です。ハイとローを別々に割って、端数をそれぞれ♠のAが取り、34枚対32枚にするのは誤りとされています。スタッド・ハイローの例2も、同じ分け方が誤りとされています（例2の本文は「例1を見よ」とだけ書かれています）。スートの出番は、均等に割れない端数が出たときだけです。</p>
+<ul>
+<li>TDAの規則の本文は、スートの順番そのものを書いていません。「high card by suit」としか書かれていないので、順番は一般の慣行に従うことになります。</li>
+<li>一般には、スペード、ハート、ダイヤ、クラブの順に高いとされます（英語版Wikipedia「High card by suit」）。アルファベット順にクラブが最も低い、というのと同じ並びです。</li>
+<li>スタッドのブリングイン（最初の強制ベット）は、ラズ以外では最も低い表の札の人が出します。同じ数字が並んだときは、スートで分けます。WinamaxとPagat.comの解説は、クラブが最も低く、ダイヤ、ハート、スペードの順に高いとしています。ラズは最も高い表の札の人が出します。</li>
+<li>この規則は、トーナメントを運営する側の決まりです。カジノのキャッシュゲームや家庭では、決め方が違うことがあります。</li></ul>
+
+<h2 id="h-prob">同じ数字が並ぶ確率</h2>
+<p>※この節の数字は、52枚から人数分のカードを選ぶ全通りを数えた値（2026年12月29日・当方）です。</p>
+<p><b>全員が1枚ずつ引いて、いちばん高い数字が2人以上で並ぶのは、2人で5.9%、3人で8.7%、4人で11.6%、6人で17.6%です。</b>並んだときに、スートの順番が必要になります。</p>
+<figure class="tf cp rl2 nw"><div class="tw rw"><table><caption>1人1枚ずつ引いて、いちばん高い（低い）数字が並ぶ確率</caption><tr><th scope="col">人数</th><th scope="col">2人以上が並ぶ（％）</th><th scope="col">頻度の目安</th><th scope="col">3人以上が並ぶ（％）</th></tr><tr><th scope="row">2人</th><td class="num">5.9</td><td class="num">約17.0回に1回</td><td class="num">0.00</td></tr><tr><th scope="row">3人</th><td class="num">8.7</td><td class="num">約11.5回に1回</td><td class="num">0.24</td></tr><tr><th scope="row">4人</th><td class="num">11.6</td><td class="num">約8.6回に1回</td><td class="num">0.47</td></tr><tr><th scope="row">5人</th><td class="num">14.6</td><td class="num">約6.9回に1回</td><td class="num">0.79</td></tr><tr><th scope="row">6人</th><td class="num">17.6</td><td class="num">約5.7回に1回</td><td class="num">1.20</td></tr><tr><th scope="row">7人</th><td class="num">20.5</td><td class="num">約4.9回に1回</td><td class="num">1.70</td></tr><tr><th scope="row">8人</th><td class="num">23.5</td><td class="num">約4.3回に1回</td><td class="num">2.30</td></tr><tr><th scope="row">9人</th><td class="num">26.5</td><td class="num">約3.8回に1回</td><td class="num">3.00</td></tr><tr><th scope="row">10人</th><td class="num">29.5</td><td class="num">約3.4回に1回</td><td class="num">3.81</td></tr></table></div><figcaption>※「頻度の目安」は、100÷（％）を小数にしたもの。席札などを決めるときは、その人数で1枚ずつ引く場合。</figcaption></figure>
+<ul>
+<li>2人なら、同じ数字になるのは、ちょうど1/17（5.88%）です。1枚目と同じ数字の残りが3枚、残りのカードが51枚だからです。</li>
+<li>いちばん高い数字で数えても、最低の数字で数えても、確率は同じです。数字の並び順を入れ替えても、組合せの数が変わらないためです。ブリングインのように、最も低い札を探すときも、ラズのように最も高い札を探すときも、この表が使えます。</li>
+<li>スタッドの8人なら、ブリングインを決める表の札が並ぶのは23.5%で、約4.3回に1回です。この場面で、スートの順番が働きます。</li>
+<li>3人以上が並ぶこともあります。8人で2.30%、10人で3.81%です。</li></ul>
+<figure><div class="bg"><p class="bn">2人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:19.61%"></i></span><span class="bv">5.9%</span></div></div><div class="bg"><p class="bn">3人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:29.02%"></i></span><span class="bv">8.7%</span></div></div><div class="bg"><p class="bn">4人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:38.82%"></i></span><span class="bv">11.6%</span></div></div><div class="bg"><p class="bn">5人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:48.65%"></i></span><span class="bv">14.6%</span></div></div><div class="bg"><p class="bn">6人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:58.51%"></i></span><span class="bv">17.6%</span></div></div><div class="bg"><p class="bn">7人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:68.41%"></i></span><span class="bv">20.5%</span></div></div><div class="bg"><p class="bn">8人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:78.33%"></i></span><span class="bv">23.5%</span></div></div><div class="bg"><p class="bn">9人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:88.25%"></i></span><span class="bv">26.5%</span></div></div><div class="bg"><p class="bn">10人</p><div class="br"><span class="bl"></span><span class="bt"><i style="width:98.18%"></i></span><span class="bv">29.5%</span></div></div><figcaption>※人数別に、いちばん高い（低い）数字が2人以上で並ぶ確率（%）。</figcaption></figure>
+<p>スートの順番を使わず、同じ数字の人だけで引き直す決め方もあります。その場合、1回で決まらない確率は、上の表の「2人以上が並ぶ」と同じです。</p>
+
+<h2 id="h-limit">この数字の使いどころと限界</h2>
+<ul>
+<li>ここで数えたのは、1人1枚ずつ引いたときの数字の並びです。スタッドで、表の札が配られた時点の確率として使えます。誰が勝つかや、ベットの損得は入っていません。</li>
+<li>カードが見えている場合（他の人の札や、すでに配られた札）は、確率が変わります。ここは、何も見えていない状態の値です。</li>
+<li>スートの順番は、TDAの規則の本文には書かれていません。実際に使う部屋や大会の規則で、確認してください。</li>
+<li>Poker TDAはトーナメントの規則です。日本のルームの運営規則や、家庭のルールと同じとは限りません。</li></ul>
+
+<h2 id="h-how">数え方と、確かめたこと</h2>
+<p>数えたのは、2026年12月29日です。人数をnとして、52枚（各数字が4枚）からn枚を選びます。いちばん高い数字を1つ決めて、その数字をk枚、それより低い数字から残りのn−k枚を選ぶ組合せを足し合わせました。</p>
+<figure class="tf l2 rl3"><div class="tw rw"><table><caption>確かめたこと</caption><tr><th scope="col">確認</th><th scope="col">結果</th></tr>
+<tr><th scope="row">全数え上げとの照合</th><td class="num">2〜5人は、52枚から人数分を選ぶ全通り（1,326／22,100／270,725／2,598,960通り）を1通りずつ調べて、式の値と完全に一致</td></tr>
+<tr><th scope="row">合計の確認</th><td class="num">各人数で、いちばん高い数字がちょうどk枚（k＝1〜4）になる確率の合計が、ちょうど1</td></tr>
+<tr><th scope="row">乱数シミュレーションとの突き合わせ</th><td class="num">8・9・10人は、200万回ずつ無作為に引いた結果が、式の値と小数第1位の違いに収まった（乱数 23.48／26.46／29.42％、式 23.50／26.48／29.45％）</td></tr>
+<tr><th scope="row">フラッシュの確率</th><td class="num">同じスートが5枚以上になる確率は、スートごとの枚数の組合せで数え直して、式と同じ4,089,228通り</td></tr></table></div></figure>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Poker TDA「View Poker TDA Rules」2026年版 Version 1.1（https://www.pokertda.com/view-poker-tda-rules/・2026-12-29に取得して確認）。規則21「Awarding Odd Chips」のAとBを見た。スートの順番の記載は本文になし</li>
+<li>Poker TDA 2019年版ルール（https://www.thefestival.com/wp-content/uploads/2021/01/2019-Poker-TDA-Rules-PDF-Longform-Version-1.0.pdf・2026-12-29に取得して確認）。推奨手順RP-10-Dと、図解付録の席札・スタッド8の端数チップの例を見た</li>
+<li>Wikipedia「High card by suit」（https://en.wikipedia.org/wiki/High_card_by_suit・2026-12-29に取得して確認）。一般的なスートの順番（スペード、ハート、ダイヤ、クラブ）と、ディーラーを決めるカード引きへの使い方を見た。規則としての根拠ではない</li>
+<li>Winamax「Seven Card Stud」（https://www.winamax.es/en/poker-school_rules_seven-card-stud・2026-12-29に取得して確認）。同じ最低札はスートで分け、クラブが最も低い。この場面以外でスートは使わない</li>
+<li>Pagat.com「Seven Card Stud」（https://www.pagat.com/poker/variants/7stud.html・2026-12-29に取得して確認）。スートの順（クラブが低く、スペードが高い）と、ラズのブリングインは最も高い表の札</li></ul>
+<p>手本にしたページも、2026-12-29に開いて、375pxで測りました。</p>
+<ul class="src">
+<li>Luckraise「ポーカーのマークに強さはある？」（https://luckraise.io/casino-game/poker/suit-strength/）。横幅は375、本文17px、表なし、見出し11。スートに優劣はないことと、順位を便宜的に使う場面があることを書いている</li>
+<li>ゲームファーム「ポーカーハンド」（https://gamefarm.jp/rule/pokerhand.html）。横幅は375、本文16px、表なし、見出し10。役の一覧が中心</li>
+<li>Winamaxの英語ページ（上のSeven Card Stud）。横幅は375、本文15px、表なし、見出し3。ブリングインの順番を短く書いている</li></ul>
+<p>どれにも、人数別の確率は載っていません。日本語で、スートの順番が出てくる場面と、同じ数字が並ぶ確率を人数別に並べたページは、検索した範囲では見つかりませんでした。この記事は、表を使い、本文を短く区切って、同じ見やすさに近づけました。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">0</p><p class="tt">ホールデムの勝敗でスートを使う場面（フラッシュになるかどうか以外）</p></div><div class="tl"><p class="tn">5.9%</p><p class="tt">2人が1枚ずつ引いて、同じ数字になる確率</p></div><div class="tl"><p class="tn">23.5%</p><p class="tt">8人が1枚ずつ引いて、いちばん高い（低い）数字が2人以上で並ぶ確率</p></div><figcaption>※52枚から無作為に1人1枚ずつ引く前提。</figcaption></figure>
+<ul>
+<li>スートに強さはなく、同じ手なら引き分けです。</li>
+<li>スートの順番は、スタッド系の端数チップやブリングインなど、同じ数字が並んだときだけ使われます。</li>
+<li>1枚ずつ引くと、8人なら23.5%でいちばん高い数字が並びます。</li></ul>
+<p>次の1アクションは、遊ぶ部屋や大会の規則で、スートの順番がどう書かれているかを1か所だけ確かめることです。続きは次の5本です。</p>
+<ul>
+<li><a href="/chop/">引き分け（チョップ）の確率</a><br><span class="rl-d">同じ手で分け合う頻度を、人数別に数えます。</span></li>
+<li><a href="/kicker/">キッカーの勝ち負け</a><br><span class="rl-d">同じ役のとき、何で決まるかを数えます。</span></li>
+<li><a href="/razz/">ラズの完成確率</a><br><span class="rl-d">ブリングインがある、低い手のゲームを数えます。</span></li>
+<li><a href="/yaku/">役の強さ一覧</a><br><span class="rl-d">役の強さの順番と、出る確率を確かめます。</span></li>
+<li><a href="/combos/">コンボ数の数え方</a><br><span class="rl-d">手札の組合せを数える考え方を、基本から確かめます。</span></li></ul>
+<p style="overflow-wrap:anywhere">この記事の計算は仮想チップでの練習用です。お金を賭けることは勧めません。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+<p><a class="cta" href="/">CPUと練習（仮想チップ）で試してみる</a></p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><strong>ポーカーで、スペードはいちばん強いマークですか？</strong><br>いいえ。手の強さにスートの優劣はなく、A♠K♠とA♥K♥は同じ強さです。スートの順番（スペードが高い）が使われるのは、同じ数字が並んだときの順番づけだけです。</li>
+<li><strong>ホールデムで、同じ強さの手が2人いたらどうなりますか？</strong><br>ポットを半分に分けます（チョップ）。割り切れない端数チップは、Poker TDAの規則21-Aでは、ボタンの左の最初の席に渡します。スートは使いません。</li>
+<li><strong>スタッドのブリングインで、同じ数字が並んだら誰が出しますか？</strong><br>スートで分けます。一般には、クラブが最も低く、ダイヤ、ハート、スペードの順に高いので、最も低い表の札が同じ数字なら、クラブの人が出します。部屋の規則で確認してください。</li>
+<li><strong>8人で1枚ずつ引くと、同じ数字が並ぶ確率はどのくらいですか？</strong><br>いちばん高い数字が2人以上で並ぶのは23.5%で、約4.3回に1回です。9人なら26.5%、10人なら29.5%です。</li>
+</ul>
+</article>
+</main>
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rule"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><a href="https://shoubu-lab.com/betting/" data-sl="betting"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測</span></a></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月29日（見えている札の内訳による幅を追記）</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+<a href="/">ホーム</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+</footer>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
